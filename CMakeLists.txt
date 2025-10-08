@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.6)
 
 # Define the project name.
-project(RaceConditionTemplate)
+project(RaceCondition)
 
 # Use C++20
 set(CMAKE_CXX_STANDARD 20)

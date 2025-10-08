@@ -72,8 +72,10 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 playerList_.clear();
                 for (const auto &playerInfo: playerListMessage->players) {
                     PlayerStatus player;
+                    player.id = playerInfo.id;
                     player.name = playerInfo.name;
-                    player.isReady = playerInfo.ready;
+                    player.state = playerInfo.state;
+                    player.role = playerInfo.role;
                     playerList_.push_back(player);
                 }
 
@@ -107,7 +109,7 @@ std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
 
 bool Client::areAllPlayersReady() const {
     for (const auto &player: playerList_) {
-        if (!player.isReady) {
+        if (player.state != PlayerState::Ready) {
             return false;
         }
     }
@@ -137,6 +139,12 @@ void Client::sendName(const std::string &name) {
 }
 
 int Client::getPlayerIndex() const { return playerIndex; }
+
+void Client::sendRolePreference(PlayerRole selectedRole) {
+    RolePreferenceMessage message(selectedRole);
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
 
 void Client::sendReady() {
     ReadyMessage message;
