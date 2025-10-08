@@ -4,6 +4,8 @@
 #include <sockpp/tcp_acceptor.h>
 #include <sockpp/tcp_socket.h>
 
+#include <memory>
+#include <mutex>
 #include <nlohmann/json.hpp>
 #include <unordered_map>
 #include <vector>
@@ -18,23 +20,29 @@ public:
     void start();
     void stop();
     void waitForPlayers();
-
-    void markPlayerReady(int playerId);
     bool areAllPlayersReady() const;
 
 private:
-    std::unordered_map<int, bool> playerReadyStatus_;
+    struct PlayerSession {
+        std::shared_ptr<sockpp::tcp_socket> socket;
+        PlayerInfo info;
+    };
+
     int port_;
     std::string serverAddress_;
     sockpp::tcp_acceptor acceptor_;
-    std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>> clients_;
     bool running_ = true;
-    std::vector<std::string> playerNames_;
+    int nextPlayerId_ = 0;
+    std::unordered_map<int, PlayerSession> players_;
+    mutable std::mutex playersMutex_;
 
-    int handleNewConnection(sockpp::tcp_socket sock, int &playerCounter);
+    int handleNewConnection(sockpp::tcp_socket sock);
     void processPlayerActions(int playerIndex);
-    void handlePostConnection(int playerIndex);
     void startGame();
+    void broadcastPlayerList();
+    bool setPlayerState(int playerId, PlayerState state);
+    std::shared_ptr<sockpp::tcp_socket> getPlayerSocket(int playerIndex) const;
+    void handleDisconnect(int playerIndex);
 };
 
 #endif // SERVER_HPP

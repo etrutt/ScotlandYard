@@ -1,5 +1,6 @@
 #include "server/server.hpp"
 
+#include <algorithm>
 #include <iostream>
 #include <stdexcept>
 #include <thread>
@@ -21,55 +22,64 @@ void Server::start() {
 void Server::stop() {
     running_ = false;
     acceptor_.shutdown();
-
-    for (auto &[playerIndex, client]: clients_) {
-        client->shutdown();
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        sockets.reserve(players_.size());
+        for (auto &[id, session]: players_) {
+            sockets.push_back(session.socket);
+        }
+        players_.clear();
     }
-    clients_.clear();
+
+    for (auto &socket: sockets) {
+        if (socket) {
+            socket->shutdown();
+        }
+    }
 }
 
 void Server::waitForPlayers() {
-    int playerCounter = 0;
-
     while (running_) {
         sockpp::tcp_socket sock = acceptor_.accept();
         if (!sock) {
+            if (!running_) {
+                break;
+            }
             throw std::runtime_error("Error accepting connection: " + acceptor_.last_error_str());
         }
 
-        int playerIndex = handleNewConnection(std::move(sock), playerCounter);
+        int playerIndex = handleNewConnection(std::move(sock));
         std::thread(&Server::processPlayerActions, this, playerIndex).detach();
-        handlePostConnection(playerIndex);
     }
 }
 
-void Server::markPlayerReady(int playerId) { playerReadyStatus_[playerId] = true; }
-
 bool Server::areAllPlayersReady() const {
-    if (playerReadyStatus_.empty()) {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    if (players_.empty()) {
         return false;
     }
 
-    for (const auto &[playerId, isReady]: playerReadyStatus_) {
-        if (!isReady) {
+    for (const auto &[id, session]: players_) {
+        if (session.info.state != PlayerState::Ready) {
             return false;
         }
     }
     return true;
 }
 
-int Server::handleNewConnection(sockpp::tcp_socket sock, int &playerCounter) {
-    int playerIndex = playerCounter++;
-    clients_[playerIndex] = std::make_unique<sockpp::tcp_socket>(std::move(sock));
+int Server::handleNewConnection(sockpp::tcp_socket sock) {
+    int playerIndex = nextPlayerId_++;
+    auto clientSocket = std::make_shared<sockpp::tcp_socket>(std::move(sock));
 
     WelcomeMessage welcomeMessage(playerIndex);
-    clients_[playerIndex]->write(welcomeMessage.toJson().dump());
+    clientSocket->write(welcomeMessage.toJson().dump());
     std::cout << "Client " << playerIndex << " connected!" << std::endl;
 
     char buf[1024];
-    ssize_t n = clients_[playerIndex]->read(buf, sizeof(buf));
+    ssize_t n = clientSocket->read(buf, sizeof(buf));
     if (n <= 0) {
-        throw std::runtime_error("Error reading player name: " + clients_[playerIndex]->last_error_str());
+        throw std::runtime_error("Error reading player name: " + clientSocket->last_error_str());
     }
 
     std::string receivedData(buf, n);
@@ -78,21 +88,35 @@ int Server::handleNewConnection(sockpp::tcp_socket sock, int &playerCounter) {
     auto *setNameMessage = static_cast<SetNameMessage *>(nameMessage.get());
     std::cout << "Player " << playerIndex << " connected with name: " << setNameMessage->name << std::endl;
 
-    if (static_cast<size_t>(playerIndex) >= playerNames_.size()) {
-        playerNames_.resize(playerIndex + 1);
+    PlayerSession session;
+    session.socket = clientSocket;
+    session.info.id = playerIndex;
+    session.info.name = setNameMessage->name;
+    session.info.state = PlayerState::Lobby;
+    session.info.role = PlayerRole::None;
+
+    {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        players_.emplace(playerIndex, std::move(session));
     }
-    playerNames_[playerIndex] = setNameMessage->name;
-    playerReadyStatus_[playerIndex] = false;
+
+    broadcastPlayerList();
 
     return playerIndex;
 }
 
 void Server::processPlayerActions(int playerIndex) {
+    auto socket = getPlayerSocket(playerIndex);
+    if (!socket) {
+        return;
+    }
+
     while (running_) {
         try {
             char buf[1024];
-            ssize_t n = clients_[playerIndex]->read(buf, sizeof(buf));
+            ssize_t n = socket->read(buf, sizeof(buf));
             if (n <= 0) {
+                handleDisconnect(playerIndex);
                 break;
             }
 
@@ -102,19 +126,8 @@ void Server::processPlayerActions(int playerIndex) {
 
             switch (parsedMessage->getMessageType()) {
                 case MessageType::READY: {
-                    markPlayerReady(playerIndex);
-
-                    std::vector<PlayerInfo> players;
-                    for (size_t index = 0; index < playerNames_.size(); ++index) {
-                        PlayerInfo playerInfo;
-                        playerInfo.name = playerNames_[index];
-                        playerInfo.ready = playerReadyStatus_[index];
-                        players.push_back(playerInfo);
-                    }
-
-                    PlayerListUpdateMessage playerListMessage(players);
-                    for (const auto &[index, client]: clients_) {
-                        client->write(playerListMessage.toJson().dump());
+                    if (setPlayerState(playerIndex, PlayerState::Ready)) {
+                        broadcastPlayerList();
                     }
                     break;
                 }
@@ -126,40 +139,120 @@ void Server::processPlayerActions(int playerIndex) {
                     }
                     break;
                 }
+                case MessageType::ROLE_PREFERENCE: {
+                    auto *rolePreference = static_cast<RolePreferenceMessage *>(parsedMessage.get());
+                    {
+                        std::lock_guard<std::mutex> lock(playersMutex_);
+                        auto it = players_.find(playerIndex);
+                        if (it != players_.end()) {
+                            it->second.info.role = rolePreference->role;
+                        }
+                    }
+                    broadcastPlayerList();
+                    break;
+                }
                 default:
                     std::cerr << "Unhandled message type from player " << playerIndex << std::endl;
                     break;
             }
         } catch (const std::exception &ex) {
             std::cerr << "Error handling action from player " << playerIndex << ": " << ex.what() << std::endl;
+            handleDisconnect(playerIndex);
             break;
         }
     }
 }
 
-void Server::handlePostConnection(int playerIndex) {
-    (void) playerIndex;
-    std::vector<PlayerInfo> players;
-    for (size_t index = 0; index < playerNames_.size(); ++index) {
-        if (playerNames_[index].empty()) {
-            continue;
+void Server::startGame() {
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        sockets.reserve(players_.size());
+        for (auto &[id, session]: players_) {
+            session.info.state = PlayerState::InGame;
+            sockets.push_back(session.socket);
         }
-        PlayerInfo playerInfo;
-        playerInfo.name = playerNames_[index];
-        playerInfo.ready = playerReadyStatus_[index];
-        players.push_back(playerInfo);
     }
 
-    PlayerListUpdateMessage playerListMessage(players);
-    for (const auto &[index, client]: clients_) {
-        client->write(playerListMessage.toJson().dump());
+    GameStartNotificationMessage startMessage("Game started.");
+    const std::string payload = startMessage.toJson().dump();
+    for (const auto &client: sockets) {
+        if (client) {
+            client->write(payload);
+        }
+    }
+
+    broadcastPlayerList();
+    std::cout << "All players are ready. Starting game..." << std::endl;
+}
+
+void Server::broadcastPlayerList() {
+    std::vector<PlayerInfo> snapshot;
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        snapshot.reserve(players_.size());
+        sockets.reserve(players_.size());
+        for (const auto &[id, session]: players_) {
+            snapshot.push_back(session.info);
+            sockets.push_back(session.socket);
+        }
+    }
+
+    std::sort(snapshot.begin(), snapshot.end(),
+              [](const PlayerInfo &lhs, const PlayerInfo &rhs) { return lhs.id < rhs.id; });
+
+    PlayerListUpdateMessage playerListMessage(snapshot);
+    const std::string payload = playerListMessage.toJson().dump();
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
     }
 }
 
-void Server::startGame() {
-    GameStartNotificationMessage startMessage("Game started.");
-    for (const auto &[playerIndex, client]: clients_) {
-        client->write(startMessage.toJson().dump());
+bool Server::setPlayerState(int playerId, PlayerState state) {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    auto it = players_.find(playerId);
+    if (it == players_.end()) {
+        return false;
     }
-    std::cout << "All players are ready. Starting game..." << std::endl;
+    it->second.info.state = state;
+    return true;
+}
+
+std::shared_ptr<sockpp::tcp_socket> Server::getPlayerSocket(int playerIndex) const {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    auto it = players_.find(playerIndex);
+    if (it == players_.end()) {
+        return nullptr;
+    }
+    return it->second.socket;
+}
+
+void Server::handleDisconnect(int playerIndex) {
+    std::shared_ptr<sockpp::tcp_socket> socket;
+    std::string playerName;
+    {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        auto it = players_.find(playerIndex);
+        if (it == players_.end()) {
+            return;
+        }
+        socket = it->second.socket;
+        playerName = it->second.info.name;
+        players_.erase(it);
+    }
+
+    if (socket) {
+        socket->shutdown();
+    }
+
+    std::cout << "Client " << playerIndex;
+    if (!playerName.empty()) {
+        std::cout << " (" << playerName << ")";
+    }
+    std::cout << " disconnected." << std::endl;
+
+    broadcastPlayerList();
 }

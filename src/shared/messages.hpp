@@ -5,7 +5,10 @@
 #include <memory>
 #include <nlohmann/json.hpp>
 #include <string>
+#include <utility>
 #include <vector>
+
+#include "shared/player_info.hpp"
 
 /**
  * @brief Enumeration of message types used for client/server communication.
@@ -18,6 +21,7 @@ enum class MessageType {
 
     // Client-to-server messages
     SET_NAME,
+    ROLE_PREFERENCE,
     READY,
     START_GAME
 };
@@ -78,16 +82,6 @@ protected:
         return json;                                                                                                   \
     }
 
-/**
- * @brief Player status information for lobby updates.
- */
-struct PlayerInfo {
-    std::string name;
-    bool ready = false;
-
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
-};
-
 class SetNameMessage : public Message {
 public:
     std::string name;
@@ -103,6 +97,23 @@ public:
     }
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetNameMessage, name)
+};
+
+class RolePreferenceMessage : public Message {
+public:
+    PlayerRole role = PlayerRole::None;
+
+    explicit RolePreferenceMessage(PlayerRole prefered_role) : role(prefered_role) {}
+    RolePreferenceMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::ROLE_PREFERENCE; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<RolePreferenceMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<RolePreferenceMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(RolePreferenceMessage, role)
 };
 
 class ReadyMessage : public Message {

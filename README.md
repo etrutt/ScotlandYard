@@ -25,6 +25,12 @@ cmake -S . -B build
 cmake --build build
 ```
 
+To reformat all C++ sources in `src/` and `tests/`, run the helper script:
+
+```sh
+./format.sh
+```
+
 ## Running the Prototype
 
 The produced `Server` and `Client` binaries start a lobby, allow players to ready-up, and broadcast a "Game started" notification. The actual game logic is intentionally missing so you can implement your own.

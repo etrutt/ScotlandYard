@@ -9,13 +9,18 @@
 #include <thread>
 #include <vector>
 
+#include "shared/messages.hpp"
+#include "shared/player_types.hpp"
+
 /**
  * @struct PlayerStatus
  * @brief Represents a lobby entry for a connected player.
  */
 struct PlayerStatus {
+    int id = -1;
     std::string name;
-    bool isReady = false;
+    PlayerState state = PlayerState::Lobby;
+    PlayerRole role = PlayerRole::None;
 };
 
 /**
@@ -33,6 +38,7 @@ public:
     int getPlayerIndex() const;
 
     void sendName(const std::string &playerName);
+    void sendRolePreference(PlayerRole selectedRole);
     void sendReady();
     void sendStartGame();
 
