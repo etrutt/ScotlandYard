@@ -2,8 +2,12 @@
 
 #include <algorithm>
 #include <iostream>
+#include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
+#include <vector>
+
+#include "server/GameSession.hpp"
 
 Server::Server(std::string serverAddress, int port) :
     serverAddress_(std::move(serverAddress)), port_(port), acceptor_(sockpp::inet_address(serverAddress_, port_)) {
@@ -22,21 +26,14 @@ void Server::start() {
 void Server::stop() {
     running_ = false;
     acceptor_.shutdown();
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        sockets.reserve(players_.size());
-        for (auto &[id, session]: players_) {
-            sockets.push_back(session.socket);
+    auto sessions = lobbyManager_.releaseAllPlayers();
+    for (auto &session: sessions) {
+        if (session.socket) {
+            session.socket->shutdown();
         }
-        players_.clear();
     }
 
-    for (auto &socket: sockets) {
-        if (socket) {
-            socket->shutdown();
-        }
-    }
+    activeGame_.reset();
 }
 
 void Server::waitForPlayers() {
@@ -52,20 +49,6 @@ void Server::waitForPlayers() {
         int playerIndex = handleNewConnection(std::move(sock));
         std::thread(&Server::processPlayerActions, this, playerIndex).detach();
     }
-}
-
-bool Server::areAllPlayersReady() const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    if (players_.empty()) {
-        return false;
-    }
-
-    for (const auto &[id, session]: players_) {
-        if (session.info.state != PlayerState::Ready) {
-            return false;
-        }
-    }
-    return true;
 }
 
 int Server::handleNewConnection(sockpp::tcp_socket sock) {
@@ -88,17 +71,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     auto *setNameMessage = static_cast<SetNameMessage *>(nameMessage.get());
     std::cout << "Player " << playerIndex << " connected with name: " << setNameMessage->name << std::endl;
 
-    PlayerSession session;
-    session.socket = clientSocket;
-    session.info.id = playerIndex;
-    session.info.name = setNameMessage->name;
-    session.info.state = PlayerState::Lobby;
-    session.info.role = PlayerRole::None;
-
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        players_.emplace(playerIndex, std::move(session));
-    }
+    lobbyManager_.addPlayer(playerIndex, clientSocket, setNameMessage->name);
 
     broadcastPlayerList();
 
@@ -106,7 +79,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
 }
 
 void Server::processPlayerActions(int playerIndex) {
-    auto socket = getPlayerSocket(playerIndex);
+    auto socket = lobbyManager_.socketFor(playerIndex);
     if (!socket) {
         return;
     }
@@ -126,13 +99,13 @@ void Server::processPlayerActions(int playerIndex) {
 
             switch (parsedMessage->getMessageType()) {
                 case MessageType::READY: {
-                    if (setPlayerState(playerIndex, PlayerState::Ready)) {
+                    if (lobbyManager_.setPlayerState(playerIndex, PlayerState::Ready)) {
                         broadcastPlayerList();
                     }
                     break;
                 }
                 case MessageType::START_GAME: {
-                    if (areAllPlayersReady()) {
+                    if (lobbyManager_.areAllPlayersReady()) {
                         startGame();
                     } else {
                         std::cerr << "Start Game request denied: Not all players are ready" << std::endl;
@@ -141,14 +114,9 @@ void Server::processPlayerActions(int playerIndex) {
                 }
                 case MessageType::ROLE_PREFERENCE: {
                     auto *rolePreference = static_cast<RolePreferenceMessage *>(parsedMessage.get());
-                    {
-                        std::lock_guard<std::mutex> lock(playersMutex_);
-                        auto it = players_.find(playerIndex);
-                        if (it != players_.end()) {
-                            it->second.info.role = rolePreference->role;
-                        }
+                    if (lobbyManager_.setPlayerRole(playerIndex, rolePreference->role)) {
+                        broadcastPlayerList();
                     }
-                    broadcastPlayerList();
                     break;
                 }
                 default:
@@ -164,15 +132,11 @@ void Server::processPlayerActions(int playerIndex) {
 }
 
 void Server::startGame() {
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        sockets.reserve(players_.size());
-        for (auto &[id, session]: players_) {
-            session.info.state = PlayerState::InGame;
-            sockets.push_back(session.socket);
-        }
-    }
+    lobbyManager_.setAllPlayersState(PlayerState::InGame);
+    auto players = lobbyManager_.snapshotPlayerInfos();
+    auto sockets = lobbyManager_.snapshotPlayerSockets();
+
+    activeGame_ = std::make_unique<GameSession>(players);
 
     GameStartNotificationMessage startMessage("Game started.");
     const std::string payload = startMessage.toJson().dump();
@@ -187,17 +151,8 @@ void Server::startGame() {
 }
 
 void Server::broadcastPlayerList() {
-    std::vector<PlayerInfo> snapshot;
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        snapshot.reserve(players_.size());
-        sockets.reserve(players_.size());
-        for (const auto &[id, session]: players_) {
-            snapshot.push_back(session.info);
-            sockets.push_back(session.socket);
-        }
-    }
+    auto snapshot = lobbyManager_.snapshotPlayerInfos();
+    auto sockets = lobbyManager_.snapshotPlayerSockets();
 
     std::sort(snapshot.begin(), snapshot.end(),
               [](const PlayerInfo &lhs, const PlayerInfo &rhs) { return lhs.id < rhs.id; });
@@ -211,46 +166,19 @@ void Server::broadcastPlayerList() {
     }
 }
 
-bool Server::setPlayerState(int playerId, PlayerState state) {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    auto it = players_.find(playerId);
-    if (it == players_.end()) {
-        return false;
-    }
-    it->second.info.state = state;
-    return true;
-}
-
-std::shared_ptr<sockpp::tcp_socket> Server::getPlayerSocket(int playerIndex) const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    auto it = players_.find(playerIndex);
-    if (it == players_.end()) {
-        return nullptr;
-    }
-    return it->second.socket;
-}
-
 void Server::handleDisconnect(int playerIndex) {
-    std::shared_ptr<sockpp::tcp_socket> socket;
-    std::string playerName;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        auto it = players_.find(playerIndex);
-        if (it == players_.end()) {
-            return;
-        }
-        socket = it->second.socket;
-        playerName = it->second.info.name;
-        players_.erase(it);
+    auto releasedSession = lobbyManager_.removePlayer(playerIndex);
+    if (!releasedSession.has_value()) {
+        return;
     }
 
-    if (socket) {
-        socket->shutdown();
+    if (releasedSession->socket) {
+        releasedSession->socket->shutdown();
     }
 
     std::cout << "Client " << playerIndex;
-    if (!playerName.empty()) {
-        std::cout << " (" << playerName << ")";
+    if (!releasedSession->info.name.empty()) {
+        std::cout << " (" << releasedSession->info.name << ")";
     }
     std::cout << " disconnected." << std::endl;
 
