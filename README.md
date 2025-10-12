@@ -41,9 +41,3 @@ The produced `Server` and `Client` binaries start a lobby, allow players to read
 ```
 
 Start additional clients in separate terminals to mimic multiple participants.
-
-## Next Steps
-
-1. Replace the placeholder game state and messages with domain-specific ones.
-2. Extend the GUI and networking protocol past the lobby.
-3. Fill in documentation, diagrams, and tests as your implementation evolves.

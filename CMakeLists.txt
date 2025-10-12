@@ -165,6 +165,11 @@ target_link_libraries(Client PRIVATE
 add_executable(Server
     src/server/main.cpp
     src/server/server.cpp
+    src/server/LobbyManager.cpp
+    src/server/GameSession.cpp
+    src/server/ChatService.cpp
+    src/server/TurnManager.cpp
+    src/server/TicketManager.cpp
     src/shared/game.cpp
     src/shared/messages.cpp
 )
