@@ -1,0 +1,9 @@
+@startuml
+class GameState {
+  + players: std::vector<Player>
+  + started: bool
+  + map: MapGraph
+  + travelLog: TravelLog
+  + ticketInventory: TicketInventory
+}
+@enduml

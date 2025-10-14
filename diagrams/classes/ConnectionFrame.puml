@@ -1,0 +1,10 @@
+@startuml
+class ConnectionFrame {
+  - serverAddressField: InputField*
+  - portField: InputField*
+  - playerNameField: InputField*
+  - connectButton: wxButton*
+  + ConnectionFrame(parent: wxWindow*)
+  - OnConnectButtonClicked(event: wxCommandEvent&)
+}
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class GameSession {
+  - players_: std::vector<PlayerInfo>
+  - state_: GameState
+  - turnManager_: TurnManager
+  - ticketManager_: TicketManager
+  + GameSession(players: std::vector<PlayerInfo>)
+  + start()
+  + gameLoop()
+}
+@enduml

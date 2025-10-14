@@ -1,0 +1,22 @@
+@startuml
+ package "shared                            " as sharedPkg {
+    top to bottom direction
+
+    abstract class Message
+    class Player
+    class GameState
+    class MapGraph
+    class TravelLog
+    struct TicketInventory
+    enum TicketType
+    class Derived_Messages
+
+    GameState "1" *-down- "1" MapGraph
+    GameState "1" *-down- "1 " TravelLog
+    GameState "1" *-down- "1" TicketInventory
+    GameState "1" *-down- "3...n " Player
+    TicketInventory "1" *-down- "4 " TicketType
+    Message "1" *-- "n" Derived_Messages
+
+}
+@enduml

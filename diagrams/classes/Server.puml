@@ -1,0 +1,18 @@
+@startuml
+class Server {
+  - port_: int
+  - serverAddress_: std::string
+  - acceptor_: sockpp::tcp_acceptor
+  - running_: bool
+  - nextPlayerId_: int
+  - lobbyManager_: LobbyManager
+  - chatService_: ChatService
+  - activeGame_: std::unique_ptr<GameSession>
+  + start()
+  + stop()
+  + handleNewConnection(sockpp::tcp_socket) : int
+  + startGame()
+  + handleDisconnect(playerId: int)
+}
+
+@enduml

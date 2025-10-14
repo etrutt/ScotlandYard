@@ -21,12 +21,12 @@ together {
   package "shared                            " as sharedPkg {
     top to bottom direction
 
-    class Message
+    abstract class Message
     class Player
     class GameState
     class MapGraph
     class TravelLog
-    class TicketInventory
+    struct TicketInventory
 
     GameState "1" *-down- "1" MapGraph
     GameState "1" *-down- "1 " TravelLog
@@ -45,7 +45,7 @@ package "server" as serverPkg {
   class TicketManager
   class TurnManager
 
-  ChatService "1" ..> Server
+  ChatService "1" --* "1" Server
   Server "1" *-down- "1" LobbyManager
   Server "1" *-down- "0..1" GameSession
   GameSession "1" *-down- "1" TurnManager

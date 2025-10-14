@@ -1,0 +1,6 @@
+@startuml
+class TicketManager {
+  + TicketManager()
+  + consumeTicket(playerId: int, type: TicketType)
+}
+@enduml
