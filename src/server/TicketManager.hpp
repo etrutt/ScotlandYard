@@ -1,8 +1,11 @@
 #ifndef TICKETMANAGER_HPP
 #define TICKETMANAGER_HPP
 
+#include <unordered_map>
+#include <vector>
+
 #include "shared/player_info.hpp"
-#include "shared/ticket_types.hpp"
+#include "shared/tickets.hpp"
 
 /**
  * @class TicketManager
@@ -11,8 +14,14 @@
 class TicketManager {
 public:
     TicketManager() = default;
+    explicit TicketManager(const std::vector<PlayerInfo> &players);
 
-    void consumeTicket(int playerId, TicketType type);
+    bool available(int playerId, TicketType type) const;
+    void consume(int playerId, TicketType type);
+    TicketInventory getInventory(int playerId);
+
+private:
+    std::unordered_map<int, TicketInventory> tickets_;
 };
 
 #endif // TICKETMANAGER_HPP

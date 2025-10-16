@@ -14,7 +14,7 @@
     GameState "1" *-down- "1" MapGraph
     GameState "1" *-down- "1 " TravelLog
     GameState "1" *-down- "1" TicketInventory
-    GameState "1" *-down- "3...n " Player
+    GameState "1" *-down- "3...6 " Player
     TicketInventory "1" *-down- "4 " TicketType
     Message "1" *-- "n" Derived_Messages
 

@@ -5,10 +5,11 @@
 
 #include <nlohmann/json.hpp>
 
+#include "map_graph.hpp"
 #include "shared/player_types.hpp"
 
 /**
- * @brief Lightweight snapshot of a player's lobby state shared between client and server.
+ * @brief Lightweight snapshot of a player's lobby information shared between client and server.
  */
 struct PlayerInfo {
     int id = -1;
@@ -16,7 +17,9 @@ struct PlayerInfo {
     PlayerState state = PlayerState::Lobby;
     PlayerRole role = PlayerRole::None;
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, state, role)
+    int position;
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, state, role, position)
 };
 
 #endif // PLAYER_INFO_HPP

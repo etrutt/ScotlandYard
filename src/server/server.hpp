@@ -6,6 +6,8 @@
 
 #include <memory>
 #include <string>
+#include <unordered_map>
+#include <mutex>
 
 #include "server/ChatService.hpp"
 #include "server/LobbyManager.hpp"
@@ -28,6 +30,8 @@ private:
     void startGame();
     void broadcastPlayerList();
     void handleDisconnect(int playerIndex);
+    std::shared_ptr<PlayerInfo> registerPlayer(int playerId, const std::string &name);
+    void unregisterPlayer(int playerId);
 
     int port_;
     std::string serverAddress_;
@@ -38,6 +42,8 @@ private:
     LobbyManager lobbyManager_;
     ChatService chatService_;
     std::unique_ptr<GameSession> activeGame_;
+    mutable std::mutex playerInfosMutex_;
+    std::unordered_map<int, std::shared_ptr<PlayerInfo>> playerInfos_;
 };
 
 #endif // SERVER_HPP

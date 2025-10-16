@@ -5,30 +5,18 @@
 #include <string>
 #include <vector>
 
-struct Player {
-    std::string name;
-};
+#include "map_graph.hpp"
+#include "player_info.hpp"
+#include "tickets.hpp"
+#include "travel_log.hpp"
 
 struct GameState {
-    std::vector<Player> players;
+    int round;
+    std::vector<PlayerInfo> players;
     bool started = false;
+    std::unique_ptr<const MapGraph> map;
+    TravelLog travelLog;
+    TicketInventory ticketInventory;
 };
-
-class Game {
-public:
-    Game();
-    explicit Game(int numberOfPlayers);
-
-    void startGame();
-    bool hasStarted() const;
-
-    std::string serializeGameState() const;
-    void deserializeGameState(const std::string &serializedState);
-
-    GameState gameState;
-};
-
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Player, name)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(GameState, players, started)
 
 #endif // GAME_HPP

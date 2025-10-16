@@ -1,6 +1,7 @@
 #ifndef GAMESESSION_HPP
 #define GAMESESSION_HPP
 
+#include <memory>
 #include <vector>
 
 #include "server/TicketManager.hpp"
@@ -14,12 +15,12 @@
  */
 class GameSession {
 public:
-    explicit GameSession(std::vector<PlayerInfo> players);
+    explicit GameSession(std::vector<std::shared_ptr<PlayerInfo>> players);
 
     void start();
 
 private:
-    std::vector<PlayerInfo> players_;
+    std::vector<std::shared_ptr<PlayerInfo>> players_;
     GameState state_;
     TurnManager turnManager_;
     TicketManager ticketManager_;

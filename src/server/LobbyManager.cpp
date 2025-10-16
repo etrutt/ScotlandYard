@@ -4,16 +4,19 @@
 #include <mutex>
 #include <utility>
 
-void LobbyManager::addPlayer(int playerId, std::shared_ptr<sockpp::tcp_socket> socket, const std::string &name) {
+void LobbyManager::addPlayer(std::shared_ptr<PlayerInfo> playerInfo, std::shared_ptr<sockpp::tcp_socket> socket) {
     PlayerSession session;
     session.socket = std::move(socket);
-    session.info.id = playerId;
-    session.info.name = name;
-    session.info.state = PlayerState::Lobby;
-    session.info.role = PlayerRole::None;
+    session.info = std::move(playerInfo);
+    if (session.info) {
+        session.info->state = PlayerState::Lobby;
+        session.info->role = PlayerRole::None;
+    }
 
     std::lock_guard<std::mutex> lock(playersMutex_);
-    players_[playerId] = std::move(session);
+    if (session.info) {
+        players_[session.info->id] = std::move(session);
+    }
 }
 
 std::optional<LobbyManager::PlayerSession> LobbyManager::removePlayer(int playerId) {
@@ -34,7 +37,10 @@ bool LobbyManager::setPlayerState(int playerId, PlayerState state) {
     if (it == players_.end()) {
         return false;
     }
-    it->second.info.state = state;
+    if (!it->second.info) {
+        return false;
+    }
+    it->second.info->state = state;
     return true;
 }
 
@@ -45,11 +51,15 @@ bool LobbyManager::setPlayerRole(int playerId, PlayerRole role) {
         return false;
     }
 
-    if (it->second.info.state != PlayerState::Lobby && it->second.info.state != PlayerState::Ready) {
+    if (!it->second.info) {
         return false;
     }
 
-    it->second.info.role = role;
+    if (it->second.info->state != PlayerState::Lobby && it->second.info->state != PlayerState::Ready) {
+        return false;
+    }
+
+    it->second.info->role = role;
     return true;
 }
 
@@ -59,7 +69,9 @@ bool LobbyManager::areAllPlayersReady() const {
         return false;
     }
     return std::all_of(players_.begin(), players_.end(),
-                       [](const auto &entry) { return entry.second.info.state == PlayerState::Ready; });
+                       [](const auto &entry) {
+                           return entry.second.info && entry.second.info->state == PlayerState::Ready;
+                       });
 }
 
 bool LobbyManager::hasPlayers() const {
@@ -76,9 +88,9 @@ std::shared_ptr<sockpp::tcp_socket> LobbyManager::socketFor(int playerId) const 
     return it->second.socket;
 }
 
-std::vector<PlayerInfo> LobbyManager::snapshotPlayerInfos() const {
+std::vector<std::shared_ptr<PlayerInfo>> LobbyManager::snapshotPlayerInfos() const {
     std::lock_guard<std::mutex> lock(playersMutex_);
-    std::vector<PlayerInfo> snapshot;
+    std::vector<std::shared_ptr<PlayerInfo>> snapshot;
     snapshot.reserve(players_.size());
     for (const auto &entry: players_) {
         snapshot.push_back(entry.second.info);
@@ -99,7 +111,9 @@ std::vector<std::shared_ptr<sockpp::tcp_socket>> LobbyManager::snapshotPlayerSoc
 void LobbyManager::setAllPlayersState(PlayerState state) {
     std::lock_guard<std::mutex> lock(playersMutex_);
     for (auto &[id, session]: players_) {
-        session.info.state = state;
+        if (session.info) {
+            session.info->state = state;
+        }
     }
 }
 

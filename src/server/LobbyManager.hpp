@@ -19,10 +19,10 @@ class LobbyManager {
 public:
     struct PlayerSession {
         std::shared_ptr<sockpp::tcp_socket> socket;
-        PlayerInfo info;
+        std::shared_ptr<PlayerInfo> info;
     };
 
-    void addPlayer(int playerId, std::shared_ptr<sockpp::tcp_socket> socket, const std::string &name);
+    void addPlayer(std::shared_ptr<PlayerInfo> playerInfo, std::shared_ptr<sockpp::tcp_socket> socket);
     std::optional<PlayerSession> removePlayer(int playerId);
 
     bool setPlayerState(int playerId, PlayerState state);
@@ -33,7 +33,7 @@ public:
 
     std::shared_ptr<sockpp::tcp_socket> socketFor(int playerId) const;
 
-    std::vector<PlayerInfo> snapshotPlayerInfos() const;
+    std::vector<std::shared_ptr<PlayerInfo>> snapshotPlayerInfos() const;
     std::vector<std::shared_ptr<sockpp::tcp_socket>> snapshotPlayerSockets() const;
 
     void setAllPlayersState(PlayerState state);

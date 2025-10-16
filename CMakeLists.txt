@@ -144,6 +144,7 @@ add_executable(Client
     src/client/MainGamePanel.cpp
     src/client/client.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
     src/client/guiHelpers.cpp
     src/client/ConnectionFrame.cpp
@@ -171,6 +172,7 @@ add_executable(Server
     src/server/TurnManager.cpp
     src/server/TicketManager.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
 )
 
@@ -188,6 +190,7 @@ add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
 )
 

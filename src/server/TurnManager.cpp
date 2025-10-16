@@ -1,12 +1,27 @@
 #include "server/TurnManager.hpp"
 
-TurnManager::TurnManager() = default;
+#include <algorithm>
+
+TurnManager::TurnManager(const std::vector<PlayerInfo> &players) { buildTurnOrder(players); }
 
 int TurnManager::getCurrentPlayerId() const {
-    return -1;
-    // TODO implement
+    if (turnOrder_.empty()) {
+        return -1;
+    }
+    return turnOrder_[currenPlayer];
 }
 
 void TurnManager::advanceTurn() {
-    // TODO implement
+    if (turnOrder_.empty()) {
+        return;
+    }
+    currenPlayer = (currenPlayer + 1) % turnOrder_.size();
+}
+
+void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
+    currenPlayer = 0;
+
+    for (const auto &player: players) {
+        turnOrder_.push_back(player.id);
+    }
 }

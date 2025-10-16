@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <mutex>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
@@ -30,6 +31,9 @@ void Server::stop() {
     for (auto &session: sessions) {
         if (session.socket) {
             session.socket->shutdown();
+        }
+        if (session.info) {
+            unregisterPlayer(session.info->id);
         }
     }
 
@@ -71,7 +75,9 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     auto *setNameMessage = static_cast<SetNameMessage *>(nameMessage.get());
     std::cout << "Player " << playerIndex << " connected with name: " << setNameMessage->name << std::endl;
 
-    lobbyManager_.addPlayer(playerIndex, clientSocket, setNameMessage->name);
+    auto playerInfo = registerPlayer(playerIndex, setNameMessage->name);
+
+    lobbyManager_.addPlayer(playerInfo, clientSocket);
 
     broadcastPlayerList();
 
@@ -133,10 +139,10 @@ void Server::processPlayerActions(int playerIndex) {
 
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
-    auto players = lobbyManager_.snapshotPlayerInfos();
+    auto playerInfos = lobbyManager_.snapshotPlayerInfos();
     auto sockets = lobbyManager_.snapshotPlayerSockets();
 
-    activeGame_ = std::make_unique<GameSession>(players);
+    activeGame_ = std::make_unique<GameSession>(playerInfos);
 
     GameStartNotificationMessage startMessage("Game started.");
     const std::string payload = startMessage.toJson().dump();
@@ -148,10 +154,18 @@ void Server::startGame() {
 
     broadcastPlayerList();
     std::cout << "All players are ready. Starting game..." << std::endl;
+    activeGame_->start();
 }
 
 void Server::broadcastPlayerList() {
-    auto snapshot = lobbyManager_.snapshotPlayerInfos();
+    auto infoPointers = lobbyManager_.snapshotPlayerInfos();
+    std::vector<PlayerInfo> snapshot;
+    snapshot.reserve(infoPointers.size());
+    for (const auto &infoPtr: infoPointers) {
+        if (infoPtr) {
+            snapshot.push_back(*infoPtr);
+        }
+    }
     auto sockets = lobbyManager_.snapshotPlayerSockets();
 
     std::sort(snapshot.begin(), snapshot.end(),
@@ -177,10 +191,28 @@ void Server::handleDisconnect(int playerIndex) {
     }
 
     std::cout << "Client " << playerIndex;
-    if (!releasedSession->info.name.empty()) {
-        std::cout << " (" << releasedSession->info.name << ")";
+    if (releasedSession->info && !releasedSession->info->name.empty()) {
+        std::cout << " (" << releasedSession->info->name << ")";
     }
     std::cout << " disconnected." << std::endl;
 
+    unregisterPlayer(playerIndex);
+
     broadcastPlayerList();
+}
+
+std::shared_ptr<PlayerInfo> Server::registerPlayer(int playerId, const std::string &name) {
+    auto playerInfo = std::make_shared<PlayerInfo>();
+    playerInfo->id = playerId;
+    playerInfo->name = name;
+    playerInfo->state = PlayerState::Lobby;
+    playerInfo->role = PlayerRole::None;
+    std::lock_guard<std::mutex> lock(playerInfosMutex_);
+    playerInfos_[playerId] = playerInfo;
+    return playerInfo;
+}
+
+void Server::unregisterPlayer(int playerId) {
+    std::lock_guard<std::mutex> lock(playerInfosMutex_);
+    playerInfos_.erase(playerId);
 }
