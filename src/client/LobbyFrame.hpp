@@ -17,10 +17,14 @@ public:
 private:
     Client *client;
     wxListBox *playerList = nullptr;
+    wxRadioBox *selectPrefernceRadio = nullptr;
+    wxButton *setRolePreferenceButton = nullptr;
+    wxButton *readyButton = nullptr;
     wxButton *startGameButton = nullptr;
 
     void OnReadyButtonClicked(wxCommandEvent &event);
     void OnStartGameButtonClicked(wxCommandEvent &event);
+    void OnSetRolePreferenceButtonClicked(wxCommandEvent &event);
     void OnServerUpdate(wxThreadEvent &event);
 };
 

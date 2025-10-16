@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.6)
 
 # Define the project name.
-project(RaceConditionTemplate)
+project(RaceCondition)
 
 # Use C++20
 set(CMAKE_CXX_STANDARD 20)
@@ -144,6 +144,7 @@ add_executable(Client
     src/client/MainGamePanel.cpp
     src/client/client.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
     src/client/guiHelpers.cpp
     src/client/ConnectionFrame.cpp
@@ -165,7 +166,13 @@ target_link_libraries(Client PRIVATE
 add_executable(Server
     src/server/main.cpp
     src/server/server.cpp
+    src/server/LobbyManager.cpp
+    src/server/GameSession.cpp
+    src/server/ChatService.cpp
+    src/server/TurnManager.cpp
+    src/server/TicketManager.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
 )
 
@@ -183,6 +190,7 @@ add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
     src/shared/game.cpp
+    src/shared/map_graph.cpp
     src/shared/messages.cpp
 )
 

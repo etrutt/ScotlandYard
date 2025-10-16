@@ -1,0 +1,17 @@
+@startuml
+enum TicketType {
+  Bus
+  S_Bahn
+  Intercity
+  Halbtax
+  Generalabonnement
+}
+
+struct TicketInventory {
+  + Bus: int
+  + S_Bahn: int
+  + underground: int
+  + Halbtax: int
+  + Generalabonnement: int
+}
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+class LobbyFrame {
+  - client: Client*
+  - playerList: wxListBox*
+  - selectPrefernceRadio: wxRadioBox*
+  - setRolePreferenceButton: wxButton*
+  - readyButton: wxButton*
+  - startGameButton: wxButton*
+  + LobbyFrame(parent: wxWindow*, client: Client*)
+  - OnSetRolePreferenceButtonClicked(event: wxCommandEvent&)
+  - OnReadyButtonClicked(event: wxCommandEvent&)
+  - OnStartGameButtonClicked(event: wxCommandEvent&)
+  - OnServerUpdate(event: wxThreadEvent&)
+}
+
+@enduml

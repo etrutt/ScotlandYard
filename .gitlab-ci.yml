@@ -9,6 +9,12 @@ variables:
   COVERAGE_BADGE_SVG: "coverage-badge.svg"
   CI_ENVIRONMENT_FILE: "build_env_vars.env"
 
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
+
 .create_testing_badge: &create_testing_badge
   - |
     echo "Creating testing badge with PASSED_TESTS=${PASSED_TESTS}, TOTAL_TESTS=${TOTAL_TESTS}"
@@ -65,24 +71,29 @@ variables:
     echo "Downloading '${badge_url}'"
     curl -f -o ${COVERAGE_BADGE_SVG} "${badge_url}" || echo "Failed to download coverage badge"
 
-# Linter job to check C++ code quality
 lint-job:
   stage: lint
   image: ubuntu:24.04
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
   before_script:
     - apt-get update && apt-get install -y clang-format cmake git gnupg g++ clang && apt-get clean
   script:
-    - clang-format -style=google --dry-run --Werror $(find src tests -name "*.cpp" -o -name "*.hpp")
+    - clang-format -style=file --dry-run --Werror $(find src tests -name "*.cpp" -o -name "*.hpp")
 
-# Build job compiles, runs tests, generates coverage + badges (src/ only)
 build-job:
   stage: build
   image: ubuntu:24.04
   coverage: '/^\s*lines:\s*([0-9.]+)%/'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
   before_script:
     - apt-get update
     - apt-get install -y cmake git gnupg gcc-13 g++-13 clang libwxgtk3.2-dev libgtk-3-dev build-essential lsb-release lcov bc curl python3-venv python3-pip
-    # Ensure modern gcovr without PEP 668 issues
     - python3 -m venv .venv
     - . .venv/bin/activate
     - pip install --upgrade "gcovr>=7.1"
@@ -101,8 +112,6 @@ build-job:
         echo "COMPILE_STATUS=failure" >> ../$CI_ENVIRONMENT_FILE
         exit 1
       fi
-
-    # Run tests to produce .gcda and JUnit XML
     - cd ..
     - |
       set +e
@@ -111,8 +120,6 @@ build-job:
       echo "Test exit code was '${TEST_EXIT_CODE}'"
       set -e
       echo "TESTING_STATUS=$TEST_EXIT_CODE" >> $CI_ENVIRONMENT_FILE
-
-    # Parse Google Test XML for counts (for the testing badge)
     - |
       if [ -f test_results.xml ]; then
         TOTAL_TESTS=$(grep '<testsuites' test_results.xml | grep -o 'tests="[0-9]*"' | grep -o '[0-9]*' || echo "0")
@@ -127,11 +134,7 @@ build-job:
         TOTAL_TESTS=1; PASSED_TESTS=0; FAILED_TESTS=1; SKIPPED_TESTS=0
       fi
       export TOTAL_TESTS PASSED_TESTS FAILED_TESTS SKIPPED_TESTS
-
-    # Generate testing badge
     - *create_testing_badge
-
-    # Coverage (src/ only) — XML + HTML + summary line for GitLab
     - |
       echo "Generating coverage report with gcovr (src/ only)..."
       cd build
@@ -156,8 +159,6 @@ build-job:
       echo "lines: ${COVERAGE}%"
       cd ..
       export COVERAGE
-
-    # Generate coverage badge
     - *create_coverage_badge
   artifacts:
     when: always
@@ -175,10 +176,12 @@ build-job:
         path: build/coverage.xml
     expire_in: 7 days
 
-# Documentation generation using Doxygen
 docs-job:
   stage: docs
   image: ubuntu:24.04
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
   before_script:
     - apt-get update && apt-get install -y doxygen graphviz
   script:
@@ -189,7 +192,6 @@ docs-job:
       - docs/html
     expire_in: 7 days
 
-# Publish badges and docs to the 'site' branch
 deploy-artifacts:
   stage: deploy
   needs:
@@ -199,6 +201,9 @@ deploy-artifacts:
     - build-job
     - docs-job
   image: alpine/git
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
   before_script:
     - source ${CI_ENVIRONMENT_FILE}
     - apk add --no-cache curl git
@@ -208,11 +213,9 @@ deploy-artifacts:
     - echo "COMPILE_STATUS is '${COMPILE_STATUS}'"
     - echo "Checking badge files existence:"
     - ls -la *.svg || echo "No SVG files found in current directory"
-
     - mv ${TESTING_BADGE_SVG} ../.
     - mv ${COVERAGE_BADGE_SVG} ../.
     - mv docs ../.
-
     - git fetch origin
     - |
       if git rev-parse --verify origin/site; then
@@ -224,19 +227,11 @@ deploy-artifacts:
         git reset --hard
         git clean -fd
       fi
-
     - rm -r docs || true
     - mv ../${TESTING_BADGE_SVG} .
     - mv ../${COVERAGE_BADGE_SVG} .
     - mv ../docs docs
-
     - git add -f ${TESTING_BADGE_SVG} ${COVERAGE_BADGE_SVG} docs/
     - git commit --allow-empty --message "GitLab Runner Push"
     - git push https://oauth2:${GITLAB_PUSH_TO_SITE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git site
   when: always
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "master"'
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-  artifacts:
-    reports:
-      dotenv: build_env_vars.env

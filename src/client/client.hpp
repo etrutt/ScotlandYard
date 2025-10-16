@@ -9,14 +9,9 @@
 #include <thread>
 #include <vector>
 
-/**
- * @struct PlayerStatus
- * @brief Represents a lobby entry for a connected player.
- */
-struct PlayerStatus {
-    std::string name;
-    bool isReady = false;
-};
+#include "shared/messages.hpp"
+#include "shared/player_info.hpp"
+#include "shared/player_types.hpp"
 
 /**
  * @class Client
@@ -33,10 +28,11 @@ public:
     int getPlayerIndex() const;
 
     void sendName(const std::string &playerName);
+    void sendRolePreference(PlayerRole selectedRole);
     void sendReady();
     void sendStartGame();
 
-    std::vector<PlayerStatus> getPlayerList() const;
+    std::vector<PlayerInfo> getPlayerList() const;
     bool areAllPlayersReady() const;
 
 private:
@@ -46,7 +42,7 @@ private:
     std::function<void(const std::string &)> updateCallback;
     std::string pendingMessage;
     bool running = true;
-    std::vector<PlayerStatus> playerList_;
+    std::vector<PlayerInfo> playerList_;
 
     void ServerListener();
     void handleServerMessage(const nlohmann::json &message);

@@ -13,7 +13,10 @@ TEST(MessagesTest, SetNameRoundtrip) {
 }
 
 TEST(MessagesTest, PlayerListUpdateRoundtrip) {
-    std::vector<PlayerInfo> players = {{"Alice", true}, {"Bob", false}};
+    std::vector<PlayerInfo> players = {
+            {0, "Alice", PlayerState::Ready, PlayerRole::Detective},
+            {1, "Bob", PlayerState::Lobby, PlayerRole::MisterX},
+    };
     PlayerListUpdateMessage update(players);
 
     auto json = update.toJson();
@@ -21,8 +24,10 @@ TEST(MessagesTest, PlayerListUpdateRoundtrip) {
     auto *list = static_cast<PlayerListUpdateMessage *>(parsed.get());
 
     ASSERT_EQ(list->players.size(), players.size());
+    EXPECT_EQ(list->players[0].id, 0);
     EXPECT_EQ(list->players[0].name, "Alice");
-    EXPECT_TRUE(list->players[0].ready);
+    EXPECT_EQ(list->players[0].state, PlayerState::Ready);
+    EXPECT_EQ(list->players[0].role, PlayerRole::Detective);
 }
 
 TEST(MessagesTest, GameStartNotificationRoundtrip) {
@@ -32,4 +37,13 @@ TEST(MessagesTest, GameStartNotificationRoundtrip) {
     auto *start = static_cast<GameStartNotificationMessage *>(parsed.get());
 
     EXPECT_EQ(start->announcement, "Game started.");
+}
+
+TEST(MessagesTest, RolePreferenceRoundtrip) {
+    RolePreferenceMessage message(PlayerRole::MisterX);
+    auto json = message.toJson();
+    auto parsed = Message::fromJson(json);
+    auto *rolePreference = static_cast<RolePreferenceMessage *>(parsed.get());
+
+    EXPECT_EQ(rolePreference->role, PlayerRole::MisterX);
 }

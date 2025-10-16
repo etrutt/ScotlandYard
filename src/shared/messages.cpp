@@ -6,6 +6,8 @@ std::string messageTypeToString(MessageType type) {
     switch (type) {
         case MessageType::SET_NAME:
             return "set_name";
+        case MessageType::ROLE_PREFERENCE:
+            return "role_preference";
         case MessageType::READY:
             return "ready";
         case MessageType::START_GAME:
@@ -24,6 +26,8 @@ std::string messageTypeToString(MessageType type) {
 MessageType stringToMessageType(const std::string &typeStr) {
     if (typeStr == "set_name")
         return MessageType::SET_NAME;
+    if (typeStr == "role_preference")
+        return MessageType::ROLE_PREFERENCE;
     if (typeStr == "ready")
         return MessageType::READY;
     if (typeStr == "start_game")
@@ -52,6 +56,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
         switch (messageType) {
             case MessageType::SET_NAME:
                 return SetNameMessage::fromJson(json);
+            case MessageType::ROLE_PREFERENCE:
+                return RolePreferenceMessage::fromJson(json);
             case MessageType::READY:
                 return ReadyMessage::fromJson(json);
             case MessageType::START_GAME:

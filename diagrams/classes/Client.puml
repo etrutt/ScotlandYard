@@ -1,0 +1,16 @@
+@startuml
+class Client {
+  - connection: sockpp::tcp_connector
+  - listenerThread: std::thread
+  - playerIndex: int
+  - updateCallback: std::function<void(const std::string&)>
+  - pendingMessage: std::string
+  - running: bool
+  - playerList_: std::vector<PlayerInfo>
+  + Client(serverAddress: std::string, port: int, playerName: std::string)
+  + ~Client()
+  + sendAction(actionJson: nlohmann::json)
+  + setUpdateCallback(callback: std::function<void(const std::string&)>)
+  - handleServerMessage(message: nlohmann::json)
+}
+@enduml

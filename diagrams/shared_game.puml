@@ -1,3 +1,65 @@
 @startuml
-' TODO: describe shared data structures once they exist.
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+left to right direction
+
+together {
+  top to bottom direction
+
+  package "client" as clientPkg {
+    class Client
+    class ConnectionFrame
+    class MainGameFrame
+    class LobbyFrame
+
+    ConnectionFrame "1" --> "1" Client
+    Client "1" *-- "1" MainGameFrame
+    Client "1" --> "1" LobbyFrame
+  }
+
+  package "shared                            " as sharedPkg {
+    top to bottom direction
+
+    abstract class Message
+    class Player
+    class GameState
+    class MapGraph
+    class TravelLog
+    struct TicketInventory
+
+    GameState "1" *-down- "1" MapGraph
+    GameState "1" *-down- "1 " TravelLog
+    GameState "1" *-down- "1" TicketInventory
+    GameState "1" *-down- "3...6 " Player
+}
+}
+
+package "server" as serverPkg {
+  top to bottom direction
+
+  class ChatService
+  class Server
+  class GameSession
+  class LobbyManager
+  class TicketManager
+  class TurnManager
+
+  ChatService "1" --* "1" Server
+  Server "1" *-down- "1" LobbyManager
+  Server "1" *-down- "0..1" GameSession
+  GameSession "1" *-down- "1" TurnManager
+  GameSession "1" *-down- "1" TicketManager
+}
+
+Client "1" .. "1" Server
+Client ..> Message
+MainGameFrame ..> GameState
+Server ..> Message
+GameSession ..> "1" GameState
+TicketManager ..> TicketInventory
+
+clientPkg -[hidden]down-> sharedPkg
+sharedPkg -[hidden]- serverPkg
+
 @enduml

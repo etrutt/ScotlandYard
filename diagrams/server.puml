@@ -1,3 +1,18 @@
 @startuml
-' TODO: document your server architecture here.
+left to right direction
+package server {
+  left to right direction
+  class Server
+  class LobbyManager
+  class GameSession
+  class ChatService
+  class TurnManager
+  class TicketManager
+
+  Server "1" *-- "1" LobbyManager
+  Server "1" *-- "0..1" GameSession
+  Server "1" *-- "1" ChatService
+  GameSession "1" *-- "1" TurnManager
+  GameSession "1" *-- "1" TicketManager
+}
 @enduml

@@ -1,0 +1,7 @@
+@startuml
+abstract class Message {
+  + getMessageType() : MessageType
+  + toJson() : nlohmann::json
+  + fromJson(json: nlohmann::json) : std::unique_ptr<Message>
+}
+@enduml

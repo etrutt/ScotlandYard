@@ -1,0 +1,8 @@
+@startuml
+class PlayerInfo {
+  + id: int
+  + name: std::string
+  + state: PlayerState
+  + role: PlayerRole
+}
+@enduml

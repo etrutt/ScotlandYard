@@ -1,9 +1,29 @@
 #include "LobbyFrame.hpp"
 
-#include <iostream>
 #include <wx/listbox.h>
+#include <wx/radiobox.h>
+
+#include <iostream>
+#include <string>
 
 #include "shared/messages.hpp"
+
+namespace {
+    std::string formatStateSuffix(PlayerState state) {
+        switch (state) {
+            case PlayerState::Ready:
+                return " (Ready)";
+            case PlayerState::InGame:
+                return " (In Game)";
+            case PlayerState::Disconnected:
+                return " (Disconnected)";
+            case PlayerState::Lobby:
+                return " (Not Ready)";
+            default:
+                return "";
+        }
+    }
+} // namespace
 
 LobbyFrame::LobbyFrame(wxWindow *parent, Client *client) :
     wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition, wxSize(700, 300)), client(client) {
@@ -12,7 +32,20 @@ LobbyFrame::LobbyFrame(wxWindow *parent, Client *client) :
     playerList = new wxListBox(this, wxID_ANY);
     mainSizer->Add(playerList, 1, wxALL | wxEXPAND, 10);
 
-    auto readyButton = new wxButton(this, wxID_ANY, "Ready");
+    wxArrayString roleLabels;
+    for (auto role: allPlayerRoles) {
+        roleLabels.Add(playerRoleDisplayName(role));
+    }
+
+    selectPrefernceRadio = new wxRadioBox(this, wxID_ANY, wxT("Select Role"), wxDefaultPosition, wxDefaultSize,
+                                          roleLabels, 1, wxRA_SPECIFY_COLS);
+    mainSizer->Add(selectPrefernceRadio, 1, wxALL | wxEXPAND, 10);
+
+    setRolePreferenceButton = new wxButton(this, wxID_ANY, "Set Preference", wxDefaultPosition, wxDefaultSize, 0);
+    setRolePreferenceButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnSetRolePreferenceButtonClicked, this);
+    mainSizer->Add(setRolePreferenceButton, 0, wxALIGN_CENTER | wxALL, 5);
+
+    readyButton = new wxButton(this, wxID_ANY, "Ready");
     readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
     mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
@@ -29,6 +62,14 @@ LobbyFrame::LobbyFrame(wxWindow *parent, Client *client) :
 
     Bind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
     SetSizerAndFit(mainSizer);
+}
+
+void LobbyFrame::OnSetRolePreferenceButtonClicked(wxCommandEvent &event) {
+    const int selection_idx = selectPrefernceRadio->GetSelection();
+    const PlayerRole selectedRole = allPlayerRoles[selection_idx];
+
+    std::cout << "Preferred role: " << playerRoleDisplayName(selectedRole) << std::endl;
+    client->sendRolePreference(selectedRole);
 }
 
 void LobbyFrame::OnReadyButtonClicked(wxCommandEvent &event) { client->sendReady(); }
@@ -49,8 +90,12 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
                 int selectedIdx = wxNOT_FOUND;
 
                 for (const auto &player: client->getPlayerList()) {
-                    playerList->AppendString(player.name + (player.isReady ? " (Ready)" : ""));
-                    if (idx == myIndex) {
+                    std::string label = player.name + formatStateSuffix(player.state);
+                    if (player.role != PlayerRole::None) {
+                        label += " - " + playerRoleDisplayName(player.role);
+                    }
+                    playerList->AppendString(label);
+                    if (player.id == myIndex) {
                         selectedIdx = idx;
                     }
                     ++idx;

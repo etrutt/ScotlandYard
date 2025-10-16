@@ -4,11 +4,16 @@
 #include <sockpp/tcp_acceptor.h>
 #include <sockpp/tcp_socket.h>
 
-#include <nlohmann/json.hpp>
+#include <memory>
+#include <string>
 #include <unordered_map>
-#include <vector>
+#include <mutex>
 
+#include "server/ChatService.hpp"
+#include "server/LobbyManager.hpp"
 #include "shared/messages.hpp"
+
+class GameSession;
 
 class Server {
 public:
@@ -19,22 +24,26 @@ public:
     void stop();
     void waitForPlayers();
 
-    void markPlayerReady(int playerId);
-    bool areAllPlayersReady() const;
-
 private:
-    std::unordered_map<int, bool> playerReadyStatus_;
+    int handleNewConnection(sockpp::tcp_socket sock);
+    void processPlayerActions(int playerIndex);
+    void startGame();
+    void broadcastPlayerList();
+    void handleDisconnect(int playerIndex);
+    std::shared_ptr<PlayerInfo> registerPlayer(int playerId, const std::string &name);
+    void unregisterPlayer(int playerId);
+
     int port_;
     std::string serverAddress_;
     sockpp::tcp_acceptor acceptor_;
-    std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>> clients_;
     bool running_ = true;
-    std::vector<std::string> playerNames_;
+    int nextPlayerId_ = 0;
 
-    int handleNewConnection(sockpp::tcp_socket sock, int &playerCounter);
-    void processPlayerActions(int playerIndex);
-    void handlePostConnection(int playerIndex);
-    void startGame();
+    LobbyManager lobbyManager_;
+    ChatService chatService_;
+    std::unique_ptr<GameSession> activeGame_;
+    mutable std::mutex playerInfosMutex_;
+    std::unordered_map<int, std::shared_ptr<PlayerInfo>> playerInfos_;
 };
 
 #endif // SERVER_HPP
