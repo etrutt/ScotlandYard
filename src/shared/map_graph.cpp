@@ -13,4 +13,3 @@ int MapGraph::assign_starting_position(PlayerRole role) const {
             return -1;
     }
 }
-

@@ -5,9 +5,9 @@
 #include <sockpp/tcp_socket.h>
 
 #include <memory>
+#include <mutex>
 #include <string>
 #include <unordered_map>
-#include <mutex>
 
 #include "server/ChatService.hpp"
 #include "server/LobbyManager.hpp"
