@@ -5,8 +5,7 @@
 #include <map>
 #include <utility>
 
-GameSession::GameSession(std::vector<std::shared_ptr<PlayerInfo>> players) :
-    players_(std::move(players)), state_() {}
+GameSession::GameSession(std::vector<std::shared_ptr<PlayerInfo>> players) : players_(std::move(players)), state_() {}
 
 void GameSession::start() {
     state_.round = 1;

@@ -68,10 +68,9 @@ bool LobbyManager::areAllPlayersReady() const {
     if (players_.empty()) {
         return false;
     }
-    return std::all_of(players_.begin(), players_.end(),
-                       [](const auto &entry) {
-                           return entry.second.info && entry.second.info->state == PlayerState::Ready;
-                       });
+    return std::all_of(players_.begin(), players_.end(), [](const auto &entry) {
+        return entry.second.info && entry.second.info->state == PlayerState::Ready;
+    });
 }
 
 bool LobbyManager::hasPlayers() const {
