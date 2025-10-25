@@ -8,10 +8,11 @@
 #include <thread>
 #include <vector>
 
-#include "server/GameSession.hpp"
+#include "server/game_session.hpp"
 
 Server::Server(std::string serverAddress, int port) :
-    serverAddress_(std::move(serverAddress)), port_(port), acceptor_(sockpp::inet_address(serverAddress_, port_)) {
+    serverAddress_(std::move(serverAddress)), port_(port), acceptor_(sockpp::inet_address(serverAddress_, port_)),
+    playerDirectory_(), lobbyManager_(playerDirectory_) {
     if (!acceptor_) {
         throw std::runtime_error("Error creating the server: " + acceptor_.last_error_str());
     }
@@ -32,9 +33,6 @@ void Server::stop() {
         if (session.socket) {
             session.socket->shutdown();
         }
-        if (session.info) {
-            unregisterPlayer(session.info->id);
-        }
     }
 
     activeGame_.reset();
@@ -50,18 +48,19 @@ void Server::waitForPlayers() {
             throw std::runtime_error("Error accepting connection: " + acceptor_.last_error_str());
         }
 
-        int playerIndex = handleNewConnection(std::move(sock));
-        std::thread(&Server::processPlayerActions, this, playerIndex).detach();
+        int playerId = handleNewConnection(std::move(sock));
+        std::thread(&Server::processPlayerActions, this, playerId).detach();
     }
 }
 
 int Server::handleNewConnection(sockpp::tcp_socket sock) {
-    int playerIndex = nextPlayerId_++;
+    int playerId = nextPlayerId_++;
     auto clientSocket = std::make_shared<sockpp::tcp_socket>(std::move(sock));
+    std::cout << "Client " << playerId << " connected!" << std::endl;
 
-    WelcomeMessage welcomeMessage(playerIndex);
+    WelcomeMessage welcomeMessage(playerId);
     clientSocket->write(welcomeMessage.toJson().dump());
-    std::cout << "Client " << playerIndex << " connected!" << std::endl;
+    std::cout << "[SEND] Welcome message" << std::endl;
 
     char buf[1024];
     ssize_t n = clientSocket->read(buf, sizeof(buf));
@@ -73,19 +72,17 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     nlohmann::json receivedJson = nlohmann::json::parse(receivedData);
     auto nameMessage = Message::fromJson(receivedJson);
     auto *setNameMessage = static_cast<SetNameMessage *>(nameMessage.get());
-    std::cout << "Player " << playerIndex << " connected with name: " << setNameMessage->name << std::endl;
+    std::cout << "[RECV] SetNameMessage from " << playerId << " with name: " << setNameMessage->name << std::endl;
 
-    auto playerInfo = registerPlayer(playerIndex, setNameMessage->name);
-
-    lobbyManager_.addPlayer(playerInfo, clientSocket);
+    lobbyManager_.registerPlayer(playerId, setNameMessage->name, clientSocket);
 
     broadcastPlayerList();
 
-    return playerIndex;
+    return playerId;
 }
 
-void Server::processPlayerActions(int playerIndex) {
-    auto socket = lobbyManager_.socketFor(playerIndex);
+void Server::processPlayerActions(int playerId) {
+    auto socket = lobbyManager_.socketFor(playerId);
     if (!socket) {
         return;
     }
@@ -95,7 +92,7 @@ void Server::processPlayerActions(int playerIndex) {
             char buf[1024];
             ssize_t n = socket->read(buf, sizeof(buf));
             if (n <= 0) {
-                handleDisconnect(playerIndex);
+                handleDisconnect(playerId);
                 break;
             }
 
@@ -105,12 +102,19 @@ void Server::processPlayerActions(int playerIndex) {
 
             switch (parsedMessage->getMessageType()) {
                 case MessageType::READY: {
-                    if (lobbyManager_.setPlayerState(playerIndex, PlayerState::Ready)) {
+                    std::cout << "[RECV] ReadyMessage" << std::endl;
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state == PlayerState::InGame) {
+                        break;
+                    }
+                    const auto target = info->state == PlayerState::Ready ? PlayerState::Lobby : PlayerState::Ready;
+                    if (lobbyManager_.setPlayerState(playerId, target)) {
                         broadcastPlayerList();
                     }
                     break;
                 }
                 case MessageType::START_GAME: {
+                    std::cout << "[RECV] StartGameMessage" << std::endl;
                     if (lobbyManager_.areAllPlayersReady()) {
                         startGame();
                     } else {
@@ -119,19 +123,30 @@ void Server::processPlayerActions(int playerIndex) {
                     break;
                 }
                 case MessageType::ROLE_PREFERENCE: {
+                    std::cout << "[RECV] RolePreferenceMessage" << std::endl;
                     auto *rolePreference = static_cast<RolePreferenceMessage *>(parsedMessage.get());
-                    if (lobbyManager_.setPlayerRole(playerIndex, rolePreference->role)) {
+                    if (lobbyManager_.setPlayerRole(playerId, rolePreference->role)) {
                         broadcastPlayerList();
                     }
                     break;
                 }
+                case MessageType::SEND_CHAT: {
+                    std::cout << "[RECV] SendChatMessage" << std::endl;
+                    // TODO implement
+                    break;
+                }
+                case MessageType::SUBMIT_MOVE: {
+                    std::cout << "[RECV] SubmitMoveMessage" << std::endl;
+                    // TODO implemnt
+                    break;
+                }
                 default:
-                    std::cerr << "Unhandled message type from player " << playerIndex << std::endl;
+                    std::cerr << "Unhandled message type from player " << playerId << std::endl;
                     break;
             }
         } catch (const std::exception &ex) {
-            std::cerr << "Error handling action from player " << playerIndex << ": " << ex.what() << std::endl;
-            handleDisconnect(playerIndex);
+            std::cerr << "Error handling action from player " << playerId << ": " << ex.what() << std::endl;
+            handleDisconnect(playerId);
             break;
         }
     }
@@ -139,34 +154,37 @@ void Server::processPlayerActions(int playerIndex) {
 
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
+    auto connections = lobbyManager_.snapshotConnections();
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+    for (const auto &entry: connections) {
+        sockets.push_back(entry.socket);
+    }
+
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
-    auto sockets = lobbyManager_.snapshotPlayerSockets();
 
     activeGame_ = std::make_unique<GameSession>(playerInfos);
+    activeGame_->start();
 
-    GameStartNotificationMessage startMessage("Game started.");
+    GameStartNotificationMessage startMessage(activeGame_->state());
     const std::string payload = startMessage.toJson().dump();
     for (const auto &client: sockets) {
         if (client) {
             client->write(payload);
         }
     }
-
-    broadcastPlayerList();
-    std::cout << "All players are ready. Starting game..." << std::endl;
-    activeGame_->start();
+    std::cout << "[SEND] GameStartNotificationMessage" << std::endl;
 }
 
 void Server::broadcastPlayerList() {
-    auto infoPointers = lobbyManager_.snapshotPlayerInfos();
-    std::vector<PlayerInfo> snapshot;
-    snapshot.reserve(infoPointers.size());
-    for (const auto &infoPtr: infoPointers) {
-        if (infoPtr) {
-            snapshot.push_back(*infoPtr);
-        }
+    auto connections = lobbyManager_.snapshotConnections();
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+    for (const auto &entry: connections) {
+        sockets.push_back(entry.socket);
     }
-    auto sockets = lobbyManager_.snapshotPlayerSockets();
+
+    auto snapshot = lobbyManager_.snapshotPlayerInfos();
 
     std::sort(snapshot.begin(), snapshot.end(),
               [](const PlayerInfo &lhs, const PlayerInfo &rhs) { return lhs.id < rhs.id; });
@@ -178,41 +196,32 @@ void Server::broadcastPlayerList() {
             socket->write(payload);
         }
     }
+    std::cout << "[SEND] PlayerListUpdateMessage" << std::endl;
 }
 
-void Server::handleDisconnect(int playerIndex) {
-    auto releasedSession = lobbyManager_.removePlayer(playerIndex);
-    if (!releasedSession.has_value()) {
-        return;
-    }
-
-    if (releasedSession->socket) {
-        releasedSession->socket->shutdown();
-    }
-
-    std::cout << "Client " << playerIndex;
-    if (releasedSession->info && !releasedSession->info->name.empty()) {
-        std::cout << " (" << releasedSession->info->name << ")";
-    }
-    std::cout << " disconnected." << std::endl;
-
-    unregisterPlayer(playerIndex);
-
+void Server::broadcastGameState() {
+    // TODO: implement gamestate update
     broadcastPlayerList();
 }
 
-std::shared_ptr<PlayerInfo> Server::registerPlayer(int playerId, const std::string &name) {
-    auto playerInfo = std::make_shared<PlayerInfo>();
-    playerInfo->id = playerId;
-    playerInfo->name = name;
-    playerInfo->state = PlayerState::Lobby;
-    playerInfo->role = PlayerRole::None;
-    std::lock_guard<std::mutex> lock(playerInfosMutex_);
-    playerInfos_[playerId] = playerInfo;
-    return playerInfo;
-}
+void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }
 
-void Server::unregisterPlayer(int playerId) {
-    std::lock_guard<std::mutex> lock(playerInfosMutex_);
-    playerInfos_.erase(playerId);
+void Server::handleDisconnect(int playerId) {
+    auto playerInfo = lobbyManager_.getPlayerInfo(playerId);
+    auto releasedConnection = lobbyManager_.removePlayer(playerId);
+    if (!releasedConnection.has_value()) {
+        return;
+    }
+
+    if (releasedConnection->socket) {
+        releasedConnection->socket->shutdown();
+    }
+
+    std::cout << "Client " << playerId;
+    if (playerInfo.has_value() && !playerInfo->name.empty()) {
+        std::cout << " (" << playerInfo->name << ")";
+    }
+    std::cout << " disconnected." << std::endl;
+
+    broadcastPlayerList();
 }

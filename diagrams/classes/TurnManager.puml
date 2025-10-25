@@ -1,7 +1,0 @@
-@startuml
-class TurnManager {
-  + TurnManager()
-  + getCurrentPlayerId() const : int
-  + advanceTurn()
-}
-@enduml

@@ -1,0 +1,70 @@
+@startuml
+title SCN-5: End-of-game Recap (Detective Captures Mr. X)
+box "Clients"
+    participant "All Other Clients" as OtherClients
+    participant "Alice Client" as Client
+end box
+
+box "Server-Side Logic"
+    participant "Server" as Server
+    participant "GameSession" as GameSession
+    participant "TicketManager" as TicketManager
+
+end box
+box "Shared"
+
+    participant "GameState::TravelLog" as TravelLog
+end box
+
+
+
+
+
+Client ->> Server: SubmitMove(...)
+activate Server
+
+Server -> GameSession: applyMove("Alice", "Bus",  [Location 17])
+activate GameSession
+
+GameSession -> TicketManager: useTicket("Alice", "Bus", [Location 17])
+activate TicketManager
+TicketManager -->> GameSession: (success)
+deactivate TicketManager
+
+GameSession ->> GameSession: updatePlayerPosition("Alice", [Location 17])
+GameSession ->> TravelLog: recordMove([round 23], "Alice, [Location 17], "Bus")
+GameSession -> GameSession: checkWinCondition()
+note right of GameSession
+    **Win Condition Met!**
+    A detective's new position matches
+    Mr. X's current position.
+end note
+
+' --- This is the start of the IF statement ---
+opt someone Won
+
+
+    return(return latestGameState)
+    deactivate GameSession
+
+    Server -> Server: construct GameEnd message
+    note left of Server
+        Server constructs the `GameEnd` JSON message
+        as specified in the interface, including
+        winner, reason, and the full history.
+    end note
+
+    Server ->> Client: GameEnd(...)
+    Server ->> OtherClients: GameEnd(...)
+    deactivate Server
+
+' --- This is the end of the IF statement ---
+end
+
+
+note over Client, OtherClients
+    **Post-condition:** All clients receive the
+    GameEnd message and display the game recap.
+end note
+
+@enduml

@@ -141,14 +141,16 @@ endif()
 
 # Client
 add_executable(Client
-    src/client/MainGamePanel.cpp
+    src/client/main_game_panel.cpp
     src/client/client.cpp
-    src/shared/game.cpp
+    src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
-    src/client/guiHelpers.cpp
-    src/client/ConnectionFrame.cpp
-    src/client/LobbyFrame.cpp
+    src/shared/travel_log.cpp
+    src/shared/ticket_inventory.cpp
+    src/client/gui_helpers.cpp
+    src/client/connection_frame.cpp
+    src/client/lobby_frame.cpp
 )
 
 target_include_directories(Client PRIVATE
@@ -166,14 +168,17 @@ target_link_libraries(Client PRIVATE
 add_executable(Server
     src/server/main.cpp
     src/server/server.cpp
-    src/server/LobbyManager.cpp
-    src/server/GameSession.cpp
-    src/server/ChatService.cpp
-    src/server/TurnManager.cpp
-    src/server/TicketManager.cpp
-    src/shared/game.cpp
+    src/server/lobby_manager.cpp
+    src/server/game_session.cpp
+    src/server/chat_service.cpp
+    src/server/turn_manager.cpp
+    src/server/ticket_manager.cpp
+    src/server/player_directory.cpp
+    src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
+    src/shared/travel_log.cpp
+    src/shared/ticket_inventory.cpp
 )
 
 target_include_directories(Server PRIVATE
@@ -189,9 +194,11 @@ target_link_libraries(Server PRIVATE
 add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
-    src/shared/game.cpp
+    src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
+    src/shared/travel_log.cpp
+    src/shared/ticket_inventory.cpp
 )
 
 target_include_directories(test_game PRIVATE

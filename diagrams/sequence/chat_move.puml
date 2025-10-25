@@ -1,0 +1,95 @@
+@startuml
+title Scotland Yard - Swiss Edition: Carl's Turn
+
+
+' --- Participants ---
+actor Detectives as "Detectives (Carl, Dana, etc.)"
+
+' --- Client-side components ---
+box "Clients"
+    participant "Clients" as clientD
+    'participant "MainGameFrames" as MainGameFrames
+end box
+
+'box "Shared"
+'    participant "GameState" as GameState
+'end box
+
+' --- Server-side components ---
+box "Server"
+    participant Server
+    participant GameSession
+    participant "GameSession::ChatService" as ChatService
+    participant TurnManager
+    participant TicketManager
+end box
+
+' --- Scenario ---
+
+note over Detectives : It is Carl's turn. He is unsure where to move and asked in the chat.
+
+== Dana Answers ==
+Detectives -> clientD : Dana writes "Go for the IC at [Location 105]!"
+activate clientD
+clientD ->> Server : (Dana) SendChat("Go for ...")
+activate Server
+Server ->> GameSession : processChatMessage(...)
+activate GameSession
+GameSession -> ChatService : processMessage(...)
+activate ChatService
+ChatService -->> GameSession : (message buffered)
+deactivate ChatService
+deactivate GameSession
+
+Server ->> clientD : BroadcastChat(Dana, "Go for ...")
+deactivate Server
+clientD -->> Detectives : (all receive chat update)
+deactivate clientD
+
+
+== Carl's First Move Attempt (IC) - Fails ==
+Detectives -> clientD : (Carl) Clicks 'IC' to [Location 105]
+activate clientD
+clientD -> clientD : checkMove() (evaluates to invalid)
+
+clientD -->> Detectives : (Error message pops up for Carl)
+deactivate clientD
+
+== Carl's Second Move Attempt (S-Bahn) - Succeeds ==
+Detectives -> clientD : (Carl) Clicks 'S-Bahn' to [Location 87]
+activate clientD
+clientD -> clientD : checkMove() (evaluates to valid)
+clientD ->> Server : SubmitMove("Carl", "S-Bahn", [Location 87])
+activate Server
+Server -> GameSession : applyMove("Carl", "S-Bahn", [Location 87])
+' GameSession validates the new move
+activate GameSession
+GameSession -> TicketManager : useTicket("Carl", "S-Bahn", [Location 87])
+activate TicketManager
+' This time it is valid. The ticket is used.
+TicketManager -->> GameSession : (success)
+deactivate TicketManager
+
+' GameSession updates the game state
+GameSession -> GameSession : updatePlayerPosition()
+
+GameSession -> TurnManager : advanceTurn()
+activate TurnManager
+
+TurnManager -->> GameSession : (success)
+deactivate TurnManager
+GameSession -> GameSession : updatePlayerTurn()
+
+' Server broadcasts the successful move (new state) to all clients
+GameSession -->> Server : (return latestGameState)
+deactivate GameSession
+
+Server ->> clientD : GameStateUpdate(latestGameState)
+deactivate Server
+clientD -> clientD : checkGameState(latestGameState)
+clientD -->> Detectives : (Game board updates, Carl moves successfully)
+deactivate clientD
+note over Detectives : Carl's turn ends, Dana's turn starts.
+
+
+@enduml

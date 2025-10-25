@@ -23,10 +23,10 @@ Client::Client(const std::string &serverAddress, int port, std::string playerNam
         nlohmann::json welcomeJson = nlohmann::json::parse(message);
         auto welcomeMessage = Message::fromJson(welcomeJson);
         auto *welcome = static_cast<WelcomeMessage *>(welcomeMessage.get());
-        playerIndex = welcome->playerIndex;
+        playerId = welcome->player_id;
     }
 
-    listenerThread = std::thread(&Client::ServerListener, this);
+    listenerThread = std::thread(&Client::listenForServerMessages, this);
 
     sendName(playerName);
 }
@@ -38,7 +38,7 @@ Client::~Client() {
     }
 }
 
-void Client::ServerListener() {
+void Client::listenForServerMessages() {
     char buf[4096];
     while (running) {
         try {
@@ -68,19 +68,31 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         switch (messageType) {
             case MessageType::PLAYER_LIST_UPDATE: {
                 auto *playerListMessage = static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
-
                 playerList_ = playerListMessage->players;
-
                 notifyUpdate(message.dump());
                 break;
             }
-            case MessageType::GAME_START_NOTIFICATION:
+            case MessageType::GAME_START_NOTIFICATION: {
+                auto *state = static_cast<GameStartNotificationMessage *>(parsedMessage.get());
+                std::cout << message.dump() << std::endl;
                 notifyUpdate(message.dump());
                 break;
-            case MessageType::WELCOME:
-            case MessageType::SET_NAME:
-            case MessageType::READY:
-            case MessageType::START_GAME:
+            }
+            case MessageType::GAME_STATE_UPDATE:
+            case MessageType::GAME_END:
+            case MessageType::BROADCAST_CHAT:
+                notifyUpdate(message.dump());
+                break;
+            case MessageType::WELCOME: {
+                auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
+                playerId = welcome->player_id;
+                notifyUpdate(message.dump());
+                break;
+            }
+            case MessageType::ERROR:
+                notifyUpdate(message.dump());
+                break;
+            default:
                 std::cerr << "Unexpected message type from server: " << static_cast<int>(messageType) << std::endl;
                 break;
         }
@@ -100,6 +112,10 @@ void Client::notifyUpdate(const std::string &message) {
 std::vector<PlayerInfo> Client::getPlayerList() const { return playerList_; }
 
 bool Client::areAllPlayersReady() const {
+    if (playerList_.size() < 2 || playerList_.size() > 6) {
+        return false;
+    }
+
     for (const auto &player: playerList_) {
         if (player.state != PlayerState::Ready) {
             return false;
@@ -130,7 +146,7 @@ void Client::sendName(const std::string &name) {
     sendAction(actionJson);
 }
 
-int Client::getPlayerIndex() const { return playerIndex; }
+int Client::getPlayerId() const { return playerId; }
 
 void Client::sendRolePreference(PlayerRole selectedRole) {
     RolePreferenceMessage message(selectedRole);
@@ -138,7 +154,7 @@ void Client::sendRolePreference(PlayerRole selectedRole) {
     sendAction(actionJson);
 }
 
-void Client::sendReady() {
+void Client::toggleReady() {
     ReadyMessage message;
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
@@ -146,6 +162,21 @@ void Client::sendReady() {
 
 void Client::sendStartGame() {
     StartGameMessage message;
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
+
+void Client::sendChat(const std::string &text) {
+    SendChatMessage message(text);
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
+
+void Client::submitMove(TicketType ticket, int destination) {
+    SubmitMoveMessage message;
+    message.player_id = playerId;
+    message.ticket = ticket;
+    message.destination = destination;
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
