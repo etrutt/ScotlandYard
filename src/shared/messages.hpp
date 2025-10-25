@@ -8,7 +8,9 @@
 #include <utility>
 #include <vector>
 
+#include "shared/game_state.hpp"
 #include "shared/player_info.hpp"
+#include "shared/travel_log.hpp"
 
 /**
  * @brief Enumeration of message types used for client/server communication.
@@ -18,12 +20,18 @@ enum class MessageType {
     WELCOME,
     PLAYER_LIST_UPDATE,
     GAME_START_NOTIFICATION,
+    GAME_STATE_UPDATE,
+    GAME_END,
+    BROADCAST_CHAT,
+    ERROR,
 
     // Client-to-server messages
     SET_NAME,
     ROLE_PREFERENCE,
     READY,
-    START_GAME
+    START_GAME,
+    SUBMIT_MOVE,
+    SEND_CHAT
 };
 
 /**
@@ -82,6 +90,23 @@ protected:
         return json;                                                                                                   \
     }
 
+class WelcomeMessage : public Message {
+public:
+    int player_id;
+
+    explicit WelcomeMessage(int id) : player_id(id) {}
+    WelcomeMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::WELCOME; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<WelcomeMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<WelcomeMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(WelcomeMessage, player_id)
+};
+
 class SetNameMessage : public Message {
 public:
     std::string name;
@@ -134,6 +159,23 @@ public:
     }
 };
 
+class PlayerListUpdateMessage : public Message {
+public:
+    std::vector<PlayerInfo> players;
+
+    explicit PlayerListUpdateMessage(const std::vector<PlayerInfo> &playerList) : players(playerList) {}
+    PlayerListUpdateMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::PLAYER_LIST_UPDATE; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<PlayerListUpdateMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<PlayerListUpdateMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, players)
+};
+
 class StartGameMessage : public Message {
 public:
     StartGameMessage() = default;
@@ -152,28 +194,11 @@ public:
     }
 };
 
-class PlayerListUpdateMessage : public Message {
-public:
-    std::vector<PlayerInfo> players;
-
-    explicit PlayerListUpdateMessage(const std::vector<PlayerInfo> &playerList) : players(playerList) {}
-    PlayerListUpdateMessage() = default;
-
-    MessageType getMessageType() const override { return MessageType::PLAYER_LIST_UPDATE; }
-    IMPLEMENT_MESSAGE_TOJSON()
-
-    static std::unique_ptr<PlayerListUpdateMessage> fromJson(const nlohmann::json &json) {
-        return fromJsonImpl<PlayerListUpdateMessage>(json);
-    }
-
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, players)
-};
-
 class GameStartNotificationMessage : public Message {
 public:
-    std::string announcement;
+    GameState gameState;
 
-    explicit GameStartNotificationMessage(std::string message) : announcement(std::move(message)) {}
+    explicit GameStartNotificationMessage(GameState state) : gameState(std::move(state)) {}
     GameStartNotificationMessage() = default;
 
     MessageType getMessageType() const override { return MessageType::GAME_START_NOTIFICATION; }
@@ -183,24 +208,112 @@ public:
         return fromJsonImpl<GameStartNotificationMessage>(json);
     }
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, announcement)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, gameState)
 };
 
-class WelcomeMessage : public Message {
+class GameStateUpdateMessage : public Message {
 public:
-    int playerIndex = -1;
+    GameState gameState;
 
-    explicit WelcomeMessage(int index) : playerIndex(index) {}
-    WelcomeMessage() = default;
+    explicit GameStateUpdateMessage(GameState state) : gameState(std::move(state)) {}
+    GameStateUpdateMessage() = default;
 
-    MessageType getMessageType() const override { return MessageType::WELCOME; }
+    MessageType getMessageType() const override { return MessageType::GAME_STATE_UPDATE; }
     IMPLEMENT_MESSAGE_TOJSON()
 
-    static std::unique_ptr<WelcomeMessage> fromJson(const nlohmann::json &json) {
-        return fromJsonImpl<WelcomeMessage>(json);
+    static std::unique_ptr<GameStateUpdateMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<GameStateUpdateMessage>(json);
     }
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(WelcomeMessage, playerIndex)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, gameState)
+};
+
+class SubmitMoveMessage : public Message {
+public:
+    int player_id;
+    TicketType ticket;
+    int destination;
+
+    SubmitMoveMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::SUBMIT_MOVE; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<SubmitMoveMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<SubmitMoveMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(SubmitMoveMessage, player_id, ticket, destination)
+};
+
+class GameEndMessage : public Message {
+public:
+    std::string winner;
+    std::string reason;
+    TravelLog history;
+
+    GameEndMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::GAME_END; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<GameEndMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<GameEndMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameEndMessage, winner, reason, history)
+};
+
+class SendChatMessage : public Message {
+public:
+    std::string message;
+
+    explicit SendChatMessage(std::string text) : message(std::move(text)) {}
+    SendChatMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::SEND_CHAT; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<SendChatMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<SendChatMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(SendChatMessage, message)
+};
+
+class BroadcastChatMessage : public Message {
+public:
+    int sender_id;
+    std::string message;
+
+    BroadcastChatMessage(int id, std::string text) : sender_id(id), message(std::move(text)) {}
+    BroadcastChatMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::BROADCAST_CHAT; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<BroadcastChatMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<BroadcastChatMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(BroadcastChatMessage, sender_id, message)
+};
+
+class ErrorMessage : public Message {
+public:
+    std::string message;
+
+    explicit ErrorMessage(std::string text) : message(std::move(text)) {}
+    ErrorMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::ERROR; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<ErrorMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<ErrorMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, message)
 };
 
 #endif // MESSAGES_HPP

@@ -1,0 +1,71 @@
+@startuml
+title Scotland Yard - Swiss Edition: Mr. X Reveal Turn
+
+
+' --- Participants ---
+actor Bob as "Bob (Mr. X)"
+actor Detectives as "Detectives"
+
+' --- Clieƒnt-side components ---
+box "Clients"
+    participant "Client Mr.X" as clientX
+    participant "Clients Detectives" as clientD
+end box
+
+' --- Server-side components ---
+box "Server"
+    participant Server
+    participant GameSession
+    participant TurnManager
+    participant TicketManager
+    'participant GameState
+end box
+
+
+== Bob (Mr. X) Makes His Move ==
+Bob -> clientX : Selects Bus to [Location 23]
+activate clientX
+clientX -> clientX : checkMove() (evaluates to valid)
+clientX ->> Server : SubmitMove("Bob", "Bus", [Location 23])
+activate Server
+Server -> GameSession : applyMove("Bob", "Bus", [Location 23])
+activate GameSession
+
+GameSession -> TicketManager : useTicket("Bob", "Bus", [Location 23])
+activate TicketManager
+TicketManager -->> GameSession : (success)
+deactivate TicketManager
+
+GameSession -> GameSession: updatePlayerPosition()
+
+GameSession -> TurnManager : advanceTurn()
+activate TurnManager
+
+TurnManager -->> GameSession : (success)
+deactivate TurnManager
+GameSession -> GameSession : updatePlayerTurn()
+
+== End of Bob's Turn: Position is Revealed ==
+'GameSession -> GameSession : Check: revealRound()
+GameSession -->> Server : (return latestGameState)
+deactivate GameSession
+' The server broadcasts the new state to *all* clients
+Server ->> clientX : GameStateUpdate(latestGameState)
+
+
+clientX -> clientX : checkGameState(latestGameState)
+Server ->> clientD : GameStateUpdate(latestGameState)
+deactivate Server
+activate clientD
+clientD -> clientD : checkGameState(latestGameState)
+clientX -->> Bob : (Game Board updates)
+deactivate clientX
+opt reveal=true
+clientD -->> Detectives : "Mr. X's Location is [Location 23], it is now Danas turn"
+deactivate clientD
+end
+note over Detectives : Dana's turn starts
+'GameSession -> TurnManager : advanceTurn()
+'deactivate GameSession
+'activate TurnManager
+@enduml

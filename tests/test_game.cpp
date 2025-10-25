@@ -1,30 +1,32 @@
 #include <gtest/gtest.h>
 
-#include "shared/game.hpp"
+#include "shared/map_graph.hpp"
+#include "shared/player_info.hpp"
 
-TEST(GameTest, InitializesPlayers) {
-    Game game(2);
-    ASSERT_EQ(game.gameState.players.size(), 2);
-    EXPECT_EQ(game.gameState.players.front().name, "Player 1");
+TEST(MapGraphTest, AssignsMisterXPosition) {
+    MapGraph graph;
+    EXPECT_EQ(graph.assign_starting_position(PlayerRole::MisterX), 0);
 }
 
-TEST(GameTest, StartSetsFlag) {
-    Game game;
-    EXPECT_FALSE(game.hasStarted());
-    game.startGame();
-    EXPECT_TRUE(game.hasStarted());
+TEST(MapGraphTest, AssignsDetectivePosition) {
+    MapGraph graph;
+    EXPECT_EQ(graph.assign_starting_position(PlayerRole::Detective), 1);
 }
 
-TEST(GameTest, SerializeDeserializeRoundtrip) {
-    Game game(1);
-    game.startGame();
+TEST(PlayerInfoTest, SerializesRoundtrip) {
+    PlayerInfo info;
+    info.id = 7;
+    info.name = "Alice";
+    info.state = PlayerState::Ready;
+    info.role = PlayerRole::Detective;
+    info.position = 42;
 
-    auto serialized = game.serializeGameState();
+    nlohmann::json json = info;
+    auto copy = json.get<PlayerInfo>();
 
-    Game copy;
-    copy.deserializeGameState(serialized);
-
-    EXPECT_TRUE(copy.hasStarted());
-    ASSERT_EQ(copy.gameState.players.size(), 1);
-    EXPECT_EQ(copy.gameState.players.front().name, "Player 1");
+    EXPECT_EQ(copy.id, 7);
+    EXPECT_EQ(copy.name, "Alice");
+    EXPECT_EQ(copy.state, PlayerState::Ready);
+    EXPECT_EQ(copy.role, PlayerRole::Detective);
+    EXPECT_EQ(copy.position, 42);
 }

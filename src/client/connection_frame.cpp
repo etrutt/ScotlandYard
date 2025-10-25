@@ -1,4 +1,4 @@
-#include "ConnectionFrame.hpp"
+#include "connection_frame.hpp"
 
 #include <wx/sizer.h>
 
@@ -21,26 +21,26 @@ ConnectionFrame::ConnectionFrame(wxWindow *parent) :
     wxFrame(nullptr, wxID_ANY, "Connect to Server", wxDefaultPosition, wxSize(480, 320)) {
     auto verticalLayout = new wxBoxSizer(wxVERTICAL);
 
-    serverAddressField = new InputField(this, "Server Address:", 100, "127.0.0.1", 240);
-    verticalLayout->Add(serverAddressField, 0, wxTOP | wxLEFT | wxRIGHT, 10);
+    serverAddressField_ = new InputField(this, "Server Address:", 100, "127.0.0.1", 240);
+    verticalLayout->Add(serverAddressField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
 
-    portField = new InputField(this, "Port:", 100, "12345", 240);
-    verticalLayout->Add(portField, 0, wxTOP | wxLEFT | wxRIGHT, 10);
+    portField_ = new InputField(this, "Port:", 100, "12345", 240);
+    verticalLayout->Add(portField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
 
-    playerNameField = new InputField(this, "Player Name:", 100, randNameGenerator(), 240);
-    verticalLayout->Add(playerNameField, 0, wxTOP | wxLEFT | wxRIGHT, 10);
+    playerNameField_ = new InputField(this, "Player Name:", 100, randNameGenerator(), 240);
+    verticalLayout->Add(playerNameField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
 
-    connectButton = new wxButton(this, wxID_ANY, "Connect");
-    connectButton->Bind(wxEVT_BUTTON, &ConnectionFrame::OnConnectButtonClicked, this);
-    verticalLayout->Add(connectButton, 0, wxALIGN_CENTER | wxALL, 12);
+    connectButton_ = new wxButton(this, wxID_ANY, "Connect");
+    connectButton_->Bind(wxEVT_BUTTON, &ConnectionFrame::OnConnectButtonClicked, this);
+    verticalLayout->Add(connectButton_, 0, wxALIGN_CENTER | wxALL, 12);
 
     SetSizerAndFit(verticalLayout);
 }
 
 void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent &event) {
-    std::string serverAddress = serverAddressField->getValue().ToStdString();
-    int port = std::stoi(portField->getValue().ToStdString());
-    std::string playerName = playerNameField->getValue().ToStdString();
+    std::string serverAddress = serverAddressField_->getValue().ToStdString();
+    int port = std::stoi(portField_->getValue().ToStdString());
+    std::string playerName = playerNameField_->getValue().ToStdString();
 
     try {
         auto client = new Client(serverAddress, port, playerName);

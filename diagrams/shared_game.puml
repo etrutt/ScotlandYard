@@ -1,3 +1,53 @@
 @startuml
-' TODO: describe shared data structures once they exist.
+skinparam packageStyle rectangle
+skinparam shadowing false
+left to right direction
+
+package "Server" as serverPkg {
+  class Server
+  class LobbyManager
+  class TurnManager
+  class PlayerDirectory
+  class GameSession
+  class TicketManager
+  class ChatService
+
+  Server *-- LobbyManager
+  Server *-- GameSession
+  Server *-- PlayerDirectory
+  GameSession *-- TurnManager
+  GameSession *-- TicketManager
+  GameSession *-- ChatService
+}
+
+package "Shared Models" as sharedPkg {
+  class GameState
+  class PlayerInfo
+  class MapGraph
+  class TravelLog
+  class TicketInventory
+
+  GameState *-- PlayerInfo
+  GameState *-- MapGraph
+  GameState *-- TravelLog
+  GameState *-- TicketInventory
+}
+
+package "Client" as clientPkg {
+  class ConnectionFrame
+  class LobbyFrame
+  class MainGamePanel
+  class Client
+
+  Client <-- ConnectionFrame
+  Client <-- LobbyFrame
+  Client <-- MainGamePanel
+}
+
+GameSession ..> GameState : updates
+TurnManager ..> GameState : enforce order
+Server <--> Client : TCP/JSON connection
+MainGamePanel ..> GameState : renders
+LobbyFrame ..> PlayerInfo : list view
+
 @enduml
