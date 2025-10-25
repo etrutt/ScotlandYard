@@ -1,9 +1,0 @@
-@startuml
-class MainGameFrame {
-  - client: Client*
-  - announcementText: wxStaticText*
-  + MainGameFrame(title: wxString, client: Client*, announcement: std::string)
-}
-
-MainGameFrame ..> Client
-@enduml

@@ -41,3 +41,9 @@ The produced `Server` and `Client` binaries start a lobby, allow players to read
 ```
 
 Start additional clients in separate terminals to mimic multiple participants.
+
+## Documentation & Diagrams
+
+- Architectural notes live in `help/architecture-description.md` and highlight how lobby ownership and message flow work.
+- UML `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
+- Class-level documentation is embedded directly in the headers and mirrors the PlantUML diagrams to keep code and docs aligned.

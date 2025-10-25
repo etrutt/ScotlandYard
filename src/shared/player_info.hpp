@@ -17,7 +17,7 @@ struct PlayerInfo {
     PlayerState state = PlayerState::Lobby;
     PlayerRole role = PlayerRole::None;
 
-    int position;
+    int position = 0;
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, state, role, position)
 };

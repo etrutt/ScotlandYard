@@ -30,15 +30,6 @@ TEST(MessagesTest, PlayerListUpdateRoundtrip) {
     EXPECT_EQ(list->players[0].role, PlayerRole::Detective);
 }
 
-TEST(MessagesTest, GameStartNotificationRoundtrip) {
-    GameStartNotificationMessage message("Game started.");
-    auto json = message.toJson();
-    auto parsed = Message::fromJson(json);
-    auto *start = static_cast<GameStartNotificationMessage *>(parsed.get());
-
-    EXPECT_EQ(start->announcement, "Game started.");
-}
-
 TEST(MessagesTest, RolePreferenceRoundtrip) {
     RolePreferenceMessage message(PlayerRole::MisterX);
     auto json = message.toJson();

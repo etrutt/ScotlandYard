@@ -5,33 +5,74 @@
 #include <sockpp/tcp_socket.h>
 
 #include <memory>
-#include <mutex>
 #include <string>
-#include <unordered_map>
 
-#include "server/ChatService.hpp"
-#include "server/LobbyManager.hpp"
+#include "server/lobby_manager.hpp"
+#include "server/player_directory.hpp"
+#include "shared/chat_entry.hpp"
 #include "shared/messages.hpp"
 
 class GameSession;
 
+/**
+ * @class Server
+ * @brief Accepts TCP clients, manages lobby state, and bootstraps games.
+ */
 class Server {
 public:
     Server(std::string serverAddress, int port);
     ~Server();
 
+    /**
+     * @brief Starts accepting player connections.
+     */
     void start();
+
+    /**
+     * @brief Stops the server and releases all resources.
+     */
     void stop();
+
+    /**
+     * @brief Blocking loop that continues to accept new players.
+     */
     void waitForPlayers();
 
 private:
+    /**
+     * @brief Creates lobby records for a freshly connected player.
+     */
     int handleNewConnection(sockpp::tcp_socket sock);
-    void processPlayerActions(int playerIndex);
+
+    /**
+     * @brief Message pump that processes actions from a single player.
+     */
+    void processPlayerActions(int playerId);
+
+    /**
+     * @brief Transitions all players into the game session.
+     */
     void startGame();
+
+    /**
+     * @brief Broadcasts the current lobby snapshot to all players.
+     */
     void broadcastPlayerList();
-    void handleDisconnect(int playerIndex);
-    std::shared_ptr<PlayerInfo> registerPlayer(int playerId, const std::string &name);
-    void unregisterPlayer(int playerId);
+
+    /**
+     * @brief Broadcasts the current game state to all players.
+     */
+    void broadcastGameState();
+
+    /**
+     * @brief Relays the supplied chat entry to every connected client.
+     */
+    void broadcastChat(const ChatEntry &entry);
+
+    /**
+     * @brief Removes a player that disconnected or errored.
+     */
+    void handleDisconnect(int playerId);
 
     int port_;
     std::string serverAddress_;
@@ -39,11 +80,9 @@ private:
     bool running_ = true;
     int nextPlayerId_ = 0;
 
+    PlayerDirectory playerDirectory_;
     LobbyManager lobbyManager_;
-    ChatService chatService_;
     std::unique_ptr<GameSession> activeGame_;
-    mutable std::mutex playerInfosMutex_;
-    std::unordered_map<int, std::shared_ptr<PlayerInfo>> playerInfos_;
 };
 
 #endif // SERVER_HPP

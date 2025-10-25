@@ -1,0 +1,111 @@
+@startuml
+left to right direction
+package server {
+  top to bottom direction
+
+  class Server {
+    - port_: int
+    - serverAddress_: std::string
+    - acceptor_: sockpp::tcp_acceptor
+    - running_: bool
+    - nextPlayerId_: int
+    - playerDirectory_: PlayerDirectory
+    - lobbyManager_: LobbyManager
+    - activeGame_: GameSession*
+    + start() : void
+    + stop() : void
+    + waitForPlayers() : void
+    + handleNewConnection(sock: sockpp::tcp_socket) : int
+    + processPlayerActions(playerId: int) : void
+    + startGame() : void
+    + broadcastPlayerList() : void
+    + broadcastGameState() : void
+    + broadcastChat(entry: ChatEntry) : void
+    + handleDisconnect(playerId: int) : void
+  }
+
+  class PlayerDirectory {
+    - playersMutex_: std::mutex
+    - players_: std::unordered_map<int, PlayerInfo>
+    + size() const : int
+    + createPlayer(id: int, name: std::string) : PlayerInfo
+    + removePlayer(id: int) : void
+    + getPlayer(id: int) const : std::optional<PlayerInfo>
+    + updateState(id: int, state: PlayerState) : bool
+    + updateRole(id: int, role: PlayerRole) : bool
+    + setPlayersState(ids: const std::vector<int>&, state: PlayerState) : void
+    + snapshot(ids: const std::vector<int>&) const : std::vector<PlayerInfo>
+  }
+
+  class LobbyManager {
+    - directory_: PlayerDirectory&
+    - playersMutex_: std::mutex
+    - players_: std::unordered_map<int, PlayerConnection>
+    + registerPlayer(id: int, name: std::string, socket: socketPtr) : PlayerInfo
+    + getPlayerInfo(id: int) const : std::optional<PlayerInfo>
+    + removePlayer(id: int) : std::optional<PlayerConnection>
+    + setPlayerState(id: int, state: PlayerState) : bool
+    + setPlayerRole(id: int, role: PlayerRole) : bool
+    + areAllPlayersReady() const : bool
+    + hasPlayers() const : bool
+    + socketFor(id: int) const : std::shared_ptr<sockpp::tcp_socket>
+    + snapshotConnections() const : std::vector<PlayerConnection>
+    + snapshotPlayerInfos() const : std::vector<PlayerInfo>
+    + setAllPlayersState(state: PlayerState) : void
+    + releaseAllPlayers() : std::vector<PlayerConnection>
+  }
+
+  class GameSession {
+    - players_: std::vector<PlayerInfo>
+    - chatService_: ChatService
+    - state_: GameState
+    - turnManager_: TurnManager
+    - ticketManager_: TicketManager
+    + start() : void
+    + updatePlayerTurn() : void
+    + updatePlayerPosition() : void
+    + applyMove(playerId: int, ticket: TicketType, destination: int) : void
+    + processChatMessage(playerId: int, message: std::string) : void
+    + state() const : const GameState&
+    + chatLog() const : const std::vector<ChatEntry>&
+    + checkWinCondition() : void
+  }
+
+  class ChatService {
+    - players_: std::vector<PlayerInfo>*
+    - messages_: std::vector<ChatEntry>
+    + processMessage(senderId: int, message: std::string) : void
+    + messages() const : const std::vector<ChatEntry>&
+  }
+
+  class TurnManager {
+    - turnOrder_: std::vector<int>
+    - currentPlayerIndex_: size_t
+    - completedRounds_: int
+    - revealRounds_: std::unordered_set<int>
+    + reset(players: std::vector<PlayerInfo>) : void
+    + advanceTurn() : void
+    + currentRound() const : int
+    + getCurrentPlayerId() const : int
+    + setRevealRounds(rounds: std::vector<int>) : void
+    + shouldRevealRound(round: int) const : bool
+    + shouldRevealCurrentRound() const : bool
+  }
+
+  class TicketManager {
+    - tickets_: std::unordered_map<int, TicketInventory>
+    + ticketAvailable(playerId: int, type: TicketType) const : bool
+    + useTicket(playerId: int, type: TicketType, amount: int = 1) : bool
+    + grantTicket(playerId: int, type: TicketType, amount: int = 1) : void
+    + getInventory(playerId: int) const : TicketInventory
+  }
+
+  Server "1" *-- "1" PlayerDirectory
+  Server "1" *-- "1" LobbyManager
+  Server "1" *-- "0..1" GameSession
+  LobbyManager "1" --> "1" PlayerDirectory
+  GameSession "1" *-- "1" TurnManager
+  GameSession "1" *-- "1" TicketManager
+  GameSession "1" *-- "1" ChatService
+}
+@enduml

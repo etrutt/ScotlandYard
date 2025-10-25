@@ -1,0 +1,78 @@
+@startuml
+title Server Startup and Client Join (Code-Aligned)
+
+' --- Participants ---
+
+
+box "Client"
+    actor "Alice (Client)" as ClientAlice
+    participant "clientAlice:Client" as C_Alice
+end box
+actor "Alice (Admin)" as AdminAlice
+box "Server"
+    participant Server
+    participant LobbyManager
+    participant PlayerDirectory
+end box
+
+
+
+' --- Server Start ---
+AdminAlice ->> Server : start()
+activate Server
+Server -> Server : waitForPlayers()
+note right: Server listens for incoming players
+deactivate Server
+
+' --- Client Connects ---
+ClientAlice ->> C_Alice : new Client("127.0.0.1", 12345, "Alice")
+activate C_Alice
+C_Alice ->> Server : tcp_connector.connect("127.0.0.1", 12345)
+deactivate C_Alice
+activate Server
+Server -> Server : acceptor_.accept()
+
+Server -> Server : handleNewConnection(sock)
+
+
+Server -> C_Alice : WelcomeMessage(playerId)
+
+activate C_Alice
+C_Alice -->> Server : SetName("Alice")
+deactivate C_Alice
+
+Server -> LobbyManager : registerPlayer(playerId, "Alice", socket)
+activate LobbyManager
+LobbyManager -> PlayerDirectory : createPlayer(playerId, "Alice")
+activate PlayerDirectory
+PlayerDirectory -->> LobbyManager : PlayerInfo
+deactivate PlayerDirectory
+
+LobbyManager -->> Server : PlayerInfo
+deactivate LobbyManager
+
+note over Server : broadcastPlayerList()
+Server -> LobbyManager : snapshotConnections()
+activate LobbyManager
+LobbyManager -->> Server : [PlayerConnection]
+deactivate LobbyManager
+Server -> LobbyManager : snapshotPlayerInfos(playerIds)
+activate LobbyManager
+LobbyManager -> PlayerDirectory : snapshot(playerIds)
+activate PlayerDirectory
+PlayerDirectory -->> LobbyManager : [PlayerInfo]
+deactivate PlayerDirectory
+LobbyManager -->> Server : [PlayerInfo]
+deactivate LobbyManager
+
+Server ->> C_Alice : PlayerListUpdateMessage(players)
+activate C_Alice
+C_Alice -> C_Alice : handleServerMessage(PlayerListUpdateMessage)
+C_Alice -> C_Alice : playerList_ = players
+C_Alice -> C_Alice : notifyUpdate(json)
+deactivate C_Alice
+
+deactivate Server #LightSkyBlue
+
+deactivate Server
+@enduml

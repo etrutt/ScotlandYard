@@ -1,0 +1,79 @@
+@startuml
+package "shared" as sharedPkg {
+    top to bottom direction
+
+    abstract class Message {
+        + getMessageType() const : MessageType
+        + toJson() const : nlohmann::json
+        + {static} fromJson(json: nlohmann::json) : std::unique_ptr<Message>
+    }
+
+    class DerivedMessages
+
+    class PlayerInfo {
+        + id : int
+        + name : std::string
+        + state : PlayerState
+        + role : PlayerRole
+        + position : int
+    }
+
+    class GameState {
+        + round : int
+        + currentPlayerId : int
+        + started : bool
+        + gameOver : GameOver
+        + isRevealRound : bool
+        + players : std::vector<PlayerInfo>
+        + map : MapGraph
+        + travelLog : TravelLog
+        + ticketInventory : TicketInventory
+    }
+
+    class MapGraph {
+        + num_nodes : int
+        + adj_matrix : std::vector<std::vector<int>>
+        + assign_starting_position(role: PlayerRole) const : int
+        + getConnections(location: int) const : std::vector<std::pair<int, TicketType>>
+    }
+
+    struct TravelLogEntry {
+        + round : int
+        + ticket : TicketType
+        + destination : int
+        + revealed : bool
+    }
+
+    class TravelLog {
+        - entries_ : std::vector<TravelLogEntry>
+        + recordMove(round: int, destination: int, ticket: TicketType, revealed: bool) : void
+        + revealUpTo(round: int) : void
+        + revealedEntries() const : std::vector<TravelLogEntry>
+    }
+
+    class TicketInventory {
+        - tickets : std::unordered_map<TicketType, int>
+        + count(type: TicketType) const : int
+        + set(type: TicketType, amount: int) : void
+        + spend(type: TicketType, amount: int = 1) : bool
+        + refund(type: TicketType, amount: int = 1) : void
+    }
+
+    enum TicketType {
+        Bus
+        S_Bahn
+        Intercity
+        Halbtax
+        Generalabonnement
+    }
+
+    Message <|-- DerivedMessages
+
+    GameState "1" *-down- "1" MapGraph
+    GameState "1" *-down- "1" TravelLog
+    GameState "1" *-down- "1" TicketInventory
+    GameState "1" *-down- "*" PlayerInfo
+    TravelLog "1" *-down- "*" TravelLogEntry
+    TicketInventory ..> TicketType
+}
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+
+  package "client" {
+  class Client {
+    - connection : sockpp::tcp_connector
+    - listenerThread : std::thread
+    - playerId : int
+    - updateCallback : std::function<void(const std::string &)>
+    - pendingMessage : std::string
+    - running : bool
+    - playerList_ : std::vector<PlayerInfo>
+    + sendAction(action: nlohmann::json) : void
+    + setUpdateCallback(callback: std::function<void(const std::string &)>) : void
+    + listenForServerMessages() : void
+    + handleServerMessage(message: const nlohmann::json &) : void
+    + notifyUpdate(message: const std::string &) : void
+    + sendName(name: std::string) : void
+    + sendRolePreference(role: PlayerRole) : void
+    + toggleReady() : void
+    + sendStartGame() : void
+    + sendChat(message: std::string) : void
+    + submitMove(ticket: TicketType, destination: int) : void
+    + getPlayerList() const : std::vector<PlayerInfo>
+    + areAllPlayersReady() const : bool
+  }
+
+  class ConnectionFrame {
+    + promptForAddress() : void
+    + submitCredentials(address: std::string, port: int, name: std::string) : void
+  }
+
+  class LobbyFrame {
+    + showLobby(players: const std::vector<PlayerInfo>&) : void
+    + toggleReady() : void
+  }
+
+  class MainGamePanel {
+    + renderState(state: const GameState&) : void
+    + updateTravelLog(log: const TravelLog&) : void
+    + checkMove(move: PlannedMove) : bool
+    + checkGameState(state: const GameState&) : void
+  }
+}
+
+
+ConnectionFrame --> Client : establish connection
+LobbyFrame --> Client : lobby actions
+MainGamePanel --> Client : listen for updates
+
+@enduml
