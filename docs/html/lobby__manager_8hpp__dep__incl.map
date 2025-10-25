@@ -1,0 +1,11 @@
+<map id="src/server/lobby_manager.hpp" name="src/server/lobby_manager.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="110,5,329,31"/>
+<area shape="rect" id="Node000002" href="$lobby__manager_8cpp.html" title=" " alt="" coords="5,79,223,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,41,133,81,130,76,189,36"/>
+<area shape="rect" id="Node000003" href="$server_8hpp.html" title=" " alt="" coords="247,79,405,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,36,310,76,307,81,246,40"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html" title=" " alt="" coords="161,152,312,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="303,115,253,154,250,150,299,110"/>
+<area shape="rect" id="Node000005" href="$server_8cpp.html" title=" " alt="" coords="337,152,494,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="353,110,402,150,399,154,349,115"/>
+</map>

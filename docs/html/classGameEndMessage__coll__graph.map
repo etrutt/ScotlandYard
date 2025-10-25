@@ -1,0 +1,7 @@
+<map id="GameEndMessage" name="GameEndMessage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="27,93,170,119"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="5,5,85,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,41,94,91,89,94,58,44"/>
+<area shape="rect" id="Node000003" href="$classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="110,5,194,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,44,108,94,104,91,135,41"/>
+</map>

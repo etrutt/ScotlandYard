@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['text_0',['text',['../structChatEntry.html#a1eaf80cc15bbcb03f4bc9279f3b37d17',1,'ChatEntry']]],
+  ['textctrl_5f_1',['textCtrl_',['../classInputField.html#a7f37ad71e5b5c6b54e044be8f6960c15',1,'InputField']]],
+  ['ticket_2',['ticket',['../structTravelLogEntry.html#a057bb5b21436b9594baade2e4a3ce5e0',1,'TravelLogEntry::ticket'],['../classSubmitMoveMessage.html#af9fbb4cc90dd86058a12268f57a03542',1,'SubmitMoveMessage::ticket']]],
+  ['ticket_5finventory_2ecpp_3',['ticket_inventory.cpp',['../ticket__inventory_8cpp.html',1,'']]],
+  ['ticket_5finventory_2ehpp_4',['ticket_inventory.hpp',['../ticket__inventory_8hpp.html',1,'']]],
+  ['ticket_5fmanager_2ecpp_5',['ticket_manager.cpp',['../ticket__manager_8cpp.html',1,'']]],
+  ['ticket_5fmanager_2ehpp_6',['ticket_manager.hpp',['../ticket__manager_8hpp.html',1,'']]],
+  ['ticketavailable_7',['ticketAvailable',['../classTicketManager.html#acd1389c05c7e2c71fcc83b939320ce60',1,'TicketManager']]],
+  ['ticketinventories_8',['ticketInventories',['../structGameState.html#a4266f48cd33c390f9686a2d00dc9581a',1,'GameState']]],
+  ['ticketmanager_9',['ticketmanager',['../classTicketManager.html',1,'TicketManager'],['../classTicketManager.html#a49c342a488430d7b1406dd3f273984dd',1,'TicketManager::TicketManager(const std::vector&lt; PlayerInfo &gt; &amp;players)'],['../classTicketManager.html#aedde3d647f09882cfc5c11cb7254ceb2',1,'TicketManager::TicketManager()=default'],['../classGameSession.html#a012477271a8d3130647bfff5e4dafea1',1,'GameSession::ticketManager()']]],
+  ['ticketmanager_5f_10',['ticketManager_',['../classGameSession.html#ab65fad1178b45c783978cc16b000ff91',1,'GameSession']]],
+  ['tickets_5f_11',['tickets_',['../classTicketManager.html#af4543a9865bc7c14e6c78fefc837e576',1,'TicketManager']]],
+  ['tickettype_12',['TicketType',['../ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40',1,'ticket_inventory.hpp']]],
+  ['to_5fjson_13',['to_json',['../structGameState.html#a86edbbf0a76c951e70634b1dae00b1d3',1,'GameState::to_json'],['../classReadyMessage.html#a0588a71fca2db572ea0395e475354c56',1,'ReadyMessage::to_json'],['../classStartGameMessage.html#a66357e9ab80aed82d5c36f507662f34b',1,'StartGameMessage::to_json'],['../game__over_8hpp.html#a1006728c05b87265c26bea632fbc9aa0',1,'to_json(nlohmann::json &amp;json, GameOver state):&#160;game_over.hpp'],['../game__state_8cpp.html#a86edbbf0a76c951e70634b1dae00b1d3',1,'to_json(nlohmann::json &amp;json, const GameState &amp;state):&#160;game_state.cpp']]],
+  ['toggleready_14',['toggleReady',['../classClient.html#a28374c7076ea25cd94413dea82238e9d',1,'Client']]],
+  ['tojson_15',['toJson',['../classMessage.html#af9c0a9c00b65407324b1542a0ab35498',1,'Message']]],
+  ['travel_5flog_2ecpp_16',['travel_log.cpp',['../travel__log_8cpp.html',1,'']]],
+  ['travel_5flog_2ehpp_17',['travel_log.hpp',['../travel__log_8hpp.html',1,'']]],
+  ['travellog_18',['travellog',['../structGameState.html#a3ae39bc63bbb39ba69dd249132a247ee',1,'GameState::travelLog'],['../classTravelLog.html#a678f193528ee641d807a689a79dca6a6',1,'TravelLog::TravelLog()'],['../classTravelLog.html',1,'TravelLog']]],
+  ['travellogentry_19',['TravelLogEntry',['../structTravelLogEntry.html',1,'']]],
+  ['turn_5fmanager_2ecpp_20',['turn_manager.cpp',['../turn__manager_8cpp.html',1,'']]],
+  ['turn_5fmanager_2ehpp_21',['turn_manager.hpp',['../turn__manager_8hpp.html',1,'']]],
+  ['turnmanager_22',['turnmanager',['../classTurnManager.html#adeb14b548588b08bd1777875b0541100',1,'TurnManager::TurnManager()=default'],['../classTurnManager.html#a7dab84b850e912d07e708ef612288b87',1,'TurnManager::TurnManager(const std::vector&lt; PlayerInfo &gt; &amp;players)'],['../classGameSession.html#a5a62ecd7cbff29e72294aab26f6e9265',1,'GameSession::turnManager()'],['../classTurnManager.html',1,'TurnManager']]],
+  ['turnmanager_5f_23',['turnManager_',['../classGameSession.html#a27d4190a3ef80c2fc6207ae20afcea84',1,'GameSession']]],
+  ['turnorder_5f_24',['turnOrder_',['../classTurnManager.html#a465f55ff4d7607fbd02a2fbce808d59a',1,'TurnManager']]]
+];

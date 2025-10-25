@@ -1,0 +1,7 @@
+<map id="GameState" name="GameState">
+<area shape="rect" id="Node000001" title="Minimal snapshot representing the shared game state." alt="" coords="55,93,149,119"/>
+<area shape="rect" id="Node000002" href="$classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="5,5,89,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,43,66,68,88,91,84,95,61,71,50,45"/>
+<area shape="rect" id="Node000003" href="$classMapGraph.html" title="Placeholder graph definition for the Scotland Yard map." alt="" coords="113,5,203,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,44,131,71,113,95,109,92,126,68,143,41"/>
+</map>

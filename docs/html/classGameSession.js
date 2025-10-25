@@ -1,0 +1,25 @@
+var classGameSession =
+[
+    [ "GameSession", "classGameSession.html#a4bb132dda92f419095200eebf9f9a75f", null ],
+    [ "applyMove", "classGameSession.html#a1509a6c7cd9bc31cd3d8905ccc705d52", null ],
+    [ "chatLog", "classGameSession.html#a9778cddbc3101d5b7498bd71dc99e648", null ],
+    [ "chatService", "classGameSession.html#afeed9a0c6396c364bcdb15e3f4857d9c", null ],
+    [ "chatService", "classGameSession.html#a17f99c06d8f34bbd012c945b43cec046", null ],
+    [ "checkWinCondition", "classGameSession.html#a2b8ca1900563d546709163ff6588e927", null ],
+    [ "endTurn", "classGameSession.html#a312a6be70568b8b08892e5004c8391ae", null ],
+    [ "findPlayer", "classGameSession.html#a683d36aac7dac9e3fbe97bc4cf545b21", null ],
+    [ "processChatMessage", "classGameSession.html#acb514ddc345b915030357aa8fb6c5654", null ],
+    [ "recordTravel", "classGameSession.html#a3b2904539482f8b01e5206cffb344b90", null ],
+    [ "start", "classGameSession.html#a4f07f31e5d53185d71169413a65fdc16", null ],
+    [ "state", "classGameSession.html#a436fba6ec03eb9fb4f408c7da609a83c", null ],
+    [ "syncSharedPlayers", "classGameSession.html#ae8780a57c3f39f735e3db2e7410935c0", null ],
+    [ "ticketManager", "classGameSession.html#a012477271a8d3130647bfff5e4dafea1", null ],
+    [ "turnManager", "classGameSession.html#a5a62ecd7cbff29e72294aab26f6e9265", null ],
+    [ "updatePlayerPosition", "classGameSession.html#a705e19843d0ebc21e1f85902599d51d8", null ],
+    [ "updatePlayerTurn", "classGameSession.html#a1080f58d4e2170a3553ab862949fb344", null ],
+    [ "chatService_", "classGameSession.html#ab816941072640800aeea53e5409f39e9", null ],
+    [ "players_", "classGameSession.html#ad14f009b74e8d914e5e4340547f3c06f", null ],
+    [ "state_", "classGameSession.html#a6d04e1400f9e5f4bc4488b1702ae236f", null ],
+    [ "ticketManager_", "classGameSession.html#ab65fad1178b45c783978cc16b000ff91", null ],
+    [ "turnManager_", "classGameSession.html#a27d4190a3ef80c2fc6207ae20afcea84", null ]
+];

@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['raceconditionapp_0',['RaceConditionApp',['../classRaceConditionApp.html',1,'']]],
+  ['randnamegenerator_1',['randNameGenerator',['../classConnectionFrame.html#a421f36132a4c0003405339103c42b93a',1,'ConnectionFrame']]],
+  ['ready_2',['ready',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489',1,'READY:&#160;messages.hpp'],['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1ae7d31fc0602fb2ede144d18cdffd816b',1,'Ready:&#160;player_types.hpp']]],
+  ['readybutton_5f_3',['readyButton_',['../classLobbyFrame.html#a984cdea760180f42fc9fc38c3f390bb8',1,'LobbyFrame']]],
+  ['readymessage_4',['readymessage',['../classReadyMessage.html',1,'ReadyMessage'],['../classReadyMessage.html#a48ccb1a5a89303c7e4c99f6ab376eda0',1,'ReadyMessage::ReadyMessage()']]],
+  ['reason_5',['reason',['../classGameEndMessage.html#a0b0f5096fcdb8a9b976ea0b50944161d',1,'GameEndMessage']]],
+  ['recordmove_6',['recordMove',['../classTravelLog.html#a8663b8ad4000207b1aea679ba9ac19dd',1,'TravelLog']]],
+  ['recordtravel_7',['recordTravel',['../classGameSession.html#a3b2904539482f8b01e5206cffb344b90',1,'GameSession']]],
+  ['registerplayer_8',['registerPlayer',['../classLobbyManager.html#a75f48f3b602c01b7b858a8b688fbd610',1,'LobbyManager']]],
+  ['releaseallplayers_9',['releaseAllPlayers',['../classLobbyManager.html#a96d24fc34d3ab3144ab3bbabe2f8c49c',1,'LobbyManager']]],
+  ['removeplayer_10',['removeplayer',['../classLobbyManager.html#a77e2b296c909190c32fc11a136243600',1,'LobbyManager::removePlayer()'],['../classPlayerDirectory.html#ae5370e4b360c425a0cb0a33ef09e877b',1,'PlayerDirectory::removePlayer()']]],
+  ['reset_11',['reset',['../classTurnManager.html#a2e3040a31b0ff4b808a5c81448b7dc13',1,'TurnManager']]],
+  ['revealed_12',['revealed',['../structTravelLogEntry.html#ab81b06e67f6c20b71048867a10b7351d',1,'TravelLogEntry']]],
+  ['revealedentries_13',['revealedEntries',['../classTravelLog.html#ae1049e89fd518600f31afd7f8f15f574',1,'TravelLog']]],
+  ['revealrounds_5f_14',['revealRounds_',['../classTurnManager.html#acfa5dc908742897fbb8ef3c9052e0f79',1,'TurnManager']]],
+  ['revealupto_15',['revealUpTo',['../classTravelLog.html#a5247b24c2629b995129302a9b4a4e3e0',1,'TravelLog']]],
+  ['role_16',['role',['../classRolePreferenceMessage.html#aa08ebbf83a0f345aca666ae0d4b1ea32',1,'RolePreferenceMessage::role'],['../structPlayerInfo.html#a9209aa1055305a601bc41b559e8a3610',1,'PlayerInfo::role']]],
+  ['role_5fpreference_17',['ROLE_PREFERENCE',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaa1bb6526351bac0322f3e953dac0e5f',1,'messages.hpp']]],
+  ['rolepreferencemessage_18',['rolepreferencemessage',['../classRolePreferenceMessage.html#ad44d7cb30ac28dcbbe2e42057a00d065',1,'RolePreferenceMessage::RolePreferenceMessage(PlayerRole prefered_role)'],['../classRolePreferenceMessage.html#a11ab620a70d77bbc8b3f3875437a5681',1,'RolePreferenceMessage::RolePreferenceMessage()=default'],['../classRolePreferenceMessage.html',1,'RolePreferenceMessage']]],
+  ['rolepreferenceradio_5f_19',['rolePreferenceRadio_',['../classLobbyFrame.html#a02a750cad2bf904bb30a37d1840d4f28',1,'LobbyFrame']]],
+  ['round_20',['round',['../structGameState.html#acb38817aae619ae540ce3014992dec5c',1,'GameState::round'],['../structTravelLogEntry.html#afd7889fd3afad8d21e8bb63a116872b1',1,'TravelLogEntry::round']]],
+  ['running_21',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
+  ['running_5f_22',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
+];

@@ -1,0 +1,11 @@
+<map id="GameStateUpdateMessage" name="GameStateUpdateMessage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,181,205,207"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="44,93,124,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,131,105,180,100,181,88,133"/>
+<area shape="rect" id="Node000003" href="$structGameState.html" title="Minimal snapshot representing the shared game state." alt="" coords="149,93,243,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,130,120,183,116,179,172,126"/>
+<area shape="rect" id="Node000004" href="$classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="99,5,183,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="149,43,160,68,182,91,178,95,155,71,144,45"/>
+<area shape="rect" id="Node000005" href="$classMapGraph.html" title="Placeholder graph definition for the Scotland Yard map." alt="" coords="207,5,297,31"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="241,44,225,71,207,95,203,92,220,68,237,41"/>
+</map>

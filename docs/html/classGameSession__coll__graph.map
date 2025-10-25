@@ -1,0 +1,15 @@
+<map id="GameSession" name="GameSession">
+<area shape="rect" id="Node000001" title="Placeholder for the in&#45;progress Scotland Yard match logic." alt="" coords="208,181,319,207"/>
+<area shape="rect" id="Node000002" href="$classChatService.html" title="Lightweight hub that routes chat messages through the server." alt="" coords="5,93,105,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,126,122,155,165,171,208,182,207,187,163,176,119,160,76,130"/>
+<area shape="rect" id="Node000003" href="$structGameState.html" title="Minimal snapshot representing the shared game state." alt="" coords="129,93,224,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,126,253,179,249,183,196,130"/>
+<area shape="rect" id="Node000004" href="$classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="79,5,163,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="124,44,132,68,143,81,157,91,154,95,140,85,128,71,119,46"/>
+<area shape="rect" id="Node000005" href="$classMapGraph.html" title="Placeholder graph definition for the Scotland Yard map." alt="" coords="187,5,276,31"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="219,44,187,94,182,91,214,41"/>
+<area shape="rect" id="Node000006" href="$classTurnManager.html" title="Manages the turn order for all players in a session." alt="" coords="249,93,355,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="294,132,271,182,266,180,289,130"/>
+<area shape="rect" id="Node000007" href="$classTicketManager.html" title="Owns the ticket stock for each player and enforces consumption rules." alt="" coords="380,93,499,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="422,131,386,160,353,174,320,185,318,180,351,169,383,155,419,127"/>
+</map>

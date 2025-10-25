@@ -1,0 +1,26 @@
+var classClient =
+[
+    [ "Client", "classClient.html#a33caf028d863692b9ba451c0db3a52d9", null ],
+    [ "~Client", "classClient.html#a840e519ca781888cbd54181572ebe3a7", null ],
+    [ "areAllPlayersReady", "classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba", null ],
+    [ "getPlayerId", "classClient.html#a2e42126e96eaf9bd36c5e72ff6a3aca0", null ],
+    [ "getPlayerList", "classClient.html#aab530f2940b354f151bc6bee5e9256b3", null ],
+    [ "handleServerMessage", "classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7", null ],
+    [ "listenForServerMessages", "classClient.html#a4bf5378d96ec3b1106d89d62518d2437", null ],
+    [ "notifyUpdate", "classClient.html#a13fe800af42975242c07d6bee59bfdc9", null ],
+    [ "sendAction", "classClient.html#aa212e5ed6feef81f285b99b72bf7ab6a", null ],
+    [ "sendChat", "classClient.html#a988a1ef39d0e9afa2434acf659b89b02", null ],
+    [ "sendName", "classClient.html#a6230d9875850ae2720a943e104abedf0", null ],
+    [ "sendRolePreference", "classClient.html#a11466999f9d2382458b227ca20f7081e", null ],
+    [ "sendStartGame", "classClient.html#a413a49ec5f73926885b4615eae6c8df6", null ],
+    [ "setUpdateCallback", "classClient.html#a7f73e02bcf5e128fe7d645a32a73a441", null ],
+    [ "submitMove", "classClient.html#ae69080c3a43951af4c45ef895089f33b", null ],
+    [ "toggleReady", "classClient.html#a28374c7076ea25cd94413dea82238e9d", null ],
+    [ "connection", "classClient.html#afb5752ddf8e204237a79d16fe6f14849", null ],
+    [ "listenerThread", "classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7", null ],
+    [ "pendingMessage", "classClient.html#a01ccca9b7ee80dc295837600199ad452", null ],
+    [ "playerId", "classClient.html#afdba4546c270e572428d05e9c3ff2f54", null ],
+    [ "playerList_", "classClient.html#a3abeb802ddbda14f0a5c43796970454d", null ],
+    [ "running", "classClient.html#adeacd725b6a8822d1a2174b74bda385a", null ],
+    [ "updateCallback", "classClient.html#a5fc755bb86b0a21800550bd0d9dae821", null ]
+];
