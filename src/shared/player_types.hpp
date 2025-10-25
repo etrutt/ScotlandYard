@@ -23,7 +23,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(PlayerState, {{PlayerState::Lobby, "lobby"},
                                            {PlayerState::Disconnected, "disconnected"}})
 
 /**
- * @brief Possible role preferences before the game or the assigned role during the game.
+ * @brief Possible roles the client while playing the game.
  */
 enum class PlayerRole {
     None,

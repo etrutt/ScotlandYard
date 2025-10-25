@@ -1,0 +1,87 @@
+#ifndef GAMESESSION_HPP
+#define GAMESESSION_HPP
+
+#include <memory>
+#include <vector>
+
+#include "server/chat_service.hpp"
+#include "server/ticket_manager.hpp"
+#include "server/turn_manager.hpp"
+#include "shared/chat_entry.hpp"
+#include "shared/game_state.hpp"
+#include "shared/player_info.hpp"
+
+/**
+ * @class GameSession
+ * @brief Placeholder for the in-progress Scotland Yard match logic.
+ */
+class GameSession {
+public:
+    explicit GameSession(std::vector<PlayerInfo> players);
+
+    /**
+     * @brief Initializes the game state and assigns roles/starting positions.
+     */
+    void start();
+
+    /**
+     * @brief Returns the immutable shared snapshot for broadcasting.
+     */
+    const GameState &state() const;
+
+    /**
+     * @brief Applies a player's move and updates the authoritative models.
+     */
+    void applyMove(int playerId, TicketType ticket, int destination);
+
+    /**
+     * @brief Refreshes the shared round/turn indicators.
+     */
+    void updatePlayerTurn();
+
+    /**
+     * @brief Synchronises a single player's location for the shared snapshot.
+     */
+    void updatePlayerPosition(int playerId, int destination);
+
+    /**
+     * @brief Advances to the next player's turn and updates reveal state.
+     */
+    void endTurn();
+
+    /**
+     * @brief Records a chat message originating from the given player.
+     */
+    void processChatMessage(int playerId, const std::string &message);
+
+    /**
+     * @brief Returns the read-only chat log for broadcasting.
+     */
+    const std::vector<ChatEntry> &chatLog() const;
+
+    /**
+     * @brief Evaluates the current game state for potential winners.
+     */
+    void checkWinCondition();
+
+    /**
+     * @brief Access to helpers that enforce rules (mainly used for tests today).
+     */
+    TurnManager &turnManager() { return turnManager_; }
+    TicketManager &ticketManager() { return ticketManager_; }
+    ChatService &chatService() { return chatService_; }
+    const ChatService &chatService() const { return chatService_; }
+
+private:
+    PlayerInfo *findPlayer(int playerId);
+    void syncSharedPlayers(bool forceReveal);
+    void recordTravel(int playerId, TicketType ticket, int destination, bool revealed);
+
+    std::vector<PlayerInfo> players_;
+    ChatService chatService_;
+    GameState state_;
+    TurnManager turnManager_;
+    TicketManager ticketManager_;
+};
+
+#endif // GAMESESSION_HPP

@@ -22,8 +22,8 @@ public:
     wxString getValue();
 
 private:
-    wxStaticText *label; ///< Label for the input field.
-    wxTextCtrl *textCtrl; ///< Text control for user input.
+    wxStaticText *label_ = nullptr; ///< Label for the input field.
+    wxTextCtrl *textCtrl_ = nullptr; ///< Text control for user input.
 };
 
 /**

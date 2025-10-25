@@ -42,8 +42,8 @@ The produced `Server` and `Client` binaries start a lobby, allow players to read
 
 Start additional clients in separate terminals to mimic multiple participants.
 
-## Next Steps
+## Documentation & Diagrams
 
-1. Replace the placeholder game state and messages with domain-specific ones.
-2. Extend the GUI and networking protocol past the lobby.
-3. Fill in documentation, diagrams, and tests as your implementation evolves.
+- Architectural notes live in `help/architecture-description.md` and highlight how lobby ownership and message flow work.
+- UML `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
+- Class-level documentation is embedded directly in the headers and mirrors the PlantUML diagrams to keep code and docs aligned.

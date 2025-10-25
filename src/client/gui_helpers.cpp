@@ -1,20 +1,20 @@
-#include "guiHelpers.hpp"
+#include "gui_helpers.hpp"
 
 // InputField
 InputField::InputField(wxWindow *parent, const wxString &label, int labelWidth, const wxString &fieldValue,
                        int fieldWidth) : wxPanel(parent, wxID_ANY) {
     auto horizontalLayout = new wxBoxSizer(wxHORIZONTAL);
 
-    this->label = new wxStaticText(this, wxID_ANY, label, wxDefaultPosition, wxSize(labelWidth, -1));
-    horizontalLayout->Add(this->label, 0, wxALIGN_CENTER);
+    label_ = new wxStaticText(this, wxID_ANY, label, wxDefaultPosition, wxSize(labelWidth, -1));
+    horizontalLayout->Add(label_, 0, wxALIGN_CENTER);
 
-    this->textCtrl = new wxTextCtrl(this, wxID_ANY, fieldValue, wxDefaultPosition, wxSize(fieldWidth, -1));
-    horizontalLayout->Add(this->textCtrl, 1, wxEXPAND);
+    textCtrl_ = new wxTextCtrl(this, wxID_ANY, fieldValue, wxDefaultPosition, wxSize(fieldWidth, -1));
+    horizontalLayout->Add(textCtrl_, 1, wxEXPAND);
 
     this->SetSizerAndFit(horizontalLayout);
 }
 
-wxString InputField::getValue() { return this->textCtrl->GetValue(); }
+wxString InputField::getValue() { return textCtrl_->GetValue(); }
 
 // ImagePanel
 ImagePanel::ImagePanel(wxWindow *parent, wxString const &file, wxBitmapType format, wxPoint position, wxSize size,
