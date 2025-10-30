@@ -5,7 +5,10 @@
 #include <unordered_map>
 
 /**
- * @brief Enumeration of ticket types used in Scotland Yard.
+ * @enum TicketType
+ * @brief Ticket types available in the game.
+ *
+ * Aliases mirror the German naming used in the board game to keep the UI familiar.
  */
 enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 
@@ -18,28 +21,39 @@ NLOHMANN_JSON_SERIALIZE_ENUM(TicketType, {
                                          })
 
 /**
- * @brief Tracks ticket stock for a single player or a pool.
+ * @struct TicketInventory
+ * @brief Mutable helper storing ticket balances per player.
+ *
+ * The container is intentionally lightweight so we can attach one to every player inside GameState.
  */
 struct TicketInventory {
     TicketInventory();
 
     /**
-     * @brief Returns the amount of tickets for the supplied type.
+     * @brief Returns the number of tickets for the supplied type.
+     *
+     * Missing entries are treated as zero.
      */
     int count(TicketType type) const;
 
     /**
      * @brief Assigns an absolute amount of tickets for the supplied type.
+     *
+     * Overwrites whatever value existed before.
      */
     void set(TicketType type, int amount);
 
     /**
-     * @brief Decrements the ticket pool when a player consumes a ticket.
+     * @brief Consumes tickets if the inventory holds enough copies.
+     *
+     * Returns false when the subtraction would drive the count negative.
      */
     bool spend(TicketType type, int amount = 1);
 
     /**
-     * @brief Replenishes tickets, typically when detectives capture Mr. X.
+     * @brief Refunds tickets back into the inventory.
+     *
+     * Creates the entry if it does not exist yet.
      */
     void refund(TicketType type, int amount = 1);
 

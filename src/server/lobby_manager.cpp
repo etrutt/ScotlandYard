@@ -1,53 +1,27 @@
 #include "server/lobby_manager.hpp"
 
 #include <algorithm>
-#include <mutex>
 #include <utility>
 
 LobbyManager::LobbyManager(PlayerDirectory &directory) : directory_(directory) {}
 
 PlayerInfo LobbyManager::registerPlayer(int playerId, const std::string &name,
                                         std::shared_ptr<sockpp::tcp_socket> socket) {
-    PlayerInfo info = directory_.createPlayer(playerId, name);
-    addPlayerConnection(playerId, std::move(socket));
-    return info;
-}
-
-void LobbyManager::addPlayerConnection(int playerId, std::shared_ptr<sockpp::tcp_socket> socket) {
-    PlayerConnection connection;
-    connection.playerId = playerId;
-    connection.socket = std::move(socket);
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    players_[playerId] = std::move(connection);
+    return directory_.registerPlayer(playerId, name, std::move(socket));
 }
 
 std::optional<LobbyManager::PlayerConnection> LobbyManager::removePlayer(int playerId) {
-    std::shared_ptr<sockpp::tcp_socket> socket;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        auto it = players_.find(playerId);
-        if (it == players_.end()) {
-            return std::nullopt;
-        }
-        socket = std::move(it->second.socket);
-        players_.erase(it);
-    }
-
-    directory_.removePlayer(playerId);
-    return PlayerConnection{playerId, std::move(socket)};
+    return directory_.removePlayer(playerId);
 }
 
 bool LobbyManager::setPlayerState(int playerId, PlayerState state) {
-    if (!containsPlayer(playerId)) {
+    if (!directory_.socketFor(playerId)) {
         return false;
     }
     return directory_.updateState(playerId, state);
 }
 
 bool LobbyManager::setPlayerRole(int playerId, PlayerRole role) {
-    if (!containsPlayer(playerId)) {
-        return false;
-    }
     auto playerInfo = directory_.getPlayer(playerId);
     if (!playerInfo.has_value()) {
         return false;
@@ -60,84 +34,44 @@ bool LobbyManager::setPlayerRole(int playerId, PlayerRole role) {
 }
 
 bool LobbyManager::areAllPlayersReady() const {
-    auto connections = snapshotConnections();
-    std::vector<int> ids;
-    ids.reserve(connections.size());
-    for (const auto &connection: connections) {
-        ids.push_back(connection.playerId);
-    }
-    auto infos = directory_.snapshot(ids);
+    auto connections = directory_.snapshotConnections(); // Capture sockets once to coordinate with player data.
+    auto infos = directory_.snapshot(connectionIds(connections)); // Query directory with the same ordering.
     if (infos.size() < 2 || infos.size() != connections.size() || infos.size() > 6) {
         return false;
     }
-    return std::ranges::all_of(infos, [](const PlayerInfo &info) { return info.state == PlayerState::Ready; });
+    return std::all_of(infos.begin(), infos.end(),
+                       [](const PlayerInfo &info) { return info.state == PlayerState::Ready; });
 }
 
-bool LobbyManager::hasPlayers() const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    return !players_.empty();
-}
+bool LobbyManager::hasPlayers() const { return directory_.size() > 0; }
 
 std::shared_ptr<sockpp::tcp_socket> LobbyManager::socketFor(int playerId) const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    auto it = players_.find(playerId);
-    if (it == players_.end()) {
-        return nullptr;
-    }
-    return it->second.socket;
+    return directory_.socketFor(playerId);
 }
 
 std::optional<PlayerInfo> LobbyManager::getPlayerInfo(int playerId) const { return directory_.getPlayer(playerId); }
 
 std::vector<LobbyManager::PlayerConnection> LobbyManager::snapshotConnections() const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    std::vector<PlayerConnection> snapshot;
-    snapshot.reserve(players_.size());
-    for (const auto &[id, connection]: players_) {
-        snapshot.push_back(PlayerConnection{id, connection.socket});
-    }
-    return snapshot;
+    return directory_.snapshotConnections();
 }
 
 std::vector<PlayerInfo> LobbyManager::snapshotPlayerInfos() const {
-    auto connections = snapshotConnections();
-    std::vector<int> ids;
-    ids.reserve(connections.size());
-    for (const auto &connection: connections) {
-        ids.push_back(connection.playerId);
-    }
-    return directory_.snapshot(ids);
+    auto connections = directory_.snapshotConnections(); // Keep socket snapshot and info snapshot aligned.
+    return directory_.snapshot(connectionIds(connections));
 }
 
 void LobbyManager::setAllPlayersState(PlayerState state) {
-    auto connections = snapshotConnections();
+    auto connections = directory_.snapshotConnections(); // State updates follow the same snapshot to avoid drift.
+    directory_.setAllPlayersState(connectionIds(connections), state);
+}
+
+std::vector<LobbyManager::PlayerConnection> LobbyManager::releaseAllPlayers() { return directory_.releaseAllPlayers(); }
+
+std::vector<int> LobbyManager::connectionIds(const std::vector<PlayerConnection> &connections) {
     std::vector<int> ids;
     ids.reserve(connections.size());
     for (const auto &connection: connections) {
-        ids.push_back(connection.playerId);
+        ids.push_back(connection.playerId); // Preserve ordering to keep sockets and player infos aligned.
     }
-    directory_.setPlayersState(ids, state);
-}
-
-std::vector<LobbyManager::PlayerConnection> LobbyManager::releaseAllPlayers() {
-    std::vector<PlayerConnection> connections;
-    {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        connections.reserve(players_.size());
-        for (auto &[id, connection]: players_) {
-            connections.push_back(PlayerConnection{id, std::move(connection.socket)});
-        }
-        players_.clear();
-    }
-
-    for (const auto &connection: connections) {
-        directory_.removePlayer(connection.playerId);
-    }
-
-    return connections;
-}
-
-bool LobbyManager::containsPlayer(int playerId) const {
-    std::lock_guard<std::mutex> lock(playersMutex_);
-    return players_.find(playerId) != players_.end();
+    return ids;
 }

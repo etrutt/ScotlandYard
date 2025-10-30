@@ -13,7 +13,10 @@
 #include "shared/travel_log.hpp"
 
 /**
- * @brief Minimal snapshot representing the shared game state.
+ * @struct GameState
+ * @brief Shared snapshot containing lobby-independent game information.
+ *
+ * Broadcast after each turn; clients treat it as authoritative and render UI straight from this data.
  */
 struct GameState {
     int round = 0;
@@ -26,9 +29,6 @@ struct GameState {
     std::unordered_map<int, TicketInventory> ticketInventories;
     MapGraph map;
 
-    /**
-     * @brief Serialisation omits the map to avoid resending static data.
-     */
     friend void to_json(nlohmann::json &json, const GameState &state);
     friend void from_json(const nlohmann::json &json, GameState &state);
 };

@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <iostream>
-#include <mutex>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
@@ -63,6 +62,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     std::cout << "[SEND] Welcome message" << std::endl;
 
     char buf[1024];
+    // Handshake reads the complete SetName payload in a single call.
     ssize_t n = clientSocket->read(buf, sizeof(buf));
     if (n <= 0) {
         throw std::runtime_error("Error reading player name: " + clientSocket->last_error_str());
@@ -90,6 +90,7 @@ void Server::processPlayerActions(int playerId) {
     while (running_) {
         try {
             char buf[1024];
+            // Each read expects a full JSON payload (current protocol framing).
             ssize_t n = socket->read(buf, sizeof(buf));
             if (n <= 0) {
                 handleDisconnect(playerId);
@@ -137,7 +138,14 @@ void Server::processPlayerActions(int playerId) {
                 }
                 case MessageType::SUBMIT_MOVE: {
                     std::cout << "[RECV] SubmitMoveMessage" << std::endl;
-                    // TODO implemnt
+                    auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
+                    bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
+                    if (valid) {
+                        broadcastGameState();
+                    } else {
+                        // TODO handling (should not happen tough)
+                        std::cout << "Invalid move from player " << playerId << std::endl;
+                    }
                     break;
                 }
                 default:
@@ -154,12 +162,8 @@ void Server::processPlayerActions(int playerId) {
 
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
-    auto connections = lobbyManager_.snapshotConnections();
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    sockets.reserve(connections.size());
-    for (const auto &entry: connections) {
-        sockets.push_back(entry.socket);
-    }
+
+    auto sockets = snapshotSockets(); // Copy sockets so broadcasts run without holding directory state.
 
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
 
@@ -168,21 +172,16 @@ void Server::startGame() {
 
     GameStartNotificationMessage startMessage(activeGame_->state());
     const std::string payload = startMessage.toJson().dump();
-    for (const auto &client: sockets) {
-        if (client) {
-            client->write(payload);
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
         }
     }
     std::cout << "[SEND] GameStartNotificationMessage" << std::endl;
 }
 
 void Server::broadcastPlayerList() {
-    auto connections = lobbyManager_.snapshotConnections();
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    sockets.reserve(connections.size());
-    for (const auto &entry: connections) {
-        sockets.push_back(entry.socket);
-    }
+    auto sockets = snapshotSockets(); // Prevents holding lobby state while writing to clients.
 
     auto snapshot = lobbyManager_.snapshotPlayerInfos();
 
@@ -200,8 +199,15 @@ void Server::broadcastPlayerList() {
 }
 
 void Server::broadcastGameState() {
-    // TODO: implement gamestate update
-    broadcastPlayerList();
+    auto sockets = snapshotSockets();
+
+    GameStateUpdateMessage updateMessage(activeGame_->state());
+    const std::string payload = updateMessage.toJson().dump();
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
 }
 
 void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }
@@ -224,4 +230,14 @@ void Server::handleDisconnect(int playerId) {
     std::cout << " disconnected." << std::endl;
 
     broadcastPlayerList();
+}
+
+std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::snapshotSockets() const {
+    auto connections = lobbyManager_.snapshotConnections(); // Work on a copy to avoid locking while iterating.
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+    for (const auto &entry: connections) {
+        sockets.push_back(entry.socket); // Retain shared ownership so callers can detect write failures.
+    }
+    return sockets;
 }

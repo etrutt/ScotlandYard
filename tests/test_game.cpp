@@ -5,12 +5,14 @@
 
 TEST(MapGraphTest, AssignsMisterXPosition) {
     MapGraph graph;
-    EXPECT_EQ(graph.assign_starting_position(PlayerRole::MisterX), 0);
+    int idx = 0;
+    EXPECT_EQ(graph.assign_starting_position(PlayerRole::MisterX, idx), 82);
 }
 
 TEST(MapGraphTest, AssignsDetectivePosition) {
     MapGraph graph;
-    EXPECT_EQ(graph.assign_starting_position(PlayerRole::Detective), 1);
+    int idx = 0;
+    EXPECT_EQ(graph.assign_starting_position(PlayerRole::Detective, idx), 41);
 }
 
 TEST(PlayerInfoTest, SerializesRoundtrip) {

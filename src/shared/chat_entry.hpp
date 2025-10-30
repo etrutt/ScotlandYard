@@ -6,7 +6,10 @@
 #include <nlohmann/json.hpp>
 
 /**
- * @brief Shared representation of a chat message.
+ * @struct ChatEntry
+ * @brief Serializable chat payload mirrored on both client and server.
+ *
+ * The structure keeps raw identifiers so UIs can decide whether to render names or avatar placeholders.
  */
 struct ChatEntry {
     int senderId = -1;
