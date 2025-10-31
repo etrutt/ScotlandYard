@@ -182,7 +182,6 @@ void Server::startGame() {
 
 void Server::broadcastPlayerList() {
     auto sockets = snapshotSockets(); // Prevents holding lobby state while writing to clients.
-
     auto snapshot = lobbyManager_.snapshotPlayerInfos();
 
     std::sort(snapshot.begin(), snapshot.end(),

@@ -4,10 +4,14 @@
 #include <nlohmann/json.hpp>
 
 /**
+<<<<<<< HEAD
  * @enum GameOver
  * @brief Enumerates the terminal game outcomes for the session.
  *
  * Values align with the legacy protocol integers to simplify backwards compatibility.
+=======
+ * @brief Enumerates the terminal game outcomes.
+>>>>>>> develop
  */
 enum class GameOver {
     MisterX = -1,

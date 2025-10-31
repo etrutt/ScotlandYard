@@ -59,26 +59,23 @@ public:
      * @brief Informs the server about the preferred role.
      */
     void sendRolePreference(PlayerRole selectedRole);
-
     /**
      * @brief Toggles the ready state for this client.
      */
     void toggleReady();
-
     /**
      * @brief Requests the host to start the game.
      */
     void sendStartGame();
+    /**
+     * @brief Submits a move (ticket + destination) to the server.
+     */
+    void submitMove(TicketType ticket, int destination);
 
     /**
      * @brief Sends a chat message to the shared lobby channel.
      */
     void sendChat(const std::string &text);
-
-    /**
-     * @brief Submits a move (ticket + destination) for the active round.
-     */
-    void submitMove(TicketType ticket, int destination);
 
     // --- Local state --------------------------------------------------------
 

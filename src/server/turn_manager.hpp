@@ -41,11 +41,6 @@ public:
      */
     bool shouldRevealRound(int round) const;
 
-    /**
-     * @brief Convenience helper for the active round.
-     */
-    bool shouldRevealCurrentRound() const;
-
 private:
     /**
      * @brief Builds the cyclic turn order from the provided players.

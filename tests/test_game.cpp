@@ -12,9 +12,9 @@
 
 // Pull in the minimal server-side implementation needed for unit testing.
 #include "server/chat_service.cpp"
+#include "server/game_session.cpp"
 #include "server/ticket_manager.cpp"
 #include "server/turn_manager.cpp"
-#include "server/game_session.cpp"
 
 TEST(MapGraphTest, AssignsMisterXPosition) {
     MapGraph graph;
@@ -37,7 +37,7 @@ TEST(PlayerInfoTest, SerializesRoundtrip) {
     info.position = 42;
 
     nlohmann::json json = info;
-   auto copy = json.get<PlayerInfo>();
+    auto copy = json.get<PlayerInfo>();
 
     EXPECT_EQ(copy.id, 7);
     EXPECT_EQ(copy.name, "Alice");
@@ -129,7 +129,7 @@ TEST(GameSessionTest, AssignsUniqueDetectiveStartingPositions) {
     session.start();
 
     std::vector<int> detectivePositions;
-    for (const auto &player : session.state().players) {
+    for (const auto &player: session.state().players) {
         if (player.role == PlayerRole::Detective) {
             detectivePositions.push_back(player.position);
         }
