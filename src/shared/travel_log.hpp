@@ -10,7 +10,8 @@
 #include "shared/ticket_inventory.hpp"
 
 /**
- * @brief Captures a single entry from Mr. X's travel history.
+ * @struct TravelLogEntry
+ * @brief Captures a single move within Mr. X's travel history.
  */
 struct TravelLogEntry {
     int round = 0;
@@ -23,33 +24,44 @@ struct TravelLogEntry {
 };
 
 /**
- * @brief Tracks the sequential travel history for Mr. X and reveal windows.
+ * @class TravelLog
+ * @brief Records Mr. X's travel history and manages the reveal schedule detectives rely on.
+ *
+ * Each entry tracks whether detectives are currently allowed to see the destination. Reveal markers are driven by the
+ * server's turn logic.
  */
 class TravelLog {
 public:
     TravelLog();
+
     /**
-     * @brief Store or overwrite the move that happened in the given round.
+     * @brief Stores or overwrites the move that happened in the given round.
+     *
+     * Automatically marks the entry as hidden; revealUpTo() flips the flag later.
      */
     void recordMove(int round, int playerId, int destination, TicketType ticket);
 
     /**
-     * @brief Reveal all entries up to and including the given round.
+     * @brief Marks all entries up to and including the round as revealed.
      */
     void revealUpTo(int round);
 
     /**
      * @brief Returns the entry recorded for a specific round if any.
+     *
+     * Keeps hidden entries hidden—callers still need to check the revealed flag.
      */
     std::optional<TravelLogEntry> entryForRound(int round) const;
 
     /**
-     * @brief Returns the subset of entries that are currently revealed.
+     * @brief Returns the subset of entries currently visible to detectives.
+     *
+     * Useful for client rendering without exposing unrevealed information.
      */
     std::vector<TravelLogEntry> revealedEntries() const;
 
     /**
-     * @brief Immutable access to the full log in chronological order.
+     * @brief Immutable access to the full chronological log.
      */
     const std::vector<TravelLogEntry> &entries() const { return entries_; }
 

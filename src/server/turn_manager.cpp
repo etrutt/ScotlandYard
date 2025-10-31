@@ -8,22 +8,42 @@ int TurnManager::getCurrentPlayerId() const {
     if (turnOrder_.empty()) {
         return -1;
     }
-    return turnOrder_[currentPlayerIndex_];
+    return turnOrder_[turn_index_];
 }
 
-void TurnManager::advanceTurn() {}
+void TurnManager::advanceTurn() {
+    if (turnOrder_.empty()) {
+        return;
+    }
 
-void TurnManager::reset(const std::vector<PlayerInfo> &players) { (void) players; }
+    turn_index_ = (turn_index_ + 1) % turnOrder_.size();
+    if (turn_index_ == 0) {
+        ++current_round;
+    }
+}
 
-int TurnManager::currentRound() const { return 0; }
+void TurnManager::reset(const std::vector<PlayerInfo> &players) {
+    buildTurnOrder(players);
+    turn_index_ = 0;
+    current_round = turnOrder_.empty() ? 0 : 1;
+}
 
-void TurnManager::setRevealRounds(const std::vector<int> &rounds) { (void) rounds; }
+int TurnManager::currentRound() const { return current_round; }
 
 bool TurnManager::shouldRevealRound(int round) const {
-    (void) round;
-    return false;
+    if (round <= 0) {
+        return false;
+    }
+    return revealRounds_.count(round) > 0;
 }
 
-bool TurnManager::shouldRevealCurrentRound() const { return false; }
+void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
+    turnOrder_.clear();
+    turnOrder_.reserve(players.size());
 
-void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) { (void) players; }
+    for (const auto &player: players) {
+        if (player.state != PlayerState::Disconnected) {
+            turnOrder_.push_back(player.id);
+        }
+    }
+}

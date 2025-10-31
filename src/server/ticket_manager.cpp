@@ -47,7 +47,4 @@ void TicketManager::grantTicket(int playerId, TicketType type, int amount) {
     (void) amount;
 }
 
-TicketInventory TicketManager::getInventory(int playerId) const {
-    (void) playerId;
-    return TicketInventory{};
-}
+TicketInventory TicketManager::getInventory(int playerId) const { return tickets_.at(playerId); }

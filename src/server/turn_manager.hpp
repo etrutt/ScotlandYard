@@ -37,19 +37,9 @@ public:
     int currentRound() const;
 
     /**
-     * @brief Define at which rounds Mister X should surface.
-     */
-    void setRevealRounds(const std::vector<int> &rounds);
-
-    /**
      * @brief Checks whether Mister X should be revealed in the supplied round.
      */
     bool shouldRevealRound(int round) const;
-
-    /**
-     * @brief Convenience helper for the active round.
-     */
-    bool shouldRevealCurrentRound() const;
 
 private:
     /**
@@ -58,9 +48,9 @@ private:
     void buildTurnOrder(const std::vector<PlayerInfo> &players);
 
     std::vector<int> turnOrder_;
-    std::size_t currentPlayerIndex_{0};
-    int completedRounds_{0};
-    std::unordered_set<int> revealRounds_;
+    std::size_t turn_index_ = 0;
+    int current_round{0};
+    std::unordered_set<int> revealRounds_{3, 8, 13, 18, 24};
 };
 
 #endif // TURNMANAGER_HPP
