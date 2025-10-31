@@ -16,7 +16,7 @@ void GameSession::start() {
     state_.currentPlayerId = -1;
     state_.players.clear();
     state_.players.reserve(players_.size());
-    state_.map = MapGraph();
+    state_.map = MapGraph(); // loads map from file
     state_.travelLog = TravelLog();
     state_.ticketInventories.clear();
     state_.isRevealRound = false;
@@ -56,23 +56,61 @@ void GameSession::start() {
     state_.currentPlayerId = turnManager_.getCurrentPlayerId();
 
     // setup player states
+    int detective_idx = 0;
     for (auto &player: players_) {
-        player.position = state_.map.assign_starting_position(player.role);
+        player.position = state_.map.assign_starting_position(player.role, detective_idx);
         player.state = PlayerState::InGame;
     }
     state_.players = players_;
     for (const auto &player: players_) {
         state_.ticketInventories[player.id] = ticketManager_.getInventory(player.id);
     }
-    state_.started = true;
+
+    // set general state informations
+    state_.round = turnManager_.currentRound();
+    state_.currentPlayerId = turnManager_.getCurrentPlayerId();
+    state_.isRevealRound = turnManager_.shouldRevealRound(state_.round);
 }
 
 const GameState &GameSession::state() const { return state_; }
 
-void GameSession::applyMove(int playerId, TicketType ticket, int destination) {
-    (void) playerId;
-    (void) ticket;
-    (void) destination;
+bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
+    if (state_.currentPlayerId != playerId) {
+        std::cerr << "Not player " << playerId << "'s turn." << std::endl;
+        return false;
+    }
+
+    // loop through since its reordered by the turn order
+    auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
+                                 [playerId](const PlayerInfo &p) { return p.id == playerId; });
+    if (playerIt == state_.players.end()) {
+        std::cerr << "Unknown player " << playerId << " attempted to move." << std::endl;
+        return false;
+    }
+
+    const int currentLocation = playerIt->position;
+    const auto connections = state_.map.getConnections(currentLocation);
+    auto connectionIt = std::find_if(connections.begin(), connections.end(), [&](const MapGraph::Connection &conn) {
+        if (conn.destination != destination) {
+            return false;
+        }
+        if (ticket == TicketType::Generalabonnement) {
+            return true; // GA acts as wildcard for any connection.
+        }
+        return conn.via == ticket;
+    });
+
+    if (connectionIt == connections.end()) {
+        std::cerr << "Illegal move: player " << playerId << " has no connection from " << currentLocation << " to "
+                  << destination << std::endl;
+        return false;
+    }
+
+    // TODO: work in progress
+    updatePlayerPosition(playerId, destination);
+    recordTravel(playerId, ticket, destination, false);
+    endTurn();
+    return true;
 }
 
 void GameSession::updatePlayerTurn() {}

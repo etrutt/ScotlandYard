@@ -6,6 +6,7 @@
 
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "server/lobby_manager.hpp"
 #include "server/player_directory.hpp"
@@ -16,20 +17,34 @@ class GameSession;
 
 /**
  * @class Server
- * @brief Accepts TCP clients, manages lobby state, and bootstraps games.
+ * @brief Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.
+ *
+ * Server owns the acceptor socket and coordinates three layers of state:
+ * PlayerDirectory holds authoritative player records, LobbyManager implements lobby-specific policies on top of it,
+ * and GameSession runs the active round. GameSession is optional—constructed on demand and torn down once the round
+ * finishes.
  */
 class Server {
 public:
+    /**
+     * @brief Binds the acceptor socket and sets up helpers for player management.
+     */
     Server(std::string serverAddress, int port);
-    ~Server();
 
     /**
-     * @brief Starts accepting player connections.
+     * @brief Releases outstanding resources and joins worker threads.
+     */
+    ~Server();
+
+    // --- Lifecycle ----------------------------------------------------------
+
+    /**
+     * @brief Starts the accept loop and begins handling clients.
      */
     void start();
 
     /**
-     * @brief Stops the server and releases all resources.
+     * @brief Stops the acceptor and releases all outstanding connections.
      */
     void stop();
 
@@ -38,41 +53,58 @@ public:
      */
     void waitForPlayers();
 
+    // --- Helpers ------------------------------------------------------------
+
 private:
     /**
-     * @brief Creates lobby records for a freshly connected player.
+     * @brief Performs the initial handshake with a newly connected socket.
+     *
+     * Validates the join request, registers the player in the directory, and queues lobby broadcasts.
      */
     int handleNewConnection(sockpp::tcp_socket sock);
 
     /**
-     * @brief Message pump that processes actions from a single player.
+     * @brief Reads and processes messages from a single player.
+     *
+     * Runs on a dedicated thread per player and terminates when the connection drops.
      */
     void processPlayerActions(int playerId);
 
     /**
-     * @brief Transitions all players into the game session.
+     * @brief Moves ready players into an active game session.
+     *
+     * Builds the GameSession instance from the current lobby snapshot and updates all player states.
      */
     void startGame();
 
     /**
-     * @brief Broadcasts the current lobby snapshot to all players.
+     * @brief Broadcasts the current lobby roster to all clients.
      */
     void broadcastPlayerList();
 
     /**
-     * @brief Broadcasts the current game state to all players.
+     * @brief Broadcasts the authoritative game snapshot to all clients.
+     *
+     * Typically fired after state transitions such as moves or reveal rounds.
      */
     void broadcastGameState();
 
     /**
-     * @brief Relays the supplied chat entry to every connected client.
+     * @brief Relays a chat entry to every connected player.
      */
     void broadcastChat(const ChatEntry &entry);
 
     /**
-     * @brief Removes a player that disconnected or errored.
+     * @brief Cleans up local state after a disconnect or read failure.
+     *
+     * Removes the player from the directory, broadcasts the new roster, and frees sockets.
      */
     void handleDisconnect(int playerId);
+
+    /**
+     * @brief Collects sockets for broadcasting without exposing lobby internals.
+     */
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> snapshotSockets() const;
 
     int port_;
     std::string serverAddress_;
@@ -80,9 +112,10 @@ private:
     bool running_ = true;
     int nextPlayerId_ = 0;
 
-    PlayerDirectory playerDirectory_;
-    LobbyManager lobbyManager_;
-    std::unique_ptr<GameSession> activeGame_;
+    PlayerDirectory playerDirectory_; ///< Owns player records and sockets for the entire process.
+    LobbyManager lobbyManager_; ///< Lightweight façade that just holds a ref to playerDirectory_.
+    std::unique_ptr<GameSession>
+            activeGame_; ///< Optional session: constructed on demand, destroyed when the round ends.
 };
 
 #endif // SERVER_HPP

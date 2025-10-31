@@ -120,7 +120,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
             }
             case MessageType::GAME_START_NOTIFICATION: {
                 auto *startMessage = static_cast<GameStartNotificationMessage *>(message.get());
-                auto mainGameFrame = new MainGameFrame("Race-Condition Prototype", client_, "Start Game");
+                auto mainGameFrame =
+                        new MainGameFrame("Race-Condition Prototype", client_, startMessage->gameState, "Start Game");
 
                 wxPoint currentPos = GetPosition();
                 mainGameFrame->SetPosition(currentPos);
