@@ -107,6 +107,8 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     }
 
     // TODO: work in progress
+    // TODO: Use tickets, handle mr. x correctly e.g. pass used tickets by detectives
+    // to Mr.X
     updatePlayerPosition(playerId, destination);
     recordTravel(playerId, ticket, destination, false);
     endTurn();

@@ -105,6 +105,10 @@ private:
      * @brief Collects sockets for broadcasting without exposing lobby internals.
      */
     std::vector<std::shared_ptr<sockpp::tcp_socket>> snapshotSockets() const;
+    /**
+     * @brief Returns sockets for players currently participating in the active game.
+     */
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> gameClientSockets() const;
 
     int port_;
     std::string serverAddress_;
