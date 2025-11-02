@@ -138,12 +138,20 @@ void Server::processPlayerActions(int playerId) {
                 }
                 case MessageType::SUBMIT_MOVE: {
                     std::cout << "[RECV] SubmitMoveMessage" << std::endl;
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+
                     auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
                     bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
                     if (valid) {
                         broadcastGameState();
                     } else {
-                        // TODO handling (should not happen tough)
                         std::cout << "Invalid move from player " << playerId << std::endl;
                     }
                     break;
@@ -163,8 +171,6 @@ void Server::processPlayerActions(int playerId) {
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
 
-    auto sockets = snapshotSockets(); // Copy sockets so broadcasts run without holding directory state.
-
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
 
     activeGame_ = std::make_unique<GameSession>(playerInfos);
@@ -172,7 +178,7 @@ void Server::startGame() {
 
     GameStartNotificationMessage startMessage(activeGame_->state());
     const std::string payload = startMessage.toJson().dump();
-    for (const auto &socket: sockets) {
+    for (const auto &socket: gameClientSockets()) {
         if (socket) {
             socket->write(payload);
         }
@@ -198,7 +204,11 @@ void Server::broadcastPlayerList() {
 }
 
 void Server::broadcastGameState() {
-    auto sockets = snapshotSockets();
+    if (!activeGame_) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
 
     GameStateUpdateMessage updateMessage(activeGame_->state());
     const std::string payload = updateMessage.toJson().dump();
@@ -237,6 +247,22 @@ std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::snapshotSockets() const
     sockets.reserve(connections.size());
     for (const auto &entry: connections) {
         sockets.push_back(entry.socket); // Retain shared ownership so callers can detect write failures.
+    }
+    return sockets;
+}
+
+std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::gameClientSockets() const {
+    auto connections = lobbyManager_.snapshotConnections();
+    auto infos = lobbyManager_.snapshotPlayerInfos();
+
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+
+    const std::size_t count = std::min(connections.size(), infos.size());
+    for (std::size_t i = 0; i < count; ++i) {
+        if (infos[i].state == PlayerState::InGame) {
+            sockets.push_back(connections[i].socket);
+        }
     }
     return sockets;
 }
