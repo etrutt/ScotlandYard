@@ -24,6 +24,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(TicketType, {
                                                  {TicketType::Generalabonnement, "ga"},
                                          })
 
+std::ostream &operator<<(std::ostream &os, TicketType type);
 /**
 <<<<<<< HEAD
  * @struct TicketInventory
