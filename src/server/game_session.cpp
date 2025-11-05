@@ -105,10 +105,21 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
                   << destination << std::endl;
         return false;
     }
+    // TODO: Handle double moves correctly
+    // Subtract used ticket
+    if (!ticketManager_.useTicket(playerId, ticket, 1)) {
+        std::cerr << "Illegal move: player " << playerId << " has no tickets of type " << ticket << " to get from "
+                  << currentLocation << " to " << destination << std::endl;
+        return false;
+    }
+    // Add ticket to Mr.X counter.
+    if (playerIt->role != PlayerRole::MisterX) {
+        auto mrXIt = std::find_if(state_.players.begin(), state_.players.end(),
+                                  [](const PlayerInfo &p) { return p.role == PlayerRole::MisterX; });
+        ticketManager_.grantTicket(mrXIt->id, ticket, 1);
+    }
 
     // TODO: work in progress
-    // TODO: Use tickets, handle mr. x correctly e.g. pass used tickets by detectives
-    // to Mr.X
     updatePlayerPosition(playerId, destination);
     recordTravel(playerId, ticket, destination, false);
     endTurn();
