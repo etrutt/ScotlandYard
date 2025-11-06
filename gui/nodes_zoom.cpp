@@ -6,6 +6,8 @@
 #include <SDL2/SDL_opengl.h>
 #include <vector>
 #include <cmath>
+#include <SDL2/SDL_image.h>
+
 
 // Simple node structure
 struct Node {
@@ -21,6 +23,7 @@ bool IsPointInsideCircle(const ImVec2& point, const ImVec2& center, float radius
 }
 
 int main(int, char**) {
+
     // --- SDL and OpenGL initialization ---
     SDL_Init(SDL_INIT_VIDEO);
     SDL_Window* window = SDL_CreateWindow("Zoomable Clickable Nodes",
@@ -37,6 +40,32 @@ int main(int, char**) {
     ImGui_ImplSDL2_InitForOpenGL(window, gl_context);
     ImGui_ImplOpenGL3_Init("#version 130");
 
+
+    int surface_width = 0;
+    int surface_height = 0;
+
+    SDL_Surface* surface = IMG_Load("switzerland.png");
+    GLuint tex = 0;
+    if (!surface) {
+        SDL_Log("Failed to load image: %s", IMG_GetError());
+    } else {
+        surface_width = surface->w;
+        surface_height = surface->h;
+
+        GLenum format = (surface->format->BytesPerPixel == 4) ? GL_RGBA : GL_RGB;
+
+        glGenTextures(1, &tex);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA,
+                     surface->w, surface->h, 0,
+                     format, GL_UNSIGNED_BYTE, surface->pixels);
+        glBindTexture(GL_TEXTURE_2D, 0);
+        SDL_FreeSurface(surface);
+    }
+
+
     // --- Example nodes ---
     std::vector<Node> nodes = {
         {{150, 150}, false},
@@ -44,7 +73,7 @@ int main(int, char**) {
         {{500, 200}, false},
         {{400, 400}, false},
     };
-    const float base_node_radius = 20.0f;
+    const float base_node_radius = 10.0f;
 
     // --- Zoom / Pan state ---
     float zoom = 1.0f;            // Current zoom factor
@@ -90,14 +119,20 @@ int main(int, char**) {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplSDL2_NewFrame();
         ImGui::NewFrame();
-// --- Map window ---
-// // Fix window to top-left corner of the OS/SDL window
-ImGui::SetNextWindowPos(ImVec2(0, 0));
-ImGui::SetNextWindowSize(ImVec2(800, 600)); // Optional: match SDL window size
+        // --- Map window ---
+        // // Fix window to top-left corner of the OS/SDL window
+        ImGui::SetNextWindowPos(ImVec2(0, 0));
+        ImGui::SetNextWindowSize(ImVec2(800, 600)); // Optional: match SDL window size
 
         ImGui::Begin("Scotland Yard Map", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize);
 
         ImDrawList* draw_list = ImGui::GetWindowDrawList();
+        ImVec2 win_pos = ImGui::GetWindowPos();
+        ImVec2 win_size = ImGui::GetWindowSize();
+
+
+
+        //ImDrawList* draw_list = ImGui::GetWindowDrawList();
         ImVec2 mouse_pos = ImGui::GetIO().MousePos;
 
         if (ImGui::IsWindowHovered()) {
@@ -134,12 +169,34 @@ ImGui::SetNextWindowSize(ImVec2(800, 600)); // Optional: match SDL window size
             }
         }
 
+
+        // Draw the texture as a background
+        if (tex) {
+            // Image top-left corner = origin (applies pan)
+            ImVec2 image_tl = ImVec2(origin.x, origin.y);
+
+            // Image size affected by zoom
+            float image_w = surface_width * zoom;
+            float image_h = surface_height * zoom;
+
+            ImVec2 image_br = ImVec2(origin.x + image_w, origin.y + image_h);
+
+            // Draw the zoomed + panned image
+            draw_list->AddImage(
+                                (void*)(intptr_t)tex,
+                                image_tl,
+                                image_br
+                                );
+        }
+
+
+
         // Draw nodes
         for (auto& node : nodes) {
             ImVec2 node_screen_pos = ImVec2(origin.x + node.pos.x * zoom,
                                             origin.y + node.pos.y * zoom);
             float node_radius = base_node_radius * zoom;
-            ImU32 color = node.marked ? IM_COL32(255, 100, 100, 255) : IM_COL32(200, 200, 200, 255);
+            ImU32 color = node.marked ? IM_COL32(100, 255, 100, 255) : IM_COL32(50, 50, 50, 255);
             draw_list->AddCircleFilled(node_screen_pos, node_radius, color);
         }
 
@@ -164,12 +221,15 @@ ImGui::SetNextWindowSize(ImVec2(800, 600)); // Optional: match SDL window size
     SDL_GL_DeleteContext(gl_context);
     SDL_DestroyWindow(window);
     SDL_Quit();
+    IMG_Quit();
+    SDL_Quit();
+
 
     return 0;
 }
 
 
-/*
+/* komisch ----------------------
 #include "imgui.h"
 #include "backends/imgui_impl_sdl2.h"
 #include "backends/imgui_impl_opengl3.h"
