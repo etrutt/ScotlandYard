@@ -90,7 +90,8 @@ find_package(OpenGL REQUIRED)
 CPMAddPackage(
     NAME imgui
     GITHUB_REPOSITORY ocornut/imgui
-    VERSION 1.89.8
+    VERSION 1.92.3
+    DOWNLOAD_ONLY TRUE
 )
 
 # GoogleTest
@@ -135,6 +136,8 @@ add_executable(Client
     ${imgui_SOURCE_DIR}/imgui_draw.cpp
     ${imgui_SOURCE_DIR}/imgui_widgets.cpp
     ${imgui_SOURCE_DIR}/imgui_tables.cpp
+    ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
+
 )
 
 target_include_directories(Client PRIVATE
@@ -143,6 +146,7 @@ target_include_directories(Client PRIVATE
     ${SDL2_IMAGE_INCLUDE_DIRS}
     ${imgui_SOURCE_DIR}
     ${imgui_SOURCE_DIR}/backends
+    ${imgui_SOURCE_DIR}/misc/cpp
 )
 
 target_link_libraries(Client PRIVATE
