@@ -1,3 +1,4 @@
+/*
 #include "gui_helpers.hpp"
 
 // InputField
@@ -74,3 +75,4 @@ void ImagePanel::onSize(wxSizeEvent &event) {
     this->Refresh(); // Trigger a repaint
     event.Skip(); // Allow the default handling of the size event
 }
+*/

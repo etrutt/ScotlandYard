@@ -1,3 +1,4 @@
+/*
 #ifndef GUIHELPERS_HPP
 #define GUIHELPERS_HPP
 
@@ -12,13 +13,13 @@ public:
      * @param labelWidth The width of the label.
      * @param fieldValue The default value of the input filed.
      * @param fieldWidth The width of the input field.
-     */
+    //
     InputField(wxWindow *parent, const wxString &label, int labelWidth, const wxString &fieldValue, int fieldWidth);
 
     /**
      * @brief Return the values inside the input field.
      * @return wxString with the value of the InputField
-     */
+
     wxString getValue();
 
 private:
@@ -30,7 +31,7 @@ private:
  * @class ImagePanel
  * @brief Panel for displaying an image with optional rotation.
  * This panel can be used to display images in the GUI, such as game cards.
- */
+
 class ImagePanel : public wxPanel {
 public:
     /**
@@ -41,7 +42,7 @@ public:
      * @param position The position of the panel.
      * @param size The size of the panel.
      * @param rotation The rotation angle for the image.
-     */
+
     ImagePanel(wxWindow *parent, wxString const &file, wxBitmapType format, wxPoint position, wxSize size,
                double rotation = 0.0);
 
@@ -55,7 +56,7 @@ public:
      * @param event The wxPaintEvent that triggered the paint.
      * @warning If the image has not been loaded correctly, an error message is
      * shown to the user and the paint operation is aborted.
-     */
+
     void paintEvent(wxPaintEvent &event);
     /**
      * @brief Handles the resize event for the image panel.
@@ -68,7 +69,7 @@ public:
      *
      * @note The function calls `Refresh()` to request a redraw of the panel and
      * then skips the default event handling by calling `event.Skip()`.
-     */
+
     void onSize(wxSizeEvent &event);
 
 private:
@@ -81,3 +82,4 @@ private:
 };
 
 #endif // GUIHELPERS_HPP
+*/

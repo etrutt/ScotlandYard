@@ -57,65 +57,44 @@ CPMAddPackage(
     VERSION 1.0.0
 )
 
-# ---------- wxWidgets (platform-specific) ----------
-# On macOS, use system/Homebrew wxWidgets to avoid building vendored deps.
-# Elsewhere, keep CPM to fetch/build wx.
-if(APPLE)
-    # Try to detect Homebrew prefix for wxWidgets
-    find_program(BREW_EXEC brew)
-    if(BREW_EXEC)
-        execute_process(
-            COMMAND ${BREW_EXEC} --prefix wxwidgets
-            OUTPUT_VARIABLE WXBREW_PREFIX
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_QUIET
-        )
-        if(WXBREW_PREFIX)
-            set(wxWidgets_CONFIG_EXECUTABLE
-                "${WXBREW_PREFIX}/bin/wx-config"
-                CACHE FILEPATH "Path to wx-config from Homebrew")
-            list(APPEND CMAKE_PREFIX_PATH "${WXBREW_PREFIX}")
-        endif()
-    endif()
 
-    # Find the installed wxWidgets (Cocoa)
-    find_package(wxWidgets 3.2 REQUIRED COMPONENTS core base)
-    message(STATUS "Using system wxWidgets (macOS): ${wxWidgets_LIBRARIES}")
 
-    # Only include the use-file if CMake provided a valid path
-    if(wxWidgets_USE_FILE AND EXISTS "${wxWidgets_USE_FILE}")
-        include("${wxWidgets_USE_FILE}")
-    endif()
+find_package(SDL2 REQUIRED)
+find_package(OpenGL REQUIRED)
 
-else()
-    # Non-macOS: keep CPM to fetch/build wxWidgets as before
-    CPMAddPackage(
-        NAME wxWidgets
-        GITHUB_REPOSITORY wxWidgets/wxWidgets
-        VERSION 3.3.1
-    )
+include(FetchContent)
 
-    # Configure wxWidgets build (non-macOS only)
-    set(wxBUILD_SHARED ON  CACHE BOOL "Build wxWidgets as a shared library" FORCE)
-    set(wxBUILD_TESTS  OFF CACHE BOOL "Don't build tests" FORCE)
+set(IMGUI_VERSION 1.91.8)
+FetchContent_Declare(
+    imgui
+    URL https://github.com/ocornut/imgui/archive/refs/tags/v${IMGUI_VERSION}-docking.tar.gz
+)
+FetchContent_MakeAvailable(imgui)
+add_library(imgui STATIC 
+    ${imgui_SOURCE_DIR}/imgui.cpp
+    ${imgui_SOURCE_DIR}/imgui_demo.cpp
+    ${imgui_SOURCE_DIR}/imgui_draw.cpp
+    ${imgui_SOURCE_DIR}/imgui_tables.cpp
+    ${imgui_SOURCE_DIR}/imgui_widgets.cpp)
+target_include_directories(imgui INTERFACE ${imgui_SOURCE_DIR})
 
-    find_package(wxWidgets REQUIRED COMPONENTS core base)
+# 2. ImGui Backends (SDL2 and OpenGL3)
 
-    # Only include the use-file if CMake provided a valid path
-    if(wxWidgets_USE_FILE AND EXISTS "${wxWidgets_USE_FILE}")
-        include("${wxWidgets_USE_FILE}")
-    endif()
-endif()
+add_library(imgui_backends STATIC
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+)
 
-# Unify wx linking across platforms:
-# - On macOS, FindwxWidgets exposes variables (no wx::core target)
-# - Elsewhere (CPM build), imported targets wx::core / wx::base exist
-if(APPLE)
-    set(TEMPLATE_WX_LIBS ${wxWidgets_LIBRARIES})
-else()
-    set(TEMPLATE_WX_LIBS wx::core wx::base)
-endif()
+# Link backends to the core ImGui library and their required system libraries
+target_link_libraries(imgui_backends PRIVATE
+    imgui
+    SDL2::SDL2 # Link to the SDL2 library target
+    OpenGL::GL # Link to the OpenGL library target
+)
 
+target_include_directories(imgui_backends PUBLIC
+    ${imgui_SOURCE_DIR}
+)
 # GoogleTest
 CPMAddPackage(
     NAME googletest
@@ -141,25 +120,30 @@ endif()
 
 # Client
 add_executable(Client
-    src/client/main_game_panel.cpp
+    ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
+    src/client/main.cpp
+#   src/client/main_game_panel.cpp
     src/client/client.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
     src/shared/travel_log.cpp
     src/shared/ticket_inventory.cpp
-    src/client/gui_helpers.cpp
+#   src/client/gui_helpers.cpp
     src/client/connection_frame.cpp
     src/client/lobby_frame.cpp
 )
 
 target_include_directories(Client PRIVATE
     ${CMAKE_SOURCE_DIR}/src
-    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+    ${SDL2_INCLUDE_DIRS}
+    ${OPENGL_INCLUDE_DIR}
+    ${imgui_SOURCE_DIR}/backends
+    ${imgui_SOURCE_DIR}/misc/cpp
 )
 
 target_link_libraries(Client PRIVATE
-    ${TEMPLATE_WX_LIBS}
+    imgui_backends
     nlohmann_json::nlohmann_json
     sockpp
 )

@@ -1,3 +1,4 @@
+/*
 #ifndef MAINGAMEPANEL_HPP
 #define MAINGAMEPANEL_HPP
 
@@ -14,12 +15,12 @@
  *
  * The real gameplay UI is still a TODO; for now this frame simply displays the server announcement and keeps the
  * client object alive so networking continues.
- */
+
 class MainGameFrame : public wxFrame {
 public:
     /**
      * @brief Creates the placeholder window and renders the announcement text from the server.
-     */
+
     MainGameFrame(const wxString &title, Client *client, const GameState &initialState,
                   const std::string &announcement);
 
@@ -31,15 +32,16 @@ private:
 
     /**
      * @brief Handles debug move button clicks and sends a placeholder move to the server.
-     */
+
     void OnDebugMoveButtonClicked(wxCommandEvent &event);
 
     /**
      * @brief Applies game updates forwarded by the networking layer.
-     */
+
     void OnServerUpdate(wxThreadEvent &event);
 
     void ApplyGameState(const GameState &state);
 };
 
 #endif // MAINGAMEPANEL_HPP
+*/

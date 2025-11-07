@@ -1,3 +1,4 @@
+/*
 #include "main_game_panel.hpp"
 
 #include <wx/button.h>
@@ -83,3 +84,4 @@ void MainGameFrame::ApplyGameState(const GameState &state) {
         roleLabel_->SetLabel("Role: unknown");
     }
 }
+*/
