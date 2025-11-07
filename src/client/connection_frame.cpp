@@ -1,70 +1,112 @@
-#include "client/connection_frame.hpp"
-#include <chrono>
+#include "connection_frame.hpp"
+
+// ImGui includes
+#include "imgui.h"
+#include "imgui_stdlib.h" // Required for ImGui::InputText with std::string
+
+// Standard library includes for randNameGenerator
+#include <string>
+#include <vector>
 #include <random>
-#include <cstring>
+#include <chrono>
+#include <iostream> // For error logging
 
-ConnectionFrame::ConnectionFrame() {
-    strncpy(serverAddress_, "127.0.0.1", sizeof(serverAddress_));
-    strncpy(portStr_, "12345", sizeof(portStr_));
-    playerName_[0] = '\0';
+/**
+ * @brief Constructor: Initializes default values for the input buffers.
+ */
+ConnectionFrame::ConnectionFrame(void *parent) {
+    // (parent is ignored)
+
+    // Set default values for the text fields
+    serverAddressBuffer_ = "127.0.0.1";
+    portBuffer_ = "12345";
+    playerNameBuffer_ = ""; // Player name starts empty to force user input
+
+    connectAttemptPending_ = false;
 }
 
-std::string ConnectionFrame::randNameGenerator() {
-    std::vector<std::string> adjectives = {
-        "Swift", "Curious", "Agile", "Calm", "Bold", "Bright",
-        "Clever", "Lucky", "Nimble", "Rapid", "Silent", "Brave"};
-    std::vector<std::string> nouns = {
-        "Thread", "Signal", "Packet", "Mutex", "Channel", "Socket",
-        "Process", "Worker", "Handler", "Stream", "Timer"};
+/**
+ * @brief Generates a fun default player name to pre-fill the form.
+ * (Copied from your original wxWidgets implementation)
+ */
 
-    std::mt19937 rng(static_cast<unsigned int>(
-        std::chrono::steady_clock::now().time_since_epoch().count()));
-    std::uniform_int_distribution<size_t> adjDist(0, adjectives.size() - 1);
-    std::uniform_int_distribution<size_t> nounDist(0, nouns.size() - 1);
 
-    return adjectives[adjDist(rng)] + " " + nouns[nounDist(rng)];
+/**
+ * @brief Internal helper called when the ImGui button is pressed.
+ * It simply sets the flag for the main loop to handle.
+ */
+void ConnectionFrame::OnConnectButtonClicked() {
+    // The original wxWidgets OnConnectButtonClicked logic (creating Client, LobbyFrame,
+    // and closing) is now handled in the main.cpp render loop.
+    // This function's only job is to signal that loop.
+
+    // Validation: Ensure fields are not empty
+    if (serverAddressBuffer_.empty() || portBuffer_.empty() || playerNameBuffer_.empty()) {
+        std::cerr << "Validation failed: All fields must be filled." << std::endl;
+        return; // Don't set the flag if validation fails
+    }
+
+    connectAttemptPending_ = true;
 }
 
-Client* ConnectionFrame::render(bool& switchToLobby) {
-    if (!initialized_) {
-        std::string randName = randNameGenerator();
-        strncpy(playerName_, randName.c_str(), sizeof(playerName_));
-        playerName_[sizeof(playerName_) - 1] = '\0';
-        initialized_ = true;
+/**
+ * @brief Checks if the 'Connect' button was clicked in the last frame.
+ */
+bool ConnectionFrame::shouldAttemptConnect() const {
+    return connectAttemptPending_;
+}
+
+/**
+ * @brief Resets the internal flag after the connection attempt is processed.
+ */
+void ConnectionFrame::resetConnectFlag() {
+    connectAttemptPending_ = false;
+}
+
+/**
+ * @brief Draws the entire connection dialog window using ImGui calls.
+ */
+void ConnectionFrame::Draw() {
+    // Create a fixed, non-collapsible window in the center of the screen
+    // This mimics the behavior of the original dialog box.
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    ImGui::Begin("Connect to Server", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
+
+    // Server Address
+    ImGui::Text("Server Address:");
+    // Use ImGui::InputText with std::string (requires imgui_stdlib.h)
+    ImGui::InputText("##ServerAddress", &serverAddressBuffer_);
+
+    // Port
+    ImGui::Text("Port:");
+    ImGui::InputText("##Port", &portBuffer_, ImGuiInputTextFlags_CharsDecimal);
+
+    // Player Name
+    ImGui::Text("Player Name:");
+    ImGui::InputText("##PlayerName", &playerNameBuffer_);
+
+    ImGui::Dummy(ImVec2(0.0f, 10.0f)); // Spacer
+
+    // Connect Button
+    // We center the button by calculating its position
+    float buttonWidth = 120.0f;
+    float windowWidth = ImGui::GetWindowSize().x;
+    ImGui::SetCursorPosX((windowWidth - buttonWidth) * 0.5f);
+
+    // Add validation feedback: Disable button if any field is empty
+    bool fieldsEmpty = serverAddressBuffer_.empty() || portBuffer_.empty() || playerNameBuffer_.empty();
+    if (fieldsEmpty) {
+        ImGui::BeginDisabled(true); // Disables the button
     }
 
-    Client* newClient = nullptr;
-
-    ImGui::SetNextWindowSize(ImVec2(400, 250), ImGuiCond_Always);
-    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-
-    ImGui::Begin("Connect to Server", nullptr,
-                 ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
-
-    ImGui::InputText("Server Address", serverAddress_, IM_ARRAYSIZE(serverAddress_));
-    ImGui::InputText("Port", portStr_, IM_ARRAYSIZE(portStr_));
-    ImGui::InputText("Player Name", playerName_, IM_ARRAYSIZE(playerName_));
-
-    ImGui::Spacing();
-
-    if (ImGui::Button("Connect", ImVec2(-1, 0))) {
-        try {
-            std::string server(serverAddress_);
-            int port = std::stoi(portStr_);
-            std::string name(playerName_);
-            newClient = new Client(server, port, name);
-            switchToLobby = true;
-        } catch (const std::exception& e) {
-            ImGui::OpenPopup("Connection Error");
-        }
+    if (ImGui::Button("Connect", ImVec2(buttonWidth, 0))) {
+        // This replaces the wxEVT_BUTTON bind
+        OnConnectButtonClicked();
     }
 
-    if (ImGui::BeginPopupModal("Connection Error", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-        ImGui::Text("Failed to connect to server!");
-        if (ImGui::Button("OK")) ImGui::CloseCurrentPopup();
-        ImGui::EndPopup();
+    if (fieldsEmpty) {
+        ImGui::EndDisabled(); // Re-enables controls
     }
 
     ImGui::End();
-    return newClient;
 }

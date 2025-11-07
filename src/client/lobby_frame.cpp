@@ -1,154 +1,213 @@
-#include "client/lobby_frame.hpp"
+#include "lobby_frame.hpp"
+#include "imgui.h" // Essential for ImGui drawing
+
+// Standard libraries and synchronization
+#include <iostream>
+#include <string>
+#include <mutex>
+#include <algorithm>
+#include <vector>
+
+// External Dependencies confirmed by headers
 #include <nlohmann/json.hpp>
+#include "client.hpp"
+#include "shared/messages.hpp"
+#include "shared/player_info.hpp"
+#include "shared/player_types.hpp"
+#include "shared/game_state.hpp"
 
-LobbyFrame::LobbyFrame(Client* client, const std::string& playerName)
-    : client_(client), playerName_(playerName) {
 
-    // Set a callback, but it no longer needs to update the player list
-    // (since render() gets it from the client directly).
-    // You can use this for other messages (like "Game Starting").
-    client_->setUpdateCallback([this](const std::string& message) {
-        if (message.empty()) return;
-        try {
-            auto jsonMsg = nlohmann::json::parse(message);
-            // ... handle other message types if needed
-        } catch (...) {
-            // ignore invalid messages
+const char* ROLE_LABELS[] = { "Any", "MisterX", "Detective" };
+// =========================================================================================
+// HELPER FUNCTIONS
+// =========================================================================================
+
+namespace {
+    std::string formatPlayerStateSuffix(PlayerState state) {
+        switch (state) {
+            case PlayerState::Ready: return " (Ready)";
+            case PlayerState::InGame: return " (In Game)";
+            case PlayerState::Disconnected: return " (Disconnected)";
+            case PlayerState::Lobby:
+            default: return " (Not Ready)";
         }
+    }
+
+    PlayerRole mapPreferenceToRole(LobbyFrame::RolePreference pref) {
+        int index = static_cast<int>(pref);
+
+        if (index >= 0 && index < allPlayerRoles.size()) {
+            return allPlayerRoles[index];
+        }
+        return PlayerRole::None;
+    }
+} // namespace
+
+// =========================================================================================
+// LOBBYFRAME IMPLEMENTATION
+// =========================================================================================
+
+LobbyFrame::LobbyFrame(Client *client) : client_(client) {
+    isReady_ = false;
+    isHost_ = false;
+    selectedRolePreference_ = RolePreference::ANY;
+
+
+    client_->setUpdateCallback([this](const std::string &message) {
+        std::lock_guard<std::mutex> lock(this->updateMutex_);
+        this->pendingUpdates_.push_back(message);
     });
 }
 
-LobbyFrame::~LobbyFrame() {
-    if (client_) {
-        client_->clearUpdateCallback();
+// --- Public State Accessor ---
+
+bool LobbyFrame::checkGameStart(GameState& outGameState) {
+    std::lock_guard<std::mutex> lock(updateMutex_);
+    if (shouldStartGame_) {
+        outGameState = std::move(initialGameState_); // Move data out
+        shouldStartGame_ = false; // Consume the signal
+        return true;
     }
+    return false;
 }
 
-bool LobbyFrame::render(bool& backToConnection) {
-    bool stayOpen = true; // This class always stays open
-    ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_Once);
-    ImGui::Begin("Lobby", nullptr, ImGuiWindowFlags_NoCollapse);
+// --- Handlers (UI -> Client) ---
 
-    ImGui::Text("Welcome, %s!", playerName_.c_str());
-    ImGui::Separator();
+void LobbyFrame::HandleReadyToggle() {
+    client_->toggleReady();
+}
 
-    ImGui::Text("Connected Players:");
-    ImGui::BeginChild("Players", ImVec2(0, 250), true);
+void LobbyFrame::HandleStartGame() {
+    client_->sendStartGame();
+}
 
+void LobbyFrame::HandleSetRolePreference() {
+    const PlayerRole selectedRole = mapPreferenceToRole(selectedRolePreference_);
+    client_->sendRolePreference(selectedRole);
+}
+
+// --- Update Processor (Client Thread -> UI Thread) ---
+
+void LobbyFrame::ProcessServerUpdates() {
+    std::vector<std::string> updatesToProcess;
     {
-        // Get the thread-safe list directly from the client every frame.
-        std::vector<PlayerInfo> playerList = client_->getPlayerList();
+        // Safely retrieve updates queued by the client listener thread
+        std::lock_guard<std::mutex> lock(updateMutex_);
+        updatesToProcess.swap(pendingUpdates_);
+    }
 
-        for (const auto& p : playerList) {
-            ImGui::Text("%s [%s]", p.name.c_str(),
-                        p.state == PlayerState::Ready ? "Ready" : "Not Ready");
+    for (const auto& messageString : updatesToProcess) {
+        try {
+            nlohmann::json messageJson = nlohmann::json::parse(messageString);
+            auto message = Message::fromJson(messageJson);
+
+            switch (message->getMessageType()) {
+                case MessageType::PLAYER_LIST_UPDATE: {
+                    // Update internal state based on the cached list in the client
+                    UpdateStateFromPlayerList(client_->getPlayerList());
+                    break;
+                }
+                case MessageType::GAME_START_NOTIFICATION: {
+                    // Signal UI thread to transition on the next Draw() call
+                    auto *startMessage = static_cast<GameStartNotificationMessage *>(message.get());
+
+                    // Critical section for state transition
+                    std::lock_guard<std::mutex> lock(updateMutex_);
+                    initialGameState_ = startMessage->gameState;
+                    shouldStartGame_ = true;
+                    break;
+                }
+                default:
+                    std::cerr << "Unexpected message type in lobby: " << static_cast<int>(message->getMessageType())
+                              << std::endl;
+            }
+        } catch (const std::exception& e) {
+            std::cerr << "Error processing server message: " << e.what() << std::endl;
         }
     }
-
-    ImGui::EndChild();
-
-    if (ImGui::Button("Toggle Ready")) {
-        client_->toggleReady();
-    }
-
-    ImGui::SameLine();
-
-    if (ImGui::Button("Start Game")) {
-        client_->sendStartGame();
-    }
-
-    // "Leave Lobby" button has been removed.
-
-    ImGui::End();
-    return stayOpen;
 }
 
+// Updates local state flags after a PlayerListUpdate
+void LobbyFrame::UpdateStateFromPlayerList(const std::vector<PlayerInfo>& list) {
+    const int myPlayerId = client_->getPlayerId();
 
+    // Determine Host status (Assuming host is the first player)
+    isHost_ = (!list.empty() && list[0].id == myPlayerId);
 
-// #include "client/lobby_frame.hpp"
-// #include <nlohmann/json.hpp>
+    // Update the local ready state flag for button labeling
+    auto it = std::find_if(list.begin(), list.end(),
+                           [myPlayerId](const PlayerInfo& p) { return p.id == myPlayerId; });
 
-// LobbyFrame::LobbyFrame(Client* client, const std::string& playerName)
-//     : client_(client), playerName_(playerName) {
-//     client_->setUpdateCallback([this](const std::string& message) {
-//         if (message.empty()) return;
-//         try {
-//             auto jsonMsg = nlohmann::json::parse(message);
-//             MessageType type = stringToMessageType(jsonMsg.at("action"));
-//             // if (type == MessageType::PLAYER_LIST_UPDATE) {
-//             //     auto msg = PlayerListUpdateMessage::fromJson(jsonMsg);
-//             //     updatePlayerList(msg->players);
-//             //}
-//         } catch (...) {
-//             // ignore invalid messages for now
-//         }
-//     });
-// }
+    if (it != list.end()) {
+        isReady_ = (it->state == PlayerState::Ready);
+    }
+}
 
+// --- Draw Function (The Immediate Mode UI) ---
 
-// LobbyFrame::~LobbyFrame() {
-//     if (client_) {
-//         client_->clearUpdateCallback();
-//     }
-// }
+void LobbyFrame::Draw() {
+    // 0. Process updates before drawing the new frame
+    ProcessServerUpdates();
 
-// // void LobbyFrame::updatePlayerList(const std::vector<PlayerInfo>& players) {
-// //     //std::lock_guard<std::mutex> lock(dataMutex_);
-// //     playerList_ = players;
-// // }
+    // 1. Begin the main lobby window
+    ImGui::Begin("Game Lobby", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
 
-// bool LobbyFrame::render(bool& backToConnection) {
-//     bool stayOpen = true;
-//     ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_Once);
-//     ImGui::Begin("Lobby", nullptr, ImGuiWindowFlags_NoCollapse);
+    // 2. Player List
+    ImGui::Text("**Players**");
+    ImGui::BeginChild("PlayerScroll", ImVec2(400, 150), ImGuiChildFlags_Border);
 
-//     ImGui::Text("Welcome, %s!", playerName_.c_str());
-//     ImGui::Separator();
+    const auto& fullPlayerList = client_->getPlayerList();
+    const int myPlayerId = client_->getPlayerId();
 
-//     ImGui::Text("Connected Players:");
-//     ImGui::BeginChild("Players", ImVec2(0, 250), true);
+    for (const auto& player : fullPlayerList) {
+        std::string label = player.name + formatPlayerStateSuffix(player.state);
+        if (player.role != PlayerRole::None) {
+            label += " - " + playerRoleDisplayName(player.role);
+        }
 
+        // Highlight local player
+        if (player.id == myPlayerId) {
+            ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 255, 255, 255)); // Cyan highlight
+            ImGui::Text("%s", label.c_str());
+            ImGui::PopStyleColor();
+        } else {
+            ImGui::Text("%s", label.c_str());
+        }
+    }
+    ImGui::EndChild();
 
-//     {
-//         // --- THIS IS THE CHANGE ---
-//         // Get the thread-safe list directly from the client every frame.
-//         std::vector<PlayerInfo> playerList = client_->getPlayerList();
+    // 3. Role Preference (Radio Buttons)
+    ImGui::Separator();
+    ImGui::Text("**Select Role**");
+    int currentRoleIndex = static_cast<int>(selectedRolePreference_);
 
-//         for (const auto& p : playerList) { // <-- Use the local copy
-//             ImGui::Text("%s [%s]", p.name.c_str(),
-//                         p.state == PlayerState::Ready ? "Ready" : "Not Ready");
-//         }
-//     }
+    for (int i = 0; i < IM_ARRAYSIZE(ROLE_LABELS); i++) {
+        if (ImGui::RadioButton(ROLE_LABELS[i], &currentRoleIndex, i)) {
+            selectedRolePreference_ = static_cast<RolePreference>(i);
+        }
+        if (i < IM_ARRAYSIZE(ROLE_LABELS) - 1) ImGui::SameLine();
+    }
 
-//     // {
-//     //     //std::lock_guard<std::mutex> lock(dataMutex_);
-//     //     for (const auto& p : playerList_) {
-//     //         ImGui::Text("%s [%s]", p.name.c_str(),
-//     //                     p.state == PlayerState::Ready ? "Ready" : "Not Ready");
-//     //     }
-//     // }
+    // 4. Set Preference Button
+    if (ImGui::Button("Set Preference")) {
+        HandleSetRolePreference();
+    }
 
-//     ImGui::EndChild();
+    ImGui::Separator();
 
-//     if (ImGui::Button("Toggle Ready")) {
-//         client_->toggleReady();
-//     }
+    // 5. Ready/Cancel Button
+    const char* readyLabel = isReady_ ? "Cancel Ready" : "Ready";
+    if (ImGui::Button(readyLabel, ImVec2(120, 0))) {
+        HandleReadyToggle();
+    }
 
-//     ImGui::SameLine();
+    // 6. Start Game Button
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!isHost_ || !client_->areAllPlayersReady());
+    if (ImGui::Button("Start Game", ImVec2(120, 0))) {
+        HandleStartGame();
+    }
+    ImGui::EndDisabled();
 
-//     if (ImGui::Button("Start Game")) {
-//         client_->sendStartGame();
-//     }
-
-//     ImGui::Spacing();
-
-//     if (ImGui::Button("Leave Lobby")) {
-//         //delete client_;
-//         //client_ = nullptr;
-//         backToConnection = true;
-//         stayOpen = false;
-//     }
-
-//     ImGui::End();
-//     return stayOpen;
-// }
+    ImGui::End();
+}
