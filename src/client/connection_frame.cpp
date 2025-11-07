@@ -1,70 +1,70 @@
-#include "connection_frame.hpp"
-
-#include <wx/sizer.h>
-
+#include "client/connection_frame.hpp"
 #include <chrono>
-#include <cstdlib>
 #include <random>
-#include <vector>
+#include <cstring>
 
-wxIMPLEMENT_APP(RaceConditionApp);
-
-bool RaceConditionApp::OnInit() {
-    wxInitAllImageHandlers();
-
-    auto connectionFrame = new ConnectionFrame(nullptr);
-    connectionFrame->Show(true);
-    return true;
+ConnectionFrame::ConnectionFrame() {
+    strncpy(serverAddress_, "127.0.0.1", sizeof(serverAddress_));
+    strncpy(portStr_, "12345", sizeof(portStr_));
+    playerName_[0] = '\0';
 }
 
-ConnectionFrame::ConnectionFrame(wxWindow *parent) :
-    wxFrame(nullptr, wxID_ANY, "Connect to Server", wxDefaultPosition, wxSize(480, 320)) {
-    auto verticalLayout = new wxBoxSizer(wxVERTICAL);
+std::string ConnectionFrame::randNameGenerator() {
+    std::vector<std::string> adjectives = {
+        "Swift", "Curious", "Agile", "Calm", "Bold", "Bright",
+        "Clever", "Lucky", "Nimble", "Rapid", "Silent", "Brave"};
+    std::vector<std::string> nouns = {
+        "Thread", "Signal", "Packet", "Mutex", "Channel", "Socket",
+        "Process", "Worker", "Handler", "Stream", "Timer"};
 
-    serverAddressField_ = new InputField(this, "Server Address:", 100, "127.0.0.1", 240);
-    verticalLayout->Add(serverAddressField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
-
-    portField_ = new InputField(this, "Port:", 100, "12345", 240);
-    verticalLayout->Add(portField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
-
-    playerNameField_ = new InputField(this, "Player Name:", 100, randNameGenerator(), 240);
-    verticalLayout->Add(playerNameField_, 0, wxTOP | wxLEFT | wxRIGHT, 10);
-
-    connectButton_ = new wxButton(this, wxID_ANY, "Connect");
-    connectButton_->Bind(wxEVT_BUTTON, &ConnectionFrame::OnConnectButtonClicked, this);
-    verticalLayout->Add(connectButton_, 0, wxALIGN_CENTER | wxALL, 12);
-
-    SetSizerAndFit(verticalLayout);
-}
-
-void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent &event) {
-    std::string serverAddress = serverAddressField_->getValue().ToStdString();
-    int port = std::stoi(portField_->getValue().ToStdString());
-    std::string playerName = playerNameField_->getValue().ToStdString();
-
-    try {
-        auto client = new Client(serverAddress, port, playerName);
-        auto lobbyFrame = new LobbyFrame(this, client);
-
-        wxPoint currentPos = GetPosition();
-        lobbyFrame->SetPosition(currentPos);
-        lobbyFrame->Show(true);
-
-        Close();
-    } catch (const std::runtime_error &e) {
-        wxMessageBox("Failed to connect to server: " + std::string(e.what()), "Error", wxOK | wxICON_ERROR);
-    }
-}
-
-wxString ConnectionFrame::randNameGenerator() const {
-    std::vector<std::string> adjectives = {"Swift",  "Curious", "Agile",  "Calm",  "Bold",   "Bright",
-                                           "Clever", "Lucky",   "Nimble", "Rapid", "Silent", "Brave"};
-    std::vector<std::string> nouns = {"Thread",  "Signal", "Packet", "Mutex",   "Channel", "Socket",
-                                      "Process", "Signal", "Worker", "Handler", "Stream",  "Timer"};
-
-    std::mt19937 rng(static_cast<unsigned int>(std::chrono::steady_clock::now().time_since_epoch().count()));
+    std::mt19937 rng(static_cast<unsigned int>(
+        std::chrono::steady_clock::now().time_since_epoch().count()));
     std::uniform_int_distribution<size_t> adjDist(0, adjectives.size() - 1);
     std::uniform_int_distribution<size_t> nounDist(0, nouns.size() - 1);
 
-    return wxString(adjectives[adjDist(rng)] + " " + nouns[nounDist(rng)]);
+    return adjectives[adjDist(rng)] + " " + nouns[nounDist(rng)];
+}
+
+Client* ConnectionFrame::render(bool& switchToLobby) {
+    if (!initialized_) {
+        std::string randName = randNameGenerator();
+        strncpy(playerName_, randName.c_str(), sizeof(playerName_));
+        playerName_[sizeof(playerName_) - 1] = '\0';
+        initialized_ = true;
+    }
+
+    Client* newClient = nullptr;
+
+    ImGui::SetNextWindowSize(ImVec2(400, 250), ImGuiCond_Always);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+
+    ImGui::Begin("Connect to Server", nullptr,
+                 ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+
+    ImGui::InputText("Server Address", serverAddress_, IM_ARRAYSIZE(serverAddress_));
+    ImGui::InputText("Port", portStr_, IM_ARRAYSIZE(portStr_));
+    ImGui::InputText("Player Name", playerName_, IM_ARRAYSIZE(playerName_));
+
+    ImGui::Spacing();
+
+    if (ImGui::Button("Connect", ImVec2(-1, 0))) {
+        try {
+            std::string server(serverAddress_);
+            int port = std::stoi(portStr_);
+            std::string name(playerName_);
+            newClient = new Client(server, port, name);
+            switchToLobby = true;
+        } catch (const std::exception& e) {
+            ImGui::OpenPopup("Connection Error");
+        }
+    }
+
+    if (ImGui::BeginPopupModal("Connection Error", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::Text("Failed to connect to server!");
+        if (ImGui::Button("OK")) ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+    }
+
+    ImGui::End();
+    return newClient;
 }

@@ -41,7 +41,9 @@ function(enable_coverage_for target_name)
   endif()
 endfunction()
 
-# --- Dependencies ---
+# ================================
+# Dependencies
+# ================================
 
 # Add nlohmann/json for JSON parsing.
 CPMAddPackage(
@@ -57,64 +59,39 @@ CPMAddPackage(
     VERSION 1.0.0
 )
 
-# ---------- wxWidgets (platform-specific) ----------
-# On macOS, use system/Homebrew wxWidgets to avoid building vendored deps.
-# Elsewhere, keep CPM to fetch/build wx.
-if(APPLE)
-    # Try to detect Homebrew prefix for wxWidgets
-    find_program(BREW_EXEC brew)
-    if(BREW_EXEC)
-        execute_process(
-            COMMAND ${BREW_EXEC} --prefix wxwidgets
-            OUTPUT_VARIABLE WXBREW_PREFIX
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_QUIET
-        )
-        if(WXBREW_PREFIX)
-            set(wxWidgets_CONFIG_EXECUTABLE
-                "${WXBREW_PREFIX}/bin/wx-config"
-                CACHE FILEPATH "Path to wx-config from Homebrew")
-            list(APPEND CMAKE_PREFIX_PATH "${WXBREW_PREFIX}")
-        endif()
-    endif()
+# SDL2
+#CPMAddPackage(
+#    NAME SDL2
+#    GITHUB_REPOSITORY libsdl-org/SDL
+#    VERSION 2.26.5
+#)
 
-    # Find the installed wxWidgets (Cocoa)
-    find_package(wxWidgets 3.2 REQUIRED COMPONENTS core base)
-    message(STATUS "Using system wxWidgets (macOS): ${wxWidgets_LIBRARIES}")
+# SDL2_image (optional)
+#CPMAddPackage(
+#    NAME SDL2_image
+#    GITHUB_REPOSITORY libsdl-org/SDL_image
+#    VERSION 2.6.3
+#)
 
-    # Only include the use-file if CMake provided a valid path
-    if(wxWidgets_USE_FILE AND EXISTS "${wxWidgets_USE_FILE}")
-        include("${wxWidgets_USE_FILE}")
-    endif()
+find_package(SDL2 REQUIRED)
+find_package(SDL2_image REQUIRED)
 
-else()
-    # Non-macOS: keep CPM to fetch/build wxWidgets as before
-    CPMAddPackage(
-        NAME wxWidgets
-        GITHUB_REPOSITORY wxWidgets/wxWidgets
-        VERSION 3.3.1
-    )
+# Use system includes & libraries
+set(SDL2_INCLUDE_DIRS ${SDL2_INCLUDE_DIRS})
+set(SDL2_LIBRARIES ${SDL2_LIBRARIES})
+set(SDL2_IMAGE_INCLUDE_DIRS ${SDL2_IMAGE_INCLUDE_DIRS})
+set(SDL2_IMAGE_LIBRARIES ${SDL2_IMAGE_LIBRARIES})
 
-    # Configure wxWidgets build (non-macOS only)
-    set(wxBUILD_SHARED ON  CACHE BOOL "Build wxWidgets as a shared library" FORCE)
-    set(wxBUILD_TESTS  OFF CACHE BOOL "Don't build tests" FORCE)
 
-    find_package(wxWidgets REQUIRED COMPONENTS core base)
+# OpenGL (find system library)
+find_package(OpenGL REQUIRED)
 
-    # Only include the use-file if CMake provided a valid path
-    if(wxWidgets_USE_FILE AND EXISTS "${wxWidgets_USE_FILE}")
-        include("${wxWidgets_USE_FILE}")
-    endif()
-endif()
-
-# Unify wx linking across platforms:
-# - On macOS, FindwxWidgets exposes variables (no wx::core target)
-# - Elsewhere (CPM build), imported targets wx::core / wx::base exist
-if(APPLE)
-    set(TEMPLATE_WX_LIBS ${wxWidgets_LIBRARIES})
-else()
-    set(TEMPLATE_WX_LIBS wx::core wx::base)
-endif()
+# ImGui
+CPMAddPackage(
+    NAME imgui
+    GITHUB_REPOSITORY ocornut/imgui
+    VERSION 1.89.8
+)
 
 # GoogleTest
 CPMAddPackage(
@@ -141,25 +118,37 @@ endif()
 
 # Client
 add_executable(Client
-    src/client/main_game_panel.cpp
+    src/client/main.cpp
+    src/client/main_game_frame.cpp
     src/client/client.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
     src/shared/travel_log.cpp
     src/shared/ticket_inventory.cpp
-    src/client/gui_helpers.cpp
     src/client/connection_frame.cpp
     src/client/lobby_frame.cpp
+    # ImGui backend files
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+    ${imgui_SOURCE_DIR}/imgui.cpp
+    ${imgui_SOURCE_DIR}/imgui_draw.cpp
+    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+    ${imgui_SOURCE_DIR}/imgui_tables.cpp
 )
 
 target_include_directories(Client PRIVATE
     ${CMAKE_SOURCE_DIR}/src
-    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+    ${SDL2_INCLUDE_DIRS}
+    ${SDL2_IMAGE_INCLUDE_DIRS}
+    ${imgui_SOURCE_DIR}
+    ${imgui_SOURCE_DIR}/backends
 )
 
 target_link_libraries(Client PRIVATE
-    ${TEMPLATE_WX_LIBS}
+    ${SDL2_LIBRARIES}
+    ${SDL2_IMAGE_LIBRARIES}
+    OpenGL::GL
     nlohmann_json::nlohmann_json
     sockpp
 )
@@ -204,7 +193,6 @@ add_executable(test_game
 target_include_directories(test_game PRIVATE
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/tests
-    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
 )
 
 target_link_libraries(test_game PRIVATE
