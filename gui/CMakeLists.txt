@@ -28,7 +28,7 @@ include_directories(${IMGUI_DIR}/backends)
 
 # --- Source files ---
 set(SOURCES
-    nodes_zoom.cpp
+    nodes_zoom_chat.cpp
     imgui/imgui.cpp
     imgui/imgui_draw.cpp
     imgui/imgui_tables.cpp
