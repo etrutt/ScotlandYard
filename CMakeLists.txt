@@ -137,7 +137,7 @@ add_executable(Client
     ${imgui_SOURCE_DIR}/imgui_widgets.cpp
     ${imgui_SOURCE_DIR}/imgui_tables.cpp
     ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
-
+    ${imgui_SOURCE_DIR}/imgui_demo.cpp  ###<-- For style upgrades
 )
 
 target_include_directories(Client PRIVATE

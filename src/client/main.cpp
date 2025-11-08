@@ -72,9 +72,11 @@ int main(int, char**) {
         ImGui_ImplSDL2_NewFrame();
         ImGui::NewFrame();
 
-        // --- State Management and UI Drawing ---
 
-        if (currentState == AppState::CONNECTING) {
+        ImGui::ShowStyleEditor();
+
+        switch (currentState) {
+        case AppState::CONNECTING: {
             connectionFrame->Draw();
 
             if (connectionFrame->shouldAttemptConnect()) {
@@ -96,13 +98,20 @@ int main(int, char**) {
                     std::cout << "Connection successful! Entering lobby." << std::endl;
 
                 } catch (const std::exception& e) {
-                    // 💔 FAILURE: Stay in CONNECTING state, show error
-                    std::cerr << "Connection failed: " << e.what() << std::endl;
-                    // In a real app, you would pass this error to ConnectionFrame to be displayed
+                    ImGui::OpenPopup("Connection Error");
                 }
             }
+
+            // Handle the error popup
+            if (ImGui::BeginPopupModal("Connection Error", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+                ImGui::Text("Failed to connect to server!");
+                if (ImGui::Button("OK")) ImGui::CloseCurrentPopup();
+                ImGui::EndPopup();
+            }
+            break;
         }
-        else if (currentState == AppState::LOBBY) {
+
+        case AppState::LOBBY: {
             lobbyFrame->Draw();
 
             GameState initialGameState;
@@ -113,14 +122,20 @@ int main(int, char**) {
                 std::cout << "Game start confirmed! Transitioning to gameplay UI." << std::endl;
                 // You would now create your main game UI object here
             }
+            break;
         }
-        else if (currentState == AppState::GAME) {
+
+        case AppState::GAME: {
             // Placeholder for the main game screen
             ImGui::Begin("Game In Progress", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
             ImGui::Text("The game has started!");
             // You would pass initialGameState to your game logic/renderer here
             ImGui::End();
+            break;
         }
+        }
+
+
 
         // 4. ImGui Rendering and Buffer Swap
         ImGui::Render();
@@ -139,7 +154,7 @@ int main(int, char**) {
     cleanupSdlAndImGui(g_Window, g_GLContext);
     // All unique_ptrs (currentClient, lobbyFrame, connectionFrame) are automatically cleaned up
 
-    return 0;
+return 0;
 }
 
 
@@ -181,6 +196,7 @@ void setupSdlAndImGui(SDL_Window*& window, SDL_GLContext& gl_context) {
     // Setup Dear ImGui context
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+    ImGui::StyleColorsDark();
     ImGuiIO& io = ImGui::GetIO(); (void)io;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; // Enable Keyboard Controls
 
