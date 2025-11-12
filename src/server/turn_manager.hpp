@@ -41,6 +41,11 @@ public:
      */
     bool shouldRevealRound(int round) const;
 
+    /**
+     * @brief Handles Double move and increases turn counter
+     */
+    void handleDoubleMove();
+
 private:
     /**
      * @brief Builds the cyclic turn order from the provided players.

@@ -81,8 +81,8 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     }
 
     // loop through since its reordered by the turn order
-    auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
-                                 [playerId](const PlayerInfo &p) { return p.id == playerId; });
+    auto playerIt = findPlayer(playerId);
+
     if (playerIt == state_.players.end()) {
         std::cerr << "Unknown player " << playerId << " attempted to move." << std::endl;
         return false;
@@ -126,14 +126,30 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     return true;
 }
 
+// Becomes obsolete as player turn update is handled in endTurn(). Kept around
+// As it might become handy for double move implementation
 void GameSession::updatePlayerTurn() {}
 
 void GameSession::updatePlayerPosition(int playerId, int destination) {
-    (void) playerId;
-    (void) destination;
+    playerIt = findPlayer(playerId);
+    playerIt->position = destination;
 }
 
-void GameSession::endTurn() {}
+void GameSession::endTurn() {
+    int playerId = turnManager_.getCurrentPlayerId();
+    auto playerIt = findPlayer(playerId);
+    int currentRound = turnManager_.currentRound();
+    // Handle reveal rounds, only hide Mr.X after a round of him being shown
+    if (turnManager_.shouldRevealRound(currentRound) && playerIt->role == PlayerRole::MisterX) {
+        state_.isRevealRound = true;
+    } else if (playerIt->role == PlayerRole::MisterX) {
+        state_.isRevealRound = false;
+    }
+
+    advanceTurn();
+    state_.round = currentRound;
+    state_.currentPlayerId = playerId;
+}
 
 void GameSession::processChatMessage(int playerId, const std::string &message) {
     (void) playerId;
@@ -145,8 +161,9 @@ const std::vector<ChatEntry> &GameSession::chatLog() const { return chatService_
 void GameSession::checkWinCondition() {}
 
 PlayerInfo *GameSession::findPlayer(int playerId) {
-    (void) playerId;
-    return nullptr;
+    auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
+                                 [playerId](const PlayerInfo &p) { return p.id == playerId; });
+    return playerIt;
 }
 
 void GameSession::syncSharedPlayers(bool forceReveal) { (void) forceReveal; }

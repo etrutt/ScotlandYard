@@ -37,6 +37,11 @@ bool TurnManager::shouldRevealRound(int round) const {
     return revealRounds_.count(round) > 0;
 }
 
+void handleDoubleMove() {
+
+    // TODO implement double move logic
+}
+
 void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
     turnOrder_.clear();
     turnOrder_.reserve(players.size());
