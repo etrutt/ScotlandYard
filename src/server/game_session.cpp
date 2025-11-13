@@ -83,7 +83,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     // loop through since its reordered by the turn order
     auto playerIt = findPlayer(playerId);
 
-    if (playerIt == state_.players.end()) {
+    if (playerIt == nullptr) {
         std::cerr << "Unknown player " << playerId << " attempted to move." << std::endl;
         return false;
     }
@@ -116,6 +116,9 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     if (playerIt->role != PlayerRole::MisterX) {
         auto mrXIt = std::find_if(state_.players.begin(), state_.players.end(),
                                   [](const PlayerInfo &p) { return p.role == PlayerRole::MisterX; });
+        if (mrXIt == state_.players.end()) {
+            std::cerr << "No Mr.X has been found in the players" << std::endl;
+        }
         ticketManager_.grantTicket(mrXIt->id, ticket, 1);
     }
 
@@ -131,7 +134,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
 void GameSession::updatePlayerTurn() {}
 
 void GameSession::updatePlayerPosition(int playerId, int destination) {
-    playerIt = findPlayer(playerId);
+    auto playerIt = findPlayer(playerId);
     playerIt->position = destination;
 }
 
@@ -146,7 +149,7 @@ void GameSession::endTurn() {
         state_.isRevealRound = false;
     }
 
-    advanceTurn();
+    turnManager_.advanceTurn();
     state_.round = currentRound;
     state_.currentPlayerId = playerId;
 }
@@ -163,14 +166,14 @@ void GameSession::checkWinCondition() {}
 PlayerInfo *GameSession::findPlayer(int playerId) {
     auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
                                  [playerId](const PlayerInfo &p) { return p.id == playerId; });
-    return playerIt;
+    PlayerInfo *player = &(*playerIt);
+    return player;
 }
 
 void GameSession::syncSharedPlayers(bool forceReveal) { (void) forceReveal; }
 
+
 void GameSession::recordTravel(int playerId, TicketType ticket, int destination, bool revealed) {
-    (void) playerId;
-    (void) ticket;
-    (void) destination;
-    (void) revealed;
+
+    state_.travelLog.recordMove(turnManager_.currentRound(), playerId, destination, ticket, revealed);
 }
