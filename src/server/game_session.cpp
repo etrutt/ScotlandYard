@@ -112,6 +112,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
                   << currentLocation << " to " << destination << std::endl;
         return false;
     }
+    state_.ticketInventories.at(playerId) = ticketManager_.getInventory(playerId);
     // Add ticket to Mr.X counter.
     if (playerIt->role != PlayerRole::MisterX) {
         auto mrXIt = std::find_if(state_.players.begin(), state_.players.end(),
@@ -120,6 +121,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
             std::cerr << "No Mr.X has been found in the players" << std::endl;
         }
         ticketManager_.grantTicket(mrXIt->id, ticket, 1);
+        state_.ticketInventories.at(mrXIt->id) = ticketManager_.getInventory(mrXIt->id);
     }
 
     // TODO: work in progress
@@ -178,6 +180,5 @@ void GameSession::syncSharedPlayers(bool forceReveal) { (void) forceReveal; }
 
 
 void GameSession::recordTravel(int playerId, TicketType ticket, int destination, bool revealed) {
-
     state_.travelLog.recordMove(turnManager_.currentRound(), playerId, destination, ticket, revealed);
 }
