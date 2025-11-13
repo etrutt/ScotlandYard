@@ -217,6 +217,7 @@ void Server::broadcastGameState() {
             socket->write(payload);
         }
     }
+    std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
 }
 
 void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }

@@ -124,6 +124,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
 
     // TODO: work in progress
     updatePlayerPosition(playerId, destination);
+
     recordTravel(playerId, ticket, destination, false);
     endTurn();
     return true;
@@ -148,8 +149,11 @@ void GameSession::endTurn() {
     } else if (playerIt->role == PlayerRole::MisterX) {
         state_.isRevealRound = false;
     }
-
     turnManager_.advanceTurn();
+
+    playerId = turnManager_.getCurrentPlayerId();
+    currentRound = turnManager_.currentRound();
+
     state_.round = currentRound;
     state_.currentPlayerId = playerId;
 }
