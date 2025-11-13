@@ -40,6 +40,11 @@ public:
     bool applyMove(int playerId, TicketType ticket, int destination);
 
     /**
+     * @brief Prepares turn logic for a double move
+     */
+    bool doubleMove(int playerId);
+
+    /**
      * @brief Refreshes the shared round/turn indicators.
      */
     void updatePlayerTurn();

@@ -16,6 +16,12 @@ void TurnManager::advanceTurn() {
         return;
     }
 
+    if (isDoubleMove()) {
+        ++current_round;
+        double_move_active_ = false;
+        return;
+    }
+
     turn_index_ = (turn_index_ + 1) % turnOrder_.size();
     if (turn_index_ == 0) {
         ++current_round;
@@ -37,10 +43,9 @@ bool TurnManager::shouldRevealRound(int round) const {
     return revealRounds_.count(round) > 0;
 }
 
-void handleDoubleMove() {
+void TurnManager::handleDoubleMove() { double_move_active_ = true; }
 
-    // TODO implement double move logic
-}
+bool TurnManager::isDoubleMove() const { return double_move_active_; }
 
 void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
     turnOrder_.clear();

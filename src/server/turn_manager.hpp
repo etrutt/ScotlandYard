@@ -46,6 +46,11 @@ public:
      */
     void handleDoubleMove();
 
+    /**
+     * @brief Returns whether it is a double move.
+     */
+    bool isDoubleMove() const;
+
 private:
     /**
      * @brief Builds the cyclic turn order from the provided players.
@@ -56,6 +61,7 @@ private:
     std::size_t turn_index_ = 0;
     int current_round{0};
     std::unordered_set<int> revealRounds_{3, 8, 13, 18, 24};
+    bool double_move_active_ = false;
 };
 
 #endif // TURNMANAGER_HPP

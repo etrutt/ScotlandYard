@@ -105,7 +105,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
                   << destination << std::endl;
         return false;
     }
-    // TODO: Handle double moves correctly
+
     // Subtract used ticket
     if (!ticketManager_.useTicket(playerId, ticket, 1)) {
         std::cerr << "Illegal move: player " << playerId << " has no tickets of type " << ticket << " to get from "
@@ -119,6 +119,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
                                   [](const PlayerInfo &p) { return p.role == PlayerRole::MisterX; });
         if (mrXIt == state_.players.end()) {
             std::cerr << "No Mr.X has been found in the players" << std::endl;
+            return false;
         }
         ticketManager_.grantTicket(mrXIt->id, ticket, 1);
         state_.ticketInventories.at(mrXIt->id) = ticketManager_.getInventory(mrXIt->id);
@@ -128,10 +129,37 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     updatePlayerPosition(playerId, destination);
 
     recordTravel(playerId, ticket, destination, false);
+
     endTurn();
     return true;
 }
 
+bool GameSession::doubleMove(int playerId) {
+    if (state_.currentPlayerId != playerId) {
+        std::cerr << "Not player " << playerId << "'s turn." << std::endl;
+        return false;
+    }
+
+    if (turnManager_.isDoubleMove()) {
+        std::cerr << "Double Move is already active" << std::endl;
+        return false;
+    }
+    auto playerIt = findPlayer(playerId);
+
+    if (playerIt == nullptr) {
+        std::cerr << "Unknown player " << playerId << " attempted a double move." << std::endl;
+        return false;
+    }
+
+    if (playerIt->role != PlayerRole::MisterX) {
+        std::cerr << "Detective attempted double move" << std::endl;
+        return false;
+    }
+
+    turnManager_.handleDoubleMove();
+
+    return true;
+}
 // Becomes obsolete as player turn update is handled in endTurn(). Kept around
 // As it might become handy for double move implementation
 void GameSession::updatePlayerTurn() {}
