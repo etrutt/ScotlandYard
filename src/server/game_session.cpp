@@ -105,7 +105,6 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
                   << destination << std::endl;
         return false;
     }
-
     // Subtract used ticket
     if (!ticketManager_.useTicket(playerId, ticket, 1)) {
         std::cerr << "Illegal move: player " << playerId << " has no tickets of type " << ticket << " to get from "
@@ -113,8 +112,18 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
         return false;
     }
     state_.ticketInventories.at(playerId) = ticketManager_.getInventory(playerId);
-    // Add ticket to Mr.X counter.
+    // Add ticket to Mr.X counter / Check if not another detective is already occupying field.
     if (playerIt->role != PlayerRole::MisterX) {
+        auto sameField = std::find_if(state_.players.begin(), state_.players.end(), [&](const PlayerInfo &p) {
+            return p.role != PlayerRole::MisterX && p.position == destination;
+        });
+        if (sameField != state_.players.end()) {
+            std::cerr << "The Destination field is already occuped by another detective : Player " << sameField->id
+                      << std::endl;
+            ticketManager_.grantTicket(playerId, ticket, 1);
+            return false;
+        }
+
         auto mrXIt = std::find_if(state_.players.begin(), state_.players.end(),
                                   [](const PlayerInfo &p) { return p.role == PlayerRole::MisterX; });
         if (mrXIt == state_.players.end()) {
@@ -186,6 +195,7 @@ void GameSession::endTurn() {
 
     state_.round = currentRound;
     state_.currentPlayerId = playerId;
+    checkWinCondition();
 }
 
 void GameSession::processChatMessage(int playerId, const std::string &message) {
@@ -195,7 +205,51 @@ void GameSession::processChatMessage(int playerId, const std::string &message) {
 
 const std::vector<ChatEntry> &GameSession::chatLog() const { return chatService_.messages(); }
 
-void GameSession::checkWinCondition() {}
+void GameSession::checkWinCondition() {
+    // Get Mr.X's position
+    auto mrXIt = std::find_if(state_.players.begin(), state_.players.end(),
+                              [](const PlayerInfo &p) { return p.role == PlayerRole::MisterX; });
+    int location = mrXIt->position;
+    int mrXId = mrXIt->id;
+    // Was Mr. X captured?
+    for (auto p: state_.players) {
+        if (p.position == location && p.role != PlayerRole::MisterX) {
+            state_.gameOver = GameOver::Detectives;
+            return;
+        }
+    }
+    // Can Mr.X move in the next turn, without going on a detectives field?
+    const auto possibleConnections = state_.map.getConnections(location);
+    bool movePossible = false;
+    for (auto conn: possibleConnections) {
+        int destination = conn.destination;
+        TicketType ticket = conn.via;
+
+        bool occupied = false;
+        for (auto p: state_.players) {
+            if (p.position == location) {
+                occupied = true;
+                break;
+            }
+        }
+
+        bool ticketAvail = ticketManager_.ticketAvailable(mrXId, ticket);
+
+        if (!occupied && ticketAvail) {
+            movePossible = true;
+            break;
+        }
+    }
+    if (!movePossible) {
+        state_.gameOver == GameOver::Detectives;
+        return;
+    }
+    // Did Mr.X sucessfully evade the detectives
+    if (state_.round > 24) {
+        state_.gameOver == GameOver::MisterX;
+        return;
+    }
+}
 
 PlayerInfo *GameSession::findPlayer(int playerId) {
     auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
