@@ -218,31 +218,34 @@ void GameSession::checkWinCondition() {
             return;
         }
     }
-    // Can Mr.X move in the next turn, without going on a detectives field?
-    const auto possibleConnections = state_.map.getConnections(location);
-    bool movePossible = false;
-    for (auto conn: possibleConnections) {
-        int destination = conn.destination;
-        TicketType ticket = conn.via;
+    // Only checked after the last detective moved e.g. it is newly Mr.X's turn
+    if (turnManager_.currentPlayerId() == mrXId) {
+        // Can Mr.X move in the next turn, without going on a detectives field?
+        const auto possibleConnections = state_.map.getConnections(location);
+        bool movePossible = false;
+        for (auto conn: possibleConnections) {
+            int destination = conn.destination;
+            TicketType ticket = conn.via;
 
-        bool occupied = false;
-        for (auto p: state_.players) {
-            if (p.position == location) {
-                occupied = true;
+            bool occupied = false;
+            for (auto p: state_.players) {
+                if (p.position == location) {
+                    occupied = true;
+                    break;
+                }
+            }
+
+            bool ticketAvail = ticketManager_.ticketAvailable(mrXId, ticket);
+
+            if (!occupied && ticketAvail) {
+                movePossible = true;
                 break;
             }
         }
-
-        bool ticketAvail = ticketManager_.ticketAvailable(mrXId, ticket);
-
-        if (!occupied && ticketAvail) {
-            movePossible = true;
-            break;
+        if (!movePossible) {
+            state_.gameOver == GameOver::Detectives;
+            return;
         }
-    }
-    if (!movePossible) {
-        state_.gameOver == GameOver::Detectives;
-        return;
     }
     // Did Mr.X sucessfully evade the detectives
     if (state_.round > 24) {
