@@ -219,7 +219,7 @@ void GameSession::checkWinCondition() {
         }
     }
     // Only checked after the last detective moved e.g. it is newly Mr.X's turn
-    if (turnManager_.currentPlayerId() == mrXId) {
+    if (turnManager_.getCurrentPlayerId() == mrXId) {
         // Can Mr.X move in the next turn, without going on a detectives field?
         const auto possibleConnections = state_.map.getConnections(location);
         bool movePossible = false;
