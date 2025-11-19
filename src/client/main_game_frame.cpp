@@ -1,9 +1,9 @@
 #include "main_game_frame.hpp"
 
 // Include necessary headers for implementation
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h> // For IMG_Load
-#include <SDL2/SDL_opengl.h> // For GLuint, glGenTextures, etc.
+#include <SDL.h>
+#include <SDL_image.h> // For IMG_Load
+#include <SDL_opengl.h> // For GLuint, glGenTextures, etc.
 #include <algorithm> // For std::min and std::max
 #include <cmath>
 #include "backends/imgui_impl_opengl3.h"

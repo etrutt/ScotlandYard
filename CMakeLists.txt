@@ -66,21 +66,35 @@ CPMAddPackage(
 # ========================================
 # SDL2 and SDL2_image (system)
 # ========================================
-# Try modern CONFIG mode first
-find_package(SDL2 REQUIRED CONFIG)
-find_package(SDL2_image REQUIRED CONFIG)
+find_package(SDL2 QUIET)
+find_package(SDL2_image QUIET)
 
-if(TARGET SDL2::SDL2 AND TARGET SDL2_image::SDL2_image)
-    message(STATUS "Using SDL2 CONFIG targets")
+if(SDL2_FOUND AND SLD2_image_FOUND)
+    message(STATUS "Using system installed SDL2 and SDL2_image")
+    set(SDL2_TARGET SDL2::SDL2)
+    set(SDL2_IMAGE_TARGET SDL2_image::SDL2_image)
+
 else()
-    message(STATUS "Falling back to legacy SDL2 find modules")
-    find_package(SDL2 REQUIRED)
-    find_package(SDL2_image REQUIRED)
+    message(WARNING "System SLD2/SLD2_image not found, falling back to CPM")
 
-    if(NOT SDL2_LIBRARIES OR NOT SDL2_IMAGE_LIBRARIES)
-        message(FATAL_ERROR "Failed to find SDL2 and SDL2_image libraries.")
-    endif()
+    CPMAddPackage(
+        NAME SDL2
+        GITHUB_REPOSITORY libsdl-org/SDL
+        GIT_TAG release-2.30.0
+    )
+
+    CPMAddPackage(
+        NAME SDL2_image
+        GITHUB_REPOSITORY libsdl-org/SDL_image
+        GIT_TAG release-2.8.2
+
+    )
+
+    set(SDL2_TARGET SDL2::SDL2)
+    set(SDL2_IMAGE_TARGET SDL2_image::SDL2_image)
+
 endif()
+
 
 # ========================================
 # OpenGL
@@ -131,28 +145,13 @@ target_include_directories(Client PRIVATE
     ${imgui_SOURCE_DIR}/misc/cpp
 )
 
-# Link libraries safely depending on which SDL2 mode was found
-if(TARGET SDL2::SDL2 AND TARGET SDL2_image::SDL2_image)
-    target_link_libraries(Client PRIVATE
-        SDL2::SDL2
-        SDL2_image::SDL2_image
-        OpenGL::GL
-        nlohmann_json::nlohmann_json
-        sockpp
-    )
-else()
-    target_include_directories(Client PRIVATE
-        ${SDL2_INCLUDE_DIRS}
-        ${SDL2_IMAGE_INCLUDE_DIRS}
-    )
-    target_link_libraries(Client PRIVATE
-        ${SDL2_LIBRARIES}
-        ${SDL2_IMAGE_LIBRARIES}
-        OpenGL::GL
-        nlohmann_json::nlohmann_json
-        sockpp
-    )
-endif()
+target_link_libraries(Client PRIVATE
+    ${SDL2_TARGET}
+    ${SDL2_IMAGE_TARGET}
+    OpenGL::GL
+    nlohmann_json::nlohmann_json
+    sockpp
+)
 
 # ========================================
 # Server Executable
