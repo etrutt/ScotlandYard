@@ -10,6 +10,7 @@ GameSession::GameSession(std::vector<PlayerInfo> players) :
     state_.started = false;
 }
 
+
 void GameSession::start() {
     // Derive the canonical player ordering and populate the shared game state snapshot.
     state_.round = 1;
@@ -218,6 +219,11 @@ void GameSession::checkWinCondition() {
             return;
         }
     }
+    // Did Mr.X sucessfully evade the detectives
+    if (state_.round > 24) {
+        state_.gameOver = GameOver::MisterX;
+        return;
+    }
     // Only checked after the last detective moved e.g. it is newly Mr.X's turn
     if (turnManager_.getCurrentPlayerId() == mrXId) {
         // Can Mr.X move in the next turn, without going on a detectives field?
@@ -243,14 +249,9 @@ void GameSession::checkWinCondition() {
             }
         }
         if (!movePossible) {
-            state_.gameOver == GameOver::Detectives;
+            state_.gameOver = GameOver::Detectives;
             return;
         }
-    }
-    // Did Mr.X sucessfully evade the detectives
-    if (state_.round > 24) {
-        state_.gameOver == GameOver::MisterX;
-        return;
     }
 }
 
