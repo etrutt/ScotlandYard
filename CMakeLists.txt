@@ -69,7 +69,7 @@ CPMAddPackage(
 find_package(SDL2 QUIET)
 find_package(SDL2_image QUIET)
 
-if(SDL2_FOUND AND SLD2_image_FOUND)
+if(SDL2_FOUND AND SDL2_image_FOUND)
     message(STATUS "Using system installed SDL2 and SDL2_image")
     set(SDL2_TARGET SDL2::SDL2)
     set(SDL2_IMAGE_TARGET SDL2_image::SDL2_image)
