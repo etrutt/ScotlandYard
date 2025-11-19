@@ -29,22 +29,32 @@ TicketManager::TicketManager(const std::vector<PlayerInfo> &players) {
 }
 
 bool TicketManager::ticketAvailable(int playerId, TicketType type) const {
-    (void) playerId;
-    (void) type;
+
+    if (auto it = tickets_.find(playerId); it != tickets_.end()) {
+        return it->second.count(type) > 0;
+    }
+    // Player id not found
     return false;
 }
 
 bool TicketManager::useTicket(int playerId, TicketType type, int amount) {
-    (void) playerId;
-    (void) type;
-    (void) amount;
+
+    if (!ticketAvailable(playerId, type)) {
+        return false;
+    }
+
+    if (auto it = tickets_.find(playerId); it != tickets_.end()) {
+        return it->second.spend(type, amount);
+    }
+    // Player id not found
     return false;
 }
 
 void TicketManager::grantTicket(int playerId, TicketType type, int amount) {
-    (void) playerId;
-    (void) type;
-    (void) amount;
+
+    if (auto it = tickets_.find(playerId); it != tickets_.end()) {
+        it->second.refund(type, amount);
+    }
 }
 
 TicketInventory TicketManager::getInventory(int playerId) const { return tickets_.at(playerId); }
