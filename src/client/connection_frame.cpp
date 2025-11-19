@@ -5,11 +5,11 @@
 #include "imgui_stdlib.h" // Required for ImGui::InputText with std::string
 
 // Standard library includes for randNameGenerator
-#include <string>
-#include <vector>
-#include <random>
 #include <chrono>
 #include <iostream> // For error logging
+#include <random>
+#include <string>
+#include <vector>
 
 /**
  * @brief Constructor: Initializes default values for the input buffers.
@@ -52,16 +52,12 @@ void ConnectionFrame::OnConnectButtonClicked() {
 /**
  * @brief Checks if the 'Connect' button was clicked in the last frame.
  */
-bool ConnectionFrame::shouldAttemptConnect() const {
-    return connectAttemptPending_;
-}
+bool ConnectionFrame::shouldAttemptConnect() const { return connectAttemptPending_; }
 
 /**
  * @brief Resets the internal flag after the connection attempt is processed.
  */
-void ConnectionFrame::resetConnectFlag() {
-    connectAttemptPending_ = false;
-}
+void ConnectionFrame::resetConnectFlag() { connectAttemptPending_ = false; }
 
 /**
  * @brief Draws the entire connection dialog window using ImGui calls.

@@ -2,22 +2,22 @@
 #include "imgui.h" // Essential for ImGui drawing
 
 // Standard libraries and synchronization
-#include <iostream>
-#include <string>
-#include <mutex>
 #include <algorithm>
+#include <iostream>
+#include <mutex>
+#include <string>
 #include <vector>
 
 // External Dependencies confirmed by headers
 #include <nlohmann/json.hpp>
 #include "client.hpp"
+#include "shared/game_state.hpp"
 #include "shared/messages.hpp"
 #include "shared/player_info.hpp"
 #include "shared/player_types.hpp"
-#include "shared/game_state.hpp"
 
 
-const char* ROLE_LABELS[] = { "Any", "MisterX", "Detective" };
+const char *ROLE_LABELS[] = {"Any", "MisterX", "Detective"};
 // =========================================================================================
 // HELPER FUNCTIONS
 // =========================================================================================
@@ -25,11 +25,15 @@ const char* ROLE_LABELS[] = { "Any", "MisterX", "Detective" };
 namespace {
     std::string formatPlayerStateSuffix(PlayerState state) {
         switch (state) {
-            case PlayerState::Ready: return " (Ready)";
-            case PlayerState::InGame: return " (In Game)";
-            case PlayerState::Disconnected: return " (Disconnected)";
+            case PlayerState::Ready:
+                return " (Ready)";
+            case PlayerState::InGame:
+                return " (In Game)";
+            case PlayerState::Disconnected:
+                return " (Disconnected)";
             case PlayerState::Lobby:
-            default: return " (Not Ready)";
+            default:
+                return " (Not Ready)";
         }
     }
 
@@ -61,7 +65,7 @@ LobbyFrame::LobbyFrame(Client *client) : client_(client) {
 
 // --- Public State Accessor ---
 
-bool LobbyFrame::checkGameStart(GameState& outGameState) {
+bool LobbyFrame::checkGameStart(GameState &outGameState) {
     std::lock_guard<std::mutex> lock(updateMutex_);
     if (shouldStartGame_) {
         outGameState = std::move(initialGameState_); // Move data out
@@ -73,13 +77,9 @@ bool LobbyFrame::checkGameStart(GameState& outGameState) {
 
 // --- Handlers (UI -> Client) ---
 
-void LobbyFrame::HandleReadyToggle() {
-    client_->toggleReady();
-}
+void LobbyFrame::HandleReadyToggle() { client_->toggleReady(); }
 
-void LobbyFrame::HandleStartGame() {
-    client_->sendStartGame();
-}
+void LobbyFrame::HandleStartGame() { client_->sendStartGame(); }
 
 void LobbyFrame::HandleSetRolePreference() {
     const PlayerRole selectedRole = mapPreferenceToRole(selectedRolePreference_);
@@ -96,7 +96,7 @@ void LobbyFrame::ProcessServerUpdates() {
         updatesToProcess.swap(pendingUpdates_);
     }
 
-    for (const auto& messageString : updatesToProcess) {
+    for (const auto &messageString: updatesToProcess) {
         try {
             nlohmann::json messageJson = nlohmann::json::parse(messageString);
             auto message = Message::fromJson(messageJson);
@@ -121,22 +121,21 @@ void LobbyFrame::ProcessServerUpdates() {
                     std::cerr << "Unexpected message type in lobby: " << static_cast<int>(message->getMessageType())
                               << std::endl;
             }
-        } catch (const std::exception& e) {
+        } catch (const std::exception &e) {
             std::cerr << "Error processing server message: " << e.what() << std::endl;
         }
     }
 }
 
 // Updates local state flags after a PlayerListUpdate
-void LobbyFrame::UpdateStateFromPlayerList(const std::vector<PlayerInfo>& list) {
+void LobbyFrame::UpdateStateFromPlayerList(const std::vector<PlayerInfo> &list) {
     const int myPlayerId = client_->getPlayerId();
 
     // Determine Host status (Assuming host is the first player)
     isHost_ = (!list.empty() && list[0].id == myPlayerId);
 
     // Update the local ready state flag for button labeling
-    auto it = std::find_if(list.begin(), list.end(),
-                           [myPlayerId](const PlayerInfo& p) { return p.id == myPlayerId; });
+    auto it = std::find_if(list.begin(), list.end(), [myPlayerId](const PlayerInfo &p) { return p.id == myPlayerId; });
 
     if (it != list.end()) {
         isReady_ = (it->state == PlayerState::Ready);
@@ -156,10 +155,10 @@ void LobbyFrame::Draw() {
     ImGui::Text("**Players**");
     ImGui::BeginChild("PlayerScroll", ImVec2(400, 150), ImGuiChildFlags_Border);
 
-    const auto& fullPlayerList = client_->getPlayerList();
+    const auto &fullPlayerList = client_->getPlayerList();
     const int myPlayerId = client_->getPlayerId();
 
-    for (const auto& player : fullPlayerList) {
+    for (const auto &player: fullPlayerList) {
         std::string label = player.name + formatPlayerStateSuffix(player.state);
         if (player.role != PlayerRole::None) {
             label += " - " + playerRoleDisplayName(player.role);
@@ -185,7 +184,8 @@ void LobbyFrame::Draw() {
         if (ImGui::RadioButton(ROLE_LABELS[i], &currentRoleIndex, i)) {
             selectedRolePreference_ = static_cast<RolePreference>(i);
         }
-        if (i < IM_ARRAYSIZE(ROLE_LABELS) - 1) ImGui::SameLine();
+        if (i < IM_ARRAYSIZE(ROLE_LABELS) - 1)
+            ImGui::SameLine();
     }
 
     // 4. Set Preference Button
@@ -196,7 +196,7 @@ void LobbyFrame::Draw() {
     ImGui::Separator();
 
     // 5. Ready/Cancel Button
-    const char* readyLabel = isReady_ ? "Cancel Ready" : "Ready";
+    const char *readyLabel = isReady_ ? "Cancel Ready" : "Ready";
     if (ImGui::Button(readyLabel, ImVec2(120, 0))) {
         HandleReadyToggle();
     }

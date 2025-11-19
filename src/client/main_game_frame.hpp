@@ -1,9 +1,9 @@
 #pragma once
 
-#include "imgui.h"
-#include <vector>
-#include <string>
 #include <map>
+#include <string>
+#include <vector>
+#include "imgui.h"
 #include "shared/game_state.hpp"
 
 // We only need the type, so forward-declare GLuint
@@ -16,7 +16,7 @@ public:
      * @brief Constructor.
      * @param image_path Path to the background map image.
      */
-    MainFrame(const std::string& image_path);
+    MainFrame(const std::string &image_path);
 
     /**
      * @brief Destructor. Cleans up the OpenGL texture.
@@ -34,7 +34,7 @@ public:
     void Draw(int window_width, int window_height);
 
 
-    void updateGameState(const GameState& state);
+    void updateGameState(const GameState &state);
 
     void setLocalPlayerId(int id) { m_localPlayerId = id; }
 
@@ -55,7 +55,7 @@ private:
      * @param path Filepath to the image.
      * @return true on success, false on failure.
      */
-    bool loadMapTexture(const std::string& path);
+    bool loadMapTexture(const std::string &path);
 
     /**
      * @brief Generic helper to load any PNG into an OpenGL texture ID.
@@ -63,14 +63,14 @@ private:
      * @param path Filepath to the image.
      * @return GLuint texture ID (0 if failed).
      */
-    GLuint loadTextureFromFile(const std::string& path);
+    GLuint loadTextureFromFile(const std::string &path);
 
 
     /**
      * @brief Helper function for click detection.
      * @return true if the point is inside the circle's radius.
      */
-    bool isPointInsideCircle(const ImVec2& point, const ImVec2& center, float radius) const;
+    bool isPointInsideCircle(const ImVec2 &point, const ImVec2 &center, float radius) const;
 
     /**
      * @brief Handles all zoom and pan logic for the map.
@@ -91,7 +91,7 @@ private:
 
     /**
      * @brief Draws the Counter for Tickets
-    */
+     */
     void drawTicketCounter(float counter_width, float counter_height, float counter_pos_x);
 
     // --- Private Member Variables ---

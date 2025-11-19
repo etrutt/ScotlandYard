@@ -1,13 +1,13 @@
 #ifndef LOBBYFRAME_HPP
 #define LOBBYFRAME_HPP
 
-#include <vector>
-#include <string>
 #include <mutex>
+#include <string>
+#include <vector>
 // External dependencies confirmed by project headers
 #include "client.hpp"
-#include "shared/player_info.hpp" // Defines PlayerInfo (used in client_->getPlayerList())
 #include "shared/game_state.hpp" // Defines GameState (used for game start)
+#include "shared/player_info.hpp" // Defines PlayerInfo (used in client_->getPlayerList())
 
 /**
  * @class LobbyFrame
@@ -33,7 +33,7 @@ public:
      * @param outGameState Reference to hold the GameState data.
      * @return true if a game start signal was pending, false otherwise.
      */
-    bool checkGameStart(GameState& outGameState);
+    bool checkGameStart(GameState &outGameState);
 
     /**
      * @enum RolePreference
@@ -41,7 +41,7 @@ public:
      */
     enum class RolePreference {
         // These map to the indices used to select roles in allPlayerRoles
-        ANY  = 0, // Corresponds to PlayerRole::NONE if you use a specific array index
+        ANY = 0, // Corresponds to PlayerRole::NONE if you use a specific array index
         MISTERX = 1, // Corresponds to PlayerRole::MisterX (based on common game roles)
         DETECTIVE = 2 // Corresponds to PlayerRole::Detective
     };
@@ -66,7 +66,7 @@ private:
     void ProcessServerUpdates();
 
     // Updates local state flags based on the latest PlayerInfo list from the client
-    void UpdateStateFromPlayerList(const std::vector<PlayerInfo>& list);
+    void UpdateStateFromPlayerList(const std::vector<PlayerInfo> &list);
 
     // Handles UI actions (Called by Draw() when a button is clicked)
     void HandleReadyToggle();
