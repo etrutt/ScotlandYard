@@ -156,6 +156,24 @@ void Server::processPlayerActions(int playerId) {
                     }
                     break;
                 }
+                case MessageType::DOUBLE_MOVE: {
+                    std::cout << "[RECV] DoubleMoveMessage" << std::endl;
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+                    bool valid = activeGame_->doubleMove(playerId);
+                    if (valid) {
+                        broadcastGameState();
+                    } else {
+                        std::cout << "Invalid double move from player " << playerId << std::endl;
+                    }
+                    break;
+                }
                 default:
                     std::cerr << "Unhandled message type from player " << playerId << std::endl;
                     break;
@@ -217,6 +235,7 @@ void Server::broadcastGameState() {
             socket->write(payload);
         }
     }
+    std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
 }
 
 void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }

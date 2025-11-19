@@ -39,7 +39,7 @@ public:
      *
      * Automatically marks the entry as hidden; revealUpTo() flips the flag later.
      */
-    void recordMove(int round, int playerId, int destination, TicketType ticket);
+    void recordMove(int round, int playerId, int destination, TicketType ticket, bool reveal = false);
 
     /**
      * @brief Marks all entries up to and including the round as revealed.

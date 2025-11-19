@@ -36,6 +36,7 @@ enum class MessageType {
     READY,
     START_GAME,
     SUBMIT_MOVE,
+    DOUBLE_MOVE,
     SEND_CHAT
 };
 
@@ -292,6 +293,26 @@ public:
     }
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SubmitMoveMessage, player_id, ticket, destination)
+};
+
+/**
+ * @class DoubleMoveMessage
+ * @brief Client telling server to expect a double move
+ */
+class DoubleMoveMessage : public Message {
+public:
+    int player_id;
+
+    DoubleMoveMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::DOUBLE_MOVE; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<DoubleMoveMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<DoubleMoveMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(DoubleMoveMessage, player_id)
 };
 
 /**
