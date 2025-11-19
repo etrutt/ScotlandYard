@@ -9,15 +9,48 @@
 #include <cmath>
 #include <algorithm> // For std::min and std::max
 
+
+
+
+//enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
+namespace {
+    std::string ticketTypeToString(TicketType type) {
+        switch (type) {
+            case TicketType::Bus: return "Bus";
+            case TicketType::S_Bahn: return "SBahn";
+            case TicketType::Intercity: return "IC";
+            case TicketType::Halbtax: return "HalbTax";
+            case TicketType::Generalabonnement: return "GA";
+            default: return "Bus";
+        }
+    }
+}
+
+void MainFrame::updateGameState(const GameState& state) {
+    m_gameState = state;
+}
+
 MainFrame::MainFrame(const std::string& image_path) {
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
+
+     // 2. Load Ticket Icons from assets/ folder
+    // We assume assets are relative to the working directory
+    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/Bus.png");
+    m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
+    m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
+    m_ticket_textures["GA"] = loadTextureFromFile("../assets/GA.png");
+    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax.png");
+
+
+
     // Load the map texture
-    if (!loadTexture(image_path)) {
+    if (!loadMapTexture(image_path)) {
         SDL_Log("Failed to load texture: %s", image_path.c_str());
         // Handle error appropriately (e.g., throw exception or set error state)
     }
+
 
     // Initialize nodes (from original code)
     m_nodes = {
@@ -35,7 +68,32 @@ MainFrame::~MainFrame() {
     }
 }
 
-bool MainFrame::loadTexture(const std::string& path) {
+GLuint MainFrame::loadTextureFromFile(const std::string& path) {
+    SDL_Surface* surface = IMG_Load(path.c_str());
+    if (!surface) {
+        SDL_Log("Failed to load image: %s. Error: %s", path.c_str(), IMG_GetError());
+        return 0;
+    }
+
+    GLuint textureID;
+    glGenTextures(1, &textureID);
+    glBindTexture(GL_TEXTURE_2D, textureID);
+
+    GLint format = (surface->format->BytesPerPixel == 4) ? GL_RGBA : GL_RGB;
+    glTexImage2D(GL_TEXTURE_2D, 0, format, surface->w, surface->h, 0, format, GL_UNSIGNED_BYTE, surface->pixels);
+
+    // Set texture parameters
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    // Clean up
+    glBindTexture(GL_TEXTURE_2D, 0);
+    SDL_FreeSurface(surface);
+
+    return textureID;
+}
+
+bool MainFrame::loadMapTexture(const std::string& path) {
     // Load image using SDL_image
     SDL_Surface* surface = IMG_Load(path.c_str());
     if (!surface) {
@@ -76,7 +134,7 @@ void MainFrame::Draw(int window_width, int window_height) {
     int h = window_height;
 
     // Layout split
-    float chat_width = w / 4.0f;
+    float chat_width = std::min(450.0f, std::max(w / 4.0f, 300.0f));
     float map_width = (float)w - chat_width;
 
     // Compute minimum zoom so the image always fits in map area
@@ -95,6 +153,7 @@ void MainFrame::Draw(int window_width, int window_height) {
     // Draw panels
     drawMapPanel(map_width, (float)h, min_zoom);
     drawChatPanel(chat_width, (float)h, map_width);
+    drawTicketCounter(chat_width, (float)h, map_width);
 }
 
 
@@ -248,5 +307,82 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     }
     ImGui::PopItemWidth();
 
+    ImGui::End();
+}
+
+void MainFrame::drawTicketCounter(float counter_width, float counter_height, float counter_pos_x) {
+    ImGui::SetNextWindowPos(ImVec2(counter_pos_x, counter_height * 3.0f / 5.0f));
+    ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
+
+    ImGui::Begin("Player Tickets", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+    ImGui::Separator();
+
+    // If no players yet, show waiting text
+    if (m_gameState.players.empty()) {
+        ImGui::TextColored(ImVec4(1, 1, 0, 1), "Waiting for game start...");
+        ImGui::End();
+        return;
+    }
+
+    ImGui::BeginChild("InventoryList");
+
+    // Loop through all players in the state
+    for (const auto& player : m_gameState.players) {
+
+        // 1. Draw Player Name
+        if (player.id == m_gameState.currentPlayerId && player.id == m_localPlayerId) {
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+            ImGui::SameLine();
+            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
+            }
+        else if (player.id == m_localPlayerId) ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+        else if (player.id == m_gameState.currentPlayerId) {
+            ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
+            ImGui::SameLine();
+            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
+        }
+        else  ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
+
+        // 2. Check if they have an inventory
+        if (m_gameState.ticketInventories.count(player.id)) {
+            const auto& inventory = m_gameState.ticketInventories.at(player.id);
+
+            // Create a table for icons
+            if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
+
+                // Helper lambda to draw one ticket type
+                auto drawTicker = [&](const std::string& label, TicketType type) {
+                    ImGui::TableNextColumn();
+
+                    // Draw Icon
+                    GLuint texID = m_ticket_textures[label];
+                    if (texID) ImGui::Image((void*)(intptr_t)texID, ImVec2(20, 20));
+
+                    ImGui::SameLine();
+
+                    // Draw Count (Accessing the map inside TicketInventory)
+                    // Note: Ensure TicketInventory has a public map or 'at' method.
+                    // Standard approach: inventory.tickets.at(type)
+                    int count = 0;
+                    if(inventory.tickets.count(type)) count = inventory.tickets.at(type);
+                    ImGui::Text("%d", count);
+                };
+
+                // Draw the 3 main types
+                drawTicker("Bus", TicketType::Bus);
+                drawTicker("SBahn", TicketType::S_Bahn); // "SBahn" usually maps to Underground
+                drawTicker("IC", TicketType::Intercity);           // "IC" usually maps to Taxi
+
+                if (player.role == PlayerRole::MisterX) {
+                    drawTicker("HalbTax", TicketType::Halbtax);
+                    drawTicker("GA", TicketType::Generalabonnement);
+                }
+
+                ImGui::EndTable();
+            }
+        }
+        ImGui::Separator();
+    }
+    ImGui::EndChild();
     ImGui::End();
 }

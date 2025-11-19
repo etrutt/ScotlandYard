@@ -4,7 +4,6 @@
 #include <vector>
 #include <string>
 #include <mutex>
-
 // External dependencies confirmed by project headers
 #include "client.hpp"
 #include "shared/player_info.hpp" // Defines PlayerInfo (used in client_->getPlayerList())

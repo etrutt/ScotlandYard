@@ -3,6 +3,8 @@
 #include "imgui.h"
 #include <vector>
 #include <string>
+#include <map>
+#include "shared/game_state.hpp"
 
 // We only need the type, so forward-declare GLuint
 // to avoid including heavy OpenGL headers in our .hpp
@@ -31,6 +33,12 @@ public:
      */
     void Draw(int window_width, int window_height);
 
+
+    void updateGameState(const GameState& state);
+
+    void setLocalPlayerId(int id) { m_localPlayerId = id; }
+
+
 private:
     // --- Private Structures ---
 
@@ -47,7 +55,16 @@ private:
      * @param path Filepath to the image.
      * @return true on success, false on failure.
      */
-    bool loadTexture(const std::string& path);
+    bool loadMapTexture(const std::string& path);
+
+    /**
+     * @brief Generic helper to load any PNG into an OpenGL texture ID.
+     * Does NOT modify member variables.
+     * @param path Filepath to the image.
+     * @return GLuint texture ID (0 if failed).
+     */
+    GLuint loadTextureFromFile(const std::string& path);
+
 
     /**
      * @brief Helper function for click detection.
@@ -72,12 +89,20 @@ private:
     void drawChatPanel(float chat_width, float chat_height, float chat_pos_x);
 
 
+    /**
+     * @brief Draws the Counter for Tickets
+    */
+    void drawTicketCounter(float counter_width, float counter_height, float counter_pos_x);
+
     // --- Private Member Variables ---
 
     // Map Texture
     GLuint m_textureID = 0;
     int m_image_w = 0;
     int m_image_h = 0;
+
+    // Ticket Textures
+    std::map<std::string, GLuint> m_ticket_textures;
 
     // Map State
     float m_zoom = 1.0f;
@@ -98,4 +123,7 @@ private:
     // Chat Data
     std::vector<std::string> m_messages;
     char m_input_buf[256];
+
+    GameState m_gameState;
+    int m_localPlayerId = -1;
 };
