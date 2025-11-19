@@ -1,0 +1,377 @@
+#include "main_game_frame.hpp"
+
+// Include necessary headers for implementation
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h> // For IMG_Load
+#include <SDL2/SDL_opengl.h> // For GLuint, glGenTextures, etc.
+#include <algorithm> // For std::min and std::max
+#include <cmath>
+#include "backends/imgui_impl_opengl3.h"
+#include "backends/imgui_impl_sdl2.h"
+
+
+// enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
+namespace {
+    std::string ticketTypeToString(TicketType type) {
+        switch (type) {
+            case TicketType::Bus:
+                return "Bus";
+            case TicketType::S_Bahn:
+                return "SBahn";
+            case TicketType::Intercity:
+                return "IC";
+            case TicketType::Halbtax:
+                return "HalbTax";
+            case TicketType::Generalabonnement:
+                return "GA";
+            default:
+                return "Bus";
+        }
+    }
+} // namespace
+
+void MainFrame::updateGameState(const GameState &state) { m_gameState = state; }
+
+MainFrame::MainFrame(const std::string &image_path) {
+    // Initialize chat buffer
+    m_input_buf[0] = '\0';
+
+
+    // 2. Load Ticket Icons from assets/ folder
+    // We assume assets are relative to the working directory
+    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/Bus.png");
+    m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
+    m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
+    m_ticket_textures["GA"] = loadTextureFromFile("../assets/GA.png");
+    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax.png");
+
+
+    // Load the map texture
+    if (!loadMapTexture(image_path)) {
+        SDL_Log("Failed to load texture: %s", image_path.c_str());
+        // Handle error appropriately (e.g., throw exception or set error state)
+    }
+
+
+    // Initialize nodes (from original code)
+    m_nodes = {
+            {{206, 69}, false},
+            {{1149, 402}, false},
+            {{520, 680}, false},
+            {{395, 792}, false},
+    };
+}
+
+MainFrame::~MainFrame() {
+    // Clean up the OpenGL texture
+    if (m_textureID != 0) {
+        glDeleteTextures(1, &m_textureID);
+    }
+}
+
+GLuint MainFrame::loadTextureFromFile(const std::string &path) {
+    SDL_Surface *surface = IMG_Load(path.c_str());
+    if (!surface) {
+        SDL_Log("Failed to load image: %s. Error: %s", path.c_str(), IMG_GetError());
+        return 0;
+    }
+
+    GLuint textureID;
+    glGenTextures(1, &textureID);
+    glBindTexture(GL_TEXTURE_2D, textureID);
+
+    GLint format = (surface->format->BytesPerPixel == 4) ? GL_RGBA : GL_RGB;
+    glTexImage2D(GL_TEXTURE_2D, 0, format, surface->w, surface->h, 0, format, GL_UNSIGNED_BYTE, surface->pixels);
+
+    // Set texture parameters
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    // Clean up
+    glBindTexture(GL_TEXTURE_2D, 0);
+    SDL_FreeSurface(surface);
+
+    return textureID;
+}
+
+bool MainFrame::loadMapTexture(const std::string &path) {
+    // Load image using SDL_image
+    SDL_Surface *surface = IMG_Load(path.c_str());
+    if (!surface) {
+        SDL_Log("Failed to load image: %s", IMG_GetError());
+        return false;
+    }
+
+    // Get image properties
+    m_image_w = surface->w;
+    m_image_h = surface->h;
+
+    // Create OpenGL texture
+    glGenTextures(1, &m_textureID);
+    glBindTexture(GL_TEXTURE_2D, m_textureID);
+
+    GLint format = surface->format->BytesPerPixel == 4 ? GL_RGBA : GL_RGB;
+    glTexImage2D(GL_TEXTURE_2D, 0, format, m_image_w, m_image_h, 0, format, GL_UNSIGNED_BYTE, surface->pixels);
+
+    // Set texture parameters
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    // Clean up
+    glBindTexture(GL_TEXTURE_2D, 0);
+    SDL_FreeSurface(surface);
+
+    return true;
+}
+
+bool MainFrame::isPointInsideCircle(const ImVec2 &point, const ImVec2 &center, float radius) const {
+    float dx = point.x - center.x;
+    float dy = point.y - center.y;
+    return (dx * dx + dy * dy) <= radius * radius;
+}
+
+void MainFrame::Draw(int window_width, int window_height) {
+    int w = window_width;
+    int h = window_height;
+
+    // Layout split
+    float chat_width = std::min(450.0f, std::max(w / 4.0f, 300.0f));
+    float map_width = (float) w - chat_width;
+
+    // Compute minimum zoom so the image always fits in map area
+    double min_zoom = std::max((double) map_width / m_image_w, (double) h / m_image_h);
+    if (m_zoom < min_zoom)
+        m_zoom = min_zoom;
+
+    // Recenter image if window resized
+    if (w != m_last_w || h != m_last_h) {
+        m_origin.x = (map_width - m_image_w * m_zoom) / 2.0f;
+        m_origin.y = (h - m_image_h * m_zoom) / 2.0f;
+        m_last_w = w;
+        m_last_h = h;
+    }
+
+    // Draw panels
+    drawMapPanel(map_width, (float) h, min_zoom);
+    drawChatPanel(chat_width, (float) h, map_width);
+    drawTicketCounter(chat_width, (float) h, map_width);
+}
+
+
+void MainFrame::handleMapControls(float map_width, float map_height, double min_zoom) {
+    ImGuiIO &io = ImGui::GetIO();
+    ImVec2 mouse_pos = io.MousePos;
+    ImVec2 map_window_pos = ImGui::GetWindowPos();
+
+    // Convert to local coordinates (inside Map window)
+    ImVec2 local_mouse = {mouse_pos.x - map_window_pos.x, mouse_pos.y - map_window_pos.y};
+
+    if (ImGui::IsWindowHovered()) {
+        // === Handle zoom (identical logic to your working SDL example) ===
+        if (io.MouseWheel != 0.0f) {
+            ImVec2 map_before = {(local_mouse.x - m_origin.x) / m_zoom, (local_mouse.y - m_origin.y) / m_zoom};
+
+            // Apply zoom increment (fixed step, not proportional)
+            if (io.MouseWheel > 0)
+                m_zoom += m_zoom_speed;
+            if (io.MouseWheel < 0)
+                m_zoom -= m_zoom_speed;
+
+            // Clamp zoom to stay within min_zoom..4.0
+            if (m_zoom < min_zoom)
+                m_zoom = min_zoom;
+            if (m_zoom > 4.0)
+                m_zoom = 4.0;
+
+            // Recenter around mouse
+            m_origin.x = local_mouse.x - map_before.x * m_zoom;
+            m_origin.y = local_mouse.y - map_before.y * m_zoom;
+
+            // Keep map within view area
+            m_origin.x = std::min(0.0f, std::max(m_origin.x, map_width - m_image_w * m_zoom));
+            m_origin.y = std::min(0.0f, std::max(m_origin.y, map_height - m_image_h * m_zoom));
+        }
+
+        // === Node clicks ===
+        bool clicked_on_node = false;
+        if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+            for (auto &node: m_nodes) {
+                ImVec2 node_screen = {m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom};
+                float node_radius = m_base_node_radius * m_zoom;
+                if (isPointInsideCircle(local_mouse, node_screen, node_radius)) {
+                    node.marked = !node.marked;
+                    clicked_on_node = true;
+                    break;
+                }
+            }
+        }
+
+        // === Handle panning ===
+        if (!clicked_on_node && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+            m_is_panning = true;
+            m_pan_start_mouse = local_mouse;
+            m_pan_start_origin = m_origin;
+        }
+
+        if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+            m_is_panning = false;
+
+        if (m_is_panning && ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
+            ImVec2 delta = {local_mouse.x - m_pan_start_mouse.x, local_mouse.y - m_pan_start_mouse.y};
+            m_origin.x = m_pan_start_origin.x + delta.x;
+            m_origin.y = m_pan_start_origin.y + delta.y;
+        }
+    }
+
+    // Final clamp (ensure map visible)
+    m_origin.x = std::min(0.0f, std::max(m_origin.x, map_width - m_image_w * m_zoom));
+    m_origin.y = std::min(0.0f, std::max(m_origin.y, map_height - m_image_h * m_zoom));
+}
+
+
+void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom) {
+    ImGui::SetNextWindowPos(ImVec2(0, 0));
+    ImGui::SetNextWindowSize(ImVec2(map_width, map_height));
+    ImGui::Begin("Map", nullptr,
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
+                         ImGuiWindowFlags_NoCollapse);
+
+    // Handle all mouse interactions (zoom, pan, click)
+    handleMapControls(map_width, map_height, min_zoom);
+
+    ImDrawList *draw_list = ImGui::GetWindowDrawList();
+
+    // --- Draw image ---
+    ImVec2 img_min(m_origin.x, m_origin.y);
+    ImVec2 img_max(m_origin.x + m_image_w * m_zoom, m_origin.y + m_image_h * m_zoom);
+    draw_list->AddImage((void *) (intptr_t) m_textureID, img_min, img_max);
+
+    // --- Draw nodes ---
+    for (const auto &node: m_nodes) {
+        ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
+        float node_radius = m_base_node_radius * m_zoom;
+
+        ImU32 color = node.marked ? IM_COL32(255, 50, 50, 255) // Red
+                                  : IM_COL32(0, 200, 255, 255); // Blue
+
+        draw_list->AddCircleFilled(node_screen_pos, node_radius, color);
+        draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 2.0f);
+    }
+
+    ImGui::End();
+}
+
+void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_pos_x) {
+    ImGui::SetNextWindowPos(ImVec2(chat_pos_x, 0));
+    ImGui::SetNextWindowSize(ImVec2(chat_width, chat_height * 3.0f / 5.0f)); // 3/5 height
+    ImGui::Begin("Chat", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+
+    // Chat history
+    ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
+    for (const auto &msg: m_messages) {
+        ImGui::TextWrapped("%s", msg.c_str());
+    }
+    // Auto-scroll
+    if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
+        ImGui::SetScrollHereY(1.0f);
+    }
+    ImGui::EndChild();
+
+    ImGui::Separator();
+
+    // Chat input
+    ImGui::PushItemWidth(-ImGui::GetFrameHeightWithSpacing() - 10);
+    bool enter_pressed = ImGui::InputText("##ChatInput", m_input_buf, IM_ARRAYSIZE(m_input_buf),
+                                          ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::SameLine();
+    if (ImGui::Button("Send") || enter_pressed) {
+        if (strlen(m_input_buf) > 0) {
+            m_messages.push_back(std::string("You: ") + m_input_buf);
+            m_input_buf[0] = '\0'; // Clear buffer
+        }
+        ImGui::SetKeyboardFocusHere(-1); // Refocus input text
+    }
+    ImGui::PopItemWidth();
+
+    ImGui::End();
+}
+
+void MainFrame::drawTicketCounter(float counter_width, float counter_height, float counter_pos_x) {
+    ImGui::SetNextWindowPos(ImVec2(counter_pos_x, counter_height * 3.0f / 5.0f));
+    ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
+
+    ImGui::Begin("Player Tickets", nullptr,
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+    ImGui::Separator();
+
+    // If no players yet, show waiting text
+    if (m_gameState.players.empty()) {
+        ImGui::TextColored(ImVec4(1, 1, 0, 1), "Waiting for game start...");
+        ImGui::End();
+        return;
+    }
+
+    ImGui::BeginChild("InventoryList");
+
+    // Loop through all players in the state
+    for (const auto &player: m_gameState.players) {
+
+        // 1. Draw Player Name
+        if (player.id == m_gameState.currentPlayerId && player.id == m_localPlayerId) {
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+            ImGui::SameLine();
+            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
+        } else if (player.id == m_localPlayerId)
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+        else if (player.id == m_gameState.currentPlayerId) {
+            ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
+            ImGui::SameLine();
+            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
+        } else
+            ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
+
+        // 2. Check if they have an inventory
+        if (m_gameState.ticketInventories.count(player.id)) {
+            const auto &inventory = m_gameState.ticketInventories.at(player.id);
+
+            // Create a table for icons
+            if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
+
+                // Helper lambda to draw one ticket type
+                auto drawTicker = [&](const std::string &label, TicketType type) {
+                    ImGui::TableNextColumn();
+
+                    // Draw Icon
+                    GLuint texID = m_ticket_textures[label];
+                    if (texID)
+                        ImGui::Image((void *) (intptr_t) texID, ImVec2(20, 20));
+
+                    ImGui::SameLine();
+
+                    // Draw Count (Accessing the map inside TicketInventory)
+                    // Note: Ensure TicketInventory has a public map or 'at' method.
+                    // Standard approach: inventory.tickets.at(type)
+                    int count = 0;
+                    if (inventory.tickets.count(type))
+                        count = inventory.tickets.at(type);
+                    ImGui::Text("%d", count);
+                };
+
+                // Draw the 3 main types
+                drawTicker("Bus", TicketType::Bus);
+                drawTicker("SBahn", TicketType::S_Bahn); // "SBahn" usually maps to Underground
+                drawTicker("IC", TicketType::Intercity); // "IC" usually maps to Taxi
+
+                if (player.role == PlayerRole::MisterX) {
+                    drawTicker("HalbTax", TicketType::Halbtax);
+                    drawTicker("GA", TicketType::Generalabonnement);
+                }
+
+                ImGui::EndTable();
+            }
+        }
+        ImGui::Separator();
+    }
+    ImGui::EndChild();
+    ImGui::End();
+}

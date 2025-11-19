@@ -1,54 +1,76 @@
 #ifndef CONNECTIONFRAME_HPP
 #define CONNECTIONFRAME_HPP
 
-#include <wx/wx.h>
+#include <string>
 
-#include "gui_helpers.hpp"
-#include "lobby_frame.hpp"
-
-/**
- * @class RaceConditionApp
- * @brief Thin wxWidgets entry point that spins up the initial connection dialog.
- */
-class RaceConditionApp : public wxApp {
-public:
-    bool OnInit() override;
-};
+// Forward-declare LobbyFrame as it's part of the flow, but not needed for the header
+class LobbyFrame;
 
 /**
  * @class ConnectionFrame
- * @brief Modal dialog prompting the user for server address, port, and nickname before joining the lobby.
+ * @brief Manages state and draws the ImGui dialog for server connection.
  *
- * The frame simply collects data and notifies the application when the user confirms. Any validation or network calls
- * are delegated to code listening to the connect button event.
+ * This class replaces the wxFrame by holding the input buffers and providing
+ * a Draw() method for the main ImGui loop.
  */
-class ConnectionFrame : public wxFrame {
+class ConnectionFrame {
 public:
-    explicit ConnectionFrame(wxWindow *parent);
+    /**
+     * @brief Constructor: Initializes default values for the input buffers.
+     * @param parent (This is ignored in ImGui, kept for compatibility with old new ConnectionFrame(this))
+     */
+    explicit ConnectionFrame(void *parent = nullptr);
 
-    wxString getServerAddress() const { return serverAddressField_->getValue(); }
-    wxString getPort() const { return portField_->getValue(); }
-    wxString getPlayerName() const { return playerNameField_->getValue(); }
+    /**
+     * @brief Draws the entire connection dialog window using ImGui calls.
+     *
+     * This function is called every frame by the main application loop.
+     */
+    void Draw();
+
+    /**
+     * @brief Checks if the 'Connect' button was clicked in the last frame.
+     * @return true if the connection should be attempted.
+     */
+    bool shouldAttemptConnect() const;
+
+    /**
+     * @brief Resets the internal flag after the connection attempt is processed.
+     */
+    void resetConnectFlag();
+
+    // --- Accessors ---
+    // Note: The original wxString is replaced with std::string
+    std::string getServerAddress() const { return serverAddressBuffer_; }
+    std::string getPort() const { return portBuffer_; }
+    std::string getPlayerName() const { return playerNameBuffer_; }
 
 private:
     /**
      * @brief Generates a fun default player name to pre-fill the form.
-     *
-     * Keeps the dialog from appearing empty and nudges players to join quickly during demos.
      */
-    wxString randNameGenerator() const;
 
-    InputField *serverAddressField_ = nullptr;
-    InputField *portField_ = nullptr;
-    InputField *playerNameField_ = nullptr;
-    wxButton *connectButton_ = nullptr;
+    // --- State Buffers ---
+    // Replaces InputField* and wxButton*
+    std::string serverAddressBuffer_;
+    std::string portBuffer_;
+    std::string playerNameBuffer_;
+
+    // Internal flag to signal the main loop (replaces wxEvent)
+    bool connectAttemptPending_ = false;
 
     /**
-     * @brief Attempts to connect to the server and opens the lobby.
-     *
-     * Reads values from the input fields, validates basic format, and delegates connection setup to the application.
+     * @brief Internal helper called by Draw() when the ImGui button is clicked.
      */
-    void OnConnectButtonClicked(wxCommandEvent &event);
+    void OnConnectButtonClicked();
 };
+
+/**
+ * @class RaceConditionApp
+ * @brief This class is no longer used in the ImGui version.
+ *
+ * The main() function in main.cpp replaces all wxApp functionality.
+ */
+// class RaceConditionApp : public wxApp { ... }; // This is now removed.
 
 #endif // CONNECTIONFRAME_HPP
