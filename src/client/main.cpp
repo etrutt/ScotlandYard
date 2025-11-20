@@ -41,6 +41,8 @@ SDL_GLContext g_GLContext = nullptr;
 
 
 // -------
+ImFont* regularfont = nullptr;
+ImFont* numberfont = nullptr;
 
 
 // Forward declaration for setup functions

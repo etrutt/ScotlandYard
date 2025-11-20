@@ -5,6 +5,8 @@
 #include <vector>
 #include "imgui.h"
 #include "shared/game_state.hpp"
+#include "style.hpp"
+
 
 // We only need the type, so forward-declare GLuint
 // to avoid including heavy OpenGL headers in our .hpp

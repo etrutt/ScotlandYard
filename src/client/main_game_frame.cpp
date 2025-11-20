@@ -9,7 +9,6 @@
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
 
-
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
     std::string ticketTypeToString(TicketType type) {
@@ -354,7 +353,9 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
                     int count = 0;
                     if (inventory.tickets.count(type))
                         count = inventory.tickets.at(type);
+                    ImGui::PushFont(numberfont);
                     ImGui::Text("%d", count);
+                    ImGui::PopFont();
                 };
 
                 // Draw the 3 main types
