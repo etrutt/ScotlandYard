@@ -96,6 +96,10 @@ private:
      */
     void drawTicketCounter(float counter_width, float counter_height, float counter_pos_x);
 
+    // In main_game_frame.hpp, inside class MainFrame { ... public:
+    void drawOwnTickets(float map_width, float map_height);
+
+
     // --- Private Member Variables ---
 
     // Map Texture

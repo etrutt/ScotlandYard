@@ -66,8 +66,8 @@ void ConnectionFrame::Draw() {
     // Create a fixed, non-collapsible window in the center of the screen
     // This mimics the behavior of the original dialog box.
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-    ImGui::Begin("Connect to Server", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
-
+    ImGui::Begin("Connect to Server", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::PushItemWidth(-1.0f);
     // Server Address
     ImGui::Text("Server Address:");
     // Use ImGui::InputText with std::string (requires imgui_stdlib.h)
@@ -80,6 +80,8 @@ void ConnectionFrame::Draw() {
     // Player Name
     ImGui::Text("Player Name:");
     ImGui::InputText("##PlayerName", &playerNameBuffer_);
+
+    ImGui::PopItemWidth();
 
     ImGui::Dummy(ImVec2(0.0f, 10.0f)); // Spacer
 
