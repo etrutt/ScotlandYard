@@ -321,8 +321,7 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
             ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
             ImGui::SameLine();
             ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
-        }
-        else if (player.id == m_localPlayerId)
+        } else if (player.id == m_localPlayerId)
             ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
         else if (player.id == m_gameState.currentPlayerId) {
             ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
@@ -338,7 +337,8 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
             // Create a table for icons
             if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
 
-                for (int i = 0; i < 5; i++) ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50.0f);
+                for (int i = 0; i < 5; i++)
+                    ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50.0f);
 
                 // Helper lambda to draw one ticket type
                 auto drawTicker = [&](const std::string &label, TicketType type) {
@@ -382,22 +382,20 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
 }
 
 
-
-
-
-
-
 void MainFrame::drawOwnTickets(float map_width, float map_height) {
     // 1. Safety Checks
-    if (m_gameState.players.empty()) return;
-    if (m_gameState.ticketInventories.find(m_localPlayerId) == m_gameState.ticketInventories.end()) return;
+    if (m_gameState.players.empty())
+        return;
+    if (m_gameState.ticketInventories.find(m_localPlayerId) == m_gameState.ticketInventories.end())
+        return;
 
     const auto &inventory = m_gameState.ticketInventories.at(m_localPlayerId);
 
     // 2. Determine Role
     auto it = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
                            [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
-    if (it == m_gameState.players.end()) return;
+    if (it == m_gameState.players.end())
+        return;
     bool isMisterX = (it->role == PlayerRole::MisterX);
 
     // 3. Configuration
@@ -406,7 +404,8 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     float text_height = 20.0f;
 
     int num_tickets = 3;
-    if (isMisterX) num_tickets += 2;
+    if (isMisterX)
+        num_tickets += 2;
 
     float total_width = (num_tickets * icon_size) + ((num_tickets - 1) * padding);
     float total_height = icon_size + text_height;
@@ -417,7 +416,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     float start_y = viewportPos.y + map_height - total_height - 20.0f;
 
     // 5. Draw to Foreground
-    ImDrawList* draw_list = ImGui::GetForegroundDrawList();
+    ImDrawList *draw_list = ImGui::GetForegroundDrawList();
 
     float current_x = start_x;
 
@@ -425,8 +424,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         // Draw Icon
         GLuint texID = m_ticket_textures[label];
         if (texID) {
-            draw_list->AddImage((void*)(intptr_t)texID,
-                                ImVec2(current_x, start_y),
+            draw_list->AddImage((void *) (intptr_t) texID, ImVec2(current_x, start_y),
                                 ImVec2(current_x + icon_size, start_y + icon_size));
         }
 
@@ -447,8 +445,10 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
 
         // FIX: Pass 0.0f as the font size. ImGui will use the font's native size.
         if (numberfont) {
-            //draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200), countText.c_str()); // Shadow
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str()); // Text
+            // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200),
+            // countText.c_str()); // Shadow
+            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255),
+                               countText.c_str()); // Text
         }
 
         current_x += icon_size + padding;

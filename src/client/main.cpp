@@ -25,38 +25,34 @@ std::unique_ptr<Client> currentClient = nullptr;
 std::mutex g_stateMutex;
 
 // Fonts defined in style.hpp (extern)
-ImFont* regularfont = nullptr;
-ImFont* numberfont = nullptr;
+ImFont *regularfont = nullptr;
+ImFont *numberfont = nullptr;
 
 // --- Draw Helpers (The Fix) ---
 // These overloads allow the template to call Draw() uniformly,
 // regardless of whether the specific frame needs arguments or not.
 
-inline void RenderFrameWrapper(ConnectionFrame* f, int, int) {
-    f->Draw();
-}
+inline void RenderFrameWrapper(ConnectionFrame *f, int, int) { f->Draw(); }
 
-inline void RenderFrameWrapper(LobbyFrame* f, int, int) {
-    f->Draw();
-}
+inline void RenderFrameWrapper(LobbyFrame *f, int, int) { f->Draw(); }
 
-inline void RenderFrameWrapper(MainFrame* f, int width, int height) {
-    f->Draw(width, height);
-}
+inline void RenderFrameWrapper(MainFrame *f, int width, int height) { f->Draw(width, height); }
 
 // --- Window Management Helpers ---
 
-void CleanupCurrentWindow(SDL_Window* window, SDL_GLContext gl_context) {
+void CleanupCurrentWindow(SDL_Window *window, SDL_GLContext gl_context) {
     if (ImGui::GetCurrentContext()) {
         ImGui_ImplOpenGL3_Shutdown();
         ImGui_ImplSDL2_Shutdown();
         ImGui::DestroyContext();
     }
-    if (gl_context) SDL_GL_DeleteContext(gl_context);
-    if (window) SDL_DestroyWindow(window);
+    if (gl_context)
+        SDL_GL_DeleteContext(gl_context);
+    if (window)
+        SDL_DestroyWindow(window);
 }
 
-bool SetupNewWindow(const char* title, int width, int height, SDL_Window*& window, SDL_GLContext& gl_context) {
+bool SetupNewWindow(const char *title, int width, int height, SDL_Window *&window, SDL_GLContext &gl_context) {
     // Setup SDL attributes
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, 0);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
@@ -66,12 +62,15 @@ bool SetupNewWindow(const char* title, int width, int height, SDL_Window*& windo
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
 
-    SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
+    SDL_WindowFlags window_flags =
+            (SDL_WindowFlags) (SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, window_flags);
-    if (!window) return false;
+    if (!window)
+        return false;
 
     gl_context = SDL_GL_CreateContext(window);
-    if (!gl_context) return false;
+    if (!gl_context)
+        return false;
 
     SDL_GL_MakeCurrent(window, gl_context);
     SDL_GL_SetSwapInterval(1); // Enable vsync
@@ -79,7 +78,7 @@ bool SetupNewWindow(const char* title, int width, int height, SDL_Window*& windo
     // Setup Dear ImGui
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
-    ImGuiIO& io = ImGui::GetIO();
+    ImGuiIO &io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
     // Setup Platform/Renderer backends
@@ -93,9 +92,9 @@ bool SetupNewWindow(const char* title, int width, int height, SDL_Window*& windo
 }
 
 // Generic Render Loop
-template <typename FrameType>
-bool RunPhaseLoop(SDL_Window* window, FrameType* frameObj, std::function<bool()> phaseExitCondition) {
-    ImGuiIO& io = ImGui::GetIO();
+template<typename FrameType>
+bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function<bool()> phaseExitCondition) {
+    ImGuiIO &io = ImGui::GetIO();
     bool done = false;
     bool proceedToNext = false;
 
@@ -107,7 +106,8 @@ bool RunPhaseLoop(SDL_Window* window, FrameType* frameObj, std::function<bool()>
                 done = true;
                 proceedToNext = false;
             }
-            if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_CLOSE && event.window.windowID == SDL_GetWindowID(window)) {
+            if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_CLOSE &&
+                event.window.windowID == SDL_GetWindowID(window)) {
                 done = true;
                 proceedToNext = false;
             }
@@ -130,13 +130,13 @@ bool RunPhaseLoop(SDL_Window* window, FrameType* frameObj, std::function<bool()>
         ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
 
         // FIXED: Use the wrapper wrapper instead of calling Draw directly
-        RenderFrameWrapper(frameObj, (int)io.DisplaySize.x, (int)io.DisplaySize.y);
+        RenderFrameWrapper(frameObj, (int) io.DisplaySize.x, (int) io.DisplaySize.y);
 
         ImGui::PopStyleVar();
 
         // Rendering
         ImGui::Render();
-        glViewport(0, 0, (int)io.DisplaySize.x, (int)io.DisplaySize.y);
+        glViewport(0, 0, (int) io.DisplaySize.x, (int) io.DisplaySize.y);
         glClearColor(0.12f, 0.12f, 0.12f, 1.00f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -150,27 +150,26 @@ int main() {
         return -1;
     }
 
-    SDL_Window* window = nullptr;
+    SDL_Window *window = nullptr;
     SDL_GLContext gl_context = nullptr;
 
 
     // ==========================================
     // PHASE 1: CONNECTION
     // ==========================================
-    if (SetupNewWindow("Connection", 300, 350, window, gl_context)) return -1;
+    if (SetupNewWindow("Connection", 300, 350, window, gl_context))
+        return -1;
 
     auto connectionFrame = std::make_unique<ConnectionFrame>();
     bool connected = RunPhaseLoop<ConnectionFrame>(window, connectionFrame.get(), [&]() -> bool {
         if (connectionFrame->shouldAttemptConnect()) {
             try {
-                currentClient = std::make_unique<Client>(
-                    connectionFrame->getServerAddress(),
-                    std::stoi(connectionFrame->getPort()),
-                    connectionFrame->getPlayerName()
-                );
+                currentClient = std::make_unique<Client>(connectionFrame->getServerAddress(),
+                                                         std::stoi(connectionFrame->getPort()),
+                                                         connectionFrame->getPlayerName());
                 connectionFrame->resetConnectFlag();
                 return true;
-            } catch (const std::exception& e) {
+            } catch (const std::exception &e) {
                 std::cerr << "Connection failed: " << e.what() << std::endl;
                 connectionFrame->resetConnectFlag();
             }
@@ -179,42 +178,50 @@ int main() {
     });
 
     CleanupCurrentWindow(window, gl_context);
-    if (!connected) { SDL_Quit(); return 0; }
+    if (!connected) {
+        SDL_Quit();
+        return 0;
+    }
 
 
     // ==========================================
     // PHASE 2: LOBBY
     // ==========================================
-    if (!SetupNewWindow("Lobby", 500, 500, window, gl_context)) return -1;
+    if (!SetupNewWindow("Lobby", 500, 500, window, gl_context))
+        return -1;
 
     GameState initialGameState;
     auto lobbyFrame = std::make_unique<LobbyFrame>(currentClient.get());
 
-    bool gameStarted = RunPhaseLoop<LobbyFrame>(window, lobbyFrame.get(), [&]() -> bool {
-        return lobbyFrame->checkGameStart(initialGameState);
-    });
+    bool gameStarted = RunPhaseLoop<LobbyFrame>(window, lobbyFrame.get(),
+                                                [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
     CleanupCurrentWindow(window, gl_context);
-    if (!gameStarted) { SDL_Quit(); return 0; }
+    if (!gameStarted) {
+        SDL_Quit();
+        return 0;
+    }
 
 
     // ==========================================
     // PHASE 3: MAIN GAME
     // ==========================================
-    if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context)) return -1;
+    if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
+        return -1;
 
     auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png");
     mainFrame->setLocalPlayerId(currentClient->getPlayerId());
     mainFrame->updateGameState(initialGameState);
 
     // Hook up network updates
-    currentClient->setUpdateCallback([&](const std::string& msgJson) {
+    currentClient->setUpdateCallback([&](const std::string &msgJson) {
         try {
-             // If you need to parse specific updates, do it here.
-             // Or if MainFrame has a way to ingest JSON directly.
-             // For now, we assume game state updates are handled via a different mechanism
-             // or you need to add logic here to parse GameState from JSON.
-        } catch(...) {}
+            // If you need to parse specific updates, do it here.
+            // Or if MainFrame has a way to ingest JSON directly.
+            // For now, we assume game state updates are handled via a different mechanism
+            // or you need to add logic here to parse GameState from JSON.
+        } catch (...) {
+        }
     });
 
     RunPhaseLoop<MainFrame>(window, mainFrame.get(), []() -> bool {
