@@ -9,7 +9,6 @@
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
 
-
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
     std::string ticketTypeToString(TicketType type) {
@@ -153,6 +152,7 @@ void MainFrame::Draw(int window_width, int window_height) {
 
     // Draw panels
     drawMapPanel(map_width, (float) h, min_zoom);
+    drawOwnTickets(map_width, (float) h);
     drawChatPanel(chat_width, (float) h, map_width);
     drawTicketCounter(chat_width, (float) h, map_width);
 }
@@ -318,11 +318,12 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
 
         // 1. Draw Player Name
         if (player.id == m_gameState.currentPlayerId && player.id == m_localPlayerId) {
-            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
             ImGui::SameLine();
             ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
-        } else if (player.id == m_localPlayerId)
-            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "(You) %s", player.name.c_str());
+        }
+        else if (player.id == m_localPlayerId)
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
         else if (player.id == m_gameState.currentPlayerId) {
             ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
             ImGui::SameLine();
@@ -336,6 +337,8 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
 
             // Create a table for icons
             if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
+
+                for (int i = 0; i < 5; i++) ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50.0f);
 
                 // Helper lambda to draw one ticket type
                 auto drawTicker = [&](const std::string &label, TicketType type) {
@@ -354,7 +357,9 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
                     int count = 0;
                     if (inventory.tickets.count(type))
                         count = inventory.tickets.at(type);
+                    ImGui::PushFont(numberfont);
                     ImGui::Text("%d", count);
+                    ImGui::PopFont();
                 };
 
                 // Draw the 3 main types
@@ -374,4 +379,87 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
     }
     ImGui::EndChild();
     ImGui::End();
+}
+
+
+
+
+
+
+
+void MainFrame::drawOwnTickets(float map_width, float map_height) {
+    // 1. Safety Checks
+    if (m_gameState.players.empty()) return;
+    if (m_gameState.ticketInventories.find(m_localPlayerId) == m_gameState.ticketInventories.end()) return;
+
+    const auto &inventory = m_gameState.ticketInventories.at(m_localPlayerId);
+
+    // 2. Determine Role
+    auto it = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
+                           [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
+    if (it == m_gameState.players.end()) return;
+    bool isMisterX = (it->role == PlayerRole::MisterX);
+
+    // 3. Configuration
+    float icon_size = 45.0f;
+    float padding = 10.0f;
+    float text_height = 20.0f;
+
+    int num_tickets = 3;
+    if (isMisterX) num_tickets += 2;
+
+    float total_width = (num_tickets * icon_size) + ((num_tickets - 1) * padding);
+    float total_height = icon_size + text_height;
+
+    // 4. Calculate Position
+    ImVec2 viewportPos = ImGui::GetMainViewport()->Pos;
+    float start_x = viewportPos.x + map_width - total_width - 20.0f;
+    float start_y = viewportPos.y + map_height - total_height - 20.0f;
+
+    // 5. Draw to Foreground
+    ImDrawList* draw_list = ImGui::GetForegroundDrawList();
+
+    float current_x = start_x;
+
+    auto drawSlot = [&](const std::string &label, TicketType type) {
+        // Draw Icon
+        GLuint texID = m_ticket_textures[label];
+        if (texID) {
+            draw_list->AddImage((void*)(intptr_t)texID,
+                                ImVec2(current_x, start_y),
+                                ImVec2(current_x + icon_size, start_y + icon_size));
+        }
+
+        // Get Count
+        int count = 0;
+        if (inventory.tickets.count(type)) {
+            count = inventory.tickets.at(type);
+        }
+        std::string countText = std::to_string(count);
+
+        // Calculate Text Position
+        ImGui::PushFont(numberfont);
+        ImVec2 textSize = ImGui::CalcTextSize(countText.c_str());
+        ImGui::PopFont();
+
+        float text_x = current_x + (icon_size - textSize.x) * 0.5f;
+        float text_y = start_y + icon_size;
+
+        // FIX: Pass 0.0f as the font size. ImGui will use the font's native size.
+        if (numberfont) {
+            //draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200), countText.c_str()); // Shadow
+            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str()); // Text
+        }
+
+        current_x += icon_size + padding;
+    };
+
+    drawSlot("Bus", TicketType::Bus);
+    drawSlot("SBahn", TicketType::S_Bahn);
+    drawSlot("IC", TicketType::Intercity);
+
+    if (isMisterX) {
+        drawSlot("HalbTax", TicketType::Halbtax);
+        drawSlot("GA", TicketType::Generalabonnement);
+    }
 }

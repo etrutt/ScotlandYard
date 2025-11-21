@@ -2,7 +2,10 @@
 #define STYLE_H_
 
 
-void setModernImGuiStyle() {
+extern ImFont* regularfont;
+extern ImFont* numberfont;
+
+inline void setModernImGuiStyle() {
     ImGuiStyle &style = ImGui::GetStyle();
 
     // 1. COLORS: Define a clean color palette
@@ -52,7 +55,18 @@ void setModernImGuiStyle() {
     style.FrameBorderSize = 0.0f;
     style.WindowBorderSize = 0.0f;
     style.PopupBorderSize = 1.0f;
-}
 
+    // 5. FONT: Load a custom font (optional)
+    ImGuiIO& io = ImGui::GetIO();
+
+    // Load a custom font (change the path to your font file)
+    regularfont = io.Fonts->AddFontFromFileTTF("../assets/fonts/arial.ttf", 16.0f);
+    numberfont = io.Fonts->AddFontFromFileTTF("../assets/fonts/font_number.ttf", 16.0f);
+    // Optionally, you can load multiple fonts or select a default font
+    // Example: Use a default font if custom font fails to load
+    if (io.Fonts->Fonts.empty()) {
+        io.Fonts->AddFontDefault();
+    }
+}
 
 #endif // STYLE_H_

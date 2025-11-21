@@ -1,13 +1,12 @@
-#ifndef LOBBYFRAME_HPP
-#define LOBBYFRAME_HPP
-
+#pragma once
 #include <mutex>
 #include <string>
 #include <vector>
+
 // External dependencies confirmed by project headers
 #include "client.hpp"
-#include "shared/game_state.hpp" // Defines GameState (used for game start)
-#include "shared/player_info.hpp" // Defines PlayerInfo (used in client_->getPlayerList())
+#include "shared/game_state.hpp"
+#include "shared/player_info.hpp"
 
 /**
  * @class LobbyFrame
@@ -73,5 +72,3 @@ private:
     void HandleStartGame();
     void HandleSetRolePreference();
 };
-
-#endif // LOBBYFRAME_HPP

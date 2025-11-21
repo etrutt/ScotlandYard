@@ -5,6 +5,8 @@
 #include <vector>
 #include "imgui.h"
 #include "shared/game_state.hpp"
+#include "style.hpp"
+
 
 // We only need the type, so forward-declare GLuint
 // to avoid including heavy OpenGL headers in our .hpp
@@ -93,6 +95,10 @@ private:
      * @brief Draws the Counter for Tickets
      */
     void drawTicketCounter(float counter_width, float counter_height, float counter_pos_x);
+
+    // In main_game_frame.hpp, inside class MainFrame { ... public:
+    void drawOwnTickets(float map_width, float map_height);
+
 
     // --- Private Member Variables ---
 

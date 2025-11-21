@@ -17,11 +17,9 @@
 #include "shared/player_types.hpp"
 
 
-const char *ROLE_LABELS[] = {"Any", "MisterX", "Detective"};
-// =========================================================================================
-// HELPER FUNCTIONS
-// =========================================================================================
+const char *ROLE_LABELS[] = {"None", "Mister X", "Detective"};
 
+// Helper Functions
 namespace {
     std::string formatPlayerStateSuffix(PlayerState state) {
         switch (state) {
@@ -47,9 +45,9 @@ namespace {
     }
 } // namespace
 
-// =========================================================================================
-// LOBBYFRAME IMPLEMENTATION
-// =========================================================================================
+
+
+
 
 LobbyFrame::LobbyFrame(Client *client) : client_(client) {
     isReady_ = false;
@@ -142,42 +140,82 @@ void LobbyFrame::UpdateStateFromPlayerList(const std::vector<PlayerInfo> &list) 
     }
 }
 
-// --- Draw Function (The Immediate Mode UI) ---
 
+// Draws the actuall LobbyFrame Window
 void LobbyFrame::Draw() {
-    // 0. Process updates before drawing the new frame
+    // Process updates before drawing the new frame
     ProcessServerUpdates();
 
-    // 1. Begin the main lobby window
-    ImGui::Begin("Game Lobby", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
+    // Begin the main lobby window
+    ImGui::Begin("Player List", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
 
-    // 2. Player List
-    ImGui::Text("**Players**");
-    ImGui::BeginChild("PlayerScroll", ImVec2(400, 150), ImGuiChildFlags_Border);
+    ImGui::SetWindowFontScale(1.1f);
+    ImGui::Text("Player List");
+    ImGui::SetWindowFontScale(1.0f);
 
-    const auto &fullPlayerList = client_->getPlayerList();
-    const int myPlayerId = client_->getPlayerId();
+    // Childframe with PlayerList
+    if (ImGui::BeginChild("PlayerList", ImVec2(0, 200), true)) {
+        
+        // Create a table with 3 columns
+        if (ImGui::BeginTable("PlayerTable", 3, ImGuiTableFlags_RowBg)) {
 
-    for (const auto &player: fullPlayerList) {
-        std::string label = player.name + formatPlayerStateSuffix(player.state);
-        if (player.role != PlayerRole::None) {
-            label += " - " + playerRoleDisplayName(player.role);
-        }
+            auto players = client_->getPlayerList();
+            int myPlayerId = client_->getPlayerId();
 
-        // Highlight local player
-        if (player.id == myPlayerId) {
-            ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 255, 255, 255)); // Cyan highlight
-            ImGui::Text("%s", label.c_str());
-            ImGui::PopStyleColor();
-        } else {
-            ImGui::Text("%s", label.c_str());
+            ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthFixed, 200.0f);
+            ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthFixed, 100.0f);
+            ImGui::TableSetupColumn("Role", ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+
+            for (const auto &player : players) {
+                ImGui::TableNextRow();
+
+                // show Name
+                ImGui::TableNextColumn();
+                if (player.id == myPlayerId) {
+                    ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
+                } else {
+                    ImGui::Text("%s", player.name.c_str());
+                }
+
+                // show Ready or not
+                ImGui::TableNextColumn();
+                std::string statusStr;
+                bool isReady = false;
+                switch (player.state) {
+                    case PlayerState::Ready:
+                        statusStr = "Ready";
+                        isReady = true;
+                        break;
+                    // could add case Disconnected
+                    default:
+                        statusStr = "Not Ready";
+                        break;
+                }
+
+                // color Code
+                if (isReady) {
+                    ImGui::TextColored(ImVec4(0.3f, 1.0f, 0.3f, 1.0f), "%s", statusStr.c_str());
+                } else {
+                    ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", statusStr.c_str());
+                }
+
+                // show Role Preference
+                ImGui::TableNextColumn();
+                ImGui::Text("%s", playerRoleDisplayName(player.role).c_str());
+            }
+            
+            ImGui::EndTable();
         }
     }
     ImGui::EndChild();
 
-    // 3. Role Preference (Radio Buttons)
+
+    // Select Role
     ImGui::Separator();
-    ImGui::Text("**Select Role**");
+    ImGui::SetWindowFontScale(1.1f);
+    ImGui::Text("Select Role");
+    ImGui::SetWindowFontScale(1.0f);
     int currentRoleIndex = static_cast<int>(selectedRolePreference_);
 
     for (int i = 0; i < IM_ARRAYSIZE(ROLE_LABELS); i++) {
@@ -188,20 +226,22 @@ void LobbyFrame::Draw() {
             ImGui::SameLine();
     }
 
-    // 4. Set Preference Button
-    if (ImGui::Button("Set Preference")) {
-        HandleSetRolePreference();
-    }
-
     ImGui::Separator();
 
-    // 5. Ready/Cancel Button
+    // Button For setting Preference
+    if (ImGui::Button("Set Preference", ImVec2(120, 0))) {
+        HandleSetRolePreference();
+    }
+    ImGui::SameLine();
+
+    // Ready Button
     const char *readyLabel = isReady_ ? "Cancel Ready" : "Ready";
     if (ImGui::Button(readyLabel, ImVec2(120, 0))) {
+        if (!strcmp(readyLabel, "Ready")) HandleSetRolePreference();
         HandleReadyToggle();
     }
 
-    // 6. Start Game Button
+    // Start Game Button
     ImGui::SameLine();
     ImGui::BeginDisabled(!isHost_ || !client_->areAllPlayersReady());
     if (ImGui::Button("Start Game", ImVec2(120, 0))) {
