@@ -49,7 +49,6 @@ public:
     std::string getPlayerName() const { return playerNameBuffer_; }
 
 private:
-
     std::string serverAddressBuffer_;
     std::string portBuffer_;
     std::string playerNameBuffer_;

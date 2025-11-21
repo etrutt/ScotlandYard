@@ -2,8 +2,8 @@
 #define STYLE_H_
 
 
-extern ImFont* regularfont;
-extern ImFont* numberfont;
+extern ImFont *regularfont;
+extern ImFont *numberfont;
 
 inline void setModernImGuiStyle() {
     ImGuiStyle &style = ImGui::GetStyle();
@@ -57,7 +57,7 @@ inline void setModernImGuiStyle() {
     style.PopupBorderSize = 1.0f;
 
     // 5. FONT: Load a custom font (optional)
-    ImGuiIO& io = ImGui::GetIO();
+    ImGuiIO &io = ImGui::GetIO();
 
     // Load a custom font (change the path to your font file)
     regularfont = io.Fonts->AddFontFromFileTTF("../assets/fonts/arial.ttf", 16.0f);
