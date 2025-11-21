@@ -46,9 +46,6 @@ namespace {
 } // namespace
 
 
-
-
-
 LobbyFrame::LobbyFrame(Client *client) : client_(client) {
     isReady_ = false;
     isHost_ = false;
@@ -147,7 +144,9 @@ void LobbyFrame::Draw() {
     ProcessServerUpdates();
 
     // Begin the main lobby window
-    ImGui::Begin("Player List", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+    ImGui::Begin("Player List", nullptr,
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse |
+                         ImGuiWindowFlags_NoTitleBar);
 
     ImGui::SetWindowFontScale(1.1f);
     ImGui::Text("Player List");
@@ -155,7 +154,7 @@ void LobbyFrame::Draw() {
 
     // Childframe with PlayerList
     if (ImGui::BeginChild("PlayerList", ImVec2(0, 200), true)) {
-        
+
         // Create a table with 3 columns
         if (ImGui::BeginTable("PlayerTable", 3, ImGuiTableFlags_RowBg)) {
 
@@ -167,7 +166,7 @@ void LobbyFrame::Draw() {
             ImGui::TableSetupColumn("Role", ImGuiTableColumnFlags_WidthStretch);
             ImGui::TableHeadersRow();
 
-            for (const auto &player : players) {
+            for (const auto &player: players) {
                 ImGui::TableNextRow();
 
                 // show Name
@@ -204,7 +203,7 @@ void LobbyFrame::Draw() {
                 ImGui::TableNextColumn();
                 ImGui::Text("%s", playerRoleDisplayName(player.role).c_str());
             }
-            
+
             ImGui::EndTable();
         }
     }
@@ -237,7 +236,8 @@ void LobbyFrame::Draw() {
     // Ready Button
     const char *readyLabel = isReady_ ? "Cancel Ready" : "Ready";
     if (ImGui::Button(readyLabel, ImVec2(120, 0))) {
-        if (!strcmp(readyLabel, "Ready")) HandleSetRolePreference();
+        if (!strcmp(readyLabel, "Ready"))
+            HandleSetRolePreference();
         HandleReadyToggle();
     }
 
