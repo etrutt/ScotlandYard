@@ -88,9 +88,10 @@ void Client::handleServerMessage(const nlohmann::json &message) {
             }
 
             case MessageType::GAME_END:
-            case MessageType::BROADCAST_CHAT:
+            case MessageType::BROADCAST_CHAT: {
                 notifyUpdate(message.dump());
                 break;
+            }
             case MessageType::WELCOME: {
                 auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
                 playerId = welcome->player_id;

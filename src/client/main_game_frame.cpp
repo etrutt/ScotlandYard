@@ -31,7 +31,9 @@ namespace {
 
 void MainFrame::updateGameState(const GameState &state) { m_gameState = state; }
 
-MainFrame::MainFrame(const std::string &image_path) {
+void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
+
+MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(client) {
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
@@ -269,7 +271,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     // Chat history
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
     for (const auto &msg: m_messages) {
-        ImGui::TextWrapped("%s", msg.c_str());
+        if (msg.senderId == client_->getPlayerId()) {
+            ImGui::TextWrapped("(You): %s", msg.text.c_str());
+        } else {
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+        }
     }
     // Auto-scroll
     if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
@@ -286,7 +292,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     ImGui::SameLine();
     if (ImGui::Button("Send") || enter_pressed) {
         if (strlen(m_input_buf) > 0) {
-            m_messages.push_back(std::string("You: ") + m_input_buf);
+            client_->sendChat(m_input_buf);
             m_input_buf[0] = '\0'; // Clear buffer
         }
         ImGui::SetKeyboardFocusHere(-1); // Refocus input text

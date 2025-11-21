@@ -16,6 +16,11 @@
 #include "client/client.hpp"
 #include "client/connection_frame.hpp"
 #include "client/lobby_frame.hpp"
+
+#include "shared/chat_entry.hpp"
+#include "shared/game_state.hpp" // GameState structure
+
+
 #include "client/main_game_frame.hpp"
 #include "client/style.hpp"
 #include "shared/game_state.hpp"
@@ -28,12 +33,14 @@ std::mutex g_stateMutex;
 ImFont* regularfont = nullptr;
 ImFont* numberfont = nullptr;
 
+
 // --- Draw Helpers (The Fix) ---
 // These overloads allow the template to call Draw() uniformly,
 // regardless of whether the specific frame needs arguments or not.
 
 inline void RenderFrameWrapper(ConnectionFrame* f, int, int) {
     f->Draw();
+
 }
 
 inline void RenderFrameWrapper(LobbyFrame* f, int, int) {
@@ -208,12 +215,30 @@ int main() {
     mainFrame->updateGameState(initialGameState);
 
     // Hook up network updates
-    currentClient->setUpdateCallback([&](const std::string& msgJson) {
+    currentClient->setUpdateCallback([&](const std::string& msgPayload) {
         try {
-             // If you need to parse specific updates, do it here.
-             // Or if MainFrame has a way to ingest JSON directly.
-             // For now, we assume game state updates are handled via a different mechanism
-             // or you need to add logic here to parse GameState from JSON.
+                  nlohmann::json jsonMsg = nlohmann::json::parse(msgPayload);
+                                if (jsonMsg.contains("action") && jsonMsg["action"] == "update_game_state") {
+                                    if (jsonMsg.contains("gameState")) {
+                                        GameState newState;
+                                        from_json(jsonMsg["gameState"], newState);
+
+                                        // Thread-Safe Mailbox delivery
+                                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                                        g_pendingState = newState;
+                                    }
+                                }
+
+                                if (jsonMsg.contains("action") && jsonMsg["action"] == "receive_chat") {
+
+                                    if (jsonMsg.contains("entry")) {
+                                        ChatEntry newEntry;
+                                        from_json(jsonMsg["entry"], newEntry);
+
+                                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                                        g_pendingMessage = newEntry;
+                                    }
+                                }
         } catch(...) {}
     });
 
