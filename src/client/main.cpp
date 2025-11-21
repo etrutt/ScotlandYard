@@ -145,7 +145,7 @@ bool RunPhaseLoop(SDL_Window* window, FrameType* frameObj, std::function<bool()>
     return proceedToNext;
 }
 
-int main(int, char**) {
+int main() {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER) != 0) {
         return -1;
     }
@@ -153,10 +153,11 @@ int main(int, char**) {
     SDL_Window* window = nullptr;
     SDL_GLContext gl_context = nullptr;
 
+
     // ==========================================
     // PHASE 1: CONNECTION
     // ==========================================
-    if (!SetupNewWindow("Connection", 300, 350, window, gl_context)) return -1;
+    if (SetupNewWindow("Connection", 300, 350, window, gl_context)) return -1;
 
     auto connectionFrame = std::make_unique<ConnectionFrame>();
     bool connected = RunPhaseLoop<ConnectionFrame>(window, connectionFrame.get(), [&]() -> bool {
@@ -180,6 +181,7 @@ int main(int, char**) {
     CleanupCurrentWindow(window, gl_context);
     if (!connected) { SDL_Quit(); return 0; }
 
+
     // ==========================================
     // PHASE 2: LOBBY
     // ==========================================
@@ -194,6 +196,7 @@ int main(int, char**) {
 
     CleanupCurrentWindow(window, gl_context);
     if (!gameStarted) { SDL_Quit(); return 0; }
+
 
     // ==========================================
     // PHASE 3: MAIN GAME
