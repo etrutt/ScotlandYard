@@ -200,8 +200,7 @@ void GameSession::endTurn() {
 }
 
 void GameSession::processChatMessage(int playerId, const std::string &message) {
-    (void) playerId;
-    (void) message;
+    chatService_.processMessage(playerId, message);
 }
 
 const std::vector<ChatEntry> &GameSession::chatLog() const { return chatService_.messages(); }

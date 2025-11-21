@@ -36,7 +36,9 @@ void ConnectionFrame::resetConnectFlag() { connectAttemptPending_ = false; }
 void ConnectionFrame::Draw() {
     // Create a fixed, non-collapsible window in the center of the screen
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-    ImGui::Begin("Connect to Server", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
+    ImGui::Begin("Connect to Server", nullptr,
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+                         ImGuiWindowFlags_AlwaysAutoResize);
 
     ImGui::PushItemWidth(-1.0f);
     // Server Address
@@ -63,9 +65,12 @@ void ConnectionFrame::Draw() {
 
     // Add validation feedback: Disable button if any field is empty
     bool fieldsEmpty = serverAddressBuffer_.empty() || portBuffer_.empty() || playerNameBuffer_.empty();
-    if (fieldsEmpty) ImGui::BeginDisabled(true);
-    if (ImGui::Button("Connect", ImVec2(buttonWidth, 0))) OnConnectButtonClicked();
-    if (fieldsEmpty) ImGui::EndDisabled();
+    if (fieldsEmpty)
+        ImGui::BeginDisabled(true);
+    if (ImGui::Button("Connect", ImVec2(buttonWidth, 0)))
+        OnConnectButtonClicked();
+    if (fieldsEmpty)
+        ImGui::EndDisabled();
 
     ImGui::End();
 }

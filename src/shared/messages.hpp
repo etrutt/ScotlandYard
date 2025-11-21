@@ -8,6 +8,7 @@
 #include <utility>
 #include <vector>
 
+#include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp"
 #include "shared/player_info.hpp"
 #include "shared/travel_log.hpp"
@@ -364,10 +365,10 @@ public:
  */
 class BroadcastChatMessage : public Message {
 public:
-    int sender_id;
-    std::string message;
+    ChatEntry entry;
 
-    BroadcastChatMessage(int id, std::string text) : sender_id(id), message(std::move(text)) {}
+
+    BroadcastChatMessage(ChatEntry newEntry) : entry(std::move(newEntry)) {}
     BroadcastChatMessage() = default;
 
     MessageType getMessageType() const override { return MessageType::BROADCAST_CHAT; }
@@ -377,7 +378,7 @@ public:
         return fromJsonImpl<BroadcastChatMessage>(json);
     }
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(BroadcastChatMessage, sender_id, message)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(BroadcastChatMessage, entry)
 };
 
 /**

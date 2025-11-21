@@ -3,7 +3,9 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "client.hpp"
 #include "imgui.h"
+#include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp"
 #include "style.hpp"
 
@@ -18,7 +20,7 @@ public:
      * @brief Constructor.
      * @param image_path Path to the background map image.
      */
-    MainFrame(const std::string &image_path);
+    MainFrame(const std::string &image_path, Client *client);
 
     /**
      * @brief Destructor. Cleans up the OpenGL texture.
@@ -37,6 +39,11 @@ public:
 
 
     void updateGameState(const GameState &state);
+
+    /**
+     *@brief Appends newest message to internal buffer.
+     */
+    void updateMessages(const ChatEntry &entry);
 
     void setLocalPlayerId(int id) { m_localPlayerId = id; }
 
@@ -102,6 +109,7 @@ private:
 
     // --- Private Member Variables ---
 
+    Client *client_ = nullptr;
     // Map Texture
     GLuint m_textureID = 0;
     int m_image_w = 0;
@@ -127,7 +135,7 @@ private:
     const float m_base_node_radius = 5.0f;
 
     // Chat Data
-    std::vector<std::string> m_messages;
+    std::vector<ChatEntry> m_messages;
     char m_input_buf[256];
 
     GameState m_gameState;
