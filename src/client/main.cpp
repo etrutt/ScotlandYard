@@ -157,7 +157,7 @@ int main() {
     // ==========================================
     // PHASE 1: CONNECTION
     // ==========================================
-    if (SetupNewWindow("Connection", 300, 350, window, gl_context))
+    if (!SetupNewWindow("Connection", 300, 350, window, gl_context))
         return -1;
 
     auto connectionFrame = std::make_unique<ConnectionFrame>();
