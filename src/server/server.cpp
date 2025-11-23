@@ -134,6 +134,19 @@ void Server::processPlayerActions(int playerId) {
                 case MessageType::SEND_CHAT: {
                     std::cout << "[RECV] SendChatMessage" << std::endl;
                     // TODO implement
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+                    auto *message = static_cast<SendChatMessage *>(parsedMessage.get());
+                    activeGame_->processChatMessage(playerId, message->message);
+
+                    const ChatEntry &newMsg = activeGame_->chatLog().back();
+                    broadcastChat(newMsg);
                     break;
                 }
                 case MessageType::SUBMIT_MOVE: {
@@ -238,7 +251,22 @@ void Server::broadcastGameState() {
     std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
 }
 
-void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }
+void Server::broadcastChat(const ChatEntry &entry) {
+    if (!activeGame_) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
+    BroadcastChatMessage updateChat(entry);
+    const std::string payload = updateChat.toJson().dump();
+
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
+    std::cout << "[SEND] BroadcastChatMessage" << std::endl;
+}
 
 void Server::handleDisconnect(int playerId) {
     auto playerInfo = lobbyManager_.getPlayerInfo(playerId);

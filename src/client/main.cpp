@@ -16,6 +16,10 @@
 #include "client/client.hpp"
 #include "client/connection_frame.hpp"
 #include "client/lobby_frame.hpp"
+
+#include "shared/chat_entry.hpp"
+#include "shared/game_state.hpp" // GameState structure
+
 #include "client/main_game_frame.hpp"
 #include "client/style.hpp"
 #include "shared/game_state.hpp"
@@ -23,6 +27,8 @@
 // --- Global State ---
 std::unique_ptr<Client> currentClient = nullptr;
 std::mutex g_stateMutex;
+std::optional<GameState> g_pendingState;
+std::optional<ChatEntry> g_pendingMessage;
 
 // Fonts defined in style.hpp (extern)
 ImFont *regularfont = nullptr;
@@ -157,6 +163,7 @@ int main() {
     // ==========================================
     // PHASE 1: CONNECTION
     // ==========================================
+
     if (!SetupNewWindow("Connection", 300, 350, window, gl_context))
         return -1;
 
@@ -209,22 +216,51 @@ int main() {
     if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
         return -1;
 
-    auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png");
+    auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
     mainFrame->setLocalPlayerId(currentClient->getPlayerId());
     mainFrame->updateGameState(initialGameState);
 
     // Hook up network updates
-    currentClient->setUpdateCallback([&](const std::string &msgJson) {
+
+    currentClient->setUpdateCallback([&](const std::string &msgPayload) {
         try {
-            // If you need to parse specific updates, do it here.
-            // Or if MainFrame has a way to ingest JSON directly.
-            // For now, we assume game state updates are handled via a different mechanism
-            // or you need to add logic here to parse GameState from JSON.
+            nlohmann::json jsonMsg = nlohmann::json::parse(msgPayload);
+            if (jsonMsg.contains("action") && jsonMsg["action"] == "update_game_state") {
+                if (jsonMsg.contains("gameState")) {
+                    GameState newState;
+                    from_json(jsonMsg["gameState"], newState);
+
+                    // Thread-Safe Mailbox delivery
+                    std::lock_guard<std::mutex> lock(g_stateMutex);
+                    g_pendingState = newState;
+                }
+            }
+
+            if (jsonMsg.contains("action") && jsonMsg["action"] == "receive_chat") {
+
+                if (jsonMsg.contains("entry")) {
+                    ChatEntry newEntry;
+                    from_json(jsonMsg["entry"], newEntry);
+
+
+                    std::lock_guard<std::mutex> lock(g_stateMutex);
+                    g_pendingMessage = newEntry;
+                }
+            }
         } catch (...) {
         }
     });
 
-    RunPhaseLoop<MainFrame>(window, mainFrame.get(), []() -> bool {
+    RunPhaseLoop<MainFrame>(window, mainFrame.get(), [&]() -> bool {
+        std::lock_guard<std::mutex> lock(g_stateMutex);
+        if (g_pendingState.has_value()) {
+            mainFrame->updateGameState(g_pendingState.value());
+            g_pendingState.reset();
+        }
+        if (g_pendingMessage.has_value()) {
+            mainFrame->updateMessages(g_pendingMessage.value());
+            g_pendingMessage.reset();
+        }
         return false; // Game loop runs until window close
     });
 
