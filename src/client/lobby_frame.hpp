@@ -1,43 +1,74 @@
-#ifndef LOBBYFRAME_HPP
-#define LOBBYFRAME_HPP
+#pragma once
+#include <mutex>
+#include <string>
+#include <vector>
 
-#include <wx/wx.h>
-
+// External dependencies confirmed by project headers
 #include "client.hpp"
-#include "main_game_panel.hpp"
+#include "shared/game_state.hpp"
+#include "shared/player_info.hpp"
 
 /**
  * @class LobbyFrame
- * @brief Lobby window showing connected players and readiness controls.
+ * @brief Manages the lobby state and draws the ImGui interface for the lobby.
  */
-class LobbyFrame : public wxFrame {
+class LobbyFrame {
 public:
-    LobbyFrame(wxWindow *parent, Client *client);
+    /**
+     * @brief Constructor to initialize the lobby state.
+     */
+    LobbyFrame(Client *client);
+
+    /**
+     * @brief Draws the entire lobby window using ImGui calls.
+     *
+     * This function is called every frame in the main application loop.
+     */
+    void Draw();
+
+    /**
+     * @brief Checks if a game start notification was received.
+     * * If true, it retrieves the initial GameState and resets the internal flag.
+     * @param outGameState Reference to hold the GameState data.
+     * @return true if a game start signal was pending, false otherwise.
+     */
+    bool checkGameStart(GameState &outGameState);
+
+    /**
+     * @enum RolePreference
+     * @brief Used to track the selected role preference index in the UI.
+     */
+    enum class RolePreference {
+        // These map to the indices used to select roles in allPlayerRoles
+        ANY = 0, // Corresponds to PlayerRole::NONE if you use a specific array index
+        MISTERX = 1, // Corresponds to PlayerRole::MisterX (based on common game roles)
+        DETECTIVE = 2 // Corresponds to PlayerRole::Detective
+    };
 
 private:
     Client *client_ = nullptr;
-    wxListBox *playerListBox_ = nullptr;
-    wxRadioBox *rolePreferenceRadio_ = nullptr;
-    wxButton *setRolePreferenceButton_ = nullptr;
-    wxButton *readyButton_ = nullptr;
-    wxButton *startGameButton_ = nullptr;
 
-    /**
-     * @brief Toggles the ready state on the connected client.
-     */
-    void OnReadyButtonClicked(wxCommandEvent &event);
-    /**
-     * @brief Requests the server to start the game.
-     */
-    void OnStartGameButtonClicked(wxCommandEvent &event);
-    /**
-     * @brief Sends the preferred role selected via the radio box.
-     */
-    void OnSetRolePreferenceButtonClicked(wxCommandEvent &event);
-    /**
-     * @brief Applies updates received from the networking layer.
-     */
-    void OnServerUpdate(wxThreadEvent &event);
+    // --- State for Drawing UI ---
+    RolePreference selectedRolePreference_ = RolePreference::ANY;
+    bool isReady_ = false;
+    bool isHost_ = false;
+
+    // --- State for Thread-Safe Updates ---
+    std::mutex updateMutex_;
+    std::vector<std::string> pendingUpdates_; // Raw JSON strings queued by the client thread
+    GameState initialGameState_;
+    bool shouldStartGame_ = false;
+
+    // --- Internal Logic Methods ---
+
+    // Handles raw messages from the pendingUpdates_ queue
+    void ProcessServerUpdates();
+
+    // Updates local state flags based on the latest PlayerInfo list from the client
+    void UpdateStateFromPlayerList(const std::vector<PlayerInfo> &list);
+
+    // Handles UI actions (Called by Draw() when a button is clicked)
+    void HandleReadyToggle();
+    void HandleStartGame();
+    void HandleSetRolePreference();
 };
-
-#endif // LOBBYFRAME_HPP

@@ -1,5 +1,29 @@
 #include "shared/ticket_inventory.hpp"
 
+std::ostream &operator<<(std::ostream &os, TicketType type) {
+    switch (type) {
+        case TicketType::Bus:
+            os << "Bus";
+            break;
+        case TicketType::S_Bahn:
+            os << "S_Bahn";
+            break;
+        case TicketType::Intercity:
+            os << "Intercity";
+            break;
+        case TicketType::Halbtax:
+            os << "Halbtax";
+            break;
+        case TicketType::Generalabonnement:
+            os << "GA";
+            break;
+        default:
+            os << "unknown";
+            break;
+    }
+    return os;
+}
+
 TicketInventory::TicketInventory() = default;
 
 int TicketInventory::count(TicketType type) const {

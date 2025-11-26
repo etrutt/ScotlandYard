@@ -8,22 +8,52 @@ int TurnManager::getCurrentPlayerId() const {
     if (turnOrder_.empty()) {
         return -1;
     }
-    return turnOrder_[currentPlayerIndex_];
+    return turnOrder_[turn_index_];
 }
 
-void TurnManager::advanceTurn() {}
+void TurnManager::advanceTurn() {
+    if (turnOrder_.empty()) {
+        return;
+    }
 
-void TurnManager::reset(const std::vector<PlayerInfo> &players) { (void) players; }
+    if (isDoubleMove()) {
+        ++current_round;
+        double_move_active_ = false;
+        return;
+    }
 
-int TurnManager::currentRound() const { return 0; }
+    turn_index_ = (turn_index_ + 1) % turnOrder_.size();
+    if (turn_index_ == 0) {
+        ++current_round;
+    }
+}
 
-void TurnManager::setRevealRounds(const std::vector<int> &rounds) { (void) rounds; }
+void TurnManager::reset(const std::vector<PlayerInfo> &players) {
+    buildTurnOrder(players);
+    turn_index_ = 0;
+    current_round = turnOrder_.empty() ? 0 : 1;
+}
+
+int TurnManager::currentRound() const { return current_round; }
 
 bool TurnManager::shouldRevealRound(int round) const {
-    (void) round;
-    return false;
+    if (round <= 0) {
+        return false;
+    }
+    return revealRounds_.count(round) > 0;
 }
 
-bool TurnManager::shouldRevealCurrentRound() const { return false; }
+void TurnManager::handleDoubleMove() { double_move_active_ = true; }
 
-void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) { (void) players; }
+bool TurnManager::isDoubleMove() const { return double_move_active_; }
+
+void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
+    turnOrder_.clear();
+    turnOrder_.reserve(players.size());
+
+    for (const auto &player: players) {
+        if (player.state != PlayerState::Disconnected) {
+            turnOrder_.push_back(player.id);
+        }
+    }
+}
