@@ -1,13 +1,15 @@
 var classConnectionFrame =
 [
-    [ "ConnectionFrame", "classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178", null ],
-    [ "getPlayerName", "classConnectionFrame.html#acf4132b99b2ba29205103d92769979b8", null ],
-    [ "getPort", "classConnectionFrame.html#a1144baf498ed509001a0a860542fa5b6", null ],
-    [ "getServerAddress", "classConnectionFrame.html#ae7db16b97d1efaef8c970a2049b86ca7", null ],
-    [ "OnConnectButtonClicked", "classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105", null ],
-    [ "randNameGenerator", "classConnectionFrame.html#a421f36132a4c0003405339103c42b93a", null ],
-    [ "connectButton_", "classConnectionFrame.html#aec76f1a783400903debb39fc349fbc69", null ],
-    [ "playerNameField_", "classConnectionFrame.html#a9ed2f94e6b78bef27cc601f7bca748f9", null ],
-    [ "portField_", "classConnectionFrame.html#afc38a4a47dace72a9799a3e84c8afbc0", null ],
-    [ "serverAddressField_", "classConnectionFrame.html#aa300f8785b12668787e04c51e3f65226", null ]
+    [ "ConnectionFrame", "classConnectionFrame.html#a4d3f0b6fc5e930c69b34dafcdfca0143", null ],
+    [ "Draw", "classConnectionFrame.html#a41241d83554e35e482933eb5c7010b24", null ],
+    [ "getPlayerName", "classConnectionFrame.html#a4d0b390c80e2f6953a897d3ea694a041", null ],
+    [ "getPort", "classConnectionFrame.html#aea8fd62bb10d9c2832ad44831df0b204", null ],
+    [ "getServerAddress", "classConnectionFrame.html#a4029b237a8d82b1188a290d611943af8", null ],
+    [ "OnConnectButtonClicked", "classConnectionFrame.html#a06296b45adb9451e0306fb0f87a681fa", null ],
+    [ "resetConnectFlag", "classConnectionFrame.html#abace3af56d0fa129a26cb7232d256ecd", null ],
+    [ "shouldAttemptConnect", "classConnectionFrame.html#a0d79445957f660edd15138953452d366", null ],
+    [ "connectAttemptPending_", "classConnectionFrame.html#a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d", null ],
+    [ "playerNameBuffer_", "classConnectionFrame.html#a23a5bad6c04b6a5715d318787c497a91", null ],
+    [ "portBuffer_", "classConnectionFrame.html#aae42df5fb2e724459bf1cc7e42884ef0", null ],
+    [ "serverAddressBuffer_", "classConnectionFrame.html#a4b07aba4b0a4fb777eb80705ca5c94d7", null ]
 ];

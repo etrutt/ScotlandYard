@@ -1,0 +1,5 @@
+<map id="PlayerDirectory::PlayerRecord" name="PlayerDirectory::PlayerRecord">
+<area shape="rect" id="Node000001" title="Internal storage combining player info and socket handle." alt="" coords="5,93,221,119"/>
+<area shape="rect" id="Node000002" href="$structPlayerInfo.html" title="Snapshot of player metadata broadcast between client and server." alt="" coords="69,5,157,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,45,116,93,111,93,111,45"/>
+</map>

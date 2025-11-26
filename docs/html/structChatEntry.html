@@ -103,14 +103,14 @@ $(document).ready(function(){initNavTree('structChatEntry.html',''); initResizab
 </div><!--header-->
 <div class="contents">
 
-<p>Shared representation of a chat message.  
+<p>Serializable chat payload mirrored on both client and server.  
  <a href="structChatEntry.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a5643924dbaed862a9fd84d1cd7ca66ce" id="r_a5643924dbaed862a9fd84d1cd7ca66ce"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structChatEntry.html#a5643924dbaed862a9fd84d1cd7ca66ce">senderId</a> = -1</td></tr>
+<tr class="memitem:a5643924dbaed862a9fd84d1cd7ca66ce" id="r_a5643924dbaed862a9fd84d1cd7ca66ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structChatEntry.html#a5643924dbaed862a9fd84d1cd7ca66ce">senderId</a> = -1</td></tr>
 <tr class="separator:a5643924dbaed862a9fd84d1cd7ca66ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab84a6728a9b5272ff1db4c3a0fbe6199" id="r_ab84a6728a9b5272ff1db4c3a0fbe6199"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structChatEntry.html#ab84a6728a9b5272ff1db4c3a0fbe6199">senderName</a></td></tr>
 <tr class="separator:ab84a6728a9b5272ff1db4c3a0fbe6199"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -118,9 +118,28 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a1eaf80cc15bbcb03f4bc9279f3b37d17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Shared representation of a chat message. </p>
+<div class="textblock"><p>Serializable chat payload mirrored on both client and server. </p>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<h1><a class="anchor" id="autotoc_md0"></a>
+The structure keeps raw identifiers so UIs can decide whether to render names or avatar placeholders.</h1>
+<p>Shared representation of a chat message. </p><blockquote class="doxtable">
+<blockquote class="doxtable">
+<blockquote class="doxtable">
+<blockquote class="doxtable">
+<blockquote class="doxtable">
+<blockquote class="doxtable">
+<blockquote class="doxtable">
+<p>&zwj;develop</p>
+<p></p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
 
-<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00011">11</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00018">18</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a5643924dbaed862a9fd84d1cd7ca66ce" name="a5643924dbaed862a9fd84d1cd7ca66ce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5643924dbaed862a9fd84d1cd7ca66ce">&#9670;&#160;</a></span>senderId</h2>
@@ -129,12 +148,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int ChatEntry::senderId = -1</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> ChatEntry::senderId = -1</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00012">12</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00019">19</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
 
 </div>
 </div>
@@ -150,7 +169,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00013">13</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00020">20</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
 
 </div>
 </div>
@@ -166,7 +185,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00014">14</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chat__entry_8hpp_source.html#l00021">21</a> of file <a class="el" href="chat__entry_8hpp_source.html">chat_entry.hpp</a>.</p>
 
 </div>
 </div>

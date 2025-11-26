@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['ticketmanager_0',['TicketManager',['../classTicketManager.html',1,'']]],
-  ['travellog_1',['TravelLog',['../classTravelLog.html',1,'']]],
-  ['travellogentry_2',['TravelLogEntry',['../structTravelLogEntry.html',1,'']]],
-  ['turnmanager_3',['TurnManager',['../classTurnManager.html',1,'']]]
+  ['sendchatmessage_0',['SendChatMessage',['../classSendChatMessage.html',1,'']]],
+  ['server_1',['Server',['../classServer.html',1,'']]],
+  ['setnamemessage_2',['SetNameMessage',['../classSetNameMessage.html',1,'']]],
+  ['startgamemessage_3',['StartGameMessage',['../classStartGameMessage.html',1,'']]],
+  ['submitmovemessage_4',['SubmitMoveMessage',['../classSubmitMoveMessage.html',1,'']]]
 ];

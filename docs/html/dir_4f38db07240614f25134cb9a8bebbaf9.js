@@ -10,7 +10,7 @@ var dir_4f38db07240614f25134cb9a8bebbaf9 =
     [ "messages.hpp", "messages_8hpp.html", "messages_8hpp" ],
     [ "player_info.hpp", "player__info_8hpp.html", "player__info_8hpp" ],
     [ "player_types.hpp", "player__types_8hpp.html", "player__types_8hpp" ],
-    [ "ticket_inventory.cpp", "ticket__inventory_8cpp.html", null ],
+    [ "ticket_inventory.cpp", "ticket__inventory_8cpp.html", "ticket__inventory_8cpp" ],
     [ "ticket_inventory.hpp", "ticket__inventory_8hpp.html", "ticket__inventory_8hpp" ],
     [ "travel_log.cpp", "travel__log_8cpp.html", null ],
     [ "travel_log.hpp", "travel__log_8hpp.html", "travel__log_8hpp" ]

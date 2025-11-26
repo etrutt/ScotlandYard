@@ -105,7 +105,7 @@ $(document).ready(function(){initNavTree('classMessage.html',''); initResizable(
 </div><!--header-->
 <div class="contents">
 
-<p>Base class for all messages exchanged between client and server.  
+<p>Base class for all protocol payloads exchanged between client and server.  
  <a href="classMessage.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="messages_8hpp_source.html">messages.hpp</a>&gt;</code></p>
@@ -114,62 +114,66 @@ Inheritance diagram for Message:</div>
 <div class="dyncontent">
 <div class="center"><img src="classMessage__inherit__graph.png" border="0" usemap="#aMessage_inherit__map" alt="Inheritance graph"/></div>
 <map name="aMessage_inherit__map" id="aMessage_inherit__map">
-<area shape="rect" title="Base class for all messages exchanged between client and server." alt="" coords="5,301,85,327"/>
-<area shape="rect" href="classBroadcastChatMessage.html" title=" " alt="" coords="159,5,333,31"/>
-<area shape="poly" title=" " alt="" coords="44,287,48,235,61,168,72,133,87,99,107,68,132,40,157,24,160,29,135,44,111,71,92,102,77,135,66,169,54,236,50,288"/>
-<area shape="rect" href="classErrorMessage.html" title=" " alt="" coords="191,55,301,80"/>
-<area shape="poly" title=" " alt="" coords="46,287,53,244,68,190,93,136,111,111,132,89,159,73,190,66,191,71,161,78,135,93,115,114,98,138,73,192,59,245,52,288"/>
-<area shape="rect" href="classGameEndMessage.html" title=" " alt="" coords="175,104,317,129"/>
-<area shape="poly" title=" " alt="" coords="50,287,60,253,76,213,100,172,132,139,152,127,174,119,175,124,154,132,135,143,104,176,81,215,65,255,55,288"/>
-<area shape="rect" href="classGameStartNotificationMessage.html" title=" " alt="" coords="133,153,359,179"/>
-<area shape="poly" title=" " alt="" coords="55,287,84,236,106,210,132,188,154,176,156,181,135,192,110,214,89,239,60,290"/>
-<area shape="rect" href="classGameStateUpdateMessage.html" title=" " alt="" coords="146,203,346,228"/>
-<area shape="poly" title=" " alt="" coords="65,289,95,262,132,237,162,226,164,231,135,242,98,266,69,293"/>
-<area shape="rect" href="classPlayerListUpdateMessage.html" title=" " alt="" coords="151,252,341,277"/>
-<area shape="poly" title=" " alt="" coords="98,296,133,286,181,275,183,280,134,291,99,301"/>
-<area shape="rect" href="classReadyMessage.html" title=" " alt="" coords="185,301,307,327"/>
-<area shape="poly" title=" " alt="" coords="99,311,185,311,185,317,99,317"/>
-<area shape="rect" href="classRolePreferenceMessage.html" title=" " alt="" coords="157,351,335,376"/>
-<area shape="poly" title=" " alt="" coords="99,326,134,335,187,348,186,353,133,341,98,331"/>
-<area shape="rect" href="classSendChatMessage.html" title=" " alt="" coords="175,400,317,425"/>
-<area shape="poly" title=" " alt="" coords="70,335,99,361,135,385,175,400,174,405,132,390,96,366,66,339"/>
-<area shape="rect" href="classSetNameMessage.html" title=" " alt="" coords="176,449,316,475"/>
-<area shape="poly" title=" " alt="" coords="60,338,89,388,110,413,135,434,155,445,176,452,175,457,153,450,132,439,106,417,85,391,55,340"/>
-<area shape="rect" href="classStartGameMessage.html" title=" " alt="" coords="171,499,321,524"/>
-<area shape="poly" title=" " alt="" coords="55,339,65,373,81,412,104,451,135,484,152,494,171,502,170,507,150,499,132,488,100,454,76,415,60,375,50,341"/>
-<area shape="rect" href="classSubmitMoveMessage.html" title=" " alt="" coords="165,548,327,573"/>
-<area shape="poly" title=" " alt="" coords="52,340,59,383,74,435,98,489,115,513,135,533,166,550,163,555,132,537,111,516,94,491,69,437,54,384,47,341"/>
-<area shape="rect" href="classWelcomeMessage.html" title=" " alt="" coords="176,597,316,623"/>
-<area shape="poly" title=" " alt="" coords="50,340,54,392,67,458,78,492,92,525,111,556,135,583,154,595,177,603,175,608,152,600,132,587,107,559,88,528,73,494,62,459,49,393,44,341"/>
+<area shape="rect" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="5,327,85,352"/>
+<area shape="rect" href="classBroadcastChatMessage.html" title="Server broadcast relaying a chat message to all connected players." alt="" coords="159,5,333,31"/>
+<area shape="poly" title=" " alt="" coords="43,313,46,256,58,182,69,143,84,106,105,71,132,40,157,24,160,29,135,44,109,74,89,108,74,145,63,183,51,256,49,313"/>
+<area shape="rect" href="classDoubleMoveMessage.html" title="Client telling server to expect a double move." alt="" coords="165,55,327,80"/>
+<area shape="poly" title=" " alt="" coords="45,312,51,264,65,204,90,142,109,114,132,89,163,72,166,77,135,93,113,117,95,144,70,205,56,265,50,313"/>
+<area shape="rect" href="classErrorMessage.html" title="Server notification carrying a human&#45;readable error string." alt="" coords="191,104,301,129"/>
+<area shape="poly" title=" " alt="" coords="48,312,56,273,72,226,96,179,113,157,132,139,159,123,190,116,191,121,161,128,135,143,117,161,101,182,77,228,61,275,53,313"/>
+<area shape="rect" href="classGameEndMessage.html" title="Server broadcast sent once the session ends, including the winner and travel history." alt="" coords="175,153,317,179"/>
+<area shape="poly" title=" " alt="" coords="52,313,80,250,103,216,132,188,152,177,174,169,175,174,154,182,135,192,107,219,84,252,57,315"/>
+<area shape="rect" href="classGameStartNotificationMessage.html" title="Server broadcast announcing that the match has started along with the initial game snapshot." alt="" coords="133,203,359,228"/>
+<area shape="poly" title=" " alt="" coords="59,313,89,274,109,254,132,237,157,226,159,231,135,242,113,258,93,277,63,317"/>
+<area shape="rect" href="classGameStateUpdateMessage.html" title="Server broadcast carrying the authoritative game state after each turn." alt="" coords="146,252,346,277"/>
+<area shape="poly" title=" " alt="" coords="75,316,132,286,169,275,170,280,134,291,78,321"/>
+<area shape="rect" href="classPlayerListUpdateMessage.html" title="Server broadcast containing the current lobby roster and metadata." alt="" coords="151,301,341,327"/>
+<area shape="poly" title=" " alt="" coords="99,330,150,323,151,329,99,335"/>
+<area shape="rect" href="classReadyMessage.html" title="Client toggle marking the local player as ready for the match." alt="" coords="185,351,307,376"/>
+<area shape="poly" title=" " alt="" coords="100,343,185,353,185,359,99,348"/>
+<area shape="rect" href="classRolePreferenceMessage.html" title="Client request to claim a preferred role while still in the lobby." alt="" coords="157,400,335,425"/>
+<area shape="poly" title=" " alt="" coords="78,357,134,385,176,397,174,403,132,390,76,361"/>
+<area shape="rect" href="classSendChatMessage.html" title="Client request to send a chat line to the lobby." alt="" coords="175,449,317,475"/>
+<area shape="poly" title=" " alt="" coords="64,362,94,400,113,419,135,434,175,450,173,455,132,439,110,423,90,403,59,365"/>
+<area shape="rect" href="classSetNameMessage.html" title="Client request to register or update the player&#39;s display name." alt="" coords="176,499,316,524"/>
+<area shape="poly" title=" " alt="" coords="57,364,85,425,107,457,135,484,155,495,176,502,175,507,152,500,132,488,103,461,81,428,52,366"/>
+<area shape="rect" href="classStartGameMessage.html" title="Client request asking the server to transition from lobby to gameplay." alt="" coords="171,548,321,573"/>
+<area shape="poly" title=" " alt="" coords="53,365,62,403,77,449,101,495,117,515,135,533,152,544,171,551,169,556,150,549,132,537,113,519,97,498,73,451,57,405,48,367"/>
+<area shape="rect" href="classSubmitMoveMessage.html" title="Client payload representing a player&#39;s proposed move during their turn." alt="" coords="165,597,327,623"/>
+<area shape="poly" title=" " alt="" coords="51,366,56,413,70,472,95,532,113,559,135,583,166,600,163,604,132,587,109,562,91,534,65,473,51,414,45,366"/>
+<area shape="rect" href="classWelcomeMessage.html" title="Sent by the server after a successful join, carrying the assigned player id." alt="" coords="176,647,316,672"/>
+<area shape="poly" title=" " alt="" coords="49,366,52,421,63,494,74,531,89,568,110,602,135,632,154,645,176,653,175,658,152,650,132,636,105,606,85,571,69,533,58,495,46,422,43,366"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a5a489bb5624b522457e07724510523ac" id="r_a5a489bb5624b522457e07724510523ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a5a489bb5624b522457e07724510523ac">~Message</a> ()=<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">default</a></td></tr>
+<tr class="memitem:a5a489bb5624b522457e07724510523ac" id="r_a5a489bb5624b522457e07724510523ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a5a489bb5624b522457e07724510523ac">~Message</a> ()=<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">default</a></td></tr>
 <tr class="separator:a5a489bb5624b522457e07724510523ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1a1178775820eee87dedba2ab0fc7c5c" id="r_a1a1178775820eee87dedba2ab0fc7c5c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a1a1178775820eee87dedba2ab0fc7c5c">getMessageType</a> () <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> =0</td></tr>
+<tr class="memitem:a1a1178775820eee87dedba2ab0fc7c5c" id="r_a1a1178775820eee87dedba2ab0fc7c5c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a1a1178775820eee87dedba2ab0fc7c5c">getMessageType</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> =0</td></tr>
 <tr class="separator:a1a1178775820eee87dedba2ab0fc7c5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9c0a9c00b65407324b1542a0ab35498" id="r_af9c0a9c00b65407324b1542a0ab35498"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#af9c0a9c00b65407324b1542a0ab35498">toJson</a> () <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> =0</td></tr>
+<tr class="memitem:af9c0a9c00b65407324b1542a0ab35498" id="r_af9c0a9c00b65407324b1542a0ab35498"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#af9c0a9c00b65407324b1542a0ab35498">toJson</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> =0</td></tr>
 <tr class="separator:af9c0a9c00b65407324b1542a0ab35498"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:afd4cf9006b82772f0587e9fab3dfa438" id="r_afd4cf9006b82772f0587e9fab3dfa438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> std::unique_ptr&lt; <a class="el" href="classMessage.html">Message</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#afd4cf9006b82772f0587e9fab3dfa438">fromJson</a> (<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> nlohmann::json &amp;<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">json</a>)</td></tr>
+<tr class="memitem:afd4cf9006b82772f0587e9fab3dfa438" id="r_afd4cf9006b82772f0587e9fab3dfa438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="classMessage.html">Message</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#afd4cf9006b82772f0587e9fab3dfa438">fromJson</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>)</td></tr>
 <tr class="separator:afd4cf9006b82772f0587e9fab3dfa438"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30" id="r_a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplItemLeft" align="right" valign="top">static std::unique_ptr&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">fromJsonImpl</a> (const nlohmann::json &amp;json)</td></tr>
+<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30" id="r_a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">typename</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt; </td></tr>
+<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">fromJsonImpl</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>)</td></tr>
+<tr class="memdesc:a506b126b43a5553e2fe2e64a44319f30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper that instantiates a derived message type and aborts on deserialization failure.  <br /></td></tr>
 <tr class="separator:a506b126b43a5553e2fe2e64a44319f30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
 Static Protected Member Functions</h2></td></tr>
-<tr class="memitem:ab1fc7cd169cb8dd8040b8facd001a6a6" id="r_ab1fc7cd169cb8dd8040b8facd001a6a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#ab1fc7cd169cb8dd8040b8facd001a6a6">addMessageType</a> (nlohmann::json &amp;<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">json</a>, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">messageType</a>)</td></tr>
+<tr class="memitem:ab1fc7cd169cb8dd8040b8facd001a6a6" id="r_ab1fc7cd169cb8dd8040b8facd001a6a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#ab1fc7cd169cb8dd8040b8facd001a6a6">addMessageType</a> (nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">messageType</a>)</td></tr>
 <tr class="separator:ab1fc7cd169cb8dd8040b8facd001a6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Base class for all messages exchanged between client and server. </p>
+<div class="textblock"><p>Base class for all protocol payloads exchanged between client and server. </p>
+<p>Derived types describe strongly typed data. Each subclass implements <a class="el" href="classMessage.html#a1a1178775820eee87dedba2ab0fc7c5c">getMessageType()</a> so we can include the action discriminator at the top level and reuse nlohmann::json for the rest of the payload. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00050">50</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00061">61</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5a489bb5624b522457e07724510523ac" name="a5a489bb5624b522457e07724510523ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5a489bb5624b522457e07724510523ac">&#9670;&#160;</a></span>~Message()</h2>
@@ -181,7 +185,7 @@ Static Protected Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> Message::~Message </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> Message::~Message </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -207,7 +211,7 @@ Static Protected Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">void</a> Message::addMessageType </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Message::addMessageType </td>
           <td>(</td>
           <td class="paramtype">nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>json</em>, </td>
@@ -231,7 +235,7 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00072">72</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00086">86</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -247,7 +251,7 @@ Static Protected Member Functions</h2></td></tr>
         <tr>
           <td class="memname">std::unique_ptr&lt; <a class="el" href="classMessage.html">Message</a> &gt; Message::fromJson </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> nlohmann::json &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>json</em></td><td>)</td>
           <td></td>
         </tr>
@@ -259,7 +263,7 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8cpp_source.html#l00076">76</a> of file <a class="el" href="messages_8cpp_source.html">messages.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8cpp_source.html#l00080">80</a> of file <a class="el" href="messages_8cpp_source.html">messages.cpp</a>.</p>
 
 </div>
 </div>
@@ -269,15 +273,15 @@ Static Protected Member Functions</h2></td></tr>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T &gt; </div>
+template&lt;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">typename</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static std::unique_ptr&lt; T &gt; Message::fromJsonImpl </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt; Message::fromJsonImpl </td>
           <td>(</td>
-          <td class="paramtype">const nlohmann::json &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>json</em></td><td>)</td>
           <td></td>
         </tr>
@@ -289,7 +293,9 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00060">60</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p>Helper that instantiates a derived message type and aborts on deserialization failure. </p>
+
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00074">74</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -303,7 +309,7 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> Message::getMessageType </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> Message::getMessageType </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -316,7 +322,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classWelcomeMessage.html#a157cebab3495af414bd822dda8ad89b6">WelcomeMessage</a>, <a class="el" href="classSetNameMessage.html#a0add39c1aa7edb4f823bfae52be1dca4">SetNameMessage</a>, <a class="el" href="classRolePreferenceMessage.html#af12412166af4ae2a87e5677fa6dddbd4">RolePreferenceMessage</a>, <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classPlayerListUpdateMessage.html#a8911f86248891a81cf54fb7e9a21ea54">PlayerListUpdateMessage</a>, <a class="el" href="classStartGameMessage.html#a8b185babbf5e8bc8fe10c3a50f3b7320">StartGameMessage</a>, <a class="el" href="classGameStartNotificationMessage.html#abe58431d604e0ab975fb79fb16b29cfe">GameStartNotificationMessage</a>, <a class="el" href="classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979">GameStateUpdateMessage</a>, <a class="el" href="classSubmitMoveMessage.html#ae0514d15561b0318d5c0307735bda802">SubmitMoveMessage</a>, <a class="el" href="classGameEndMessage.html#a829287cd1271520bec3c6c15b943c51e">GameEndMessage</a>, <a class="el" href="classSendChatMessage.html#a72432c5654cded560df4c19a1e3490f3">SendChatMessage</a>, <a class="el" href="classBroadcastChatMessage.html#ac969e49982af0d53bc275e95b5c3f751">BroadcastChatMessage</a>, and <a class="el" href="classErrorMessage.html#a124024e5f6162ab351fea761a8063293">ErrorMessage</a>.</p>
+<p>Implemented in <a class="el" href="classWelcomeMessage.html#a157cebab3495af414bd822dda8ad89b6">WelcomeMessage</a>, <a class="el" href="classSetNameMessage.html#a0add39c1aa7edb4f823bfae52be1dca4">SetNameMessage</a>, <a class="el" href="classRolePreferenceMessage.html#af12412166af4ae2a87e5677fa6dddbd4">RolePreferenceMessage</a>, <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classPlayerListUpdateMessage.html#a8911f86248891a81cf54fb7e9a21ea54">PlayerListUpdateMessage</a>, <a class="el" href="classStartGameMessage.html#a8b185babbf5e8bc8fe10c3a50f3b7320">StartGameMessage</a>, <a class="el" href="classGameStartNotificationMessage.html#abe58431d604e0ab975fb79fb16b29cfe">GameStartNotificationMessage</a>, <a class="el" href="classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979">GameStateUpdateMessage</a>, <a class="el" href="classSubmitMoveMessage.html#ae0514d15561b0318d5c0307735bda802">SubmitMoveMessage</a>, <a class="el" href="classDoubleMoveMessage.html#a1aaa3345431e6d7c028b1323e2db0330">DoubleMoveMessage</a>, <a class="el" href="classGameEndMessage.html#a829287cd1271520bec3c6c15b943c51e">GameEndMessage</a>, <a class="el" href="classSendChatMessage.html#a72432c5654cded560df4c19a1e3490f3">SendChatMessage</a>, <a class="el" href="classBroadcastChatMessage.html#ac969e49982af0d53bc275e95b5c3f751">BroadcastChatMessage</a>, and <a class="el" href="classErrorMessage.html#a124024e5f6162ab351fea761a8063293">ErrorMessage</a>.</p>
 
 </div>
 </div>
@@ -330,7 +336,7 @@ template&lt;typename T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> nlohmann::json Message::toJson </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> nlohmann::json Message::toJson </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>

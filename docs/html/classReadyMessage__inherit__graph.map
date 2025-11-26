@@ -1,5 +1,5 @@
 <map id="ReadyMessage" name="ReadyMessage">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,127,104"/>
-<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="26,5,106,31"/>
+<area shape="rect" id="Node000001" title="Client toggle marking the local player as ready for the match." alt="" coords="5,79,127,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="26,5,106,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,44,69,79,63,79,63,44"/>
 </map>

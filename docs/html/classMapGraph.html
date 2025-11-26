@@ -100,12 +100,13 @@ $(document).ready(function(){initNavTree('classMapGraph.html',''); initResizable
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classMapGraph-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">MapGraph Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Placeholder graph definition for the Scotland Yard map.  
+<p>Minimal placeholder representation of the Scotland Yard map.  
  <a href="classMapGraph.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>&gt;</code></p>
@@ -113,33 +114,42 @@ $(document).ready(function(){initNavTree('classMapGraph.html',''); initResizable
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structMapGraph_1_1Connection.html">Connection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structMapGraph_1_1Connection.html" title="Connection descriptor used when exposing adjacency information.">Connection</a> descriptor used when exposing adjacency information.  <a href="structMapGraph_1_1Connection.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Edge definition containing a destination and required ticket.  <a href="structMapGraph_1_1Connection.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a20f6034f78efd579b507776f26ca1f1a" id="r_a20f6034f78efd579b507776f26ca1f1a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a20f6034f78efd579b507776f26ca1f1a">MapGraph</a> ()</td></tr>
 <tr class="separator:a20f6034f78efd579b507776f26ca1f1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab60ad438141a73e35e6a5e9e7f76a5da" id="r_ab60ad438141a73e35e6a5e9e7f76a5da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#ab60ad438141a73e35e6a5e9e7f76a5da">~MapGraph</a> ()=default</td></tr>
+<tr class="memitem:ab60ad438141a73e35e6a5e9e7f76a5da" id="r_ab60ad438141a73e35e6a5e9e7f76a5da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#ab60ad438141a73e35e6a5e9e7f76a5da">~MapGraph</a> ()=<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">default</a></td></tr>
 <tr class="separator:ab60ad438141a73e35e6a5e9e7f76a5da"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a81cbf3cfca501cd0a03910f2f8ed694a" id="r_a81cbf3cfca501cd0a03910f2f8ed694a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a81cbf3cfca501cd0a03910f2f8ed694a">assign_starting_position</a> (PlayerRole role) const</td></tr>
-<tr class="memdesc:a81cbf3cfca501cd0a03910f2f8ed694a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the placeholder starting node for the requested role.  <br /></td></tr>
-<tr class="separator:a81cbf3cfca501cd0a03910f2f8ed694a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abd7356a7a1b17b708f6936e3bf62237c" id="r_abd7356a7a1b17b708f6936e3bf62237c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structMapGraph_1_1Connection.html">Connection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#abd7356a7a1b17b708f6936e3bf62237c">getConnections</a> (int location) const</td></tr>
+<tr class="memitem:a23d448317cc38b6a33563c7fcc95d0ae" id="r_a23d448317cc38b6a33563c7fcc95d0ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a23d448317cc38b6a33563c7fcc95d0ae">loadFromFile</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">path</a>)</td></tr>
+<tr class="memdesc:a23d448317cc38b6a33563c7fcc95d0ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the graph from an edge-list file on disk.  <br /></td></tr>
+<tr class="separator:a23d448317cc38b6a33563c7fcc95d0ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7f4e9d7d6c44042e3f92a0f8f2df1ad" id="r_af7f4e9d7d6c44042e3f92a0f8f2df1ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#af7f4e9d7d6c44042e3f92a0f8f2df1ad">assign_starting_position</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a> role, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">detective_idx</a>) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:af7f4e9d7d6c44042e3f92a0f8f2df1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the placeholder starting node for the requested role.  <br /></td></tr>
+<tr class="separator:af7f4e9d7d6c44042e3f92a0f8f2df1ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd7356a7a1b17b708f6936e3bf62237c" id="r_abd7356a7a1b17b708f6936e3bf62237c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structMapGraph_1_1Connection.html">Connection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#abd7356a7a1b17b708f6936e3bf62237c">getConnections</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">location</a>) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
 <tr class="memdesc:abd7356a7a1b17b708f6936e3bf62237c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns all possible connections from the provided location.  <br /></td></tr>
 <tr class="separator:abd7356a7a1b17b708f6936e3bf62237c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a7a4588e5fc14385abe996b75b372e56c" id="r_a7a4588e5fc14385abe996b75b372e56c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a7a4588e5fc14385abe996b75b372e56c">num_nodes</a></td></tr>
+<tr class="memitem:a7a4588e5fc14385abe996b75b372e56c" id="r_a7a4588e5fc14385abe996b75b372e56c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a7a4588e5fc14385abe996b75b372e56c">num_nodes</a> = 0</td></tr>
 <tr class="separator:a7a4588e5fc14385abe996b75b372e56c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a388c6adb00201ff15fd87065f8f60ef1" id="r_a388c6adb00201ff15fd87065f8f60ef1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a388c6adb00201ff15fd87065f8f60ef1">adj_matrix</a></td></tr>
-<tr class="separator:a388c6adb00201ff15fd87065f8f60ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a423e58a238f29a01f38a731ab5347119" id="r_a423e58a238f29a01f38a731ab5347119"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a423e58a238f29a01f38a731ab5347119">detective_starting_positions_</a> {41, 46, 124, 142}</td></tr>
+<tr class="separator:a423e58a238f29a01f38a731ab5347119"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d1e3c729548d3e0a6777594d66705e6" id="r_a0d1e3c729548d3e0a6777594d66705e6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; <a class="el" href="structMapGraph_1_1Connection.html">Connection</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMapGraph.html#a0d1e3c729548d3e0a6777594d66705e6">connections_</a></td></tr>
+<tr class="separator:a0d1e3c729548d3e0a6777594d66705e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Placeholder graph definition for the Scotland Yard map. </p>
+<div class="textblock"><p>Minimal placeholder representation of the Scotland Yard map. </p>
+<p>The production project will replace this with a real map loader; for now it exposes a synthetic graph that keeps the rest of the gameplay code testable. </p>
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00015">15</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00019">19</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a20f6034f78efd579b507776f26ca1f1a" name="a20f6034f78efd579b507776f26ca1f1a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20f6034f78efd579b507776f26ca1f1a">&#9670;&#160;</a></span>MapGraph()</h2>
@@ -156,7 +166,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00003">3</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00031">31</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
 
 </div>
 </div>
@@ -186,25 +196,36 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a81cbf3cfca501cd0a03910f2f8ed694a" name="a81cbf3cfca501cd0a03910f2f8ed694a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81cbf3cfca501cd0a03910f2f8ed694a">&#9670;&#160;</a></span>assign_starting_position()</h2>
+<a id="af7f4e9d7d6c44042e3f92a0f8f2df1ad" name="af7f4e9d7d6c44042e3f92a0f8f2df1ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f4e9d7d6c44042e3f92a0f8f2df1ad">&#9670;&#160;</a></span>assign_starting_position()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int MapGraph::assign_starting_position </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> MapGraph::assign_starting_position </td>
           <td>(</td>
-          <td class="paramtype">PlayerRole&#160;</td>
-          <td class="paramname"><em>role</em></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a>&#160;</td>
+          <td class="paramname"><em>role</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &amp;&#160;</td>
+          <td class="paramname"><em>detective_idx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Returns the placeholder starting node for the requested role. </p>
+<p>Keeps Mister X and detectives from overlapping at the very beginning. </p>
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00007">7</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00101">101</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
 
 </div>
 </div>
@@ -217,7 +238,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::vector&lt; <a class="el" href="structMapGraph_1_1Connection.html">MapGraph::Connection</a> &gt; MapGraph::getConnections </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>location</em></td><td>)</td>
           <td> const</td>
         </tr>
@@ -225,25 +246,80 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns all possible connections from the provided location. </p>
+<p>Used to validate moves server-side and populate UI hints client-side. </p>
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00019">19</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00113">113</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
 
 </div>
 </div>
-<h2 class="groupheader">Member Data Documentation</h2>
-<a id="a388c6adb00201ff15fd87065f8f60ef1" name="a388c6adb00201ff15fd87065f8f60ef1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a388c6adb00201ff15fd87065f8f60ef1">&#9670;&#160;</a></span>adj_matrix</h2>
+<a id="a23d448317cc38b6a33563c7fcc95d0ae" name="a23d448317cc38b6a33563c7fcc95d0ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23d448317cc38b6a33563c7fcc95d0ae">&#9670;&#160;</a></span>loadFromFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt;std::vector&lt;int&gt; &gt; MapGraph::adj_matrix</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> MapGraph::loadFromFile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00020">20</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
+<p>Loads the graph from an edge-list file on disk. </p>
+
+<p class="definition">Definition at line <a class="el" href="map__graph_8cpp_source.html#l00053">53</a> of file <a class="el" href="map__graph_8cpp_source.html">map_graph.cpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0d1e3c729548d3e0a6777594d66705e6" name="a0d1e3c729548d3e0a6777594d66705e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d1e3c729548d3e0a6777594d66705e6">&#9670;&#160;</a></span>connections_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::vector&lt;<a class="el" href="structMapGraph_1_1Connection.html">Connection</a>&gt; &gt; MapGraph::connections_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00057">57</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a423e58a238f29a01f38a731ab5347119" name="a423e58a238f29a01f38a731ab5347119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a423e58a238f29a01f38a731ab5347119">&#9670;&#160;</a></span>detective_starting_positions_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&gt; MapGraph::detective_starting_positions_ {41, 46, 124, 142}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00056">56</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
 
 </div>
 </div>
@@ -254,12 +330,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int MapGraph::num_nodes</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> MapGraph::num_nodes = 0</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00019">19</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="map__graph_8hpp_source.html#l00023">23</a> of file <a class="el" href="map__graph_8hpp_source.html">map_graph.hpp</a>.</p>
 
 </div>
 </div>

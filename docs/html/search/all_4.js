@@ -1,7 +1,14 @@
 var searchData=
 [
-  ['destination_0',['destination',['../structMapGraph_1_1Connection.html#a04b2ab802c6991c6a0d13919f35fbec2',1,'MapGraph::Connection::destination'],['../classSubmitMoveMessage.html#a6663ebfed9cd044355c2ecdd96ef8afe',1,'SubmitMoveMessage::destination'],['../structTravelLogEntry.html#aa444ec9bd78db250a69dab9c934cb2c3',1,'TravelLogEntry::destination']]],
-  ['detectives_1',['Detectives',['../game__over_8hpp.html#a7d763bad329705fdcac870347f5ea8b0a3a3400c7f710ce75cb9e56d54b08e59d',1,'game_over.hpp']]],
-  ['directory_5f_2',['directory_',['../classLobbyManager.html#a276fd757e9c1dd3c2f2ef7e43014f2d6',1,'LobbyManager']]],
-  ['disconnected_3',['Disconnected',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1aef70e46fd3bbc21e3e1f0b6815e750c0',1,'player_types.hpp']]]
+  ['endturn_0',['endTurn',['../classGameSession.html#a312a6be70568b8b08892e5004c8391ae',1,'GameSession']]],
+  ['entries_1',['entries',['../classTravelLog.html#ac1897e3715523bb5a6a5711a8e4bde67',1,'TravelLog']]],
+  ['entries_20are_20treated_20as_20zero_2',['Missing entries are treated as zero.',['../structTicketInventory.html#autotoc_md6',1,'']]],
+  ['entries_5f_3',['entries_',['../classTravelLog.html#ae49f050aa8ea00466719f2fc1966506e',1,'TravelLog']]],
+  ['entry_4',['entry',['../classBroadcastChatMessage.html#acccb7bdfb178809b6cf70182fa94fc93',1,'BroadcastChatMessage']]],
+  ['entry_20if_20it_20does_20not_20exist_20yet_5',['Creates the entry if it does not exist yet.',['../structTicketInventory.html#autotoc_md8',1,'']]],
+  ['entryforround_6',['entryForRound',['../classTravelLog.html#ac4fce80617cd6912d65595b8de10130e',1,'TravelLog']]],
+  ['error_7',['ERROR',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5',1,'messages.hpp']]],
+  ['errormessage_8',['errormessage',['../classErrorMessage.html',1,'ErrorMessage'],['../classErrorMessage.html#ab9f7e177cf803637123975fb8a4c5e3b',1,'ErrorMessage::ErrorMessage(std::string text)'],['../classErrorMessage.html#a4b34234edd3d167db2832e96360607dc',1,'ErrorMessage::ErrorMessage()=default']]],
+  ['every_20player_20inside_20gamestate_9',['The container is intentionally lightweight so we can attach one to every player inside GameState.',['../structTicketInventory.html#autotoc_md5',1,'']]],
+  ['exist_20yet_10',['Creates the entry if it does not exist yet.',['../structTicketInventory.html#autotoc_md8',1,'']]]
 ];

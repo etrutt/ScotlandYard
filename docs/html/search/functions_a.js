@@ -1,5 +1,8 @@
 var searchData=
 [
-  ['nlohmann_5fjson_5fserialize_5fenum_0',['nlohmann_json_serialize_enum',['../player__types_8hpp.html#a802e24020ad1ae2f9ec0a5f0014dec7c',1,'NLOHMANN_JSON_SERIALIZE_ENUM(PlayerState, {{PlayerState::Lobby, &quot;lobby&quot;}, {PlayerState::Ready, &quot;ready&quot;}, {PlayerState::InGame, &quot;in_game&quot;}, {PlayerState::Disconnected, &quot;disconnected&quot;}}) enum class PlayerRole:&#160;player_types.hpp'],['../player__types_8hpp.html#a70789e768efc6461e5c5b1f3a3bd6928',1,'NLOHMANN_JSON_SERIALIZE_ENUM(PlayerRole, {{PlayerRole::None, &quot;none&quot;}, {PlayerRole::MisterX, &quot;mister_x&quot;}, {PlayerRole::Detective, &quot;detective&quot;}}) inline const expr std:&#160;player_types.hpp'],['../ticket__inventory_8hpp.html#a9d58bf4580f6228b5ad97b94d4273392',1,'NLOHMANN_JSON_SERIALIZE_ENUM(TicketType, { {TicketType::Bus, &quot;bus&quot;}, {TicketType::S_Bahn, &quot;s_bahn&quot;}, {TicketType::Intercity, &quot;ic&quot;}, {TicketType::Halbtax, &quot;halbtax&quot;}, {TicketType::Generalabonnement, &quot;ga&quot;}, }) struct TicketInventory:&#160;ticket_inventory.hpp']]],
-  ['notifyupdate_1',['notifyUpdate',['../classClient.html#a13fe800af42975242c07d6bee59bfdc9',1,'Client']]]
+  ['main_0',['main',['../client_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;main.cpp'],['../server_2main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;main.cpp']]],
+  ['mainframe_1',['MainFrame',['../classMainFrame.html#affe79dcb9b32aaf5b4b1563272c327c1',1,'MainFrame']]],
+  ['mapgraph_2',['MapGraph',['../classMapGraph.html#a20f6034f78efd579b507776f26ca1f1a',1,'MapGraph']]],
+  ['messages_3',['messages',['../classChatService.html#a8f8486f326e271e97a16b39c34a61948',1,'ChatService']]],
+  ['messagetypetostring_4',['messagetypetostring',['../messages_8cpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a',1,'messageTypeToString(MessageType type):&#160;messages.cpp'],['../messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a',1,'messageTypeToString(MessageType type):&#160;messages.cpp']]]
 ];

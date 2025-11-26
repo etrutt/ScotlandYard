@@ -97,16 +97,16 @@ $(document).ready(function(){initNavTree('classLobbyManager.html',''); initResiz
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classLobbyManager-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">LobbyManager Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Skeleton for managing lobby state prior to a game session.  
+<p>Policy layer that implements lobby rules on top of <a class="el" href="classPlayerDirectory.html" title="Thread-safe registry owning authoritative player records and sockets.">PlayerDirectory</a>.  
  <a href="classLobbyManager.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>&gt;</code></p>
@@ -115,82 +115,93 @@ Collaboration diagram for LobbyManager:</div>
 <div class="dyncontent">
 <div class="center"><img src="classLobbyManager__coll__graph.png" border="0" usemap="#aLobbyManager_coll__map" alt="Collaboration graph"/></div>
 <map name="aLobbyManager_coll__map" id="aLobbyManager_coll__map">
-<area shape="rect" title="Skeleton for managing lobby state prior to a game session." alt="" coords="7,93,126,119"/>
-<area shape="rect" href="classPlayerDirectory.html" title="Thread&#45;safe registry that owns the authoritative PlayerInfo records." alt="" coords="5,5,128,31"/>
+<area shape="rect" title="Policy layer that implements lobby rules on top of PlayerDirectory." alt="" coords="7,93,126,119"/>
+<area shape="rect" href="classPlayerDirectory.html" title="Thread&#45;safe registry owning authoritative player records and sockets." alt="" coords="5,5,128,31"/>
 <area shape="poly" title=" " alt="" coords="69,45,69,93,64,93,64,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connection tuple for a player tracked in the lobby.  <a href="structLobbyManager_1_1PlayerConnection.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:af7d03b283034b1efd700a15a60f4fe2f" id="r_af7d03b283034b1efd700a15a60f4fe2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> = <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td></tr>
+<tr class="separator:af7d03b283034b1efd700a15a60f4fe2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a90c9e058037a31608cdd7fcbf0fd5f33" id="r_a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a90c9e058037a31608cdd7fcbf0fd5f33">LobbyManager</a> (<a class="el" href="classPlayerDirectory.html">PlayerDirectory</a> &amp;directory)</td></tr>
+<tr class="memitem:a90c9e058037a31608cdd7fcbf0fd5f33" id="r_a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a90c9e058037a31608cdd7fcbf0fd5f33">LobbyManager</a> (<a class="el" href="classPlayerDirectory.html">PlayerDirectory</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">directory</a>)</td></tr>
+<tr class="memdesc:a90c9e058037a31608cdd7fcbf0fd5f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a reference to the authoritative directory—no data copies are made.  <br /></td></tr>
 <tr class="separator:a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a75f48f3b602c01b7b858a8b688fbd610" id="r_a75f48f3b602c01b7b858a8b688fbd610"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a75f48f3b602c01b7b858a8b688fbd610">registerPlayer</a> (int playerId, const std::string &amp;name, std::shared_ptr&lt; sockpp::tcp_socket &gt; socket)</td></tr>
-<tr class="memdesc:a75f48f3b602c01b7b858a8b688fbd610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a new player and tracks their socket.  <br /></td></tr>
+<tr class="memitem:a75f48f3b602c01b7b858a8b688fbd610" id="r_a75f48f3b602c01b7b858a8b688fbd610"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a75f48f3b602c01b7b858a8b688fbd610">registerPlayer</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;name, std::shared_ptr&lt; sockpp::tcp_socket &gt; socket)</td></tr>
+<tr class="memdesc:a75f48f3b602c01b7b858a8b688fbd610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a player and links the socket to the directory.  <br /></td></tr>
 <tr class="separator:a75f48f3b602c01b7b858a8b688fbd610"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0add3c75d533842133db6c86ce825e43" id="r_a0add3c75d533842133db6c86ce825e43"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a0add3c75d533842133db6c86ce825e43">getPlayerInfo</a> (int playerId) const</td></tr>
-<tr class="memdesc:a0add3c75d533842133db6c86ce825e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the information of a tracked player.  <br /></td></tr>
+<tr class="memitem:a0add3c75d533842133db6c86ce825e43" id="r_a0add3c75d533842133db6c86ce825e43"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a0add3c75d533842133db6c86ce825e43">getPlayerInfo</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a0add3c75d533842133db6c86ce825e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns lobby information for a single player.  <br /></td></tr>
 <tr class="separator:a0add3c75d533842133db6c86ce825e43"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a77e2b296c909190c32fc11a136243600" id="r_a77e2b296c909190c32fc11a136243600"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a77e2b296c909190c32fc11a136243600">removePlayer</a> (int playerId)</td></tr>
-<tr class="memdesc:a77e2b296c909190c32fc11a136243600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters the player and returns their session.  <br /></td></tr>
+<tr class="memitem:a77e2b296c909190c32fc11a136243600" id="r_a77e2b296c909190c32fc11a136243600"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a77e2b296c909190c32fc11a136243600">removePlayer</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId)</td></tr>
+<tr class="memdesc:a77e2b296c909190c32fc11a136243600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a player and returns the released connection handle.  <br /></td></tr>
 <tr class="separator:a77e2b296c909190c32fc11a136243600"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f4d143d339deb4c4273633ad0607b63" id="r_a7f4d143d339deb4c4273633ad0607b63"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a7f4d143d339deb4c4273633ad0607b63">setPlayerState</a> (int playerId, <a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
-<tr class="memdesc:a7f4d143d339deb4c4273633ad0607b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the lobby/game state for a player if present.  <br /></td></tr>
+<tr class="memitem:a7f4d143d339deb4c4273633ad0607b63" id="r_a7f4d143d339deb4c4273633ad0607b63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a7f4d143d339deb4c4273633ad0607b63">setPlayerState</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
+<tr class="memdesc:a7f4d143d339deb4c4273633ad0607b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the player's lobby state (ready/in lobby/in game).  <br /></td></tr>
 <tr class="separator:a7f4d143d339deb4c4273633ad0607b63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab05cc26276676c57a3ef854318c601ab" id="r_ab05cc26276676c57a3ef854318c601ab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab05cc26276676c57a3ef854318c601ab">setPlayerRole</a> (int playerId, PlayerRole role)</td></tr>
-<tr class="memdesc:ab05cc26276676c57a3ef854318c601ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the requested role for a player that is still in the lobby.  <br /></td></tr>
+<tr class="memitem:ab05cc26276676c57a3ef854318c601ab" id="r_ab05cc26276676c57a3ef854318c601ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab05cc26276676c57a3ef854318c601ab">setPlayerRole</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a> role)</td></tr>
+<tr class="memdesc:ab05cc26276676c57a3ef854318c601ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the requested role for a player still in the lobby.  <br /></td></tr>
 <tr class="separator:ab05cc26276676c57a3ef854318c601ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14f9526d3820a6f6aceb6fe1307e91f3" id="r_a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a14f9526d3820a6f6aceb6fe1307e91f3">areAllPlayersReady</a> () const</td></tr>
-<tr class="memdesc:a14f9526d3820a6f6aceb6fe1307e91f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the lobby has a valid set of ready players.  <br /></td></tr>
+<tr class="memitem:a14f9526d3820a6f6aceb6fe1307e91f3" id="r_a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a14f9526d3820a6f6aceb6fe1307e91f3">areAllPlayersReady</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a14f9526d3820a6f6aceb6fe1307e91f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the lobby can transition into a game.  <br /></td></tr>
 <tr class="separator:a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a059e27f8d830603625c1556e7cbec071" id="r_a059e27f8d830603625c1556e7cbec071"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a059e27f8d830603625c1556e7cbec071">hasPlayers</a> () const</td></tr>
-<tr class="memdesc:a059e27f8d830603625c1556e7cbec071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if at least one player is in the lobby.  <br /></td></tr>
+<tr class="memitem:a059e27f8d830603625c1556e7cbec071" id="r_a059e27f8d830603625c1556e7cbec071"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a059e27f8d830603625c1556e7cbec071">hasPlayers</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a059e27f8d830603625c1556e7cbec071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if any players are currently registered.  <br /></td></tr>
 <tr class="separator:a059e27f8d830603625c1556e7cbec071"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acb48669211186f99c3419833d1b3d1ef" id="r_acb48669211186f99c3419833d1b3d1ef"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; sockpp::tcp_socket &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#acb48669211186f99c3419833d1b3d1ef">socketFor</a> (int playerId) const</td></tr>
-<tr class="memdesc:acb48669211186f99c3419833d1b3d1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the socket handle for the given player.  <br /></td></tr>
+<tr class="memitem:acb48669211186f99c3419833d1b3d1ef" id="r_acb48669211186f99c3419833d1b3d1ef"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; sockpp::tcp_socket &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#acb48669211186f99c3419833d1b3d1ef">socketFor</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:acb48669211186f99c3419833d1b3d1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches the current socket for the specified player.  <br /></td></tr>
 <tr class="separator:acb48669211186f99c3419833d1b3d1ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af717cc848717509194797e761c273546" id="r_af717cc848717509194797e761c273546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af717cc848717509194797e761c273546">snapshotConnections</a> () const</td></tr>
-<tr class="memdesc:af717cc848717509194797e761c273546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a thread-safe copy of the tracked sessions.  <br /></td></tr>
+<tr class="memitem:af717cc848717509194797e761c273546" id="r_af717cc848717509194797e761c273546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af717cc848717509194797e761c273546">snapshotConnections</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:af717cc848717509194797e761c273546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns copies of the currently tracked connections.  <br /></td></tr>
 <tr class="separator:af717cc848717509194797e761c273546"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c50617a5a42ab8cc470b4553ac32e7b" id="r_a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a2c50617a5a42ab8cc470b4553ac32e7b">snapshotPlayerInfos</a> () const</td></tr>
-<tr class="memdesc:a2c50617a5a42ab8cc470b4553ac32e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the tracked player information for all players in the lobby.  <br /></td></tr>
+<tr class="memitem:a2c50617a5a42ab8cc470b4553ac32e7b" id="r_a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a2c50617a5a42ab8cc470b4553ac32e7b">snapshotPlayerInfos</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a2c50617a5a42ab8cc470b4553ac32e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns player info snapshots for every tracked player.  <br /></td></tr>
 <tr class="separator:a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab684d53a3fb348ed5b107791816e1f6e" id="r_ab684d53a3fb348ed5b107791816e1f6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab684d53a3fb348ed5b107791816e1f6e">setAllPlayersState</a> (<a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
-<tr class="memdesc:ab684d53a3fb348ed5b107791816e1f6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assigns the same state to all known players.  <br /></td></tr>
+<tr class="memitem:ab684d53a3fb348ed5b107791816e1f6e" id="r_ab684d53a3fb348ed5b107791816e1f6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab684d53a3fb348ed5b107791816e1f6e">setAllPlayersState</a> (<a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
+<tr class="memdesc:ab684d53a3fb348ed5b107791816e1f6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the same state for every tracked player.  <br /></td></tr>
 <tr class="separator:ab684d53a3fb348ed5b107791816e1f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a96d24fc34d3ab3144ab3bbabe2f8c49c" id="r_a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a96d24fc34d3ab3144ab3bbabe2f8c49c">releaseAllPlayers</a> ()</td></tr>
-<tr class="memdesc:a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases all sockets and clears the lobby.  <br /></td></tr>
+<tr class="memitem:a96d24fc34d3ab3144ab3bbabe2f8c49c" id="r_a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a96d24fc34d3ab3144ab3bbabe2f8c49c">releaseAllPlayers</a> ()</td></tr>
+<tr class="memdesc:a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases every connection and clears the underlying directory.  <br /></td></tr>
 <tr class="separator:a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:acdd4487be8bbb62db4e4dea7a73bf8bd" id="r_acdd4487be8bbb62db4e4dea7a73bf8bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#acdd4487be8bbb62db4e4dea7a73bf8bd">containsPlayer</a> (int playerId) const</td></tr>
-<tr class="memdesc:acdd4487be8bbb62db4e4dea7a73bf8bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks for the presence of a player while holding the mutex.  <br /></td></tr>
-<tr class="separator:acdd4487be8bbb62db4e4dea7a73bf8bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24ff9867bfcbfca44f31169a1316a9ea" id="r_a24ff9867bfcbfca44f31169a1316a9ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a24ff9867bfcbfca44f31169a1316a9ea">addPlayerConnection</a> (int playerId, std::shared_ptr&lt; sockpp::tcp_socket &gt; socket)</td></tr>
-<tr class="memdesc:a24ff9867bfcbfca44f31169a1316a9ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a player socket with the lobby map.  <br /></td></tr>
-<tr class="separator:a24ff9867bfcbfca44f31169a1316a9ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:ad2515ec73e58100dde750b89cb2344d3" id="r_ad2515ec73e58100dde750b89cb2344d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::vector&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ad2515ec73e58100dde750b89cb2344d3">connectionIds</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">connections</a>)</td></tr>
+<tr class="memdesc:ad2515ec73e58100dde750b89cb2344d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper to extract player ids from connection snapshots.  <br /></td></tr>
+<tr class="separator:ad2515ec73e58100dde750b89cb2344d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a276fd757e9c1dd3c2f2ef7e43014f2d6" id="r_a276fd757e9c1dd3c2f2ef7e43014f2d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classPlayerDirectory.html">PlayerDirectory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a276fd757e9c1dd3c2f2ef7e43014f2d6">directory_</a></td></tr>
 <tr class="separator:a276fd757e9c1dd3c2f2ef7e43014f2d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a155e8e8e03e850ee1d5277a4aa5889c4" id="r_a155e8e8e03e850ee1d5277a4aa5889c4"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a155e8e8e03e850ee1d5277a4aa5889c4">playersMutex_</a></td></tr>
-<tr class="separator:a155e8e8e03e850ee1d5277a4aa5889c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41a19b073f75c2756abbe03f2752aba2" id="r_a41a19b073f75c2756abbe03f2752aba2"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; int, <a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a41a19b073f75c2756abbe03f2752aba2">players_</a></td></tr>
-<tr class="separator:a41a19b073f75c2756abbe03f2752aba2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Skeleton for managing lobby state prior to a game session. </p>
+<div class="textblock"><p>Policy layer that implements lobby rules on top of <a class="el" href="classPlayerDirectory.html" title="Thread-safe registry owning authoritative player records and sockets.">PlayerDirectory</a>. </p>
+<p><a class="el" href="classLobbyManager.html" title="Policy layer that implements lobby rules on top of PlayerDirectory.">LobbyManager</a> never owns player state; it delegates all mutations to the shared <a class="el" href="classPlayerDirectory.html" title="Thread-safe registry owning authoritative player records and sockets.">PlayerDirectory</a> and works with copies returned from snapshot calls. Its job is to provide lobby-specific policies (ready checks, role changes, state transitions) without duplicating the underlying data. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00020">20</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00019">19</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="af7d03b283034b1efd700a15a60f4fe2f" name="af7d03b283034b1efd700a15a60f4fe2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7d03b283034b1efd700a15a60f4fe2f">&#9670;&#160;</a></span>PlayerConnection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">using</a> <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> =  <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00021">21</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a90c9e058037a31608cdd7fcbf0fd5f33" name="a90c9e058037a31608cdd7fcbf0fd5f33"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90c9e058037a31608cdd7fcbf0fd5f33">&#9670;&#160;</a></span>LobbyManager()</h2>
 
@@ -215,51 +226,13 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00007">7</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p>Keeps a reference to the authoritative directory—no data copies are made. </p>
+
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00006">6</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a24ff9867bfcbfca44f31169a1316a9ea" name="a24ff9867bfcbfca44f31169a1316a9ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24ff9867bfcbfca44f31169a1316a9ea">&#9670;&#160;</a></span>addPlayerConnection()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void LobbyManager::addPlayerConnection </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>playerId</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; sockpp::tcp_socket &gt;&#160;</td>
-          <td class="paramname"><em>socket</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Registers a player socket with the lobby map. </p>
-
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00016">16</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
-
-</div>
-</div>
 <a id="a14f9526d3820a6f6aceb6fe1307e91f3" name="a14f9526d3820a6f6aceb6fe1307e91f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a14f9526d3820a6f6aceb6fe1307e91f3">&#9670;&#160;</a></span>areAllPlayersReady()</h2>
 
@@ -267,7 +240,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool LobbyManager::areAllPlayersReady </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::areAllPlayersReady </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -275,14 +248,15 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Checks whether the lobby has a valid set of ready players. </p>
+<p>Checks whether the lobby can transition into a game. </p>
+<p>Requires at least one player and all registered users being marked ready. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00062">62</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00036">36</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
-<a id="acdd4487be8bbb62db4e4dea7a73bf8bd" name="acdd4487be8bbb62db4e4dea7a73bf8bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acdd4487be8bbb62db4e4dea7a73bf8bd">&#9670;&#160;</a></span>containsPlayer()</h2>
+<a id="ad2515ec73e58100dde750b89cb2344d3" name="ad2515ec73e58100dde750b89cb2344d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2515ec73e58100dde750b89cb2344d3">&#9670;&#160;</a></span>connectionIds()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,23 +265,24 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool LobbyManager::containsPlayer </td>
+          <td class="memname">std::vector&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &gt; LobbyManager::connectionIds </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>playerId</em></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>connections</em></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Checks for the presence of a player while holding the mutex. </p>
+<p>Helper to extract player ids from connection snapshots. </p>
+<p>Keeps <a class="el" href="classLobbyManager.html#ab684d53a3fb348ed5b107791816e1f6e" title="Sets the same state for every tracked player.">setAllPlayersState()</a> free from duplicate iteration logic. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00140">140</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00070">70</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -320,16 +295,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt; LobbyManager::getPlayerInfo </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the information of a tracked player. </p>
+<p>Returns lobby information for a single player. </p>
+<p>Provides a snapshot copy; modifications must go through the manager again. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00090">90</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00052">52</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -340,7 +316,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool LobbyManager::hasPlayers </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::hasPlayers </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -348,9 +324,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns true if at least one player is in the lobby. </p>
+<p>Returns true if any players are currently registered. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00076">76</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00046">46</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -363,13 +339,13 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structPlayerInfo.html">PlayerInfo</a> LobbyManager::registerPlayer </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>name</em>, </td>
         </tr>
         <tr>
@@ -386,9 +362,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Registers a new player and tracks their socket. </p>
+<p>Registers a player and links the socket to the directory. </p>
+<p>Assigns lobby defaults (<a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1a0d4c3d1b3f0c14e4aae9e9598ed745db">PlayerState::Lobby</a>, no role) and returns a fresh snapshot for broadcasting. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00009">9</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00008">8</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -399,7 +376,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">LobbyManager::PlayerConnection</a> &gt; LobbyManager::releaseAllPlayers </td>
+          <td class="memname">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> &gt; LobbyManager::releaseAllPlayers </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -407,9 +384,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Releases all sockets and clears the lobby. </p>
+<p>Releases every connection and clears the underlying directory. </p>
+<p>Returns sockets so the caller can close them without blocking other operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00122">122</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00068">68</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -420,18 +398,19 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::optional&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">LobbyManager::PlayerConnection</a> &gt; LobbyManager::removePlayer </td>
+          <td class="memname">std::optional&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> &gt; LobbyManager::removePlayer </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Unregisters the player and returns their session. </p>
+<p>Removes a player and returns the released connection handle. </p>
+<p>Allows the caller (usually <a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a>) to close the socket outside the mutex scope. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00024">24</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00013">13</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -442,7 +421,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void LobbyManager::setAllPlayersState </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyManager::setAllPlayersState </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a>&#160;</td>
           <td class="paramname"><em>state</em></td><td>)</td>
@@ -451,9 +430,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Assigns the same state to all known players. </p>
+<p>Sets the same state for every tracked player. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00112">112</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00063">63</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -464,15 +443,15 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool LobbyManager::setPlayerRole </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::setPlayerRole </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">PlayerRole&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a>&#160;</td>
           <td class="paramname"><em>role</em>&#160;</td>
         </tr>
         <tr>
@@ -483,9 +462,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Stores the requested role for a player that is still in the lobby. </p>
+<p>Stores the requested role for a player still in the lobby. </p>
+<p>Rejects updates once the player is marked Out of lobby or disconnected. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00047">47</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00024">24</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -496,9 +476,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool LobbyManager::setPlayerState </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::setPlayerState </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
@@ -515,9 +495,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Updates the lobby/game state for a player if present. </p>
+<p>Updates the player's lobby state (ready/in lobby/in game). </p>
+<p>Returns false if the player is unknown or already in a terminal state. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00040">40</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00017">17</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -528,7 +509,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="structLobbyManager_1_1PlayerConnection.html">LobbyManager::PlayerConnection</a> &gt; LobbyManager::snapshotConnections </td>
+          <td class="memname">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> &gt; LobbyManager::snapshotConnections </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -536,9 +517,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns a thread-safe copy of the tracked sessions. </p>
+<p>Returns copies of the currently tracked connections. </p>
+<p>Safe to use outside the class for broadcasting without holding the directory mutex. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00092">92</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00054">54</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -557,9 +539,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the tracked player information for all players in the lobby. </p>
+<p>Returns player info snapshots for every tracked player. </p>
+<p>Used to refresh the lobby UI or seed a <a class="el" href="classGameSession.html" title="Owns in-progress game state and applies moves once a session starts.">GameSession</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00102">102</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00058">58</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -572,16 +555,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::shared_ptr&lt; sockpp::tcp_socket &gt; LobbyManager::socketFor </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the socket handle for the given player. </p>
+<p>Fetches the current socket for the specified player. </p>
+<p>Returns nullptr if the player has already been removed or never registered. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00081">81</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8cpp_source.html#l00048">48</a> of file <a class="el" href="lobby__manager_8cpp_source.html">lobby_manager.cpp</a>.</p>
 
 </div>
 </div>
@@ -606,55 +590,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00098">98</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a41a19b073f75c2756abbe03f2752aba2" name="a41a19b073f75c2756abbe03f2752aba2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41a19b073f75c2756abbe03f2752aba2">&#9670;&#160;</a></span>players_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::unordered_map&lt;int, <a class="el" href="structLobbyManager_1_1PlayerConnection.html">PlayerConnection</a>&gt; LobbyManager::players_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00100">100</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a155e8e8e03e850ee1d5277a4aa5889c4" name="a155e8e8e03e850ee1d5277a4aa5889c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a155e8e8e03e850ee1d5277a4aa5889c4">&#9670;&#160;</a></span>playersMutex_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::mutex LobbyManager::playersMutex_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">mutable</span><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00099">99</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__manager_8hpp_source.html#l00109">109</a> of file <a class="el" href="lobby__manager_8hpp_source.html">lobby_manager.hpp</a>.</p>
 
 </div>
 </div>

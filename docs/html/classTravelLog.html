@@ -104,7 +104,7 @@ $(document).ready(function(){initNavTree('classTravelLog.html',''); initResizabl
 </div><!--header-->
 <div class="contents">
 
-<p>Tracks the sequential travel history for Mr. X and reveal windows.  
+<p>Records Mr. X's travel history and manages the reveal schedule detectives rely on.  
  <a href="classTravelLog.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>&gt;</code></p>
@@ -113,20 +113,20 @@ $(document).ready(function(){initNavTree('classTravelLog.html',''); initResizabl
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a678f193528ee641d807a689a79dca6a6" id="r_a678f193528ee641d807a689a79dca6a6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#a678f193528ee641d807a689a79dca6a6">TravelLog</a> ()</td></tr>
 <tr class="separator:a678f193528ee641d807a689a79dca6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8663b8ad4000207b1aea679ba9ac19dd" id="r_a8663b8ad4000207b1aea679ba9ac19dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#a8663b8ad4000207b1aea679ba9ac19dd">recordMove</a> (int round, int playerId, int destination, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket)</td></tr>
-<tr class="memdesc:a8663b8ad4000207b1aea679ba9ac19dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store or overwrite the move that happened in the given round.  <br /></td></tr>
-<tr class="separator:a8663b8ad4000207b1aea679ba9ac19dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5247b24c2629b995129302a9b4a4e3e0" id="r_a5247b24c2629b995129302a9b4a4e3e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#a5247b24c2629b995129302a9b4a4e3e0">revealUpTo</a> (int round)</td></tr>
-<tr class="memdesc:a5247b24c2629b995129302a9b4a4e3e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reveal all entries up to and including the given round.  <br /></td></tr>
+<tr class="memitem:a654afe9b71adbb4709ef797bdfdf79cf" id="r_a654afe9b71adbb4709ef797bdfdf79cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#a654afe9b71adbb4709ef797bdfdf79cf">recordMove</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> round, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> destination, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">reveal</a>=<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a>)</td></tr>
+<tr class="memdesc:a654afe9b71adbb4709ef797bdfdf79cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores or overwrites the move that happened in the given round.  <br /></td></tr>
+<tr class="separator:a654afe9b71adbb4709ef797bdfdf79cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5247b24c2629b995129302a9b4a4e3e0" id="r_a5247b24c2629b995129302a9b4a4e3e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#a5247b24c2629b995129302a9b4a4e3e0">revealUpTo</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> round)</td></tr>
+<tr class="memdesc:a5247b24c2629b995129302a9b4a4e3e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks all entries up to and including the round as revealed.  <br /></td></tr>
 <tr class="separator:a5247b24c2629b995129302a9b4a4e3e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4fce80617cd6912d65595b8de10130e" id="r_ac4fce80617cd6912d65595b8de10130e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ac4fce80617cd6912d65595b8de10130e">entryForRound</a> (int round) const</td></tr>
+<tr class="memitem:ac4fce80617cd6912d65595b8de10130e" id="r_ac4fce80617cd6912d65595b8de10130e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ac4fce80617cd6912d65595b8de10130e">entryForRound</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> round) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
 <tr class="memdesc:ac4fce80617cd6912d65595b8de10130e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the entry recorded for a specific round if any.  <br /></td></tr>
 <tr class="separator:ac4fce80617cd6912d65595b8de10130e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1049e89fd518600f31afd7f8f15f574" id="r_ae1049e89fd518600f31afd7f8f15f574"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ae1049e89fd518600f31afd7f8f15f574">revealedEntries</a> () const</td></tr>
-<tr class="memdesc:ae1049e89fd518600f31afd7f8f15f574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the subset of entries that are currently revealed.  <br /></td></tr>
+<tr class="memitem:ae1049e89fd518600f31afd7f8f15f574" id="r_ae1049e89fd518600f31afd7f8f15f574"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ae1049e89fd518600f31afd7f8f15f574">revealedEntries</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:ae1049e89fd518600f31afd7f8f15f574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the subset of entries currently visible to detectives.  <br /></td></tr>
 <tr class="separator:ae1049e89fd518600f31afd7f8f15f574"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1897e3715523bb5a6a5711a8e4bde67" id="r_ac1897e3715523bb5a6a5711a8e4bde67"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ac1897e3715523bb5a6a5711a8e4bde67">entries</a> () const</td></tr>
-<tr class="memdesc:ac1897e3715523bb5a6a5711a8e4bde67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable access to the full log in chronological order.  <br /></td></tr>
+<tr class="memitem:ac1897e3715523bb5a6a5711a8e4bde67" id="r_ac1897e3715523bb5a6a5711a8e4bde67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTravelLog.html#ac1897e3715523bb5a6a5711a8e4bde67">entries</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:ac1897e3715523bb5a6a5711a8e4bde67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable access to the full chronological log.  <br /></td></tr>
 <tr class="separator:ac1897e3715523bb5a6a5711a8e4bde67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -135,9 +135,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ae49f050aa8ea00466719f2fc1966506e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Tracks the sequential travel history for Mr. X and reveal windows. </p>
+<div class="textblock"><p>Records Mr. X's travel history and manages the reveal schedule detectives rely on. </p>
+<p>Each entry tracks whether detectives are currently allowed to see the destination. Reveal markers are driven by the server's turn logic. </p>
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00028">28</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00033">33</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a678f193528ee641d807a689a79dca6a6" name="a678f193528ee641d807a689a79dca6a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a678f193528ee641d807a689a79dca6a6">&#9670;&#160;</a></span>TravelLog()</h2>
@@ -169,7 +170,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt; &amp; TravelLog::entries </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt; &amp; TravelLog::entries </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -182,9 +183,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Immutable access to the full log in chronological order. </p>
+<p>Immutable access to the full chronological log. </p>
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00054">54</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00066">66</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
 
 </div>
 </div>
@@ -197,7 +198,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::optional&lt; <a class="el" href="structTravelLogEntry.html">TravelLogEntry</a> &gt; TravelLog::entryForRound </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>round</em></td><td>)</td>
           <td> const</td>
         </tr>
@@ -205,40 +206,47 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns the entry recorded for a specific round if any. </p>
+<p>Keeps hidden entries hidden—callers still need to check the revealed flag. </p>
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00015">15</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00021">21</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a8663b8ad4000207b1aea679ba9ac19dd" name="a8663b8ad4000207b1aea679ba9ac19dd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8663b8ad4000207b1aea679ba9ac19dd">&#9670;&#160;</a></span>recordMove()</h2>
+<a id="a654afe9b71adbb4709ef797bdfdf79cf" name="a654afe9b71adbb4709ef797bdfdf79cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a654afe9b71adbb4709ef797bdfdf79cf">&#9670;&#160;</a></span>recordMove()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void TravelLog::recordMove </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> TravelLog::recordMove </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>round</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>destination</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a>&#160;</td>
-          <td class="paramname"><em>ticket</em>&#160;</td>
+          <td class="paramname"><em>ticket</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td>
+          <td class="paramname"><em>reveal</em> = <code><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -248,7 +256,8 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Store or overwrite the move that happened in the given round. </p>
+<p>Stores or overwrites the move that happened in the given round. </p>
+<p>Automatically marks the entry as hidden; <a class="el" href="classTravelLog.html#a5247b24c2629b995129302a9b4a4e3e0" title="Marks all entries up to and including the round as revealed.">revealUpTo()</a> flips the flag later. </p>
 
 <p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00006">6</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
 
@@ -269,9 +278,10 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the subset of entries that are currently revealed. </p>
+<p>Returns the subset of entries currently visible to detectives. </p>
+<p>Useful for client rendering without exposing unrevealed information. </p>
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00020">20</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00026">26</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
 
 </div>
 </div>
@@ -282,18 +292,18 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void TravelLog::revealUpTo </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> TravelLog::revealUpTo </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>round</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Reveal all entries up to and including the given round. </p>
+<p>Marks all entries up to and including the round as revealed. </p>
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00013">13</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8cpp_source.html#l00015">15</a> of file <a class="el" href="travel__log_8cpp_source.html">travel_log.cpp</a>.</p>
 
 </div>
 </div>
@@ -318,7 +328,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00059">59</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="travel__log_8hpp_source.html#l00071">71</a> of file <a class="el" href="travel__log_8hpp_source.html">travel_log.hpp</a>.</p>
 
 </div>
 </div>

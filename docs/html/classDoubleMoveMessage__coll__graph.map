@@ -1,0 +1,5 @@
+<map id="DoubleMoveMessage" name="DoubleMoveMessage">
+<area shape="rect" id="Node000001" title="Client telling server to expect a double move." alt="" coords="5,79,168,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="47,5,127,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,44,89,79,84,79,84,44"/>
+</map>

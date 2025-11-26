@@ -97,6 +97,7 @@ $(document).ready(function(){initNavTree('classLobbyFrame.html',''); initResizab
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
@@ -105,75 +106,119 @@ $(document).ready(function(){initNavTree('classLobbyFrame.html',''); initResizab
 </div><!--header-->
 <div class="contents">
 
-<p>Lobby window showing connected players and readiness controls.  
+<p>Manages the lobby state and draws the ImGui interface for the lobby.  
  <a href="classLobbyFrame.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>&gt;</code></p>
-<div class="dynheader">
-Inheritance diagram for LobbyFrame:</div>
-<div class="dyncontent">
-<div class="center"><img src="classLobbyFrame__inherit__graph.png" border="0" usemap="#aLobbyFrame_inherit__map" alt="Inheritance graph"/></div>
-<map name="aLobbyFrame_inherit__map" id="aLobbyFrame_inherit__map">
-<area shape="rect" title="Lobby window showing connected players and readiness controls." alt="" coords="5,79,108,104"/>
-<area shape="rect" title=" " alt="" coords="15,5,98,31"/>
-<area shape="poly" title=" " alt="" coords="59,44,59,79,54,79,54,44"/>
-</map>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for LobbyFrame:</div>
 <div class="dyncontent">
 <div class="center"><img src="classLobbyFrame__coll__graph.png" border="0" usemap="#aLobbyFrame_coll__map" alt="Collaboration graph"/></div>
 <map name="aLobbyFrame_coll__map" id="aLobbyFrame_coll__map">
-<area shape="rect" title="Lobby window showing connected players and readiness controls." alt="" coords="43,93,146,119"/>
-<area shape="rect" title=" " alt="" coords="5,5,88,31"/>
-<area shape="poly" title=" " alt="" coords="62,41,90,91,86,94,57,44"/>
-<area shape="rect" href="classClient.html" title="Handles client&#45;side networking and message dispatch." alt="" coords="113,5,173,31"/>
-<area shape="poly" title=" " alt="" coords="132,44,104,94,99,91,127,41"/>
+<area shape="rect" title="Manages the lobby state and draws the ImGui interface for the lobby." alt="" coords="28,181,131,207"/>
+<area shape="rect" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates." alt="" coords="5,93,65,119"/>
+<area shape="poly" title=" " alt="" coords="41,132,50,156,68,179,64,182,45,159,36,133"/>
+<area shape="rect" href="structGameState.html" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="89,93,184,119"/>
+<area shape="poly" title=" " alt="" coords="124,132,90,182,85,179,119,129"/>
+<area shape="rect" href="classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="39,5,123,31"/>
+<area shape="poly" title=" " alt="" coords="84,44,92,68,103,81,117,91,114,95,100,85,88,71,79,46"/>
+<area shape="rect" href="classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="147,5,236,31"/>
+<area shape="poly" title=" " alt="" coords="179,44,147,94,142,91,174,41"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:af5948743f01cc5a5cb9e4d9051587082" id="r_af5948743f01cc5a5cb9e4d9051587082"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082">RolePreference</a> { <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f">ANY</a> = 0
+, <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082ab7f132e7420de64b4ccb07d90e949818">MISTERX</a> = 1
+, <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a1d0b8f3ae68382b0255f518239a1cf99">DETECTIVE</a> = 2
+ }</td></tr>
+<tr class="memdesc:af5948743f01cc5a5cb9e4d9051587082"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to track the selected role preference index in the UI.  <a href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082">More...</a><br /></td></tr>
+<tr class="separator:af5948743f01cc5a5cb9e4d9051587082"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aec6121d68e999eedfc3cd0119b4050fd" id="r_aec6121d68e999eedfc3cd0119b4050fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#aec6121d68e999eedfc3cd0119b4050fd">LobbyFrame</a> (wxWindow *parent, <a class="el" href="classClient.html">Client</a> *client)</td></tr>
-<tr class="separator:aec6121d68e999eedfc3cd0119b4050fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0317bfbedc229a347508897980d7bc97" id="r_a0317bfbedc229a347508897980d7bc97"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a0317bfbedc229a347508897980d7bc97">LobbyFrame</a> (<a class="el" href="classClient.html">Client</a> *<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">client</a>)</td></tr>
+<tr class="memdesc:a0317bfbedc229a347508897980d7bc97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor to initialize the lobby state.  <br /></td></tr>
+<tr class="separator:a0317bfbedc229a347508897980d7bc97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd9d709ab009d09054d2a7fd542afd46" id="r_abd9d709ab009d09054d2a7fd542afd46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#abd9d709ab009d09054d2a7fd542afd46">Draw</a> ()</td></tr>
+<tr class="memdesc:abd9d709ab009d09054d2a7fd542afd46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the entire lobby window using ImGui calls.  <br /></td></tr>
+<tr class="separator:abd9d709ab009d09054d2a7fd542afd46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a263748453dff3bb3d9cf7e8418a2fce4" id="r_a263748453dff3bb3d9cf7e8418a2fce4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a263748453dff3bb3d9cf7e8418a2fce4">checkGameStart</a> (<a class="el" href="structGameState.html">GameState</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">outGameState</a>)</td></tr>
+<tr class="memdesc:a263748453dff3bb3d9cf7e8418a2fce4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if a game start notification was received.  <br /></td></tr>
+<tr class="separator:a263748453dff3bb3d9cf7e8418a2fce4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a13229f4dceddee57a98402cd8c2f2108" id="r_a13229f4dceddee57a98402cd8c2f2108"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a13229f4dceddee57a98402cd8c2f2108">OnReadyButtonClicked</a> (wxCommandEvent &amp;event)</td></tr>
-<tr class="memdesc:a13229f4dceddee57a98402cd8c2f2108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggles the ready state on the connected client.  <br /></td></tr>
-<tr class="separator:a13229f4dceddee57a98402cd8c2f2108"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae872486b9e40554c5acef79775bfd190" id="r_ae872486b9e40554c5acef79775bfd190"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#ae872486b9e40554c5acef79775bfd190">OnStartGameButtonClicked</a> (wxCommandEvent &amp;event)</td></tr>
-<tr class="memdesc:ae872486b9e40554c5acef79775bfd190"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the server to start the game.  <br /></td></tr>
-<tr class="separator:ae872486b9e40554c5acef79775bfd190"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a97d25ea18e6bc68c2189a2f56f0b8fab" id="r_a97d25ea18e6bc68c2189a2f56f0b8fab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a97d25ea18e6bc68c2189a2f56f0b8fab">OnSetRolePreferenceButtonClicked</a> (wxCommandEvent &amp;event)</td></tr>
-<tr class="memdesc:a97d25ea18e6bc68c2189a2f56f0b8fab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the preferred role selected via the radio box.  <br /></td></tr>
-<tr class="separator:a97d25ea18e6bc68c2189a2f56f0b8fab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2100366cd64e7cfc169ed9fc012d1540" id="r_a2100366cd64e7cfc169ed9fc012d1540"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a2100366cd64e7cfc169ed9fc012d1540">OnServerUpdate</a> (wxThreadEvent &amp;event)</td></tr>
-<tr class="memdesc:a2100366cd64e7cfc169ed9fc012d1540"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies updates received from the networking layer.  <br /></td></tr>
-<tr class="separator:a2100366cd64e7cfc169ed9fc012d1540"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86ffc41f45a93d40b2845cde6fd6a9c6" id="r_a86ffc41f45a93d40b2845cde6fd6a9c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a86ffc41f45a93d40b2845cde6fd6a9c6">ProcessServerUpdates</a> ()</td></tr>
+<tr class="separator:a86ffc41f45a93d40b2845cde6fd6a9c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f4cb6b82f92af460b17dbede3d4f49e" id="r_a8f4cb6b82f92af460b17dbede3d4f49e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a8f4cb6b82f92af460b17dbede3d4f49e">UpdateStateFromPlayerList</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt; &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">list</a>)</td></tr>
+<tr class="separator:a8f4cb6b82f92af460b17dbede3d4f49e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d73c6e5210f33c1433587a15479ce19" id="r_a5d73c6e5210f33c1433587a15479ce19"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a5d73c6e5210f33c1433587a15479ce19">HandleReadyToggle</a> ()</td></tr>
+<tr class="separator:a5d73c6e5210f33c1433587a15479ce19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87ef5c61d9a1c4617a3d361b4f755e2c" id="r_a87ef5c61d9a1c4617a3d361b4f755e2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a87ef5c61d9a1c4617a3d361b4f755e2c">HandleStartGame</a> ()</td></tr>
+<tr class="separator:a87ef5c61d9a1c4617a3d361b4f755e2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad03d351b9ea74b5df9d7355bb7fec3fb" id="r_ad03d351b9ea74b5df9d7355bb7fec3fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#ad03d351b9ea74b5df9d7355bb7fec3fb">HandleSetRolePreference</a> ()</td></tr>
+<tr class="separator:ad03d351b9ea74b5df9d7355bb7fec3fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:a04993bb4bdfd2bcb60d9161180f2e474" id="r_a04993bb4bdfd2bcb60d9161180f2e474"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classClient.html">Client</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a04993bb4bdfd2bcb60d9161180f2e474">client_</a> = nullptr</td></tr>
+<tr class="memitem:a04993bb4bdfd2bcb60d9161180f2e474" id="r_a04993bb4bdfd2bcb60d9161180f2e474"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classClient.html">Client</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a04993bb4bdfd2bcb60d9161180f2e474">client_</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">nullptr</a></td></tr>
 <tr class="separator:a04993bb4bdfd2bcb60d9161180f2e474"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9411cf06c50be9d7be870dbf1380d854" id="r_a9411cf06c50be9d7be870dbf1380d854"><td class="memItemLeft" align="right" valign="top">wxListBox *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a9411cf06c50be9d7be870dbf1380d854">playerListBox_</a> = nullptr</td></tr>
-<tr class="separator:a9411cf06c50be9d7be870dbf1380d854"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a02a750cad2bf904bb30a37d1840d4f28" id="r_a02a750cad2bf904bb30a37d1840d4f28"><td class="memItemLeft" align="right" valign="top">wxRadioBox *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a02a750cad2bf904bb30a37d1840d4f28">rolePreferenceRadio_</a> = nullptr</td></tr>
-<tr class="separator:a02a750cad2bf904bb30a37d1840d4f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a29c953e20ca6d5d6d5d535745d6eed23" id="r_a29c953e20ca6d5d6d5d535745d6eed23"><td class="memItemLeft" align="right" valign="top">wxButton *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a29c953e20ca6d5d6d5d535745d6eed23">setRolePreferenceButton_</a> = nullptr</td></tr>
-<tr class="separator:a29c953e20ca6d5d6d5d535745d6eed23"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a984cdea760180f42fc9fc38c3f390bb8" id="r_a984cdea760180f42fc9fc38c3f390bb8"><td class="memItemLeft" align="right" valign="top">wxButton *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a984cdea760180f42fc9fc38c3f390bb8">readyButton_</a> = nullptr</td></tr>
-<tr class="separator:a984cdea760180f42fc9fc38c3f390bb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1910eccf677ea8603afc3de97b70fc08" id="r_a1910eccf677ea8603afc3de97b70fc08"><td class="memItemLeft" align="right" valign="top">wxButton *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a1910eccf677ea8603afc3de97b70fc08">startGameButton_</a> = nullptr</td></tr>
-<tr class="separator:a1910eccf677ea8603afc3de97b70fc08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf48e1ab0b2a8644bb4029a45930b9f3" id="r_aaf48e1ab0b2a8644bb4029a45930b9f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082">RolePreference</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#aaf48e1ab0b2a8644bb4029a45930b9f3">selectedRolePreference_</a> = <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f">RolePreference::ANY</a></td></tr>
+<tr class="separator:aaf48e1ab0b2a8644bb4029a45930b9f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf2824afecbacb7451ee28b6109bb50e" id="r_acf2824afecbacb7451ee28b6109bb50e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#acf2824afecbacb7451ee28b6109bb50e">isReady_</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td></tr>
+<tr class="separator:acf2824afecbacb7451ee28b6109bb50e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bb078cbdc3fc7c9e0a58471b0b05e2f" id="r_a8bb078cbdc3fc7c9e0a58471b0b05e2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a8bb078cbdc3fc7c9e0a58471b0b05e2f">isHost_</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td></tr>
+<tr class="separator:a8bb078cbdc3fc7c9e0a58471b0b05e2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a967f3973538758ff44da43c8e8f573c0" id="r_a967f3973538758ff44da43c8e8f573c0"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#a967f3973538758ff44da43c8e8f573c0">updateMutex_</a></td></tr>
+<tr class="separator:a967f3973538758ff44da43c8e8f573c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb4fdc0cde0b2f43d09f1e62e617856f" id="r_abb4fdc0cde0b2f43d09f1e62e617856f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#abb4fdc0cde0b2f43d09f1e62e617856f">pendingUpdates_</a></td></tr>
+<tr class="separator:abb4fdc0cde0b2f43d09f1e62e617856f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af06ea80830d67c954729087d10570277" id="r_af06ea80830d67c954729087d10570277"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGameState.html">GameState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#af06ea80830d67c954729087d10570277">initialGameState_</a></td></tr>
+<tr class="separator:af06ea80830d67c954729087d10570277"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad11f97308ba2963605e70d84e3832d94" id="r_ad11f97308ba2963605e70d84e3832d94"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyFrame.html#ad11f97308ba2963605e70d84e3832d94">shouldStartGame_</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td></tr>
+<tr class="separator:ad11f97308ba2963605e70d84e3832d94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Lobby window showing connected players and readiness controls. </p>
+<div class="textblock"><p>Manages the lobby state and draws the ImGui interface for the lobby. </p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00013">13</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aec6121d68e999eedfc3cd0119b4050fd" name="aec6121d68e999eedfc3cd0119b4050fd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec6121d68e999eedfc3cd0119b4050fd">&#9670;&#160;</a></span>LobbyFrame()</h2>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00015">15</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="af5948743f01cc5a5cb9e4d9051587082" name="af5948743f01cc5a5cb9e4d9051587082"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5948743f01cc5a5cb9e4d9051587082">&#9670;&#160;</a></span>RolePreference</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">enum</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">class</a> <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082">LobbyFrame::RolePreference</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Used to track the selected role preference index in the UI. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f" name="af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f"></a>ANY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af5948743f01cc5a5cb9e4d9051587082ab7f132e7420de64b4ccb07d90e949818" name="af5948743f01cc5a5cb9e4d9051587082ab7f132e7420de64b4ccb07d90e949818"></a>MISTERX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af5948743f01cc5a5cb9e4d9051587082a1d0b8f3ae68382b0255f518239a1cf99" name="af5948743f01cc5a5cb9e4d9051587082a1d0b8f3ae68382b0255f518239a1cf99"></a>DETECTIVE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00041">41</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0317bfbedc229a347508897980d7bc97" name="a0317bfbedc229a347508897980d7bc97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0317bfbedc229a347508897980d7bc97">&#9670;&#160;</a></span>LobbyFrame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -181,30 +226,76 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">LobbyFrame::LobbyFrame </td>
           <td>(</td>
-          <td class="paramtype">wxWindow *&#160;</td>
-          <td class="paramname"><em>parent</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype"><a class="el" href="classClient.html">Client</a> *&#160;</td>
-          <td class="paramname"><em>client</em>&#160;</td>
-        </tr>
-        <tr>
+          <td class="paramname"><em>client</em></td><td>)</td>
           <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00028">28</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+<p>Constructor to initialize the lobby state. </p>
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00049">49</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a13229f4dceddee57a98402cd8c2f2108" name="a13229f4dceddee57a98402cd8c2f2108"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a13229f4dceddee57a98402cd8c2f2108">&#9670;&#160;</a></span>OnReadyButtonClicked()</h2>
+<a id="a263748453dff3bb3d9cf7e8418a2fce4" name="a263748453dff3bb3d9cf7e8418a2fce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a263748453dff3bb3d9cf7e8418a2fce4">&#9670;&#160;</a></span>checkGameStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyFrame::checkGameStart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameState.html">GameState</a> &amp;&#160;</td>
+          <td class="paramname"><em>outGameState</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks if a game start notification was received. </p>
+<ul>
+<li>If true, it retrieves the initial <a class="el" href="structGameState.html" title="Shared snapshot containing lobby-independent game information.">GameState</a> and resets the internal flag. <dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outGameState</td><td>Reference to hold the <a class="el" href="structGameState.html" title="Shared snapshot containing lobby-independent game information.">GameState</a> data. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if a game start signal was pending, false otherwise. </dd></dl>
+</li>
+</ul>
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00063">63</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abd9d709ab009d09054d2a7fd542afd46" name="abd9d709ab009d09054d2a7fd542afd46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd9d709ab009d09054d2a7fd542afd46">&#9670;&#160;</a></span>Draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::Draw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draws the entire lobby window using ImGui calls. </p>
+<p>This function is called every frame in the main application loop. </p>
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00142">142</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5d73c6e5210f33c1433587a15479ce19" name="a5d73c6e5210f33c1433587a15479ce19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d73c6e5210f33c1433587a15479ce19">&#9670;&#160;</a></span>HandleReadyToggle()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -213,10 +304,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void LobbyFrame::OnReadyButtonClicked </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::HandleReadyToggle </td>
           <td>(</td>
-          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
-          <td class="paramname"><em>event</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -226,15 +316,13 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Toggles the ready state on the connected client. </p>
 
 <p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00075">75</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a2100366cd64e7cfc169ed9fc012d1540" name="a2100366cd64e7cfc169ed9fc012d1540"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2100366cd64e7cfc169ed9fc012d1540">&#9670;&#160;</a></span>OnServerUpdate()</h2>
+<a id="ad03d351b9ea74b5df9d7355bb7fec3fb" name="ad03d351b9ea74b5df9d7355bb7fec3fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad03d351b9ea74b5df9d7355bb7fec3fb">&#9670;&#160;</a></span>HandleSetRolePreference()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,10 +331,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void LobbyFrame::OnServerUpdate </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::HandleSetRolePreference </td>
           <td>(</td>
-          <td class="paramtype">wxThreadEvent &amp;&#160;</td>
-          <td class="paramname"><em>event</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -257,14 +344,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Applies updates received from the networking layer. </p>
-
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00085">85</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00079">79</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a97d25ea18e6bc68c2189a2f56f0b8fab" name="a97d25ea18e6bc68c2189a2f56f0b8fab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97d25ea18e6bc68c2189a2f56f0b8fab">&#9670;&#160;</a></span>OnSetRolePreferenceButtonClicked()</h2>
+<a id="a87ef5c61d9a1c4617a3d361b4f755e2c" name="a87ef5c61d9a1c4617a3d361b4f755e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87ef5c61d9a1c4617a3d361b4f755e2c">&#9670;&#160;</a></span>HandleStartGame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -273,10 +358,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void LobbyFrame::OnSetRolePreferenceButtonClicked </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::HandleStartGame </td>
           <td>(</td>
-          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
-          <td class="paramname"><em>event</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -287,14 +371,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sends the preferred role selected via the radio box. </p>
-
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00067">67</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00077">77</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
 </div>
 </div>
-<a id="ae872486b9e40554c5acef79775bfd190" name="ae872486b9e40554c5acef79775bfd190"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae872486b9e40554c5acef79775bfd190">&#9670;&#160;</a></span>OnStartGameButtonClicked()</h2>
+<a id="a86ffc41f45a93d40b2845cde6fd6a9c6" name="a86ffc41f45a93d40b2845cde6fd6a9c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86ffc41f45a93d40b2845cde6fd6a9c6">&#9670;&#160;</a></span>ProcessServerUpdates()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -303,10 +385,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void LobbyFrame::OnStartGameButtonClicked </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::ProcessServerUpdates </td>
           <td>(</td>
-          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
-          <td class="paramname"><em>event</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -317,9 +398,35 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Requests the server to start the game. </p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00086">86</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00083">83</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
+</div>
+</div>
+<a id="a8f4cb6b82f92af460b17dbede3d4f49e" name="a8f4cb6b82f92af460b17dbede3d4f49e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f4cb6b82f92af460b17dbede3d4f49e">&#9670;&#160;</a></span>UpdateStateFromPlayerList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyFrame::UpdateStateFromPlayerList </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>list</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8cpp_source.html#l00126">126</a> of file <a class="el" href="lobby__frame_8cpp_source.html">lobby_frame.cpp</a>.</p>
 
 </div>
 </div>
@@ -334,7 +441,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classClient.html">Client</a>* LobbyFrame::client_ = nullptr</td>
+          <td class="memname"><a class="el" href="classClient.html">Client</a>* LobbyFrame::client_ = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">nullptr</a></td>
         </tr>
       </table>
   </td>
@@ -344,12 +451,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00018">18</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00049">49</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a9411cf06c50be9d7be870dbf1380d854" name="a9411cf06c50be9d7be870dbf1380d854"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9411cf06c50be9d7be870dbf1380d854">&#9670;&#160;</a></span>playerListBox_</h2>
+<a id="af06ea80830d67c954729087d10570277" name="af06ea80830d67c954729087d10570277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af06ea80830d67c954729087d10570277">&#9670;&#160;</a></span>initialGameState_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -358,7 +465,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxListBox* LobbyFrame::playerListBox_ = nullptr</td>
+          <td class="memname"><a class="el" href="structGameState.html">GameState</a> LobbyFrame::initialGameState_</td>
         </tr>
       </table>
   </td>
@@ -368,12 +475,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00019">19</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00059">59</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a984cdea760180f42fc9fc38c3f390bb8" name="a984cdea760180f42fc9fc38c3f390bb8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a984cdea760180f42fc9fc38c3f390bb8">&#9670;&#160;</a></span>readyButton_</h2>
+<a id="a8bb078cbdc3fc7c9e0a58471b0b05e2f" name="a8bb078cbdc3fc7c9e0a58471b0b05e2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bb078cbdc3fc7c9e0a58471b0b05e2f">&#9670;&#160;</a></span>isHost_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,7 +489,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxButton* LobbyFrame::readyButton_ = nullptr</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyFrame::isHost_ = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td>
         </tr>
       </table>
   </td>
@@ -392,12 +499,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00022">22</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00054">54</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a02a750cad2bf904bb30a37d1840d4f28" name="a02a750cad2bf904bb30a37d1840d4f28"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02a750cad2bf904bb30a37d1840d4f28">&#9670;&#160;</a></span>rolePreferenceRadio_</h2>
+<a id="acf2824afecbacb7451ee28b6109bb50e" name="acf2824afecbacb7451ee28b6109bb50e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf2824afecbacb7451ee28b6109bb50e">&#9670;&#160;</a></span>isReady_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -406,7 +513,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxRadioBox* LobbyFrame::rolePreferenceRadio_ = nullptr</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyFrame::isReady_ = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td>
         </tr>
       </table>
   </td>
@@ -416,12 +523,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00020">20</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00053">53</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a29c953e20ca6d5d6d5d535745d6eed23" name="a29c953e20ca6d5d6d5d535745d6eed23"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29c953e20ca6d5d6d5d535745d6eed23">&#9670;&#160;</a></span>setRolePreferenceButton_</h2>
+<a id="abb4fdc0cde0b2f43d09f1e62e617856f" name="abb4fdc0cde0b2f43d09f1e62e617856f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb4fdc0cde0b2f43d09f1e62e617856f">&#9670;&#160;</a></span>pendingUpdates_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -430,7 +537,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxButton* LobbyFrame::setRolePreferenceButton_ = nullptr</td>
+          <td class="memname">std::vector&lt;std::string&gt; LobbyFrame::pendingUpdates_</td>
         </tr>
       </table>
   </td>
@@ -440,12 +547,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00021">21</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00058">58</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a1910eccf677ea8603afc3de97b70fc08" name="a1910eccf677ea8603afc3de97b70fc08"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1910eccf677ea8603afc3de97b70fc08">&#9670;&#160;</a></span>startGameButton_</h2>
+<a id="aaf48e1ab0b2a8644bb4029a45930b9f3" name="aaf48e1ab0b2a8644bb4029a45930b9f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf48e1ab0b2a8644bb4029a45930b9f3">&#9670;&#160;</a></span>selectedRolePreference_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -454,7 +561,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxButton* LobbyFrame::startGameButton_ = nullptr</td>
+          <td class="memname"><a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082">RolePreference</a> LobbyFrame::selectedRolePreference_ = <a class="el" href="classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f">RolePreference::ANY</a></td>
         </tr>
       </table>
   </td>
@@ -464,7 +571,55 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00023">23</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00052">52</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad11f97308ba2963605e70d84e3832d94" name="ad11f97308ba2963605e70d84e3832d94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad11f97308ba2963605e70d84e3832d94">&#9670;&#160;</a></span>shouldStartGame_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyFrame::shouldStartGame_ = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00060">60</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a967f3973538758ff44da43c8e8f573c0" name="a967f3973538758ff44da43c8e8f573c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a967f3973538758ff44da43c8e8f573c0">&#9670;&#160;</a></span>updateMutex_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::mutex LobbyFrame::updateMutex_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="lobby__frame_8hpp_source.html#l00057">57</a> of file <a class="el" href="lobby__frame_8hpp_source.html">lobby_frame.hpp</a>.</p>
 
 </div>
 </div>

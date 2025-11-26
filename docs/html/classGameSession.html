@@ -105,7 +105,7 @@ $(document).ready(function(){initNavTree('classGameSession.html',''); initResiza
 </div><!--header-->
 <div class="contents">
 
-<p>Placeholder for the in-progress Scotland Yard match logic.  
+<p>Owns in-progress game state and applies moves once a session starts.  
  <a href="classGameSession.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>&gt;</code></p>
@@ -114,14 +114,14 @@ Collaboration diagram for GameSession:</div>
 <div class="dyncontent">
 <div class="center"><img src="classGameSession__coll__graph.png" border="0" usemap="#aGameSession_coll__map" alt="Collaboration graph"/></div>
 <map name="aGameSession_coll__map" id="aGameSession_coll__map">
-<area shape="rect" title="Placeholder for the in&#45;progress Scotland Yard match logic." alt="" coords="208,181,319,207"/>
+<area shape="rect" title="Owns in&#45;progress game state and applies moves once a session starts." alt="" coords="208,181,319,207"/>
 <area shape="rect" href="classChatService.html" title="Lightweight hub that routes chat messages through the server." alt="" coords="5,93,105,119"/>
 <area shape="poly" title=" " alt="" coords="79,126,122,155,165,171,208,182,207,187,163,176,119,160,76,130"/>
-<area shape="rect" href="structGameState.html" title="Minimal snapshot representing the shared game state." alt="" coords="129,93,224,119"/>
+<area shape="rect" href="structGameState.html" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="129,93,224,119"/>
 <area shape="poly" title=" " alt="" coords="200,126,253,179,249,183,196,130"/>
-<area shape="rect" href="classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="79,5,163,31"/>
+<area shape="rect" href="classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="79,5,163,31"/>
 <area shape="poly" title=" " alt="" coords="124,44,132,68,143,81,157,91,154,95,140,85,128,71,119,46"/>
-<area shape="rect" href="classMapGraph.html" title="Placeholder graph definition for the Scotland Yard map." alt="" coords="187,5,276,31"/>
+<area shape="rect" href="classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="187,5,276,31"/>
 <area shape="poly" title=" " alt="" coords="219,44,187,94,182,91,214,41"/>
 <area shape="rect" href="classTurnManager.html" title="Manages the turn order for all players in a session." alt="" coords="249,93,355,119"/>
 <area shape="poly" title=" " alt="" coords="294,132,271,182,266,180,289,130"/>
@@ -134,31 +134,34 @@ Collaboration diagram for GameSession:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4bb132dda92f419095200eebf9f9a75f" id="r_a4bb132dda92f419095200eebf9f9a75f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a4bb132dda92f419095200eebf9f9a75f">GameSession</a> (std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt; players)</td></tr>
 <tr class="separator:a4bb132dda92f419095200eebf9f9a75f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f07f31e5d53185d71169413a65fdc16" id="r_a4f07f31e5d53185d71169413a65fdc16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a4f07f31e5d53185d71169413a65fdc16">start</a> ()</td></tr>
+<tr class="memitem:a4f07f31e5d53185d71169413a65fdc16" id="r_a4f07f31e5d53185d71169413a65fdc16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a4f07f31e5d53185d71169413a65fdc16">start</a> ()</td></tr>
 <tr class="memdesc:a4f07f31e5d53185d71169413a65fdc16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the game state and assigns roles/starting positions.  <br /></td></tr>
 <tr class="separator:a4f07f31e5d53185d71169413a65fdc16"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a436fba6ec03eb9fb4f408c7da609a83c" id="r_a436fba6ec03eb9fb4f408c7da609a83c"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structGameState.html">GameState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a436fba6ec03eb9fb4f408c7da609a83c">state</a> () const</td></tr>
+<tr class="memitem:a436fba6ec03eb9fb4f408c7da609a83c" id="r_a436fba6ec03eb9fb4f408c7da609a83c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="structGameState.html">GameState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a436fba6ec03eb9fb4f408c7da609a83c">state</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
 <tr class="memdesc:a436fba6ec03eb9fb4f408c7da609a83c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the immutable shared snapshot for broadcasting.  <br /></td></tr>
 <tr class="separator:a436fba6ec03eb9fb4f408c7da609a83c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1509a6c7cd9bc31cd3d8905ccc705d52" id="r_a1509a6c7cd9bc31cd3d8905ccc705d52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a1509a6c7cd9bc31cd3d8905ccc705d52">applyMove</a> (int playerId, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, int destination)</td></tr>
-<tr class="memdesc:a1509a6c7cd9bc31cd3d8905ccc705d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a player's move and updates the authoritative models.  <br /></td></tr>
-<tr class="separator:a1509a6c7cd9bc31cd3d8905ccc705d52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1080f58d4e2170a3553ab862949fb344" id="r_a1080f58d4e2170a3553ab862949fb344"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a1080f58d4e2170a3553ab862949fb344">updatePlayerTurn</a> ()</td></tr>
+<tr class="memitem:a292516ae7a9598e256da931cec50cbb8" id="r_a292516ae7a9598e256da931cec50cbb8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a292516ae7a9598e256da931cec50cbb8">applyMove</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> destination)</td></tr>
+<tr class="memdesc:a292516ae7a9598e256da931cec50cbb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a player's move and updates the authoritative models.  <br /></td></tr>
+<tr class="separator:a292516ae7a9598e256da931cec50cbb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac829ee06a97b1a9ba4ab128402547678" id="r_ac829ee06a97b1a9ba4ab128402547678"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#ac829ee06a97b1a9ba4ab128402547678">doubleMove</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId)</td></tr>
+<tr class="memdesc:ac829ee06a97b1a9ba4ab128402547678"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepares turn logic for a double move.  <br /></td></tr>
+<tr class="separator:ac829ee06a97b1a9ba4ab128402547678"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1080f58d4e2170a3553ab862949fb344" id="r_a1080f58d4e2170a3553ab862949fb344"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a1080f58d4e2170a3553ab862949fb344">updatePlayerTurn</a> ()</td></tr>
 <tr class="memdesc:a1080f58d4e2170a3553ab862949fb344"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refreshes the shared round/turn indicators.  <br /></td></tr>
 <tr class="separator:a1080f58d4e2170a3553ab862949fb344"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a705e19843d0ebc21e1f85902599d51d8" id="r_a705e19843d0ebc21e1f85902599d51d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a705e19843d0ebc21e1f85902599d51d8">updatePlayerPosition</a> (int playerId, int destination)</td></tr>
+<tr class="memitem:a705e19843d0ebc21e1f85902599d51d8" id="r_a705e19843d0ebc21e1f85902599d51d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a705e19843d0ebc21e1f85902599d51d8">updatePlayerPosition</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> destination)</td></tr>
 <tr class="memdesc:a705e19843d0ebc21e1f85902599d51d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronises a single player's location for the shared snapshot.  <br /></td></tr>
 <tr class="separator:a705e19843d0ebc21e1f85902599d51d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a312a6be70568b8b08892e5004c8391ae" id="r_a312a6be70568b8b08892e5004c8391ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a312a6be70568b8b08892e5004c8391ae">endTurn</a> ()</td></tr>
+<tr class="memitem:a312a6be70568b8b08892e5004c8391ae" id="r_a312a6be70568b8b08892e5004c8391ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a312a6be70568b8b08892e5004c8391ae">endTurn</a> ()</td></tr>
 <tr class="memdesc:a312a6be70568b8b08892e5004c8391ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances to the next player's turn and updates reveal state.  <br /></td></tr>
 <tr class="separator:a312a6be70568b8b08892e5004c8391ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acb514ddc345b915030357aa8fb6c5654" id="r_acb514ddc345b915030357aa8fb6c5654"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#acb514ddc345b915030357aa8fb6c5654">processChatMessage</a> (int playerId, const std::string &amp;message)</td></tr>
+<tr class="memitem:acb514ddc345b915030357aa8fb6c5654" id="r_acb514ddc345b915030357aa8fb6c5654"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#acb514ddc345b915030357aa8fb6c5654">processChatMessage</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;message)</td></tr>
 <tr class="memdesc:acb514ddc345b915030357aa8fb6c5654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records a chat message originating from the given player.  <br /></td></tr>
 <tr class="separator:acb514ddc345b915030357aa8fb6c5654"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9778cddbc3101d5b7498bd71dc99e648" id="r_a9778cddbc3101d5b7498bd71dc99e648"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structChatEntry.html">ChatEntry</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a9778cddbc3101d5b7498bd71dc99e648">chatLog</a> () const</td></tr>
+<tr class="memitem:a9778cddbc3101d5b7498bd71dc99e648" id="r_a9778cddbc3101d5b7498bd71dc99e648"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structChatEntry.html">ChatEntry</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a9778cddbc3101d5b7498bd71dc99e648">chatLog</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
 <tr class="memdesc:a9778cddbc3101d5b7498bd71dc99e648"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the read-only chat log for broadcasting.  <br /></td></tr>
 <tr class="separator:a9778cddbc3101d5b7498bd71dc99e648"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b8ca1900563d546709163ff6588e927" id="r_a2b8ca1900563d546709163ff6588e927"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a2b8ca1900563d546709163ff6588e927">checkWinCondition</a> ()</td></tr>
+<tr class="memitem:a2b8ca1900563d546709163ff6588e927" id="r_a2b8ca1900563d546709163ff6588e927"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a2b8ca1900563d546709163ff6588e927">checkWinCondition</a> ()</td></tr>
 <tr class="memdesc:a2b8ca1900563d546709163ff6588e927"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the current game state for potential winners.  <br /></td></tr>
 <tr class="separator:a2b8ca1900563d546709163ff6588e927"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a62ecd7cbff29e72294aab26f6e9265" id="r_a5a62ecd7cbff29e72294aab26f6e9265"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classTurnManager.html">TurnManager</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a5a62ecd7cbff29e72294aab26f6e9265">turnManager</a> ()</td></tr>
@@ -168,16 +171,16 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a012477271a8d3130647bfff5e4dafea1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afeed9a0c6396c364bcdb15e3f4857d9c" id="r_afeed9a0c6396c364bcdb15e3f4857d9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classChatService.html">ChatService</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#afeed9a0c6396c364bcdb15e3f4857d9c">chatService</a> ()</td></tr>
 <tr class="separator:afeed9a0c6396c364bcdb15e3f4857d9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a17f99c06d8f34bbd012c945b43cec046" id="r_a17f99c06d8f34bbd012c945b43cec046"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classChatService.html">ChatService</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a17f99c06d8f34bbd012c945b43cec046">chatService</a> () const</td></tr>
+<tr class="memitem:a17f99c06d8f34bbd012c945b43cec046" id="r_a17f99c06d8f34bbd012c945b43cec046"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="classChatService.html">ChatService</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a17f99c06d8f34bbd012c945b43cec046">chatService</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
 <tr class="separator:a17f99c06d8f34bbd012c945b43cec046"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a683d36aac7dac9e3fbe97bc4cf545b21" id="r_a683d36aac7dac9e3fbe97bc4cf545b21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a683d36aac7dac9e3fbe97bc4cf545b21">findPlayer</a> (int playerId)</td></tr>
+<tr class="memitem:a683d36aac7dac9e3fbe97bc4cf545b21" id="r_a683d36aac7dac9e3fbe97bc4cf545b21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a683d36aac7dac9e3fbe97bc4cf545b21">findPlayer</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId)</td></tr>
 <tr class="separator:a683d36aac7dac9e3fbe97bc4cf545b21"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae8780a57c3f39f735e3db2e7410935c0" id="r_ae8780a57c3f39f735e3db2e7410935c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#ae8780a57c3f39f735e3db2e7410935c0">syncSharedPlayers</a> (bool forceReveal)</td></tr>
+<tr class="memitem:ae8780a57c3f39f735e3db2e7410935c0" id="r_ae8780a57c3f39f735e3db2e7410935c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#ae8780a57c3f39f735e3db2e7410935c0">syncSharedPlayers</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">forceReveal</a>)</td></tr>
 <tr class="separator:ae8780a57c3f39f735e3db2e7410935c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b2904539482f8b01e5206cffb344b90" id="r_a3b2904539482f8b01e5206cffb344b90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a3b2904539482f8b01e5206cffb344b90">recordTravel</a> (int playerId, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, int destination, bool revealed)</td></tr>
+<tr class="memitem:a3b2904539482f8b01e5206cffb344b90" id="r_a3b2904539482f8b01e5206cffb344b90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameSession.html#a3b2904539482f8b01e5206cffb344b90">recordTravel</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> destination, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> revealed)</td></tr>
 <tr class="separator:a3b2904539482f8b01e5206cffb344b90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -194,9 +197,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ab65fad1178b45c783978cc16b000ff91"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Placeholder for the in-progress Scotland Yard match logic. </p>
+<div class="textblock"><p>Owns in-progress game state and applies moves once a session starts. </p>
+<p>The constructor receives a snapshot of <a class="el" href="structPlayerInfo.html" title="Snapshot of player metadata broadcast between client and server.">PlayerInfo</a> records captured during the lobby-to-game transition. Lobby data continues to live inside <a class="el" href="classPlayerDirectory.html" title="Thread-safe registry owning authoritative player records and sockets.">PlayerDirectory</a>, while <a class="el" href="classGameSession.html" title="Owns in-progress game state and applies moves once a session starts.">GameSession</a> maintains its own copy for turn logic and synchronised state broadcasting. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00018">18</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00023">23</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4bb132dda92f419095200eebf9f9a75f" name="a4bb132dda92f419095200eebf9f9a75f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4bb132dda92f419095200eebf9f9a75f">&#9670;&#160;</a></span>GameSession()</h2>
@@ -227,16 +231,16 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a1509a6c7cd9bc31cd3d8905ccc705d52" name="a1509a6c7cd9bc31cd3d8905ccc705d52"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1509a6c7cd9bc31cd3d8905ccc705d52">&#9670;&#160;</a></span>applyMove()</h2>
+<a id="a292516ae7a9598e256da931cec50cbb8" name="a292516ae7a9598e256da931cec50cbb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a292516ae7a9598e256da931cec50cbb8">&#9670;&#160;</a></span>applyMove()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::applyMove </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> GameSession::applyMove </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
@@ -248,7 +252,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>destination</em>&#160;</td>
         </tr>
         <tr>
@@ -261,7 +265,7 @@ Private Attributes</h2></td></tr>
 
 <p>Applies a player's move and updates the authoritative models. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00072">72</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00078">78</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -272,7 +276,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const std::vector&lt; <a class="el" href="structChatEntry.html">ChatEntry</a> &gt; &amp; GameSession::chatLog </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="structChatEntry.html">ChatEntry</a> &gt; &amp; GameSession::chatLog </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -282,7 +286,7 @@ Private Attributes</h2></td></tr>
 
 <p>Returns the read-only chat log for broadcasting. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00092">92</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00206">206</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -309,7 +313,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00072">72</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00082">82</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -323,7 +327,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classChatService.html">ChatService</a> &amp; GameSession::chatService </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="classChatService.html">ChatService</a> &amp; GameSession::chatService </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -336,7 +340,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00073">73</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00083">83</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -347,7 +351,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::checkWinCondition </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::checkWinCondition </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -357,7 +361,29 @@ Private Attributes</h2></td></tr>
 
 <p>Evaluates the current game state for potential winners. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00094">94</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00208">208</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac829ee06a97b1a9ba4ab128402547678" name="ac829ee06a97b1a9ba4ab128402547678"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac829ee06a97b1a9ba4ab128402547678">&#9670;&#160;</a></span>doubleMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> GameSession::doubleMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramname"><em>playerId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepares turn logic for a double move. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00147">147</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -368,7 +394,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::endTurn </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::endTurn </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -378,7 +404,7 @@ Private Attributes</h2></td></tr>
 
 <p>Advances to the next player's turn and updates reveal state. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00085">85</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00182">182</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -394,7 +420,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structPlayerInfo.html">PlayerInfo</a> * GameSession::findPlayer </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td></td>
         </tr>
@@ -406,7 +432,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00096">96</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00257">257</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -417,15 +443,15 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::processChatMessage </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::processChatMessage </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>message</em>&#160;</td>
         </tr>
         <tr>
@@ -438,7 +464,7 @@ Private Attributes</h2></td></tr>
 
 <p>Records a chat message originating from the given player. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00087">87</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00202">202</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -452,9 +478,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::recordTravel </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::recordTravel </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
@@ -466,13 +492,13 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>destination</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td>
           <td class="paramname"><em>revealed</em>&#160;</td>
         </tr>
         <tr>
@@ -488,7 +514,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00103">103</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00267">267</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -499,7 +525,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::start </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::start </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -509,7 +535,7 @@ Private Attributes</h2></td></tr>
 
 <p>Initializes the game state and assigns roles/starting positions. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00013">13</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00014">14</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -520,7 +546,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="structGameState.html">GameState</a> &amp; GameSession::state </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="structGameState.html">GameState</a> &amp; GameSession::state </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -530,7 +556,7 @@ Private Attributes</h2></td></tr>
 
 <p>Returns the immutable shared snapshot for broadcasting. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00070">70</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00076">76</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -544,9 +570,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::syncSharedPlayers </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::syncSharedPlayers </td>
           <td>(</td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td>
           <td class="paramname"><em>forceReveal</em></td><td>)</td>
           <td></td>
         </tr>
@@ -558,7 +584,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00101">101</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00264">264</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -585,7 +611,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00071">71</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00081">81</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -614,7 +640,7 @@ Private Attributes</h2></td></tr>
 
 <p>Access to helpers that enforce rules (mainly used for tests today). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00070">70</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00080">80</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -625,15 +651,15 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::updatePlayerPosition </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::updatePlayerPosition </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
           <td class="paramname"><em>destination</em>&#160;</td>
         </tr>
         <tr>
@@ -646,7 +672,7 @@ Private Attributes</h2></td></tr>
 
 <p>Synchronises a single player's location for the shared snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00080">80</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00177">177</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -657,7 +683,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void GameSession::updatePlayerTurn </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> GameSession::updatePlayerTurn </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -667,7 +693,7 @@ Private Attributes</h2></td></tr>
 
 <p>Refreshes the shared round/turn indicators. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00078">78</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8cpp_source.html#l00175">175</a> of file <a class="el" href="game__session_8cpp_source.html">game_session.cpp</a>.</p>
 
 </div>
 </div>
@@ -692,7 +718,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00081">81</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00091">91</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -716,7 +742,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00080">80</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00090">90</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -740,7 +766,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00082">82</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00092">92</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -764,7 +790,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00084">84</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00094">94</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>
@@ -788,7 +814,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00083">83</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__session_8hpp_source.html#l00093">93</a> of file <a class="el" href="game__session_8hpp_source.html">game_session.hpp</a>.</p>
 
 </div>
 </div>

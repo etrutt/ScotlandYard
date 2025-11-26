@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['misterx_0',['MisterX',['../game__over_8hpp.html#a7d763bad329705fdcac870347f5ea8b0a595104ac44b7639bc0e06014a6ba7175',1,'game_over.hpp']]]
+  ['lobby_0',['Lobby',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1a0d4c3d1b3f0c14e4aae9e9598ed745db',1,'player_types.hpp']]]
 ];

@@ -105,69 +105,58 @@ $(document).ready(function(){initNavTree('classConnectionFrame.html',''); initRe
 </div><!--header-->
 <div class="contents">
 
+<p>Manages state and draws the ImGui dialog for server connection.  
+ <a href="classConnectionFrame.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>&gt;</code></p>
-<div class="dynheader">
-Inheritance diagram for ConnectionFrame:</div>
-<div class="dyncontent">
-<div class="center"><img src="classConnectionFrame__inherit__graph.png" border="0" usemap="#aConnectionFrame_inherit__map" alt="Inheritance graph"/></div>
-<map name="aConnectionFrame_inherit__map" id="aConnectionFrame_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,79,141,104"/>
-<area shape="rect" title=" " alt="" coords="32,5,115,31"/>
-<area shape="poly" title=" " alt="" coords="76,44,76,79,71,79,71,44"/>
-</map>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
-<div class="dynheader">
-Collaboration diagram for ConnectionFrame:</div>
-<div class="dyncontent">
-<div class="center"><img src="classConnectionFrame__coll__graph.png" border="0" usemap="#aConnectionFrame_coll__map" alt="Collaboration graph"/></div>
-<map name="aConnectionFrame_coll__map" id="aConnectionFrame_coll__map">
-<area shape="rect" title=" " alt="" coords="5,197,141,223"/>
-<area shape="rect" title=" " alt="" coords="11,80,93,105"/>
-<area shape="poly" title=" " alt="" coords="59,118,74,197,69,198,54,119"/>
-<area shape="rect" href="classInputField.html" title=" " alt="" coords="118,80,205,105"/>
-<area shape="poly" title=" " alt="" coords="147,118,84,199,80,196,142,114"/>
-<area shape="rect" title=" " alt="" coords="123,5,199,31"/>
-<area shape="poly" title=" " alt="" coords="164,45,164,80,159,80,159,45"/>
-</map>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8e8ade8bbb433cc8542d6ccd168fe178" id="r_a8e8ade8bbb433cc8542d6ccd168fe178"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178">ConnectionFrame</a> (wxWindow *parent)</td></tr>
-<tr class="separator:a8e8ade8bbb433cc8542d6ccd168fe178"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae7db16b97d1efaef8c970a2049b86ca7" id="r_ae7db16b97d1efaef8c970a2049b86ca7"><td class="memItemLeft" align="right" valign="top">wxString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#ae7db16b97d1efaef8c970a2049b86ca7">getServerAddress</a> () const</td></tr>
-<tr class="separator:ae7db16b97d1efaef8c970a2049b86ca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1144baf498ed509001a0a860542fa5b6" id="r_a1144baf498ed509001a0a860542fa5b6"><td class="memItemLeft" align="right" valign="top">wxString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a1144baf498ed509001a0a860542fa5b6">getPort</a> () const</td></tr>
-<tr class="separator:a1144baf498ed509001a0a860542fa5b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acf4132b99b2ba29205103d92769979b8" id="r_acf4132b99b2ba29205103d92769979b8"><td class="memItemLeft" align="right" valign="top">wxString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#acf4132b99b2ba29205103d92769979b8">getPlayerName</a> () const</td></tr>
-<tr class="separator:acf4132b99b2ba29205103d92769979b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d3f0b6fc5e930c69b34dafcdfca0143" id="r_a4d3f0b6fc5e930c69b34dafcdfca0143"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a4d3f0b6fc5e930c69b34dafcdfca0143">ConnectionFrame</a> ()</td></tr>
+<tr class="memdesc:a4d3f0b6fc5e930c69b34dafcdfca0143"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: Initializes default values for the input buffers.  <br /></td></tr>
+<tr class="separator:a4d3f0b6fc5e930c69b34dafcdfca0143"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41241d83554e35e482933eb5c7010b24" id="r_a41241d83554e35e482933eb5c7010b24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a41241d83554e35e482933eb5c7010b24">Draw</a> ()</td></tr>
+<tr class="memdesc:a41241d83554e35e482933eb5c7010b24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the entire connection dialog window using ImGui calls.  <br /></td></tr>
+<tr class="separator:a41241d83554e35e482933eb5c7010b24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d79445957f660edd15138953452d366" id="r_a0d79445957f660edd15138953452d366"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a0d79445957f660edd15138953452d366">shouldAttemptConnect</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a0d79445957f660edd15138953452d366"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the 'Connect' button was clicked in the last frame.  <br /></td></tr>
+<tr class="separator:a0d79445957f660edd15138953452d366"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abace3af56d0fa129a26cb7232d256ecd" id="r_abace3af56d0fa129a26cb7232d256ecd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#abace3af56d0fa129a26cb7232d256ecd">resetConnectFlag</a> ()</td></tr>
+<tr class="memdesc:abace3af56d0fa129a26cb7232d256ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the internal flag after the connection attempt is processed.  <br /></td></tr>
+<tr class="separator:abace3af56d0fa129a26cb7232d256ecd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4029b237a8d82b1188a290d611943af8" id="r_a4029b237a8d82b1188a290d611943af8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a4029b237a8d82b1188a290d611943af8">getServerAddress</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a4029b237a8d82b1188a290d611943af8"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns typed in <a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> Address in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a>  <br /></td></tr>
+<tr class="separator:a4029b237a8d82b1188a290d611943af8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea8fd62bb10d9c2832ad44831df0b204" id="r_aea8fd62bb10d9c2832ad44831df0b204"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#aea8fd62bb10d9c2832ad44831df0b204">getPort</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:aea8fd62bb10d9c2832ad44831df0b204"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns typed in Port in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a>  <br /></td></tr>
+<tr class="separator:aea8fd62bb10d9c2832ad44831df0b204"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d0b390c80e2f6953a897d3ea694a041" id="r_a4d0b390c80e2f6953a897d3ea694a041"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a4d0b390c80e2f6953a897d3ea694a041">getPlayerName</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memdesc:a4d0b390c80e2f6953a897d3ea694a041"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns typed in Player Name in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a>  <br /></td></tr>
+<tr class="separator:a4d0b390c80e2f6953a897d3ea694a041"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a421f36132a4c0003405339103c42b93a" id="r_a421f36132a4c0003405339103c42b93a"><td class="memItemLeft" align="right" valign="top">wxString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a421f36132a4c0003405339103c42b93a">randNameGenerator</a> () const</td></tr>
-<tr class="memdesc:a421f36132a4c0003405339103c42b93a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a fun default player name to pre-fill the form.  <br /></td></tr>
-<tr class="separator:a421f36132a4c0003405339103c42b93a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac3237d793fc5304c17a7e1727c7de105" id="r_ac3237d793fc5304c17a7e1727c7de105"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105">OnConnectButtonClicked</a> (wxCommandEvent &amp;event)</td></tr>
-<tr class="memdesc:ac3237d793fc5304c17a7e1727c7de105"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to connect to the server and opens the lobby.  <br /></td></tr>
-<tr class="separator:ac3237d793fc5304c17a7e1727c7de105"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06296b45adb9451e0306fb0f87a681fa" id="r_a06296b45adb9451e0306fb0f87a681fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a06296b45adb9451e0306fb0f87a681fa">OnConnectButtonClicked</a> ()</td></tr>
+<tr class="separator:a06296b45adb9451e0306fb0f87a681fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:aa300f8785b12668787e04c51e3f65226" id="r_aa300f8785b12668787e04c51e3f65226"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classInputField.html">InputField</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#aa300f8785b12668787e04c51e3f65226">serverAddressField_</a> = nullptr</td></tr>
-<tr class="separator:aa300f8785b12668787e04c51e3f65226"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afc38a4a47dace72a9799a3e84c8afbc0" id="r_afc38a4a47dace72a9799a3e84c8afbc0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classInputField.html">InputField</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#afc38a4a47dace72a9799a3e84c8afbc0">portField_</a> = nullptr</td></tr>
-<tr class="separator:afc38a4a47dace72a9799a3e84c8afbc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ed2f94e6b78bef27cc601f7bca748f9" id="r_a9ed2f94e6b78bef27cc601f7bca748f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classInputField.html">InputField</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a9ed2f94e6b78bef27cc601f7bca748f9">playerNameField_</a> = nullptr</td></tr>
-<tr class="separator:a9ed2f94e6b78bef27cc601f7bca748f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aec76f1a783400903debb39fc349fbc69" id="r_aec76f1a783400903debb39fc349fbc69"><td class="memItemLeft" align="right" valign="top">wxButton *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#aec76f1a783400903debb39fc349fbc69">connectButton_</a> = nullptr</td></tr>
-<tr class="separator:aec76f1a783400903debb39fc349fbc69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b07aba4b0a4fb777eb80705ca5c94d7" id="r_a4b07aba4b0a4fb777eb80705ca5c94d7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a4b07aba4b0a4fb777eb80705ca5c94d7">serverAddressBuffer_</a></td></tr>
+<tr class="separator:a4b07aba4b0a4fb777eb80705ca5c94d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae42df5fb2e724459bf1cc7e42884ef0" id="r_aae42df5fb2e724459bf1cc7e42884ef0"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#aae42df5fb2e724459bf1cc7e42884ef0">portBuffer_</a></td></tr>
+<tr class="separator:aae42df5fb2e724459bf1cc7e42884ef0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23a5bad6c04b6a5715d318787c497a91" id="r_a23a5bad6c04b6a5715d318787c497a91"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a23a5bad6c04b6a5715d318787c497a91">playerNameBuffer_</a></td></tr>
+<tr class="separator:a23a5bad6c04b6a5715d318787c497a91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d" id="r_a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionFrame.html#a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d">connectAttemptPending_</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td></tr>
+<tr class="separator:a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00020">20</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<div class="textblock"><p>Manages state and draws the ImGui dialog for server connection. </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00008">8</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8e8ade8bbb433cc8542d6ccd168fe178" name="a8e8ade8bbb433cc8542d6ccd168fe178"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e8ade8bbb433cc8542d6ccd168fe178">&#9670;&#160;</a></span>ConnectionFrame()</h2>
+<a id="a4d3f0b6fc5e930c69b34dafcdfca0143" name="a4d3f0b6fc5e930c69b34dafcdfca0143"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d3f0b6fc5e930c69b34dafcdfca0143">&#9670;&#160;</a></span>ConnectionFrame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -178,8 +167,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">ConnectionFrame::ConnectionFrame </td>
           <td>(</td>
-          <td class="paramtype">wxWindow *&#160;</td>
-          <td class="paramname"><em>parent</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -190,13 +178,43 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00020">20</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
+<p>Constructor: Initializes default values for the input buffers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>(This is ignored in ImGui, kept for compatibility with old new <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame(this)</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00014">14</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="acf4132b99b2ba29205103d92769979b8" name="acf4132b99b2ba29205103d92769979b8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf4132b99b2ba29205103d92769979b8">&#9670;&#160;</a></span>getPlayerName()</h2>
+<a id="a41241d83554e35e482933eb5c7010b24" name="a41241d83554e35e482933eb5c7010b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41241d83554e35e482933eb5c7010b24">&#9670;&#160;</a></span>Draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> ConnectionFrame::Draw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draws the entire connection dialog window using ImGui calls. </p>
+<p>This function is called every frame by the main application loop. </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00036">36</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4d0b390c80e2f6953a897d3ea694a041" name="a4d0b390c80e2f6953a897d3ea694a041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d0b390c80e2f6953a897d3ea694a041">&#9670;&#160;</a></span>getPlayerName()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -205,7 +223,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxString ConnectionFrame::getPlayerName </td>
+          <td class="memname">std::string ConnectionFrame::getPlayerName </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -218,12 +236,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00026">26</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p>returns typed in Player Name in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00049">49</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a1144baf498ed509001a0a860542fa5b6" name="a1144baf498ed509001a0a860542fa5b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1144baf498ed509001a0a860542fa5b6">&#9670;&#160;</a></span>getPort()</h2>
+<a id="aea8fd62bb10d9c2832ad44831df0b204" name="aea8fd62bb10d9c2832ad44831df0b204"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea8fd62bb10d9c2832ad44831df0b204">&#9670;&#160;</a></span>getPort()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -232,7 +252,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxString ConnectionFrame::getPort </td>
+          <td class="memname">std::string ConnectionFrame::getPort </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -245,12 +265,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00025">25</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p>returns typed in Port in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00043">43</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ae7db16b97d1efaef8c970a2049b86ca7" name="ae7db16b97d1efaef8c970a2049b86ca7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae7db16b97d1efaef8c970a2049b86ca7">&#9670;&#160;</a></span>getServerAddress()</h2>
+<a id="a4029b237a8d82b1188a290d611943af8" name="a4029b237a8d82b1188a290d611943af8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4029b237a8d82b1188a290d611943af8">&#9670;&#160;</a></span>getServerAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -259,7 +281,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxString ConnectionFrame::getServerAddress </td>
+          <td class="memname">std::string ConnectionFrame::getServerAddress </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -272,12 +294,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00024">24</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p>returns typed in <a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> Address in <a class="el" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection.">ConnectionFrame</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00037">37</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ac3237d793fc5304c17a7e1727c7de105" name="ac3237d793fc5304c17a7e1727c7de105"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac3237d793fc5304c17a7e1727c7de105">&#9670;&#160;</a></span>OnConnectButtonClicked()</h2>
+<a id="a06296b45adb9451e0306fb0f87a681fa" name="a06296b45adb9451e0306fb0f87a681fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06296b45adb9451e0306fb0f87a681fa">&#9670;&#160;</a></span>OnConnectButtonClicked()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -286,10 +310,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void ConnectionFrame::OnConnectButtonClicked </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> ConnectionFrame::OnConnectButtonClicked </td>
           <td>(</td>
-          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
-          <td class="paramname"><em>event</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -300,44 +323,56 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Attempts to connect to the server and opens the lobby. </p>
-
-<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00040">40</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00023">23</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a421f36132a4c0003405339103c42b93a" name="a421f36132a4c0003405339103c42b93a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a421f36132a4c0003405339103c42b93a">&#9670;&#160;</a></span>randNameGenerator()</h2>
+<a id="abace3af56d0fa129a26cb7232d256ecd" name="abace3af56d0fa129a26cb7232d256ecd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abace3af56d0fa129a26cb7232d256ecd">&#9670;&#160;</a></span>resetConnectFlag()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxString ConnectionFrame::randNameGenerator </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> ConnectionFrame::resetConnectFlag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resets the internal flag after the connection attempt is processed. </p>
+
+<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00034">34</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0d79445957f660edd15138953452d366" name="a0d79445957f660edd15138953452d366"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d79445957f660edd15138953452d366">&#9670;&#160;</a></span>shouldAttemptConnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> ConnectionFrame::shouldAttemptConnect </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Generates a fun default player name to pre-fill the form. </p>
+<p>Checks if the 'Connect' button was clicked in the last frame. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the connection should be attempted. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00059">59</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8cpp_source.html#l00032">32</a> of file <a class="el" href="connection__frame_8cpp_source.html">connection_frame.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="aec76f1a783400903debb39fc349fbc69" name="aec76f1a783400903debb39fc349fbc69"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec76f1a783400903debb39fc349fbc69">&#9670;&#160;</a></span>connectButton_</h2>
+<a id="a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d" name="a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d">&#9670;&#160;</a></span>connectAttemptPending_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -346,7 +381,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">wxButton* ConnectionFrame::connectButton_ = nullptr</td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> ConnectionFrame::connectAttemptPending_ = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">false</a></td>
         </tr>
       </table>
   </td>
@@ -356,12 +391,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00037">37</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00057">57</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a9ed2f94e6b78bef27cc601f7bca748f9" name="a9ed2f94e6b78bef27cc601f7bca748f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ed2f94e6b78bef27cc601f7bca748f9">&#9670;&#160;</a></span>playerNameField_</h2>
+<a id="a23a5bad6c04b6a5715d318787c497a91" name="a23a5bad6c04b6a5715d318787c497a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23a5bad6c04b6a5715d318787c497a91">&#9670;&#160;</a></span>playerNameBuffer_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -370,7 +405,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classInputField.html">InputField</a>* ConnectionFrame::playerNameField_ = nullptr</td>
+          <td class="memname">std::string ConnectionFrame::playerNameBuffer_</td>
         </tr>
       </table>
   </td>
@@ -380,12 +415,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00036">36</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00054">54</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="afc38a4a47dace72a9799a3e84c8afbc0" name="afc38a4a47dace72a9799a3e84c8afbc0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc38a4a47dace72a9799a3e84c8afbc0">&#9670;&#160;</a></span>portField_</h2>
+<a id="aae42df5fb2e724459bf1cc7e42884ef0" name="aae42df5fb2e724459bf1cc7e42884ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae42df5fb2e724459bf1cc7e42884ef0">&#9670;&#160;</a></span>portBuffer_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -394,7 +429,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classInputField.html">InputField</a>* ConnectionFrame::portField_ = nullptr</td>
+          <td class="memname">std::string ConnectionFrame::portBuffer_</td>
         </tr>
       </table>
   </td>
@@ -404,12 +439,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00035">35</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00053">53</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>
-<a id="aa300f8785b12668787e04c51e3f65226" name="aa300f8785b12668787e04c51e3f65226"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa300f8785b12668787e04c51e3f65226">&#9670;&#160;</a></span>serverAddressField_</h2>
+<a id="a4b07aba4b0a4fb777eb80705ca5c94d7" name="a4b07aba4b0a4fb777eb80705ca5c94d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b07aba4b0a4fb777eb80705ca5c94d7">&#9670;&#160;</a></span>serverAddressBuffer_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -418,7 +453,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classInputField.html">InputField</a>* ConnectionFrame::serverAddressField_ = nullptr</td>
+          <td class="memname">std::string ConnectionFrame::serverAddressBuffer_</td>
         </tr>
       </table>
   </td>
@@ -428,7 +463,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00034">34</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="connection__frame_8hpp_source.html#l00052">52</a> of file <a class="el" href="connection__frame_8hpp_source.html">connection_frame.hpp</a>.</p>
 
 </div>
 </div>

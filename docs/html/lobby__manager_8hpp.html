@@ -102,12 +102,8 @@ $(document).ready(function(){initNavTree('lobby__manager_8hpp.html',''); initRes
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;memory&gt;</code><br />
-<code>#include &lt;mutex&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
-<code>#include &lt;string&gt;</code><br />
-<code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
-<code>#include &lt;sockpp/tcp_socket.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="player__directory_8hpp_source.html">server/player_directory.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="player__info_8hpp_source.html">shared/player_info.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -115,51 +111,50 @@ Include dependency graph for lobby_manager.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="lobby__manager_8hpp__incl.png" border="0" usemap="#asrc_2server_2lobby__manager_8hpp" alt=""/></div>
 <map name="asrc_2server_2lobby__manager_8hpp" id="asrc_2server_2lobby__manager_8hpp">
-<area shape="rect" title=" " alt="" coords="248,5,467,31"/>
-<area shape="rect" title=" " alt="" coords="5,79,83,104"/>
-<area shape="poly" title=" " alt="" coords="308,33,97,81,96,76,306,28"/>
-<area shape="rect" title=" " alt="" coords="21,152,85,177"/>
-<area shape="poly" title=" " alt="" coords="310,33,245,53,176,81,123,113,79,145,76,141,120,108,173,76,244,48,309,28"/>
-<area shape="rect" title=" " alt="" coords="109,152,184,177"/>
-<area shape="poly" title=" " alt="" coords="306,33,254,52,228,65,204,81,178,110,160,141,155,138,174,107,201,77,225,60,252,47,304,28"/>
-<area shape="rect" title=" " alt="" coords="263,372,321,397"/>
-<area shape="poly" title=" " alt="" coords="321,33,282,52,263,65,247,80,234,100,227,118,224,163,224,239,229,274,242,307,276,360,271,363,237,309,224,275,219,240,219,163,222,117,229,98,243,77,260,61,279,47,318,28"/>
-<area shape="rect" title=" " alt="" coords="934,372,1058,397"/>
-<area shape="poly" title=" " alt="" coords="467,19,627,29,715,39,800,52,877,71,940,95,964,109,983,125,995,143,999,163,999,239,999,358,993,358,993,239,993,164,990,145,979,129,961,113,938,99,876,76,799,58,714,44,626,34,467,24"/>
-<area shape="rect" title=" " alt="" coords="895,299,958,324"/>
-<area shape="poly" title=" " alt="" coords="386,28,493,76,726,196,896,290,894,294,723,201,491,81,384,33"/>
-<area shape="rect" title=" " alt="" coords="1034,79,1187,104"/>
-<area shape="poly" title=" " alt="" coords="467,26,1015,76,1020,77,1020,82,1014,81,467,31"/>
-<area shape="rect" href="player__directory_8hpp.html" title=" " alt="" coords="258,79,457,104"/>
-<area shape="poly" title=" " alt="" coords="360,31,360,65,355,65,355,31"/>
-<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="388,152,559,177"/>
-<area shape="poly" title=" " alt="" coords="401,28,439,47,456,60,470,77,480,108,480,138,475,138,475,109,466,80,452,64,436,51,399,33"/>
-<area shape="poly" title=" " alt="" coords="306,107,99,154,98,149,305,101"/>
-<area shape="poly" title=" " alt="" coords="324,107,194,150,193,145,323,101"/>
-<area shape="poly" title=" " alt="" coords="357,105,300,359,295,358,352,103"/>
-<area shape="poly" title=" " alt="" coords="421,101,518,122,626,149,689,165,747,173,847,185,893,197,936,217,977,249,1017,297,1023,313,1023,330,1013,361,1008,359,1018,329,1018,314,1012,300,973,253,933,221,891,202,847,191,746,178,688,170,625,155,517,127,420,107"/>
-<area shape="poly" title=" " alt="" coords="405,101,483,122,572,149,664,183,754,223,893,290,891,295,752,228,662,188,570,155,482,128,403,107"/>
-<area shape="poly" title=" " alt="" coords="377,102,444,142,441,147,375,106"/>
-<area shape="poly" title=" " alt="" coords="463,179,412,230,350,300,308,362,304,359,346,297,408,227,459,176"/>
-<area shape="rect" title=" " alt="" coords="549,372,696,397"/>
-<area shape="poly" title=" " alt="" coords="484,176,609,359,605,362,479,179"/>
-<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="619,225,741,251"/>
-<area shape="poly" title=" " alt="" coords="507,175,634,218,633,223,506,180"/>
-<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="361,299,543,324"/>
-<area shape="poly" title=" " alt="" coords="474,178,458,285,453,285,469,177"/>
-<area shape="poly" title=" " alt="" coords="720,248,883,295,881,300,719,253"/>
-<area shape="poly" title=" " alt="" coords="678,252,635,360,630,358,673,250"/>
-<area shape="poly" title=" " alt="" coords="644,253,503,297,501,292,643,248"/>
-<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="670,299,871,324"/>
-<area shape="poly" title=" " alt="" coords="696,249,747,288,743,292,693,253"/>
-<area shape="poly" title=" " alt="" coords="427,326,332,369,330,364,425,322"/>
-<area shape="poly" title=" " alt="" coords="480,322,583,364,581,369,478,326"/>
-<area shape="rect" title=" " alt="" coords="347,372,403,397"/>
-<area shape="poly" title=" " alt="" coords="441,326,399,364,396,361,438,322"/>
-<area shape="rect" title=" " alt="" coords="427,372,514,397"/>
-<area shape="poly" title=" " alt="" coords="458,324,467,358,462,360,453,325"/>
-<area shape="poly" title=" " alt="" coords="808,321,947,365,946,370,806,327"/>
-<area shape="poly" title=" " alt="" coords="748,326,660,368,658,364,746,322"/>
+<area shape="rect" title=" " alt="" coords="215,5,433,31"/>
+<area shape="rect" title=" " alt="" coords="5,152,83,177"/>
+<area shape="poly" title=" " alt="" coords="294,33,241,54,183,81,124,114,74,146,71,142,121,110,180,76,239,49,292,28"/>
+<area shape="rect" title=" " alt="" coords="107,152,181,177"/>
+<area shape="poly" title=" " alt="" coords="296,33,255,53,214,81,184,111,161,142,157,139,180,108,210,77,253,48,294,28"/>
+<area shape="rect" title=" " alt="" coords="555,299,618,324"/>
+<area shape="poly" title=" " alt="" coords="371,28,422,45,480,70,539,105,565,126,589,150,606,174,615,197,616,222,612,251,601,287,596,285,607,250,611,221,609,198,601,177,585,154,562,130,535,109,478,75,420,50,370,33"/>
+<area shape="rect" href="player__directory_8hpp.html" title=" " alt="" coords="225,79,423,104"/>
+<area shape="poly" title=" " alt="" coords="327,31,327,65,321,65,321,31"/>
+<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="707,152,877,177"/>
+<area shape="poly" title=" " alt="" coords="434,26,543,44,601,58,657,76,719,108,769,142,766,146,716,112,655,81,600,63,542,49,433,31"/>
+<area shape="poly" title=" " alt="" coords="280,107,97,153,95,148,278,101"/>
+<area shape="poly" title=" " alt="" coords="296,107,187,149,185,144,294,102"/>
+<area shape="poly" title=" " alt="" coords="409,101,500,121,537,134,562,150,582,182,591,219,594,255,593,285,587,285,589,255,586,220,577,184,558,154,535,139,498,126,408,107"/>
+<area shape="rect" title=" " alt="" coords="307,152,371,177"/>
+<area shape="poly" title=" " alt="" coords="329,104,336,138,331,139,324,105"/>
+<area shape="rect" title=" " alt="" coords="652,372,711,397"/>
+<area shape="poly" title=" " alt="" coords="316,106,297,139,293,158,297,176,329,220,369,258,415,290,464,316,513,337,560,353,639,373,638,378,559,358,511,342,461,321,412,294,366,262,325,224,292,178,287,158,292,137,312,103"/>
+<area shape="rect" title=" " alt="" coords="343,372,467,397"/>
+<area shape="poly" title=" " alt="" coords="302,106,275,126,253,153,233,200,225,240,230,279,253,322,268,340,287,353,331,371,329,376,285,358,265,344,248,326,225,281,219,240,228,198,248,151,271,122,299,102"/>
+<area shape="rect" title=" " alt="" coords="395,152,549,177"/>
+<area shape="poly" title=" " alt="" coords="349,102,437,144,434,148,347,106"/>
+<area shape="poly" title=" " alt="" coords="400,101,703,147,702,153,399,107"/>
+<area shape="poly" title=" " alt="" coords="783,179,745,227,726,261,711,297,690,359,685,358,706,295,721,259,740,224,779,176"/>
+<area shape="rect" title=" " alt="" coords="924,372,1071,397"/>
+<area shape="poly" title=" " alt="" coords="824,175,863,193,909,219,952,254,972,274,988,297,998,328,1001,357,996,358,993,329,983,300,967,278,949,258,906,223,861,197,822,180"/>
+<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="755,225,877,251"/>
+<area shape="poly" title=" " alt="" coords="798,177,810,211,805,213,793,179"/>
+<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="1073,299,1255,324"/>
+<area shape="poly" title=" " alt="" coords="878,173,965,191,1011,205,1055,223,1104,254,1144,287,1141,291,1101,258,1052,228,1009,210,964,197,877,179"/>
+<area shape="poly" title=" " alt="" coords="780,253,632,299,631,294,778,248"/>
+<area shape="poly" title=" " alt="" coords="797,253,766,273,735,300,712,331,695,361,690,358,708,328,731,297,763,269,794,249"/>
+<area shape="poly" title=" " alt="" coords="868,248,916,266,940,280,961,297,982,327,994,358,989,360,977,329,957,300,937,284,914,271,866,253"/>
+<area shape="poly" title=" " alt="" coords="872,248,1095,293,1094,298,871,253"/>
+<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="745,299,946,324"/>
+<area shape="poly" title=" " alt="" coords="823,250,838,285,833,287,818,252"/>
+<area shape="poly" title=" " alt="" coords="1087,327,725,380,724,374,1086,321"/>
+<area shape="poly" title=" " alt="" coords="1138,326,1038,369,1036,364,1136,322"/>
+<area shape="rect" title=" " alt="" coords="1121,372,1177,397"/>
+<area shape="poly" title=" " alt="" coords="1164,325,1157,359,1152,358,1159,324"/>
+<area shape="rect" title=" " alt="" coords="1202,372,1289,397"/>
+<area shape="poly" title=" " alt="" coords="1179,322,1224,361,1220,365,1175,326"/>
+<area shape="poly" title=" " alt="" coords="775,327,481,374,481,369,774,321"/>
+<area shape="poly" title=" " alt="" coords="871,322,961,364,959,369,869,326"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -172,7 +167,7 @@ This graph shows which files directly or indirectly include this file:</div>
 <area shape="poly" title=" " alt="" coords="192,41,133,81,130,76,189,36"/>
 <area shape="rect" href="server_8hpp.html" title=" " alt="" coords="247,79,405,104"/>
 <area shape="poly" title=" " alt="" coords="249,36,310,76,307,81,246,40"/>
-<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="161,152,312,177"/>
+<area shape="rect" href="server_2main_8cpp.html" title=" " alt="" coords="161,152,312,177"/>
 <area shape="poly" title=" " alt="" coords="303,115,253,154,250,150,299,110"/>
 <area shape="rect" href="server_8cpp.html" title=" " alt="" coords="337,152,494,177"/>
 <area shape="poly" title=" " alt="" coords="353,110,402,150,399,154,349,115"/>
@@ -184,10 +179,7 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html">LobbyManager</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skeleton for managing lobby state prior to a game session.  <a href="classLobbyManager.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLobbyManager_1_1PlayerConnection.html">LobbyManager::PlayerConnection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connection tuple for a player tracked in the lobby.  <a href="structLobbyManager_1_1PlayerConnection.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Policy layer that implements lobby rules on top of <a class="el" href="classPlayerDirectory.html" title="Thread-safe registry owning authoritative player records and sockets.">PlayerDirectory</a>.  <a href="classLobbyManager.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

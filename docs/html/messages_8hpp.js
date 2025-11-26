@@ -10,6 +10,7 @@ var messages_8hpp =
     [ "GameStartNotificationMessage", "classGameStartNotificationMessage.html", "classGameStartNotificationMessage" ],
     [ "GameStateUpdateMessage", "classGameStateUpdateMessage.html", "classGameStateUpdateMessage" ],
     [ "SubmitMoveMessage", "classSubmitMoveMessage.html", "classSubmitMoveMessage" ],
+    [ "DoubleMoveMessage", "classDoubleMoveMessage.html", "classDoubleMoveMessage" ],
     [ "GameEndMessage", "classGameEndMessage.html", "classGameEndMessage" ],
     [ "SendChatMessage", "classSendChatMessage.html", "classSendChatMessage" ],
     [ "BroadcastChatMessage", "classBroadcastChatMessage.html", "classBroadcastChatMessage" ],
@@ -29,6 +30,7 @@ var messages_8hpp =
       [ "READY", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489", null ],
       [ "START_GAME", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec", null ],
       [ "SUBMIT_MOVE", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481", null ],
+      [ "DOUBLE_MOVE", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665", null ],
       [ "SEND_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d", null ]
     ] ],
     [ "messageTypeToString", "messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a", null ],

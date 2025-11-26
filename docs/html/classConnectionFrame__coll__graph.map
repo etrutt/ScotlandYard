@@ -1,9 +1,0 @@
-<map id="ConnectionFrame" name="ConnectionFrame">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,197,141,223"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="11,80,93,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,118,74,197,69,198,54,119"/>
-<area shape="rect" id="Node000003" href="$classInputField.html" title=" " alt="" coords="118,80,205,105"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,118,84,199,80,196,142,114"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="123,5,199,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="164,45,164,80,159,80,159,45"/>
-</map>

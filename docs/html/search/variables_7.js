@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['id_0',['id',['../structPlayerInfo.html#af9830f03c10a9751d8978efb337ce612',1,'PlayerInfo']]],
-  ['isrevealround_1',['isRevealRound',['../structGameState.html#a31cb3eb1e0f409437829e7a47d60f996',1,'GameState']]]
+  ['listenerthread_0',['listenerThread',['../classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7',1,'Client']]],
+  ['lobbymanager_5f_1',['lobbyManager_',['../classServer.html#a9dacff849f4f883b81ddebd5c6dfa79d',1,'Server']]]
 ];

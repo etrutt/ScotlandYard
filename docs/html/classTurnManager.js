@@ -6,12 +6,13 @@ var classTurnManager =
     [ "buildTurnOrder", "classTurnManager.html#a54277ee9405e45978d2c9dcc5c948765", null ],
     [ "currentRound", "classTurnManager.html#a7410e9bca39e8a7a617ded40e12cbd3f", null ],
     [ "getCurrentPlayerId", "classTurnManager.html#a39e54c2ecc3b55cfe586452bd3f22687", null ],
+    [ "handleDoubleMove", "classTurnManager.html#a05189e0e4d6c0f1f0b93370126f0e960", null ],
+    [ "isDoubleMove", "classTurnManager.html#a4f698f2732706c6ddc52f33aff2f91df", null ],
     [ "reset", "classTurnManager.html#a2e3040a31b0ff4b808a5c81448b7dc13", null ],
-    [ "setRevealRounds", "classTurnManager.html#ab68f70322c43ca786ebd20a213e0e7ff", null ],
-    [ "shouldRevealCurrentRound", "classTurnManager.html#ae6157eeb67dedf08f23b90fb3969e18f", null ],
     [ "shouldRevealRound", "classTurnManager.html#a3ffcab6b10e9629e3168df9518973293", null ],
-    [ "completedRounds_", "classTurnManager.html#a29a8706e5b7d94065417a4681cb9edd6", null ],
-    [ "currentPlayerIndex_", "classTurnManager.html#ad53d107e93865c7343e5a249b66a96cc", null ],
+    [ "current_round", "classTurnManager.html#ae2e17a82bdd1bc0b2d4248139c271513", null ],
+    [ "double_move_active_", "classTurnManager.html#a4939aa66829ec6ba7ea704e7aed7cb6c", null ],
     [ "revealRounds_", "classTurnManager.html#acfa5dc908742897fbb8ef3c9052e0f79", null ],
+    [ "turn_index_", "classTurnManager.html#a509c104841d42b21a03120759b904dc5", null ],
     [ "turnOrder_", "classTurnManager.html#a465f55ff4d7607fbd02a2fbce808d59a", null ]
 ];

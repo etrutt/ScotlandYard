@@ -1,11 +1,12 @@
 var classGameSession =
 [
     [ "GameSession", "classGameSession.html#a4bb132dda92f419095200eebf9f9a75f", null ],
-    [ "applyMove", "classGameSession.html#a1509a6c7cd9bc31cd3d8905ccc705d52", null ],
+    [ "applyMove", "classGameSession.html#a292516ae7a9598e256da931cec50cbb8", null ],
     [ "chatLog", "classGameSession.html#a9778cddbc3101d5b7498bd71dc99e648", null ],
     [ "chatService", "classGameSession.html#afeed9a0c6396c364bcdb15e3f4857d9c", null ],
     [ "chatService", "classGameSession.html#a17f99c06d8f34bbd012c945b43cec046", null ],
     [ "checkWinCondition", "classGameSession.html#a2b8ca1900563d546709163ff6588e927", null ],
+    [ "doubleMove", "classGameSession.html#ac829ee06a97b1a9ba4ab128402547678", null ],
     [ "endTurn", "classGameSession.html#a312a6be70568b8b08892e5004c8391ae", null ],
     [ "findPlayer", "classGameSession.html#a683d36aac7dac9e3fbe97bc4cf545b21", null ],
     [ "processChatMessage", "classGameSession.html#acb514ddc345b915030357aa8fb6c5654", null ],

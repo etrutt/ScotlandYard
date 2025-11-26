@@ -1,11 +1,6 @@
 var searchData=
 [
-  ['id_0',['id',['../structPlayerInfo.html#af9830f03c10a9751d8978efb337ce612',1,'PlayerInfo']]],
-  ['imagepanel_1',['imagepanel',['../classImagePanel.html',1,'ImagePanel'],['../classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15',1,'ImagePanel::ImagePanel()']]],
-  ['implement_5fempty_5fmessage_5ftojson_2',['IMPLEMENT_EMPTY_MESSAGE_TOJSON',['../messages_8hpp.html#a6187b3a1b101367f57900df630748fb0',1,'messages.hpp']]],
-  ['implement_5fmessage_5ftojson_3',['IMPLEMENT_MESSAGE_TOJSON',['../messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a',1,'messages.hpp']]],
-  ['ingame_4',['InGame',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1a7f3d370e94c8b1fea09838572013d8ec',1,'player_types.hpp']]],
-  ['inputfield_5',['inputfield',['../classInputField.html',1,'InputField'],['../classInputField.html#aabb46b3affd27bee3f7e04923411dae1',1,'InputField::InputField()']]],
-  ['intercity_6',['Intercity',['../ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40ad63254229cd89bd1ad2f33b6d90aeae3',1,'ticket_inventory.hpp']]],
-  ['isrevealround_7',['isRevealRound',['../structGameState.html#a31cb3eb1e0f409437829e7a47d60f996',1,'GameState']]]
+  ['keep_20the_20ui_20familiar_0',['Aliases mirror the German naming used in the board game to keep the UI familiar.',['../ticket__inventory_8hpp.html#autotoc_md4',1,'']]],
+  ['keeps_20raw_20identifiers_20so_20uis_20can_20decide_20whether_20to_20render_20names_20or_20avatar_20placeholders_1',['The structure keeps raw identifiers so UIs can decide whether to render names or avatar placeholders.',['../structChatEntry.html#autotoc_md0',1,'']]],
+  ['known_20position_2',['Captures lobby state, claimed role, and—once the game starts—the player&apos;s latest known position.',['../structPlayerInfo.html#autotoc_md2',1,'']]]
 ];

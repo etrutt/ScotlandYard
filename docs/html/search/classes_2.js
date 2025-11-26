@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['errormessage_0',['ErrorMessage',['../classErrorMessage.html',1,'']]]
+  ['doublemovemessage_0',['DoubleMoveMessage',['../classDoubleMoveMessage.html',1,'']]]
 ];

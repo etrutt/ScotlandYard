@@ -104,12 +104,16 @@ $(document).ready(function(){initNavTree('messages_8hpp.html',''); initResizable
   <div class="headertitle"><div class="title">messages.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server.">Message</a> types and payload definitions shared by client and server.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="chat__entry_8hpp_source.html">shared/chat_entry.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="game__state_8hpp_source.html">shared/game_state.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="player__info_8hpp_source.html">shared/player_info.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="travel__log_8hpp_source.html">shared/travel_log.hpp</a>&quot;</code><br />
@@ -118,62 +122,67 @@ Include dependency graph for messages.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__incl.png" border="0" usemap="#asrc_2shared_2messages_8hpp" alt=""/></div>
 <map name="asrc_2shared_2messages_8hpp" id="asrc_2shared_2messages_8hpp">
-<area shape="rect" title=" " alt="" coords="491,5,677,31"/>
+<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="629,5,816,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,85,104"/>
-<area shape="poly" title=" " alt="" coords="491,31,313,51,99,81,99,76,313,45,490,25"/>
+<area shape="poly" title=" " alt="" coords="629,27,393,46,248,61,99,81,99,76,247,56,392,41,629,22"/>
 <area shape="rect" title=" " alt="" coords="109,79,187,104"/>
-<area shape="poly" title=" " alt="" coords="506,33,206,81,201,82,200,77,205,76,505,28"/>
-<area shape="rect" title=" " alt="" coords="587,372,733,397"/>
-<area shape="poly" title=" " alt="" coords="587,31,587,163,587,239,592,274,606,307,624,337,642,360,638,363,619,340,601,310,587,276,581,240,581,163,581,31"/>
-<area shape="rect" title=" " alt="" coords="245,372,304,397"/>
-<area shape="poly" title=" " alt="" coords="524,33,434,54,336,83,293,101,258,121,235,142,229,153,227,164,227,239,230,273,239,305,263,359,259,361,234,307,225,274,221,239,221,163,224,151,231,139,255,117,290,97,334,78,432,49,522,28"/>
-<area shape="rect" title=" " alt="" coords="1302,79,1362,104"/>
-<area shape="poly" title=" " alt="" coords="678,20,950,38,1117,54,1283,76,1289,77,1288,82,1282,81,1116,59,950,43,678,26"/>
-<area shape="rect" title=" " alt="" coords="999,299,1062,324"/>
-<area shape="poly" title=" " alt="" coords="678,26,810,46,869,60,909,76,950,108,975,139,994,177,1014,224,1025,255,1030,285,1025,286,1020,257,1010,226,989,179,971,142,946,111,907,81,867,65,809,51,677,31"/>
-<area shape="rect" href="game__state_8hpp.html" title=" " alt="" coords="721,79,895,104"/>
-<area shape="poly" title=" " alt="" coords="621,28,760,72,758,77,619,33"/>
-<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="376,152,547,177"/>
-<area shape="poly" title=" " alt="" coords="576,33,482,143,478,140,572,29"/>
-<area shape="rect" href="travel__log_8hpp.html" title=" " alt="" coords="1107,225,1269,251"/>
-<area shape="poly" title=" " alt="" coords="678,17,789,21,913,31,1026,48,1070,61,1103,76,1134,106,1158,142,1174,180,1185,211,1180,213,1169,181,1153,145,1130,110,1100,81,1068,66,1024,53,913,36,789,27,677,23"/>
-<area shape="poly" title=" " alt="" coords="779,106,741,126,703,154,677,186,663,226,656,261,655,297,659,358,654,359,649,297,651,261,657,225,672,184,699,150,738,121,777,102"/>
-<area shape="poly" title=" " alt="" coords="844,102,887,121,930,150,961,183,987,220,1022,285,1018,287,982,222,957,186,926,154,884,126,841,106"/>
-<area shape="rect" title=" " alt="" coords="1054,372,1178,397"/>
-<area shape="poly" title=" " alt="" coords="858,102,1047,149,1144,169,1226,186,1261,200,1291,222,1316,253,1336,298,1338,320,1332,339,1317,353,1297,365,1247,379,1192,385,1192,380,1246,374,1295,360,1314,349,1327,336,1333,320,1331,299,1312,256,1288,226,1259,205,1225,191,1143,175,1046,155,857,107"/>
-<area shape="rect" href="game__over_8hpp.html" title=" " alt="" coords="723,152,893,177"/>
-<area shape="poly" title=" " alt="" coords="811,104,811,138,805,138,805,104"/>
-<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="672,225,843,251"/>
-<area shape="poly" title=" " alt="" coords="774,106,740,125,725,138,713,153,709,169,713,184,735,214,731,217,708,187,704,169,708,151,721,134,737,120,771,102"/>
-<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="774,299,975,324"/>
-<area shape="poly" title=" " alt="" coords="845,102,879,120,895,134,908,151,915,168,918,187,915,224,904,259,891,288,886,286,899,257,910,223,913,187,910,170,903,153,891,138,876,125,842,106"/>
-<area shape="poly" title=" " alt="" coords="753,107,531,152,530,147,752,101"/>
-<area shape="poly" title=" " alt="" coords="851,101,922,122,1001,150,1084,184,1154,217,1152,222,1082,189,999,154,920,127,849,107"/>
-<area shape="poly" title=" " alt="" coords="825,176,840,191,854,210,862,231,857,252,837,274,814,282,790,288,763,301,720,333,683,365,680,361,716,329,760,296,788,283,813,277,834,269,852,249,856,231,849,212,836,194,821,180"/>
-<area shape="poly" title=" " alt="" coords="752,253,678,362,673,359,747,250"/>
-<area shape="poly" title=" " alt="" coords="803,248,986,296,985,301,801,253"/>
-<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="313,299,495,324"/>
-<area shape="poly" title=" " alt="" coords="701,253,475,299,474,293,700,248"/>
-<area shape="poly" title=" " alt="" coords="778,248,845,289,842,294,775,253"/>
-<area shape="poly" title=" " alt="" coords="446,321,606,366,605,371,444,327"/>
-<area shape="poly" title=" " alt="" coords="384,326,309,367,307,363,382,322"/>
-<area shape="rect" title=" " alt="" coords="456,372,512,397"/>
-<area shape="poly" title=" " alt="" coords="419,322,463,361,459,365,415,326"/>
-<area shape="rect" title=" " alt="" coords="345,372,431,397"/>
-<area shape="poly" title=" " alt="" coords="404,325,396,359,391,358,399,324"/>
-<area shape="poly" title=" " alt="" coords="841,327,709,370,707,365,839,321"/>
-<area shape="poly" title=" " alt="" coords="914,321,1064,365,1063,371,913,327"/>
-<area shape="poly" title=" " alt="" coords="469,176,505,242,534,284,567,322,595,345,625,363,622,368,592,349,563,326,530,287,501,245,464,179"/>
-<area shape="poly" title=" " alt="" coords="442,180,373,226,335,261,302,300,288,329,281,359,276,358,283,328,298,297,331,257,370,222,439,175"/>
-<area shape="poly" title=" " alt="" coords="510,175,697,219,696,225,508,180"/>
-<area shape="poly" title=" " alt="" coords="459,179,416,287,411,285,454,177"/>
-<area shape="poly" title=" " alt="" coords="1178,253,1136,290,1107,310,1076,326,991,354,904,372,820,382,747,386,747,381,819,376,903,367,990,349,1074,322,1104,306,1133,286,1175,249"/>
-<area shape="poly" title=" " alt="" coords="1164,253,1070,295,1068,291,1162,248"/>
-<area shape="poly" title=" " alt="" coords="1138,253,939,298,938,293,1137,248"/>
-<area shape="rect" title=" " alt="" coords="1236,299,1321,324"/>
-<area shape="poly" title=" " alt="" coords="1204,249,1255,288,1251,292,1201,253"/>
-<area shape="rect" title=" " alt="" coords="1137,299,1212,324"/>
-<area shape="poly" title=" " alt="" coords="1188,251,1182,286,1177,285,1183,251"/>
+<area shape="poly" title=" " alt="" coords="629,30,434,51,206,81,201,82,200,77,205,76,433,46,629,25"/>
+<area shape="rect" title=" " alt="" coords="613,372,760,397"/>
+<area shape="poly" title=" " alt="" coords="629,30,505,46,373,72,315,90,268,111,237,136,229,149,227,164,227,239,229,253,237,265,265,289,308,309,362,327,485,354,600,372,599,377,484,360,361,332,306,314,262,293,233,269,224,254,221,240,221,163,224,147,233,132,266,107,313,85,372,67,504,40,629,25"/>
+<area shape="rect" title=" " alt="" coords="1503,372,1561,397"/>
+<area shape="poly" title=" " alt="" coords="816,22,1042,38,1312,66,1437,84,1539,106,1579,119,1609,132,1629,147,1636,163,1636,240,1628,278,1609,313,1585,342,1560,365,1557,361,1581,339,1605,310,1623,276,1631,239,1631,164,1625,150,1606,137,1577,124,1538,112,1436,90,1312,71,1042,43,816,27"/>
+<area shape="rect" title=" " alt="" coords="659,79,719,104"/>
+<area shape="poly" title=" " alt="" coords="720,32,703,67,698,65,715,30"/>
+<area shape="rect" title=" " alt="" coords="933,299,995,324"/>
+<area shape="poly" title=" " alt="" coords="734,29,948,286,944,289,730,32"/>
+<area shape="rect" href="chat__entry_8hpp.html" title=" " alt="" coords="1329,299,1495,324"/>
+<area shape="poly" title=" " alt="" coords="795,28,879,45,980,70,1088,105,1192,150,1250,184,1306,221,1390,288,1387,292,1303,226,1248,188,1189,154,1086,110,978,75,878,50,794,33"/>
+<area shape="rect" href="game__state_8hpp.html" title=" " alt="" coords="461,79,635,104"/>
+<area shape="poly" title=" " alt="" coords="696,33,590,76,588,71,694,28"/>
+<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="1008,152,1179,177"/>
+<area shape="poly" title=" " alt="" coords="772,28,847,48,929,76,1002,110,1063,143,1061,147,1000,115,927,81,845,53,771,33"/>
+<area shape="rect" href="travel__log_8hpp.html" title=" " alt="" coords="608,225,771,251"/>
+<area shape="poly" title=" " alt="" coords="727,31,733,79,733,104,719,164,702,213,697,212,714,162,728,104,728,79,722,31"/>
+<area shape="poly" title=" " alt="" coords="1330,325,1316,327,774,378,774,373,1316,321,1329,320"/>
+<area shape="poly" title=" " alt="" coords="1433,322,1502,362,1499,367,1430,326"/>
+<area shape="poly" title=" " alt="" coords="543,105,485,201,455,257,437,300,434,312,437,322,461,339,501,353,600,372,599,377,500,358,459,344,433,326,428,312,432,298,450,254,481,198,538,103"/>
+<area shape="poly" title=" " alt="" coords="571,102,931,290,929,294,569,106"/>
+<area shape="rect" title=" " alt="" coords="339,372,463,397"/>
+<area shape="poly" title=" " alt="" coords="461,105,365,123,326,137,302,154,289,179,286,207,292,236,305,265,342,319,380,360,376,364,338,322,300,267,287,237,281,207,284,178,298,150,323,132,363,118,460,100"/>
+<area shape="rect" href="game__over_8hpp.html" title=" " alt="" coords="312,152,483,177"/>
+<area shape="poly" title=" " alt="" coords="525,106,436,148,433,144,523,102"/>
+<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="947,225,1117,251"/>
+<area shape="poly" title=" " alt="" coords="619,101,719,121,827,149,920,183,997,217,995,222,918,188,826,155,717,126,618,107"/>
+<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="447,299,649,324"/>
+<area shape="poly" title=" " alt="" coords="551,104,551,284,545,284,545,104"/>
+<area shape="poly" title=" " alt="" coords="636,101,995,148,994,153,635,107"/>
+<area shape="poly" title=" " alt="" coords="561,103,670,214,667,217,558,106"/>
+<area shape="poly" title=" " alt="" coords="395,178,385,207,376,245,377,286,382,305,393,322,405,333,424,342,476,358,538,368,600,375,599,380,537,374,475,363,422,347,402,337,389,326,378,308,372,287,371,245,379,206,390,177"/>
+<area shape="poly" title=" " alt="" coords="1035,252,1030,288,1022,309,1008,326,992,337,969,347,909,362,841,373,774,380,773,375,840,367,908,357,967,341,989,332,1005,322,1017,306,1024,287,1029,251"/>
+<area shape="poly" title=" " alt="" coords="1118,236,1221,240,1336,249,1439,267,1480,280,1508,297,1520,310,1527,326,1534,358,1529,359,1522,328,1515,313,1505,301,1477,285,1438,272,1336,254,1221,245,1117,242"/>
+<area shape="poly" title=" " alt="" coords="1023,253,987,290,983,287,1019,249"/>
+<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="1122,299,1305,324"/>
+<area shape="poly" title=" " alt="" coords="1062,248,1172,291,1170,296,1060,253"/>
+<area shape="poly" title=" " alt="" coords="955,253,640,299,639,294,954,248"/>
+<area shape="poly" title=" " alt="" coords="1129,327,774,374,773,369,1128,321"/>
+<area shape="poly" title=" " alt="" coords="1265,321,1490,371,1489,376,1264,327"/>
+<area shape="rect" title=" " alt="" coords="1233,372,1289,397"/>
+<area shape="poly" title=" " alt="" coords="1223,323,1248,359,1244,362,1219,326"/>
+<area shape="rect" title=" " alt="" coords="1122,372,1209,397"/>
+<area shape="poly" title=" " alt="" coords="1208,326,1183,362,1178,359,1203,323"/>
+<area shape="poly" title=" " alt="" coords="571,322,653,363,651,368,569,326"/>
+<area shape="poly" title=" " alt="" coords="526,326,439,368,436,364,523,322"/>
+<area shape="poly" title=" " alt="" coords="1107,176,1130,210,1136,231,1132,252,1113,281,1092,300,1034,326,968,350,900,366,833,377,774,383,774,377,833,371,899,361,967,345,1032,322,1089,295,1109,278,1127,250,1130,231,1125,212,1103,179"/>
+<area shape="poly" title=" " alt="" coords="1168,175,1267,194,1378,220,1430,237,1476,255,1512,275,1537,297,1544,312,1547,328,1543,359,1538,358,1541,328,1539,313,1533,300,1509,279,1474,260,1428,242,1376,226,1266,199,1167,180"/>
+<area shape="poly" title=" " alt="" coords="1085,179,1053,217,1049,213,1081,176"/>
+<area shape="poly" title=" " alt="" coords="1115,175,1146,196,1175,224,1195,254,1208,285,1203,287,1190,257,1171,227,1142,200,1112,180"/>
+<area shape="poly" title=" " alt="" coords="692,251,690,358,684,358,686,251"/>
+<area shape="poly" title=" " alt="" coords="734,248,920,296,919,301,733,253"/>
+<area shape="poly" title=" " alt="" coords="668,253,584,295,582,290,665,248"/>
+<area shape="rect" title=" " alt="" coords="724,299,809,324"/>
+<area shape="poly" title=" " alt="" coords="704,249,746,287,742,291,700,253"/>
+<area shape="rect" title=" " alt="" coords="833,299,908,324"/>
+<area shape="poly" title=" " alt="" coords="719,248,829,291,827,296,717,253"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -181,35 +190,34 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__dep__incl.png" border="0" usemap="#asrc_2shared_2messages_8hppdep" alt=""/></div>
 <map name="asrc_2shared_2messages_8hppdep" id="asrc_2shared_2messages_8hppdep">
-<area shape="rect" title=" " alt="" coords="361,5,547,31"/>
+<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="605,5,791,31"/>
 <area shape="rect" href="client_8cpp.html" title=" " alt="" coords="5,159,153,185"/>
-<area shape="poly" title=" " alt="" coords="347,28,256,46,209,61,166,81,141,99,119,121,89,161,85,157,115,117,138,95,163,76,208,56,254,40,346,23"/>
-<area shape="rect" href="client_8hpp.html" title=" " alt="" coords="177,79,326,104"/>
-<area shape="poly" title=" " alt="" coords="410,38,285,81,283,76,408,33"/>
-<area shape="rect" href="lobby__frame_8cpp.html" title=" " alt="" coords="321,335,515,361"/>
-<area shape="poly" title=" " alt="" coords="461,44,466,89,470,149,467,215,457,281,444,312,429,337,424,334,439,309,451,279,462,214,464,149,461,90,456,45"/>
-<area shape="rect" href="main__game__panel_8cpp.html" title=" " alt="" coords="279,240,442,280"/>
-<area shape="poly" title=" " alt="" coords="452,45,435,113,406,193,377,241,373,238,401,191,429,111,446,44"/>
-<area shape="rect" href="server_8hpp.html" title=" " alt="" coords="517,79,676,104"/>
-<area shape="poly" title=" " alt="" coords="490,34,575,76,572,81,488,39"/>
-<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="701,79,887,104"/>
-<area shape="poly" title=" " alt="" coords="522,31,739,76,738,81,521,36"/>
-<area shape="poly" title=" " alt="" coords="215,112,105,162,103,157,213,107"/>
-<area shape="rect" href="lobby__frame_8hpp.html" title=" " alt="" coords="61,247,255,273"/>
-<area shape="poly" title=" " alt="" coords="240,117,219,153,167,248,162,245,214,151,235,115"/>
-<area shape="rect" href="main__game__panel_8hpp.html" title=" " alt="" coords="229,152,391,192"/>
-<area shape="poly" title=" " alt="" coords="270,114,298,150,294,153,266,117"/>
-<area shape="rect" href="connection__frame_8hpp.html" title=" " alt="" coords="80,328,236,368"/>
-<area shape="poly" title=" " alt="" coords="161,286,161,328,155,328,155,286"/>
-<area shape="poly" title=" " alt="" coords="207,275,384,333,382,338,205,280"/>
-<area shape="rect" href="connection__frame_8cpp.html" title=" " alt="" coords="80,416,236,456"/>
-<area shape="poly" title=" " alt="" coords="161,382,161,416,155,416,155,382"/>
-<area shape="poly" title=" " alt="" coords="266,201,180,250,177,245,264,196"/>
-<area shape="poly" title=" " alt="" coords="331,203,352,238,347,241,326,205"/>
-<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="700,159,851,185"/>
-<area shape="poly" title=" " alt="" coords="636,107,750,157,748,162,634,112"/>
-<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="518,159,675,185"/>
-<area shape="poly" title=" " alt="" coords="599,118,599,159,594,159,594,118"/>
+<area shape="poly" title=" " alt="" coords="601,35,485,55,360,81,219,123,110,162,108,157,218,118,359,76,484,49,600,30"/>
+<area shape="rect" href="client_8hpp.html" title=" " alt="" coords="371,79,521,104"/>
+<area shape="poly" title=" " alt="" coords="645,37,488,81,486,76,643,32"/>
+<area shape="rect" href="lobby__frame_8cpp.html" title=" " alt="" coords="550,247,745,273"/>
+<area shape="poly" title=" " alt="" coords="695,45,652,248,647,247,690,43"/>
+<area shape="rect" href="server_8hpp.html" title=" " alt="" coords="736,79,895,104"/>
+<area shape="poly" title=" " alt="" coords="730,35,798,76,795,81,727,40"/>
+<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="919,79,1106,104"/>
+<area shape="poly" title=" " alt="" coords="762,31,962,76,961,81,761,36"/>
+<area shape="poly" title=" " alt="" coords="379,109,167,155,133,162,131,157,165,149,378,104"/>
+<area shape="poly" title=" " alt="" coords="535,102,583,120,605,133,624,150,639,174,647,201,651,247,645,247,642,202,634,176,620,154,602,137,580,124,533,107"/>
+<area shape="rect" href="lobby__frame_8hpp.html" title=" " alt="" coords="415,159,610,185"/>
+<area shape="poly" title=" " alt="" coords="467,113,505,157,501,161,463,116"/>
+<area shape="rect" href="client_2main_8cpp.html" title=" " alt="" coords="336,247,481,273"/>
+<area shape="poly" title=" " alt="" coords="428,116,415,133,406,153,401,178,401,204,408,247,403,248,396,205,396,178,401,151,411,131,423,113"/>
+<area shape="rect" href="main__game__frame_8hpp.html" title=" " alt="" coords="178,152,341,192"/>
+<area shape="poly" title=" " alt="" coords="407,112,305,154,303,149,405,107"/>
+<area shape="poly" title=" " alt="" coords="544,190,630,245,628,249,541,194"/>
+<area shape="poly" title=" " alt="" coords="490,195,424,249,421,245,487,191"/>
+<area shape="poly" title=" " alt="" coords="305,196,390,245,387,250,302,201"/>
+<area shape="rect" href="main__game__frame_8cpp.html" title=" " alt="" coords="149,240,311,280"/>
+<area shape="poly" title=" " alt="" coords="251,206,239,241,234,239,246,204"/>
+<area shape="rect" href="server_2main_8cpp.html" title=" " alt="" coords="739,159,889,185"/>
+<area shape="poly" title=" " alt="" coords="818,118,817,159,812,159,812,118"/>
+<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="914,159,1071,185"/>
+<area shape="poly" title=" " alt="" coords="855,107,968,157,966,162,852,112"/>
 </map>
 </div>
 </div>
@@ -218,40 +226,56 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html">Message</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for all messages exchanged between client and server.  <a href="classMessage.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for all protocol payloads exchanged between client and server.  <a href="classMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classWelcomeMessage.html">WelcomeMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sent by the server after a successful join, carrying the assigned player id.  <a href="classWelcomeMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSetNameMessage.html">SetNameMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> request to register or update the player's display name.  <a href="classSetNameMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRolePreferenceMessage.html">RolePreferenceMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> request to claim a preferred role while still in the lobby.  <a href="classRolePreferenceMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classReadyMessage.html">ReadyMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> toggle marking the local player as ready for the match.  <a href="classReadyMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerListUpdateMessage.html">PlayerListUpdateMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast containing the current lobby roster and metadata.  <a href="classPlayerListUpdateMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStartGameMessage.html">StartGameMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> request asking the server to transition from lobby to gameplay.  <a href="classStartGameMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast announcing that the match has started along with the initial game snapshot.  <a href="classGameStartNotificationMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html">GameStateUpdateMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast carrying the authoritative game state after each turn.  <a href="classGameStateUpdateMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSubmitMoveMessage.html">SubmitMoveMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> payload representing a player's proposed move during their turn.  <a href="classSubmitMoveMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDoubleMoveMessage.html">DoubleMoveMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> telling server to expect a double move.  <a href="classDoubleMoveMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameEndMessage.html">GameEndMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast sent once the session ends, including the winner and travel history.  <a href="classGameEndMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSendChatMessage.html">SendChatMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates.">Client</a> request to send a chat line to the lobby.  <a href="classSendChatMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBroadcastChatMessage.html">BroadcastChatMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast relaying a chat message to all connected players.  <a href="classBroadcastChatMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classErrorMessage.html">ErrorMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> notification carrying a human-readable error string.  <a href="classErrorMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a07aaf30de8e7eb872100264c9d574b6a" id="r_a07aaf30de8e7eb872100264c9d574b6a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a">IMPLEMENT_MESSAGE_TOJSON</a>()</td></tr>
+<tr class="memitem:a07aaf30de8e7eb872100264c9d574b6a" id="r_a07aaf30de8e7eb872100264c9d574b6a"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a">IMPLEMENT_MESSAGE_TOJSON</a>()</td></tr>
 <tr class="separator:a07aaf30de8e7eb872100264c9d574b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6187b3a1b101367f57900df630748fb0" id="r_a6187b3a1b101367f57900df630748fb0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a6187b3a1b101367f57900df630748fb0">IMPLEMENT_EMPTY_MESSAGE_TOJSON</a>()</td></tr>
+<tr class="memitem:a6187b3a1b101367f57900df630748fb0" id="r_a6187b3a1b101367f57900df630748fb0"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a6187b3a1b101367f57900df630748fb0">IMPLEMENT_EMPTY_MESSAGE_TOJSON</a>()</td></tr>
 <tr class="separator:a6187b3a1b101367f57900df630748fb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -272,22 +296,27 @@ Enumerations</h2></td></tr>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481">SUBMIT_MOVE</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d">SEND_CHAT</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665">DOUBLE_MOVE</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d">SEND_CHAT</a>
 <br />
  }</td></tr>
-<tr class="memdesc:ac6606ebe91c8ac66a2c314c79f5ab013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of message types used for client/server communication.  <a href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">More...</a><br /></td></tr>
+<tr class="memdesc:ac6606ebe91c8ac66a2c314c79f5ab013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifiers for the messages exchanged between client and server.  <a href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">More...</a><br /></td></tr>
 <tr class="separator:ac6606ebe91c8ac66a2c314c79f5ab013"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aa9bdc92b890a85e05bcf64c3e5e7222a" id="r_aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a">messageTypeToString</a> (<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> type)</td></tr>
-<tr class="memdesc:aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts MessageType enum to string for JSON serialization.  <br /></td></tr>
+<tr class="memitem:aa9bdc92b890a85e05bcf64c3e5e7222a" id="r_aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a">messageTypeToString</a> (<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">type</a>)</td></tr>
+<tr class="memdesc:aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a message type enum into its JSON string representation.  <br /></td></tr>
 <tr class="separator:aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a996ecfe2babea256a4649aadbf0661be" id="r_a996ecfe2babea256a4649aadbf0661be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a996ecfe2babea256a4649aadbf0661be">stringToMessageType</a> (const std::string &amp;typeStr)</td></tr>
-<tr class="memdesc:a996ecfe2babea256a4649aadbf0661be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts strings to MessageType enum for JSON deserialization.  <br /></td></tr>
+<tr class="memitem:a996ecfe2babea256a4649aadbf0661be" id="r_a996ecfe2babea256a4649aadbf0661be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a996ecfe2babea256a4649aadbf0661be">stringToMessageType</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">typeStr</a>)</td></tr>
+<tr class="memdesc:a996ecfe2babea256a4649aadbf0661be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a message type enum from its JSON string representation.  <br /></td></tr>
 <tr class="separator:a996ecfe2babea256a4649aadbf0661be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server.">Message</a> types and payload definitions shared by client and server. </p>
+
+<p class="definition">Definition in file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a6187b3a1b101367f57900df630748fb0" name="a6187b3a1b101367f57900df630748fb0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6187b3a1b101367f57900df630748fb0">&#9670;&#160;</a></span>IMPLEMENT_EMPTY_MESSAGE_TOJSON</h2>
 
@@ -295,7 +324,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define IMPLEMENT_EMPTY_MESSAGE_TOJSON</td>
+          <td class="memname">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a> IMPLEMENT_EMPTY_MESSAGE_TOJSON</td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -303,12 +332,13 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    nlohmann::json toJson()<span class="keyword"> const override </span>{                                                                           \</div>
-<div class="line">        nlohmann::json json;                                                                                           \</div>
-<div class="line">        addMessageType(json, getMessageType());                                                                        \</div>
-<div class="line">        <span class="keywordflow">return</span> json;                                                                                                   \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                           <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">\</a></div>
+<div class="line"><a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">        addMessageType</a>(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, getMessageType());                                                                        \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                                   \</div>
 <div class="line">    }</div>
+<div class="ttc" id="aclient_2main_8cpp_html_a3e984bcca6b0dc4ee8cedc94d3e814d5"><div class="ttname"><a href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">RunPhaseLoop</a></div><div class="ttdeci">bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function&lt; bool()&gt; phaseExitCondition)</div><div class="ttdef"><b>Definition</b> <a href="client_2main_8cpp_source.html#l00103">main.cpp:103</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00086">86</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00100">100</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -319,7 +349,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define IMPLEMENT_MESSAGE_TOJSON</td>
+          <td class="memname">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a> IMPLEMENT_MESSAGE_TOJSON</td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -327,14 +357,14 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    nlohmann::json toJson()<span class="keyword"> const override </span>{                                                                           \</div>
-<div class="line">        nlohmann::json json;                                                                                           \</div>
-<div class="line">        addMessageType(json, getMessageType());                                                                        \</div>
-<div class="line">        nlohmann::json data = *<span class="keyword">this</span>;                                                                                   \</div>
-<div class="line">        json.update(data);                                                                                             \</div>
-<div class="line">        <span class="keywordflow">return</span> json;                                                                                                   \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                           <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">\</a></div>
+<div class="line"><a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">        addMessageType</a>(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, getMessageType());                                                                        \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">data</a> = *<span class="keyword">this</span>;                                                                                   \</div>
+<div class="line">        <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>.update(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">data</a>);                                                                                             \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                                   \</div>
 <div class="line">    }</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00077">77</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00091">91</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -349,7 +379,7 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a></td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">enum</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">class</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a></td>
         </tr>
       </table>
   </td>
@@ -359,7 +389,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Enumeration of message types used for client/server communication. </p>
+<p>Identifiers for the messages exchanged between client and server. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f" name="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f"></a>WELCOME&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2" name="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2"></a>PLAYER_LIST_UPDATE&#160;</td><td class="fielddoc"></td></tr>
@@ -373,10 +403,11 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489" name="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489"></a>READY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec" name="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec"></a>START_GAME&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481" name="ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481"></a>SUBMIT_MOVE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665" name="ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665"></a>DOUBLE_MOVE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d" name="ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d"></a>SEND_CHAT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00018">18</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00024">24</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -388,7 +419,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string messageTypeToString </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a> messageTypeToString </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td>
           <td class="paramname"><em>type</em></td><td>)</td>
@@ -397,7 +428,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts MessageType enum to string for JSON serialization. </p>
+<p>Converts a message type enum into its JSON string representation. </p>
 
 <p class="definition">Definition at line <a class="el" href="messages_8cpp_source.html#l00005">5</a> of file <a class="el" href="messages_8cpp_source.html">messages.cpp</a>.</p>
 
@@ -412,16 +443,16 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> stringToMessageType </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a> &amp;&#160;</td>
           <td class="paramname"><em>typeStr</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts strings to MessageType enum for JSON deserialization. </p>
+<p>Parses a message type enum from its JSON string representation. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8cpp_source.html#l00041">41</a> of file <a class="el" href="messages_8cpp_source.html">messages.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8cpp_source.html#l00043">43</a> of file <a class="el" href="messages_8cpp_source.html">messages.cpp</a>.</p>
 
 </div>
 </div>

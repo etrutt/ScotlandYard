@@ -1,10 +1,8 @@
 var searchData=
 [
-  ['onconnectbuttonclicked_0',['OnConnectButtonClicked',['../classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105',1,'ConnectionFrame']]],
-  ['oninit_1',['OnInit',['../classRaceConditionApp.html#a81bf0a0a947b457e0082992735613f2a',1,'RaceConditionApp']]],
-  ['onreadybuttonclicked_2',['OnReadyButtonClicked',['../classLobbyFrame.html#a13229f4dceddee57a98402cd8c2f2108',1,'LobbyFrame']]],
-  ['onserverupdate_3',['OnServerUpdate',['../classLobbyFrame.html#a2100366cd64e7cfc169ed9fc012d1540',1,'LobbyFrame']]],
-  ['onsetrolepreferencebuttonclicked_4',['OnSetRolePreferenceButtonClicked',['../classLobbyFrame.html#a97d25ea18e6bc68c2189a2f56f0b8fab',1,'LobbyFrame']]],
-  ['onsize_5',['onSize',['../classImagePanel.html#a7431e66f7110a5890e69789047e1b935',1,'ImagePanel']]],
-  ['onstartgamebuttonclicked_6',['OnStartGameButtonClicked',['../classLobbyFrame.html#ae872486b9e40554c5acef79775bfd190',1,'LobbyFrame']]]
+  ['onconnectbuttonclicked_0',['OnConnectButtonClicked',['../classConnectionFrame.html#a06296b45adb9451e0306fb0f87a681fa',1,'ConnectionFrame']]],
+  ['one_20to_20every_20player_20inside_20gamestate_1',['The container is intentionally lightweight so we can attach one to every player inside GameState.',['../structTicketInventory.html#autotoc_md5',1,'']]],
+  ['operator_3c_3c_2',['operator&lt;&lt;',['../chat__service_8cpp.html#a513a560da7a56fd816633f29eff39a3c',1,'operator&lt;&lt;(std::ostream &amp;os, ChatEntry entry):&#160;chat_service.cpp'],['../chat__service_8hpp.html#a513a560da7a56fd816633f29eff39a3c',1,'operator&lt;&lt;(std::ostream &amp;os, ChatEntry entry):&#160;chat_service.cpp'],['../ticket__inventory_8cpp.html#af96c315fcc324c8d7b3808018e1192af',1,'operator&lt;&lt;(std::ostream &amp;os, TicketType type):&#160;ticket_inventory.cpp']]],
+  ['operator_5b_5d_3',['operator[]',['../structTicketInventory.html#a6d1a1c8dadcbdb23dac9f9dd90334738',1,'TicketInventory::operator[](TicketType type)'],['../structTicketInventory.html#ad75022b5fad93e93379af513e9d9a42e',1,'TicketInventory::operator[](TicketType type) const']]],
+  ['or_20avatar_20placeholders_4',['The structure keeps raw identifiers so UIs can decide whether to render names or avatar placeholders.',['../structChatEntry.html#autotoc_md0',1,'']]]
 ];

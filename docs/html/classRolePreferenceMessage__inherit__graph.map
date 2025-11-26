@@ -1,5 +1,5 @@
 <map id="RolePreferenceMessage" name="RolePreferenceMessage">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,184,104"/>
-<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="55,5,135,31"/>
+<area shape="rect" id="Node000001" title="Client request to claim a preferred role while still in the lobby." alt="" coords="5,79,184,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="55,5,135,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,44,97,79,92,79,92,44"/>
 </map>

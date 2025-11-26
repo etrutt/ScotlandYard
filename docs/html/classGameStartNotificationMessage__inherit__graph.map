@@ -1,5 +1,5 @@
 <map id="GameStartNotificationMessage" name="GameStartNotificationMessage">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,231,104"/>
-<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="78,5,158,31"/>
+<area shape="rect" id="Node000001" title="Server broadcast announcing that the match has started along with the initial game snapshot." alt="" coords="5,79,231,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="78,5,158,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,44,121,79,115,79,115,44"/>
 </map>

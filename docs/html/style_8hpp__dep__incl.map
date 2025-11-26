@@ -1,0 +1,10 @@
+<map id="src/client/style.hpp" name="src/client/style.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="64,5,209,31"/>
+<area shape="rect" id="Node000002" href="$client_2main_8cpp.html" title=" " alt="" coords="5,174,151,199"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,44,106,80,90,132,82,174,77,173,85,131,101,78,119,41"/>
+<area shape="rect" id="Node000003" href="$main__game__frame_8hpp.html" title=" " alt="" coords="115,79,278,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,40,184,77,180,80,152,43"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="161,129,96,176,92,172,158,125"/>
+<area shape="rect" id="Node000004" href="$main__game__frame_8cpp.html" title=" " alt="" coords="175,167,338,207"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="220,128,246,165,241,168,216,131"/>
+</map>

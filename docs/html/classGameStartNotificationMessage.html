@@ -105,14 +105,17 @@ $(document).ready(function(){initNavTree('classGameStartNotificationMessage.html
 </div><!--header-->
 <div class="contents">
 
+<p><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast announcing that the match has started along with the initial game snapshot.  
+ <a href="classGameStartNotificationMessage.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="messages_8hpp_source.html">messages.hpp</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for GameStartNotificationMessage:</div>
 <div class="dyncontent">
 <div class="center"><img src="classGameStartNotificationMessage__inherit__graph.png" border="0" usemap="#aGameStartNotificationMessage_inherit__map" alt="Inheritance graph"/></div>
 <map name="aGameStartNotificationMessage_inherit__map" id="aGameStartNotificationMessage_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,79,231,104"/>
-<area shape="rect" href="classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="78,5,158,31"/>
+<area shape="rect" title="Server broadcast announcing that the match has started along with the initial game snapshot." alt="" coords="5,79,231,104"/>
+<area shape="rect" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="78,5,158,31"/>
 <area shape="poly" title=" " alt="" coords="121,44,121,79,115,79,115,44"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
@@ -121,14 +124,14 @@ Collaboration diagram for GameStartNotificationMessage:</div>
 <div class="dyncontent">
 <div class="center"><img src="classGameStartNotificationMessage__coll__graph.png" border="0" usemap="#aGameStartNotificationMessage_coll__map" alt="Collaboration graph"/></div>
 <map name="aGameStartNotificationMessage_coll__map" id="aGameStartNotificationMessage_coll__map">
-<area shape="rect" title=" " alt="" coords="5,181,231,207"/>
-<area shape="rect" href="classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="57,93,137,119"/>
+<area shape="rect" title="Server broadcast announcing that the match has started along with the initial game snapshot." alt="" coords="5,181,231,207"/>
+<area shape="rect" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="57,93,137,119"/>
 <area shape="poly" title=" " alt="" coords="105,131,118,180,112,181,100,133"/>
-<area shape="rect" href="structGameState.html" title="Minimal snapshot representing the shared game state." alt="" coords="161,93,256,119"/>
+<area shape="rect" href="structGameState.html" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="161,93,256,119"/>
 <area shape="poly" title=" " alt="" coords="188,130,132,183,129,179,185,126"/>
-<area shape="rect" href="classTravelLog.html" title="Tracks the sequential travel history for Mr. X and reveal windows." alt="" coords="112,5,196,31"/>
+<area shape="rect" href="classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="112,5,196,31"/>
 <area shape="poly" title=" " alt="" coords="162,43,172,68,194,91,191,95,168,71,157,45"/>
-<area shape="rect" href="classMapGraph.html" title="Placeholder graph definition for the Scotland Yard map." alt="" coords="220,5,309,31"/>
+<area shape="rect" href="classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="220,5,309,31"/>
 <area shape="poly" title=" " alt="" coords="254,44,238,71,220,95,216,92,233,68,249,41"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
@@ -137,25 +140,26 @@ Collaboration diagram for GameStartNotificationMessage:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a57a88ab974fbff677b06c3f93c2bc255" id="r_a57a88ab974fbff677b06c3f93c2bc255"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#a57a88ab974fbff677b06c3f93c2bc255">GameStartNotificationMessage</a> (<a class="el" href="structGameState.html">GameState</a> state)</td></tr>
 <tr class="separator:a57a88ab974fbff677b06c3f93c2bc255"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a635c4aa97999febeee8d2283bb37b340" id="r_a635c4aa97999febeee8d2283bb37b340"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#a635c4aa97999febeee8d2283bb37b340">GameStartNotificationMessage</a> ()=<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">default</a></td></tr>
+<tr class="memitem:a635c4aa97999febeee8d2283bb37b340" id="r_a635c4aa97999febeee8d2283bb37b340"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#a635c4aa97999febeee8d2283bb37b340">GameStartNotificationMessage</a> ()=<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">default</a></td></tr>
 <tr class="separator:a635c4aa97999febeee8d2283bb37b340"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe58431d604e0ab975fb79fb16b29cfe" id="r_abe58431d604e0ab975fb79fb16b29cfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#abe58431d604e0ab975fb79fb16b29cfe">getMessageType</a> () <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">override</a></td></tr>
+<tr class="memitem:abe58431d604e0ab975fb79fb16b29cfe" id="r_abe58431d604e0ab975fb79fb16b29cfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#abe58431d604e0ab975fb79fb16b29cfe">getMessageType</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">override</a></td></tr>
 <tr class="separator:abe58431d604e0ab975fb79fb16b29cfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classMessage"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classMessage')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classMessage.html">Message</a></td></tr>
-<tr class="memitem:a5a489bb5624b522457e07724510523ac inherit pub_methods_classMessage" id="r_a5a489bb5624b522457e07724510523ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a5a489bb5624b522457e07724510523ac">~Message</a> ()=<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">default</a></td></tr>
+<tr class="memitem:a5a489bb5624b522457e07724510523ac inherit pub_methods_classMessage" id="r_a5a489bb5624b522457e07724510523ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a5a489bb5624b522457e07724510523ac">~Message</a> ()=<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">default</a></td></tr>
 <tr class="separator:a5a489bb5624b522457e07724510523ac inherit pub_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9c0a9c00b65407324b1542a0ab35498 inherit pub_methods_classMessage" id="r_af9c0a9c00b65407324b1542a0ab35498"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">virtual</a> nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#af9c0a9c00b65407324b1542a0ab35498">toJson</a> () <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> =0</td></tr>
+<tr class="memitem:af9c0a9c00b65407324b1542a0ab35498 inherit pub_methods_classMessage" id="r_af9c0a9c00b65407324b1542a0ab35498"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">virtual</a> nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#af9c0a9c00b65407324b1542a0ab35498">toJson</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> =0</td></tr>
 <tr class="separator:af9c0a9c00b65407324b1542a0ab35498 inherit pub_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a3e51c97566a993884c3bb08b9615d67a" id="r_a3e51c97566a993884c3bb08b9615d67a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> std::unique_ptr&lt; <a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#a3e51c97566a993884c3bb08b9615d67a">fromJson</a> (<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> nlohmann::json &amp;<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">json</a>)</td></tr>
+<tr class="memitem:a3e51c97566a993884c3bb08b9615d67a" id="r_a3e51c97566a993884c3bb08b9615d67a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html#a3e51c97566a993884c3bb08b9615d67a">fromJson</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>)</td></tr>
 <tr class="separator:a3e51c97566a993884c3bb08b9615d67a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_static_methods_classMessage"><td colspan="2" onclick="javascript:toggleInherit('pub_static_methods_classMessage')"><img src="closed.png" alt="-"/>&#160;Static Public Member Functions inherited from <a class="el" href="classMessage.html">Message</a></td></tr>
-<tr class="memitem:afd4cf9006b82772f0587e9fab3dfa438 inherit pub_static_methods_classMessage" id="r_afd4cf9006b82772f0587e9fab3dfa438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> std::unique_ptr&lt; <a class="el" href="classMessage.html">Message</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#afd4cf9006b82772f0587e9fab3dfa438">fromJson</a> (<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> nlohmann::json &amp;<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">json</a>)</td></tr>
+<tr class="memitem:afd4cf9006b82772f0587e9fab3dfa438 inherit pub_static_methods_classMessage" id="r_afd4cf9006b82772f0587e9fab3dfa438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="classMessage.html">Message</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#afd4cf9006b82772f0587e9fab3dfa438">fromJson</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>)</td></tr>
 <tr class="separator:afd4cf9006b82772f0587e9fab3dfa438 inherit pub_static_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage" id="r_a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage"><td class="memTemplItemLeft" align="right" valign="top">static std::unique_ptr&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">fromJsonImpl</a> (const nlohmann::json &amp;json)</td></tr>
+<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage" id="r_a506b126b43a5553e2fe2e64a44319f30"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">typename</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt; </td></tr>
+<tr class="memitem:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">T</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">fromJsonImpl</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>)</td></tr>
+<tr class="memdesc:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper that instantiates a derived message type and aborts on deserialization failure.  <br /></td></tr>
 <tr class="separator:a506b126b43a5553e2fe2e64a44319f30 inherit pub_static_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -166,12 +170,13 @@ Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pro_static_methods_classMessage"><td colspan="2" onclick="javascript:toggleInherit('pro_static_methods_classMessage')"><img src="closed.png" alt="-"/>&#160;Static Protected Member Functions inherited from <a class="el" href="classMessage.html">Message</a></td></tr>
-<tr class="memitem:ab1fc7cd169cb8dd8040b8facd001a6a6 inherit pro_static_methods_classMessage" id="r_ab1fc7cd169cb8dd8040b8facd001a6a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#ab1fc7cd169cb8dd8040b8facd001a6a6">addMessageType</a> (nlohmann::json &amp;<a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">json</a>, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> <a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">messageType</a>)</td></tr>
+<tr class="memitem:ab1fc7cd169cb8dd8040b8facd001a6a6 inherit pro_static_methods_classMessage" id="r_ab1fc7cd169cb8dd8040b8facd001a6a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#ab1fc7cd169cb8dd8040b8facd001a6a6">addMessageType</a> (nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">messageType</a>)</td></tr>
 <tr class="separator:ab1fc7cd169cb8dd8040b8facd001a6a6 inherit pro_static_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00197">197</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<div class="textblock"><p><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> broadcast announcing that the match has started along with the initial game snapshot. </p>
+
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00239">239</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a57a88ab974fbff677b06c3f93c2bc255" name="a57a88ab974fbff677b06c3f93c2bc255"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a57a88ab974fbff677b06c3f93c2bc255">&#9670;&#160;</a></span>GameStartNotificationMessage() <span class="overload">[1/2]</span></h2>
@@ -197,7 +202,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00201">201</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00243">243</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -237,9 +242,9 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">static</a> std::unique_ptr&lt; <a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a> &gt; GameStartNotificationMessage::fromJson </td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::unique_ptr&lt; <a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a> &gt; GameStartNotificationMessage::fromJson </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classMessage.html#a506b126b43a5553e2fe2e64a44319f30">const</a> nlohmann::json &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>json</em></td><td>)</td>
           <td></td>
         </tr>
@@ -251,7 +256,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00207">207</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00249">249</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -280,7 +285,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classMessage.html#a1a1178775820eee87dedba2ab0fc7c5c">Message</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00204">204</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00246">246</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -297,7 +302,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00199">199</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00241">241</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

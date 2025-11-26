@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['updatecallback_0',['updateCallback',['../classClient.html#a5fc755bb86b0a21800550bd0d9dae821',1,'Client']]]
+  ['via_0',['via',['../structMapGraph_1_1Connection.html#a3813658d8c953dd2283be79f27f83960',1,'MapGraph::Connection']]]
 ];

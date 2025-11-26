@@ -1,14 +1,24 @@
 var classLobbyFrame =
 [
-    [ "LobbyFrame", "classLobbyFrame.html#aec6121d68e999eedfc3cd0119b4050fd", null ],
-    [ "OnReadyButtonClicked", "classLobbyFrame.html#a13229f4dceddee57a98402cd8c2f2108", null ],
-    [ "OnServerUpdate", "classLobbyFrame.html#a2100366cd64e7cfc169ed9fc012d1540", null ],
-    [ "OnSetRolePreferenceButtonClicked", "classLobbyFrame.html#a97d25ea18e6bc68c2189a2f56f0b8fab", null ],
-    [ "OnStartGameButtonClicked", "classLobbyFrame.html#ae872486b9e40554c5acef79775bfd190", null ],
+    [ "RolePreference", "classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082", [
+      [ "ANY", "classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a8e1bde3c3d303163521522cf1d62f21f", null ],
+      [ "MISTERX", "classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082ab7f132e7420de64b4ccb07d90e949818", null ],
+      [ "DETECTIVE", "classLobbyFrame.html#af5948743f01cc5a5cb9e4d9051587082a1d0b8f3ae68382b0255f518239a1cf99", null ]
+    ] ],
+    [ "LobbyFrame", "classLobbyFrame.html#a0317bfbedc229a347508897980d7bc97", null ],
+    [ "checkGameStart", "classLobbyFrame.html#a263748453dff3bb3d9cf7e8418a2fce4", null ],
+    [ "Draw", "classLobbyFrame.html#abd9d709ab009d09054d2a7fd542afd46", null ],
+    [ "HandleReadyToggle", "classLobbyFrame.html#a5d73c6e5210f33c1433587a15479ce19", null ],
+    [ "HandleSetRolePreference", "classLobbyFrame.html#ad03d351b9ea74b5df9d7355bb7fec3fb", null ],
+    [ "HandleStartGame", "classLobbyFrame.html#a87ef5c61d9a1c4617a3d361b4f755e2c", null ],
+    [ "ProcessServerUpdates", "classLobbyFrame.html#a86ffc41f45a93d40b2845cde6fd6a9c6", null ],
+    [ "UpdateStateFromPlayerList", "classLobbyFrame.html#a8f4cb6b82f92af460b17dbede3d4f49e", null ],
     [ "client_", "classLobbyFrame.html#a04993bb4bdfd2bcb60d9161180f2e474", null ],
-    [ "playerListBox_", "classLobbyFrame.html#a9411cf06c50be9d7be870dbf1380d854", null ],
-    [ "readyButton_", "classLobbyFrame.html#a984cdea760180f42fc9fc38c3f390bb8", null ],
-    [ "rolePreferenceRadio_", "classLobbyFrame.html#a02a750cad2bf904bb30a37d1840d4f28", null ],
-    [ "setRolePreferenceButton_", "classLobbyFrame.html#a29c953e20ca6d5d6d5d535745d6eed23", null ],
-    [ "startGameButton_", "classLobbyFrame.html#a1910eccf677ea8603afc3de97b70fc08", null ]
+    [ "initialGameState_", "classLobbyFrame.html#af06ea80830d67c954729087d10570277", null ],
+    [ "isHost_", "classLobbyFrame.html#a8bb078cbdc3fc7c9e0a58471b0b05e2f", null ],
+    [ "isReady_", "classLobbyFrame.html#acf2824afecbacb7451ee28b6109bb50e", null ],
+    [ "pendingUpdates_", "classLobbyFrame.html#abb4fdc0cde0b2f43d09f1e62e617856f", null ],
+    [ "selectedRolePreference_", "classLobbyFrame.html#aaf48e1ab0b2a8644bb4029a45930b9f3", null ],
+    [ "shouldStartGame_", "classLobbyFrame.html#ad11f97308ba2963605e70d84e3832d94", null ],
+    [ "updateMutex_", "classLobbyFrame.html#a967f3973538758ff44da43c8e8f573c0", null ]
 ];

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['detectives_0',['Detectives',['../game__over_8hpp.html#a7d763bad329705fdcac870347f5ea8b0a3a3400c7f710ce75cb9e56d54b08e59d',1,'game_over.hpp']]],
-  ['disconnected_1',['Disconnected',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1aef70e46fd3bbc21e3e1f0b6815e750c0',1,'player_types.hpp']]]
+  ['broadcast_5fchat_0',['BROADCAST_CHAT',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713',1,'messages.hpp']]],
+  ['bus_1',['Bus',['../ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40a6e4b38bfd57741ac1597c440a1c98074',1,'ticket_inventory.hpp']]]
 ];

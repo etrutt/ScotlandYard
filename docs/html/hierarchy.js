@@ -4,12 +4,16 @@ var hierarchy =
     [ "ChatService", "classChatService.html", null ],
     [ "Client", "classClient.html", null ],
     [ "MapGraph::Connection", "structMapGraph_1_1Connection.html", null ],
+    [ "ConnectionFrame", "classConnectionFrame.html", null ],
     [ "GameSession", "classGameSession.html", null ],
     [ "GameState", "structGameState.html", null ],
+    [ "LobbyFrame", "classLobbyFrame.html", null ],
     [ "LobbyManager", "classLobbyManager.html", null ],
+    [ "MainFrame", "classMainFrame.html", null ],
     [ "MapGraph", "classMapGraph.html", null ],
     [ "Message", "classMessage.html", [
       [ "BroadcastChatMessage", "classBroadcastChatMessage.html", null ],
+      [ "DoubleMoveMessage", "classDoubleMoveMessage.html", null ],
       [ "ErrorMessage", "classErrorMessage.html", null ],
       [ "GameEndMessage", "classGameEndMessage.html", null ],
       [ "GameStartNotificationMessage", "classGameStartNotificationMessage.html", null ],
@@ -23,24 +27,15 @@ var hierarchy =
       [ "SubmitMoveMessage", "classSubmitMoveMessage.html", null ],
       [ "WelcomeMessage", "classWelcomeMessage.html", null ]
     ] ],
-    [ "LobbyManager::PlayerConnection", "structLobbyManager_1_1PlayerConnection.html", null ],
+    [ "MainFrame::Node", "structMainFrame_1_1Node.html", null ],
+    [ "PlayerDirectory::PlayerConnection", "structPlayerDirectory_1_1PlayerConnection.html", null ],
     [ "PlayerDirectory", "classPlayerDirectory.html", null ],
     [ "PlayerInfo", "structPlayerInfo.html", null ],
+    [ "PlayerDirectory::PlayerRecord", "structPlayerDirectory_1_1PlayerRecord.html", null ],
     [ "Server", "classServer.html", null ],
+    [ "TicketInventory", "structTicketInventory.html", null ],
     [ "TicketManager", "classTicketManager.html", null ],
     [ "TravelLog", "classTravelLog.html", null ],
     [ "TravelLogEntry", "structTravelLogEntry.html", null ],
-    [ "TurnManager", "classTurnManager.html", null ],
-    [ "wxApp", null, [
-      [ "RaceConditionApp", "classRaceConditionApp.html", null ]
-    ] ],
-    [ "wxFrame", null, [
-      [ "ConnectionFrame", "classConnectionFrame.html", null ],
-      [ "LobbyFrame", "classLobbyFrame.html", null ],
-      [ "MainGameFrame", "classMainGameFrame.html", null ]
-    ] ],
-    [ "wxPanel", null, [
-      [ "ImagePanel", "classImagePanel.html", null ],
-      [ "InputField", "classInputField.html", null ]
-    ] ]
+    [ "TurnManager", "classTurnManager.html", null ]
 ];

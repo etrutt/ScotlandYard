@@ -1,5 +1,5 @@
 <map id="GameEndMessage" name="GameEndMessage">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,148,104"/>
-<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages exchanged between client and server." alt="" coords="37,5,117,31"/>
+<area shape="rect" id="Node000001" title="Server broadcast sent once the session ends, including the winner and travel history." alt="" coords="5,79,148,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="37,5,117,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,44,79,79,74,79,74,44"/>
 </map>
