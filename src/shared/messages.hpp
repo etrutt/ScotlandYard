@@ -8,12 +8,18 @@
 #include <utility>
 #include <vector>
 
+#include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp"
 #include "shared/player_info.hpp"
 #include "shared/travel_log.hpp"
 
+/** @file
+ *  @brief Message types and payload definitions shared by client and server.
+ */
+
 /**
- * @brief Enumeration of message types used for client/server communication.
+ * @enum MessageType
+ * @brief Identifiers for the messages exchanged between client and server.
  */
 enum class MessageType {
     // Server-to-client messages
@@ -31,21 +37,26 @@ enum class MessageType {
     READY,
     START_GAME,
     SUBMIT_MOVE,
+    DOUBLE_MOVE,
     SEND_CHAT
 };
 
 /**
- * @brief Converts MessageType enum to string for JSON serialization.
+ * @brief Converts a message type enum into its JSON string representation.
  */
 std::string messageTypeToString(MessageType type);
 
 /**
- * @brief Converts strings to MessageType enum for JSON deserialization.
+ * @brief Parses a message type enum from its JSON string representation.
  */
 MessageType stringToMessageType(const std::string &typeStr);
 
 /**
- * @brief Base class for all messages exchanged between client and server.
+ * @class Message
+ * @brief Base class for all protocol payloads exchanged between client and server.
+ *
+ * Derived types describe strongly typed data. Each subclass implements getMessageType() so we can include the action
+ * discriminator at the top level and reuse nlohmann::json for the rest of the payload.
  */
 class Message {
 public:
@@ -56,6 +67,9 @@ public:
 
     static std::unique_ptr<Message> fromJson(const nlohmann::json &json);
 
+    /**
+     * @brief Helper that instantiates a derived message type and aborts on deserialization failure.
+     */
     template<typename T>
     static std::unique_ptr<T> fromJsonImpl(const nlohmann::json &json) {
         try {
@@ -90,6 +104,10 @@ protected:
         return json;                                                                                                   \
     }
 
+/**
+ * @class WelcomeMessage
+ * @brief Sent by the server after a successful join, carrying the assigned player id.
+ */
 class WelcomeMessage : public Message {
 public:
     int player_id;
@@ -107,6 +125,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(WelcomeMessage, player_id)
 };
 
+/**
+ * @class SetNameMessage
+ * @brief Client request to register or update the player's display name.
+ */
 class SetNameMessage : public Message {
 public:
     std::string name;
@@ -124,6 +146,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetNameMessage, name)
 };
 
+/**
+ * @class RolePreferenceMessage
+ * @brief Client request to claim a preferred role while still in the lobby.
+ */
 class RolePreferenceMessage : public Message {
 public:
     PlayerRole role = PlayerRole::None;
@@ -141,6 +167,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(RolePreferenceMessage, role)
 };
 
+/**
+ * @class ReadyMessage
+ * @brief Client toggle marking the local player as ready for the match.
+ */
 class ReadyMessage : public Message {
 public:
     ReadyMessage() = default;
@@ -159,6 +189,10 @@ public:
     }
 };
 
+/**
+ * @class PlayerListUpdateMessage
+ * @brief Server broadcast containing the current lobby roster and metadata.
+ */
 class PlayerListUpdateMessage : public Message {
 public:
     std::vector<PlayerInfo> players;
@@ -176,6 +210,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, players)
 };
 
+/**
+ * @class StartGameMessage
+ * @brief Client request asking the server to transition from lobby to gameplay.
+ */
 class StartGameMessage : public Message {
 public:
     StartGameMessage() = default;
@@ -194,6 +232,10 @@ public:
     }
 };
 
+/**
+ * @class GameStartNotificationMessage
+ * @brief Server broadcast announcing that the match has started along with the initial game snapshot.
+ */
 class GameStartNotificationMessage : public Message {
 public:
     GameState gameState;
@@ -211,6 +253,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, gameState)
 };
 
+/**
+ * @class GameStateUpdateMessage
+ * @brief Server broadcast carrying the authoritative game state after each turn.
+ */
 class GameStateUpdateMessage : public Message {
 public:
     GameState gameState;
@@ -228,6 +274,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, gameState)
 };
 
+/**
+ * @class SubmitMoveMessage
+ * @brief Client payload representing a player's proposed move during their turn.
+ */
 class SubmitMoveMessage : public Message {
 public:
     int player_id;
@@ -246,6 +296,30 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SubmitMoveMessage, player_id, ticket, destination)
 };
 
+/**
+ * @class DoubleMoveMessage
+ * @brief Client telling server to expect a double move
+ */
+class DoubleMoveMessage : public Message {
+public:
+    int player_id;
+
+    DoubleMoveMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::DOUBLE_MOVE; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<DoubleMoveMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<DoubleMoveMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(DoubleMoveMessage, player_id)
+};
+
+/**
+ * @class GameEndMessage
+ * @brief Server broadcast sent once the session ends, including the winner and travel history.
+ */
 class GameEndMessage : public Message {
 public:
     std::string winner;
@@ -264,6 +338,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameEndMessage, winner, reason, history)
 };
 
+/**
+ * @class SendChatMessage
+ * @brief Client request to send a chat line to the lobby.
+ */
 class SendChatMessage : public Message {
 public:
     std::string message;
@@ -281,12 +359,16 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SendChatMessage, message)
 };
 
+/**
+ * @class BroadcastChatMessage
+ * @brief Server broadcast relaying a chat message to all connected players.
+ */
 class BroadcastChatMessage : public Message {
 public:
-    int sender_id;
-    std::string message;
+    ChatEntry entry;
 
-    BroadcastChatMessage(int id, std::string text) : sender_id(id), message(std::move(text)) {}
+
+    BroadcastChatMessage(ChatEntry newEntry) : entry(std::move(newEntry)) {}
     BroadcastChatMessage() = default;
 
     MessageType getMessageType() const override { return MessageType::BROADCAST_CHAT; }
@@ -296,9 +378,13 @@ public:
         return fromJsonImpl<BroadcastChatMessage>(json);
     }
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(BroadcastChatMessage, sender_id, message)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(BroadcastChatMessage, entry)
 };
 
+/**
+ * @class ErrorMessage
+ * @brief Server notification carrying a human-readable error string.
+ */
 class ErrorMessage : public Message {
 public:
     std::string message;

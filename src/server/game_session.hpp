@@ -13,7 +13,12 @@
 
 /**
  * @class GameSession
- * @brief Placeholder for the in-progress Scotland Yard match logic.
+ * @brief Owns in-progress game state and applies moves once a session starts.
+ *
+ * The constructor receives a snapshot of PlayerInfo records captured during the
+ * lobby-to-game transition. Lobby data continues to live inside
+ * PlayerDirectory, while GameSession maintains its own copy for turn logic and
+ * synchronised state broadcasting.
  */
 class GameSession {
 public:
@@ -32,7 +37,12 @@ public:
     /**
      * @brief Applies a player's move and updates the authoritative models.
      */
-    void applyMove(int playerId, TicketType ticket, int destination);
+    bool applyMove(int playerId, TicketType ticket, int destination);
+
+    /**
+     * @brief Prepares turn logic for a double move
+     */
+    bool doubleMove(int playerId);
 
     /**
      * @brief Refreshes the shared round/turn indicators.

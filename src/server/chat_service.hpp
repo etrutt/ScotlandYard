@@ -1,3 +1,4 @@
+
 #ifndef CHATSERVICE_HPP
 #define CHATSERVICE_HPP
 
@@ -11,6 +12,9 @@
  * @class ChatService
  * @brief Lightweight hub that routes chat messages through the server.
  */
+
+std::ostream &operator<<(std::ostream &os, ChatEntry entry);
+
 class ChatService {
 public:
     explicit ChatService(const std::vector<PlayerInfo> *players = nullptr);

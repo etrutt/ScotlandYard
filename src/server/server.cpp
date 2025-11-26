@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <iostream>
-#include <mutex>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
@@ -63,6 +62,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     std::cout << "[SEND] Welcome message" << std::endl;
 
     char buf[1024];
+    // Handshake reads the complete SetName payload in a single call.
     ssize_t n = clientSocket->read(buf, sizeof(buf));
     if (n <= 0) {
         throw std::runtime_error("Error reading player name: " + clientSocket->last_error_str());
@@ -90,6 +90,7 @@ void Server::processPlayerActions(int playerId) {
     while (running_) {
         try {
             char buf[1024];
+            // Each read expects a full JSON payload (current protocol framing).
             ssize_t n = socket->read(buf, sizeof(buf));
             if (n <= 0) {
                 handleDisconnect(playerId);
@@ -133,11 +134,57 @@ void Server::processPlayerActions(int playerId) {
                 case MessageType::SEND_CHAT: {
                     std::cout << "[RECV] SendChatMessage" << std::endl;
                     // TODO implement
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+                    auto *message = static_cast<SendChatMessage *>(parsedMessage.get());
+                    activeGame_->processChatMessage(playerId, message->message);
+
+                    const ChatEntry &newMsg = activeGame_->chatLog().back();
+                    broadcastChat(newMsg);
                     break;
                 }
                 case MessageType::SUBMIT_MOVE: {
                     std::cout << "[RECV] SubmitMoveMessage" << std::endl;
-                    // TODO implemnt
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+
+                    auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
+                    bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
+                    if (valid) {
+                        broadcastGameState();
+                    } else {
+                        std::cout << "Invalid move from player " << playerId << std::endl;
+                    }
+                    break;
+                }
+                case MessageType::DOUBLE_MOVE: {
+                    std::cout << "[RECV] DoubleMoveMessage" << std::endl;
+                    if (!activeGame_) {
+                        break;
+                    }
+
+                    auto info = lobbyManager_.getPlayerInfo(playerId);
+                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                        break;
+                    }
+                    bool valid = activeGame_->doubleMove(playerId);
+                    if (valid) {
+                        broadcastGameState();
+                    } else {
+                        std::cout << "Invalid double move from player " << playerId << std::endl;
+                    }
                     break;
                 }
                 default:
@@ -154,12 +201,6 @@ void Server::processPlayerActions(int playerId) {
 
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
-    auto connections = lobbyManager_.snapshotConnections();
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    sockets.reserve(connections.size());
-    for (const auto &entry: connections) {
-        sockets.push_back(entry.socket);
-    }
 
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
 
@@ -168,22 +209,16 @@ void Server::startGame() {
 
     GameStartNotificationMessage startMessage(activeGame_->state());
     const std::string payload = startMessage.toJson().dump();
-    for (const auto &client: sockets) {
-        if (client) {
-            client->write(payload);
+    for (const auto &socket: gameClientSockets()) {
+        if (socket) {
+            socket->write(payload);
         }
     }
     std::cout << "[SEND] GameStartNotificationMessage" << std::endl;
 }
 
 void Server::broadcastPlayerList() {
-    auto connections = lobbyManager_.snapshotConnections();
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    sockets.reserve(connections.size());
-    for (const auto &entry: connections) {
-        sockets.push_back(entry.socket);
-    }
-
+    auto sockets = snapshotSockets(); // Prevents holding lobby state while writing to clients.
     auto snapshot = lobbyManager_.snapshotPlayerInfos();
 
     std::sort(snapshot.begin(), snapshot.end(),
@@ -200,11 +235,38 @@ void Server::broadcastPlayerList() {
 }
 
 void Server::broadcastGameState() {
-    // TODO: implement gamestate update
-    broadcastPlayerList();
+    if (!activeGame_) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
+
+    GameStateUpdateMessage updateMessage(activeGame_->state());
+    const std::string payload = updateMessage.toJson().dump();
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
+    std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
 }
 
-void Server::broadcastChat(const ChatEntry &entry) { (void) entry; }
+void Server::broadcastChat(const ChatEntry &entry) {
+    if (!activeGame_) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
+    BroadcastChatMessage updateChat(entry);
+    const std::string payload = updateChat.toJson().dump();
+
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
+    std::cout << "[SEND] BroadcastChatMessage" << std::endl;
+}
 
 void Server::handleDisconnect(int playerId) {
     auto playerInfo = lobbyManager_.getPlayerInfo(playerId);
@@ -224,4 +286,30 @@ void Server::handleDisconnect(int playerId) {
     std::cout << " disconnected." << std::endl;
 
     broadcastPlayerList();
+}
+
+std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::snapshotSockets() const {
+    auto connections = lobbyManager_.snapshotConnections(); // Work on a copy to avoid locking while iterating.
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+    for (const auto &entry: connections) {
+        sockets.push_back(entry.socket); // Retain shared ownership so callers can detect write failures.
+    }
+    return sockets;
+}
+
+std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::gameClientSockets() const {
+    auto connections = lobbyManager_.snapshotConnections();
+    auto infos = lobbyManager_.snapshotPlayerInfos();
+
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    sockets.reserve(connections.size());
+
+    const std::size_t count = std::min(connections.size(), infos.size());
+    for (std::size_t i = 0; i < count; ++i) {
+        if (infos[i].state == PlayerState::InGame) {
+            sockets.push_back(connections[i].socket);
+        }
+    }
+    return sockets;
 }

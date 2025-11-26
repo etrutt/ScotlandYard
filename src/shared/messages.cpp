@@ -31,6 +31,8 @@ std::string messageTypeToString(MessageType type) {
             return "request_game_start";
         case MessageType::SUBMIT_MOVE:
             return "submit_move";
+        case MessageType::DOUBLE_MOVE:
+            return "double_move";
         case MessageType::SEND_CHAT:
             return "send_chat";
     }
@@ -66,6 +68,8 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::START_GAME;
     if (typeStr == "submit_move")
         return MessageType::SUBMIT_MOVE;
+    if (typeStr == "double_move")
+        return MessageType::DOUBLE_MOVE;
     if (typeStr == "send_chat")
         return MessageType::SEND_CHAT;
 
@@ -111,6 +115,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
                 return StartGameMessage::fromJson(json);
             case MessageType::SUBMIT_MOVE:
                 return SubmitMoveMessage::fromJson(json);
+            case MessageType::DOUBLE_MOVE:
+                return DoubleMoveMessage::fromJson(json);
             case MessageType::SEND_CHAT:
                 return SendChatMessage::fromJson(json);
         }

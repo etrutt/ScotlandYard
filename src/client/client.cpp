@@ -33,6 +33,9 @@ Client::Client(const std::string &serverAddress, int port, std::string playerNam
 
 Client::~Client() {
     running = false;
+    // Unblock the listener thread's blocking read before joining
+    connection.shutdown();
+    connection.close();
     if (listenerThread.joinable()) {
         listenerThread.join();
     }
@@ -78,11 +81,20 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 notifyUpdate(message.dump());
                 break;
             }
-            case MessageType::GAME_STATE_UPDATE:
-            case MessageType::GAME_END:
-            case MessageType::BROADCAST_CHAT:
+            case MessageType::GAME_STATE_UPDATE: {
+                auto *state = static_cast<GameStateUpdateMessage *>(parsedMessage.get());
+                // Dump message for testing purposes
+                // TODO: Remove once testing is over
+                std::cout << message.dump() << std::endl;
                 notifyUpdate(message.dump());
                 break;
+            }
+
+            case MessageType::GAME_END:
+            case MessageType::BROADCAST_CHAT: {
+                notifyUpdate(message.dump());
+                break;
+            }
             case MessageType::WELCOME: {
                 auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
                 playerId = welcome->player_id;

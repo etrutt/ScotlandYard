@@ -1,45 +1,61 @@
-#ifndef CONNECTIONFRAME_HPP
-#define CONNECTIONFRAME_HPP
-
-#include <wx/wx.h>
-
-#include "gui_helpers.hpp"
-#include "lobby_frame.hpp"
-
-/**
- * @brief Minimal wxWidgets bootstrapper for the lobby client.
- */
-class RaceConditionApp : public wxApp {
-public:
-    bool OnInit() override;
-};
+#pragma once
+#include <string>
 
 /**
  * @class ConnectionFrame
+ * @brief Manages state and draws the ImGui dialog for server connection.
  */
-class ConnectionFrame : public wxFrame {
+class ConnectionFrame {
 public:
-    explicit ConnectionFrame(wxWindow *parent);
+    /**
+     * @brief Constructor: Initializes default values for the input buffers.
+     * @param parent (This is ignored in ImGui, kept for compatibility with old new ConnectionFrame(this))
+     */
+    explicit ConnectionFrame();
 
-    wxString getServerAddress() const { return serverAddressField_->getValue(); }
-    wxString getPort() const { return portField_->getValue(); }
-    wxString getPlayerName() const { return playerNameField_->getValue(); }
+    /**
+     * @brief Draws the entire connection dialog window using ImGui calls.
+     *
+     * This function is called every frame by the main application loop.
+     */
+    void Draw();
+
+    /**
+     * @brief Checks if the 'Connect' button was clicked in the last frame.
+     * @return true if the connection should be attempted.
+     */
+    bool shouldAttemptConnect() const;
+
+    /**
+     * @brief Resets the internal flag after the connection attempt is processed.
+     */
+    void resetConnectFlag();
+
+    /**
+     * @brief returns typed in Server Address in ConnectionFrame
+     */
+    std::string getServerAddress() const { return serverAddressBuffer_; }
+
+
+    /**
+     * @brief returns typed in Port in ConnectionFrame
+     */
+    std::string getPort() const { return portBuffer_; }
+
+
+    /**
+     * @brief returns typed in Player Name in ConnectionFrame
+     */
+    std::string getPlayerName() const { return playerNameBuffer_; }
 
 private:
-    /**
-     * @brief Generates a fun default player name to pre-fill the form.
-     */
-    wxString randNameGenerator() const;
+    std::string serverAddressBuffer_;
+    std::string portBuffer_;
+    std::string playerNameBuffer_;
 
-    InputField *serverAddressField_ = nullptr;
-    InputField *portField_ = nullptr;
-    InputField *playerNameField_ = nullptr;
-    wxButton *connectButton_ = nullptr;
+    // Internal flag to signal the main loop to change to LobbyFrame
+    bool connectAttemptPending_ = false;
 
-    /**
-     * @brief Attempts to connect to the server and opens the lobby.
-     */
-    void OnConnectButtonClicked(wxCommandEvent &event);
+    // privat Helperfunctuin: This function updates the connectAttemptPending Flag in Draw()
+    void OnConnectButtonClicked();
 };
-
-#endif // CONNECTIONFRAME_HPP

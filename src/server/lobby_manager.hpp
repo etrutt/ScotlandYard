@@ -2,107 +2,117 @@
 #define LOBBYMANAGER_HPP
 
 #include <memory>
-#include <mutex>
 #include <optional>
-#include <string>
-#include <unordered_map>
 #include <vector>
-
-#include <sockpp/tcp_socket.h>
 
 #include "server/player_directory.hpp"
 #include "shared/player_info.hpp"
 
 /**
  * @class LobbyManager
- * @brief Skeleton for managing lobby state prior to a game session.
+ * @brief Policy layer that implements lobby rules on top of PlayerDirectory.
+ *
+ * LobbyManager never owns player state; it delegates all mutations to the shared PlayerDirectory and works with copies
+ * returned from snapshot calls. Its job is to provide lobby-specific policies (ready checks, role changes, state
+ * transitions) without duplicating the underlying data.
  */
 class LobbyManager {
 public:
-    /**
-     * @brief Connection tuple for a player tracked in the lobby.
-     */
-    struct PlayerConnection {
-        int playerId;
-        std::shared_ptr<sockpp::tcp_socket> socket;
-    };
+    using PlayerConnection = PlayerDirectory::PlayerConnection;
 
+    /**
+     * @brief Keeps a reference to the authoritative directory—no data copies are made.
+     */
     explicit LobbyManager(PlayerDirectory &directory);
 
     /**
-     * @brief Registers a new player and tracks their socket.
+     * @brief Registers a player and links the socket to the directory.
+     *
+     * Assigns lobby defaults (PlayerState::Lobby, no role) and returns a fresh snapshot for broadcasting.
      */
     PlayerInfo registerPlayer(int playerId, const std::string &name, std::shared_ptr<sockpp::tcp_socket> socket);
 
     /**
-     * @brief Returns the information of a tracked player.
+     * @brief Returns lobby information for a single player.
+     *
+     * Provides a snapshot copy; modifications must go through the manager again.
      */
     std::optional<PlayerInfo> getPlayerInfo(int playerId) const;
 
     /**
-     * @brief Unregisters the player and returns their session.
+     * @brief Removes a player and returns the released connection handle.
+     *
+     * Allows the caller (usually Server) to close the socket outside the mutex scope.
      */
     std::optional<PlayerConnection> removePlayer(int playerId);
 
     /**
-     * @brief Updates the lobby/game state for a player if present.
+     * @brief Updates the player's lobby state (ready/in lobby/in game).
+     *
+     * Returns false if the player is unknown or already in a terminal state.
      */
     bool setPlayerState(int playerId, PlayerState state);
 
     /**
-     * @brief Stores the requested role for a player that is still in the lobby.
+     * @brief Stores the requested role for a player still in the lobby.
+     *
+     * Rejects updates once the player is marked Out of lobby or disconnected.
      */
     bool setPlayerRole(int playerId, PlayerRole role);
 
     /**
-     * @brief Checks whether the lobby has a valid set of ready players.
+     * @brief Checks whether the lobby can transition into a game.
+     *
+     * Requires at least one player and all registered users being marked ready.
      */
     bool areAllPlayersReady() const;
 
     /**
-     * @brief Returns true if at least one player is in the lobby.
+     * @brief Returns true if any players are currently registered.
      */
     bool hasPlayers() const;
 
     /**
-     * @brief Returns the socket handle for the given player.
+     * @brief Fetches the current socket for the specified player.
+     *
+     * Returns nullptr if the player has already been removed or never registered.
      */
     std::shared_ptr<sockpp::tcp_socket> socketFor(int playerId) const;
 
     /**
-     * @brief Returns a thread-safe copy of the tracked sessions.
+     * @brief Returns copies of the currently tracked connections.
+     *
+     * Safe to use outside the class for broadcasting without holding the directory mutex.
      */
     std::vector<PlayerConnection> snapshotConnections() const;
 
     /**
-     * @brief Returns the tracked player information for all players in the lobby.
+     * @brief Returns player info snapshots for every tracked player.
+     *
+     * Used to refresh the lobby UI or seed a GameSession.
      */
     std::vector<PlayerInfo> snapshotPlayerInfos() const;
 
     /**
-     * @brief Assigns the same state to all known players.
+     * @brief Sets the same state for every tracked player.
      */
     void setAllPlayersState(PlayerState state);
 
     /**
-     * @brief Releases all sockets and clears the lobby.
+     * @brief Releases every connection and clears the underlying directory.
+     *
+     * Returns sockets so the caller can close them without blocking other operations.
      */
     std::vector<PlayerConnection> releaseAllPlayers();
 
 private:
-    /**
-     * @brief Checks for the presence of a player while holding the mutex.
-     */
-    bool containsPlayer(int playerId) const;
-
     PlayerDirectory &directory_;
-    mutable std::mutex playersMutex_;
-    std::unordered_map<int, PlayerConnection> players_;
-
     /**
-     * @brief Registers a player socket with the lobby map.
+     * @brief Helper to extract player ids from connection snapshots.
+     *
+     * Keeps setAllPlayersState() free from duplicate iteration logic.
      */
-    void addPlayerConnection(int playerId, std::shared_ptr<sockpp::tcp_socket> socket);
+    static std::vector<int> connectionIds(const std::vector<PlayerConnection> &connections);
 };
 
 #endif // LOBBYMANAGER_HPP
