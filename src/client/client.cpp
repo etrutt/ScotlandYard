@@ -33,6 +33,9 @@ Client::Client(const std::string &serverAddress, int port, std::string playerNam
 
 Client::~Client() {
     running = false;
+    // Unblock the listener thread's blocking read before joining
+    connection.shutdown();
+    connection.close();
     if (listenerThread.joinable()) {
         listenerThread.join();
     }
