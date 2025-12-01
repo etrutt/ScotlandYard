@@ -6,9 +6,9 @@
 #include <SDL_opengl.h> // For GLuint, glGenTextures, etc.
 #include <algorithm> // For std::min and std::max
 #include <cmath>
+#include <unordered_set>
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
-
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
     std::string ticketTypeToString(TicketType type) {
@@ -56,10 +56,10 @@ MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(cl
 
     // Initialize nodes (from original code)
     m_nodes = {
-            {{206, 69}, false},
-            {{1149, 402}, false},
-            {{520, 680}, false},
-            {{395, 792}, false},
+            {{206, 69}, 41, false},
+            {{1149, 402}, 82, false},
+            {{520, 680}, 101, false},
+            {{395, 792}, 6, false},
     };
 }
 
@@ -200,8 +200,9 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
             for (auto &node: m_nodes) {
                 ImVec2 node_screen = {m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom};
                 float node_radius = m_base_node_radius * m_zoom;
-                if (isPointInsideCircle(local_mouse, node_screen, node_radius)) {
-                    node.marked = !node.marked;
+                if (isPointInsideCircle(local_mouse, node_screen, node_radius) && m_selectedTicket) {
+                    client_->submitMove(m_selectedTicket.value(), node.index);
+                    // node.marked = !node.marked;
                     clicked_on_node = true;
                     break;
                 }
@@ -248,13 +249,47 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     ImVec2 img_max(m_origin.x + m_image_w * m_zoom, m_origin.y + m_image_h * m_zoom);
     draw_list->AddImage((void *) (intptr_t) m_textureID, img_min, img_max);
 
+
     // --- Draw nodes ---
-    for (const auto &node: m_nodes) {
+    auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
+                                 [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
+    int currentNode = playerIt->position;
+    std::vector<MapGraph::Connection> available_with = m_gameState.map.getConnections(currentNode);
+    std::unordered_set<int> available_nodes;
+    if (m_selectedTicket) {
+        for (const auto &conn: available_with) {
+            if (conn.via == m_selectedTicket.value()) {
+                available_nodes.insert(conn.destination);
+            }
+        }
+    }
+
+    for (auto &node: m_nodes) {
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
         float node_radius = m_base_node_radius * m_zoom;
+        if (m_gameState.currentPlayerId == m_localPlayerId && m_selectedTicket) {
+            if (available_nodes.find(node.index) != available_nodes.end()) {
+                node.marked = true;
+            }
+        }
 
         ImU32 color = node.marked ? IM_COL32(255, 50, 50, 255) // Red
                                   : IM_COL32(0, 200, 255, 255); // Blue
+
+        // Mark positions of players
+        if (node.index == currentNode) {
+            color = IM_COL32(0, 255, 0, 255); // Green (own position)
+        }
+
+        for (auto &player: m_gameState.players) {
+            if (player.position == node.index) {
+                if (player.role == PlayerRole::Detective && player.id != m_localPlayerId) {
+                    color = IM_COL32(255, 255, 255, 255); // white, friendly detective
+                } else if (player.role == PlayerRole::MisterX && player.id != m_localPlayerId &&
+                           m_gameState.isRevealRound)
+                    color = IM_COL32(0, 0, 0, 255); // black, reveal Mr.X
+            }
+        }
 
         draw_list->AddCircleFilled(node_screen_pos, node_radius, color);
         draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 2.0f);
