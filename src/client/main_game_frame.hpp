@@ -54,6 +54,7 @@ private:
     // Simple node structure
     struct Node {
         ImVec2 pos;
+        int index = -1;
         bool marked = false;
     };
 
