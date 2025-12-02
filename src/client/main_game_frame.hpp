@@ -141,4 +141,6 @@ private:
 
     GameState m_gameState;
     int m_localPlayerId = -1;
+
+    std::optional<TicketType> m_selectedTicket;
 };

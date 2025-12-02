@@ -192,3 +192,10 @@ void Client::submitMove(TicketType ticket, int destination) {
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
+
+void Client::submitDoubleMove() {
+    DoubleMoveMessage message;
+    message.player_id = playerId;
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
