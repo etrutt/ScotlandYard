@@ -134,11 +134,12 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
         ticketManager_.grantTicket(mrXIt->id, ticket, 1);
         state_.ticketInventories.at(mrXIt->id) = ticketManager_.getInventory(mrXIt->id);
     }
-
+    // Record Travel Log
+    if (playerIt->role == PlayerRole::MisterX) {
+        recordTravel(playerId, ticket, destination, state_.isRevealRound);
+    }
     // TODO: work in progress
     updatePlayerPosition(playerId, destination);
-
-    recordTravel(playerId, ticket, destination, false);
 
     endTurn();
     return true;
@@ -166,6 +167,17 @@ bool GameSession::doubleMove(int playerId) {
         return false;
     }
 
+    if (!ticketManager_.useTicket(playerId, TicketType::Halbtax)) {
+        std::cerr << "Mr. X has no double moves left" << std::endl;
+        return false;
+    }
+
+    if (turnManager_.wasDoubleMove()) {
+        std::cerr << "Mr. X can not use a double move in a double move " << std::endl;
+        return false;
+    }
+
+    state_.ticketInventories.at(playerId) = ticketManager_.getInventory(playerId);
     turnManager_.handleDoubleMove();
 
     return true;
@@ -215,12 +227,14 @@ void GameSession::checkWinCondition() {
     for (auto p: state_.players) {
         if (p.position == location && p.role != PlayerRole::MisterX) {
             state_.gameOver = GameOver::Detectives;
+            std::cout << "Mr X was captured at node " << p.position << std::endl;
             return;
         }
     }
     // Did Mr.X sucessfully evade the detectives
     if (state_.round > 24) {
         state_.gameOver = GameOver::MisterX;
+        std::cout << "Mr X evaded all of the detectives " << std::endl;
         return;
     }
     // Only checked after the last detective moved e.g. it is newly Mr.X's turn
@@ -234,7 +248,7 @@ void GameSession::checkWinCondition() {
 
             bool occupied = false;
             for (auto p: state_.players) {
-                if (p.position == location) {
+                if (p.position == destination) {
                     occupied = true;
                     break;
                 }
@@ -249,6 +263,7 @@ void GameSession::checkWinCondition() {
         }
         if (!movePossible) {
             state_.gameOver = GameOver::Detectives;
+            std::cout << "Mr X was cornered by the detectives" << std::endl;
             return;
         }
     }
