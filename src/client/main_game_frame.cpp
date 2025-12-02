@@ -29,7 +29,10 @@ namespace {
     }
 } // namespace
 
-void MainFrame::updateGameState(const GameState &state) { m_gameState = state; }
+void MainFrame::updateGameState(const GameState &state) {
+    m_gameState = state;
+    m_selectedTicket.reset();
+}
 
 void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
 
@@ -202,7 +205,6 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
                 float node_radius = m_base_node_radius * m_zoom;
                 if (isPointInsideCircle(local_mouse, node_screen, node_radius) && m_selectedTicket) {
                     client_->submitMove(m_selectedTicket.value(), node.index);
-                    // node.marked = !node.marked;
                     clicked_on_node = true;
                     break;
                 }
@@ -258,7 +260,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     std::unordered_set<int> available_nodes;
     if (m_selectedTicket) {
         for (const auto &conn: available_with) {
-            if (conn.via == m_selectedTicket.value()) {
+            if (conn.via == m_selectedTicket.value() || m_selectedTicket.value() == TicketType::Generalabonnement) {
                 available_nodes.insert(conn.destination);
             }
         }
@@ -271,6 +273,8 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             if (available_nodes.find(node.index) != available_nodes.end()) {
                 node.marked = true;
             }
+        } else {
+            node.marked = false;
         }
 
         ImU32 color = node.marked ? IM_COL32(255, 50, 50, 255) // Red
@@ -422,7 +426,6 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
     ImGui::End();
 }
 
-
 void MainFrame::drawOwnTickets(float map_width, float map_height) {
     // 1. Safety Checks
     if (m_gameState.players.empty())
@@ -463,17 +466,39 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
 
     auto drawSlot = [&](const std::string &label, TicketType type) {
         // Draw Icon
+        ImVec2 iconMin(current_x, start_y);
+        ImVec2 iconMax(current_x + icon_size, start_y + icon_size);
+
+        std::string buttonId = "ticket_btn_" + label;
+
+        ImGui::SetCursorScreenPos(iconMin);
+        ImGui::InvisibleButton(buttonId.c_str(), ImVec2(icon_size, icon_size));
+
+        ImVec2 mouse = ImGui::GetMousePos();
+        bool clicked = ImGui::IsMouseClicked(0);
+
         GLuint texID = m_ticket_textures[label];
         if (texID) {
-            draw_list->AddImage((void *) (intptr_t) texID, ImVec2(current_x, start_y),
-                                ImVec2(current_x + icon_size, start_y + icon_size));
+            draw_list->AddImage((void *) (intptr_t) texID, iconMin, iconMax);
         }
 
-        // Get Count
+        if (clicked && mouse.x >= iconMin.x && mouse.x <= iconMax.x && mouse.y >= iconMin.y && mouse.y <= iconMax.y &&
+            m_localPlayerId == m_gameState.currentPlayerId) {
+            if (m_selectedTicket && m_selectedTicket.value() == type) {
+                // Deselect
+                m_selectedTicket.reset();
+            } else {
+                m_selectedTicket = type;
+            }
+        }
+
+
+        // Get Count TODO: REMOVE ?????
         int count = 0;
         if (inventory.tickets.count(type)) {
             count = inventory.tickets.at(type);
         }
+
         std::string countText = std::to_string(count);
 
         // Calculate Text Position
@@ -484,11 +509,13 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         float text_x = current_x + (icon_size - textSize.x) * 0.5f;
         float text_y = start_y + icon_size;
 
+        ImU32 color =
+                (m_selectedTicket && m_selectedTicket == type) ? IM_COL32(255, 0, 0, 255) : IM_COL32(0, 0, 0, 255);
         // FIX: Pass 0.0f as the font size. ImGui will use the font's native size.
         if (numberfont) {
             // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200),
             // countText.c_str()); // Shadow
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255),
+            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), color,
                                countText.c_str()); // Text
         }
 
