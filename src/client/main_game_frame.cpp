@@ -343,6 +343,8 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
         if (m_gameState.currentPlayerId == m_localPlayerId && m_selectedTicket) {
             if (available_nodes.find(node.index) != available_nodes.end()) {
                 node.marked = true;
+            } else {
+                node.marked = false;
             }
         } else {
             node.marked = false;
@@ -557,6 +559,9 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             m_localPlayerId == m_gameState.currentPlayerId) {
             if (m_selectedTicket && m_selectedTicket.value() == type) {
                 // Deselect
+                if (m_selectedTicket.value() == TicketType::Halbtax) {
+                    client_->submitDoubleMove();
+                }
                 m_selectedTicket.reset();
             } else {
                 m_selectedTicket = type;
