@@ -43,11 +43,11 @@ MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(cl
 
     // 2. Load Ticket Icons from assets/ folder
     // We assume assets are relative to the working directory
-    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/Bus.png");
+    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/PostAuto.png");
     m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
     m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
-    m_ticket_textures["GA"] = loadTextureFromFile("../assets/GA.png");
-    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax.png");
+    m_ticket_textures["GA"] = loadTextureFromFile("../assets/BlackSBB.png");
+    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
 
 
     // Load the map texture
@@ -277,6 +277,8 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
                 if (isPointInsideCircle(local_mouse, node_screen, node_radius) && m_selectedTicket) {
                     client_->submitMove(m_selectedTicket.value(), node.index);
                     clicked_on_node = true;
+                    if (doublemove_ > 0)
+                        doublemove_--;
                     break;
                 }
             }
@@ -384,7 +386,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
     for (const auto &msg: m_messages) {
         if (msg.senderId == client_->getPlayerId()) {
-            ImGui::TextWrapped("(You): %s", msg.text.c_str());
+            ImGui::TextWrapped("You: %s", msg.text.c_str());
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
@@ -516,8 +518,8 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     bool isMisterX = (it->role == PlayerRole::MisterX);
 
     // 3. Configuration
-    float icon_size = 45.0f;
-    float padding = 10.0f;
+    float icon_size = 60.0f;
+    float padding = 15.0f;
     float text_height = 20.0f;
 
     int num_tickets = 3;
@@ -550,9 +552,24 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         ImVec2 mouse = ImGui::GetMousePos();
         bool clicked = ImGui::IsMouseClicked(0);
 
+        int alpha = 255;
+
+        if (doublemove_ > 0 && type == TicketType::Halbtax)
+            alpha = 100;
+
+        if (m_selectedTicket && m_selectedTicket.value() != type)
+            alpha = 100;
+
+        if (inventory.tickets.at(type) == 0)
+            alpha = 100;
+
+        ImU32 pictureColor = IM_COL32(255, 255, 255, alpha);
+        int rounding = 10.0f;
+
         GLuint texID = m_ticket_textures[label];
         if (texID) {
-            draw_list->AddImage((void *) (intptr_t) texID, iconMin, iconMax);
+            draw_list->AddImageRounded((void *) (intptr_t) texID, iconMin, iconMax, ImVec2(0, 0), ImVec2(1, 1),
+                                       pictureColor, rounding);
         }
 
         if (clicked && mouse.x >= iconMin.x && mouse.x <= iconMax.x && mouse.y >= iconMin.y && mouse.y <= iconMax.y &&
@@ -561,19 +578,18 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
                 // Deselect
                 if (m_selectedTicket.value() == TicketType::Halbtax) {
                     client_->submitDoubleMove();
+                    doublemove_ = 2;
                 }
                 m_selectedTicket.reset();
-            } else {
+            } else if (inventory.tickets.at(type) != 0 && doublemove_ == 0) {
+                m_selectedTicket = type;
+            } else if (inventory.tickets.at(type) != 0 && type != TicketType::Halbtax) {
                 m_selectedTicket = type;
             }
         }
 
+        int count = inventory.tickets.at(type);
 
-        // Get Count TODO: REMOVE ?????
-        int count = 0;
-        if (inventory.tickets.count(type)) {
-            count = inventory.tickets.at(type);
-        }
 
         std::string countText = std::to_string(count);
 
@@ -585,8 +601,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         float text_x = current_x + (icon_size - textSize.x) * 0.5f;
         float text_y = start_y + icon_size;
 
-        ImU32 color =
-                (m_selectedTicket && m_selectedTicket == type) ? IM_COL32(255, 0, 0, 255) : IM_COL32(0, 0, 0, 255);
+        ImU32 color = IM_COL32(0, 0, 0, 255);
         // FIX: Pass 0.0f as the font size. ImGui will use the font's native size.
         if (numberfont) {
             // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200),

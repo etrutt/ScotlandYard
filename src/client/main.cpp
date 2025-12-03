@@ -34,6 +34,7 @@ std::optional<ChatEntry> g_pendingMessage;
 ImFont *regularfont = nullptr;
 ImFont *numberfont = nullptr;
 
+bool GuiTesting = false;
 
 // --- Draw Helpers (The Fix) ---
 // These overloads allow the template to call Draw() uniformly,
@@ -152,7 +153,15 @@ bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function<bool()>
     return proceedToNext;
 }
 
-int main() {
+int main(int argc, char *argv[]) {
+    // GuiTesting flag
+    for (int i = 1; i < argc; ++i) {
+        if (std::string(argv[i]) == "--gui-testing") {
+            GuiTesting = true;
+        }
+    }
+
+
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER) != 0) {
         return -1;
     }
@@ -222,6 +231,7 @@ int main() {
     mainFrame->updateGameState(initialGameState);
 
     // Hook up network updates
+
     currentClient->setUpdateCallback([&](const std::string &msgPayload) {
         try {
             nlohmann::json jsonMsg = nlohmann::json::parse(msgPayload);
