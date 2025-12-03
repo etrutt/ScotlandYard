@@ -144,6 +144,6 @@ private:
 
     std::optional<TicketType> m_selectedTicket;
 
-    //helper for double move
+    // helper for double move
     int doublemove_ = 0;
 };

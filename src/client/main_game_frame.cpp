@@ -277,7 +277,8 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
                 if (isPointInsideCircle(local_mouse, node_screen, node_radius) && m_selectedTicket) {
                     client_->submitMove(m_selectedTicket.value(), node.index);
                     clicked_on_node = true;
-                    if (doublemove_ > 0) doublemove_--;
+                    if (doublemove_ > 0)
+                        doublemove_--;
                     break;
                 }
             }
@@ -557,7 +558,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             alpha = 120;
 
         if (m_selectedTicket && m_selectedTicket.value() != type)
-                alpha = 120;
+            alpha = 120;
 
         if (inventory.tickets.at(type) == 0)
             alpha = 120;
@@ -581,11 +582,10 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
                 }
                 m_selectedTicket.reset();
             } else if (inventory.tickets.at(type) != 0 && doublemove_ == 0) {
-                    m_selectedTicket = type;
-            } else if (inventory.tickets.at(type) != 0 && type != TicketType::Halbtax){
-                    m_selectedTicket = type;
+                m_selectedTicket = type;
+            } else if (inventory.tickets.at(type) != 0 && type != TicketType::Halbtax) {
+                m_selectedTicket = type;
             }
-
         }
 
         int count = inventory.tickets.at(type);
