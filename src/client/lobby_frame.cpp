@@ -245,11 +245,11 @@ void LobbyFrame::Draw() {
             gui_test_step++;
         }
         // Step 1: Wait ~30 frames (approx 0.5s at 60FPS) to allow network buffer to flush
-        else if (gui_test_step > 0 && gui_test_step < 60) {
+        else if (gui_test_step > 0 && gui_test_step < 90) {
             gui_test_step++;
         }
         // Step 30: If conditions met, Send Start
-        else if (gui_test_step == 60 && client_->areAllPlayersReady()) {
+        else if (gui_test_step == 90 && client_->areAllPlayersReady()) {
             HandleStartGame();
             gui_test_step++; // Prevent firing repeatedly
         }

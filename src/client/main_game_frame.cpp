@@ -555,13 +555,13 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         int alpha = 255;
 
         if (doublemove_ > 0 && type == TicketType::Halbtax)
-            alpha = 120;
+            alpha = 100;
 
         if (m_selectedTicket && m_selectedTicket.value() != type)
-            alpha = 120;
+            alpha = 100;
 
         if (inventory.tickets.at(type) == 0)
-            alpha = 120;
+            alpha = 100;
 
         ImU32 pictureColor = IM_COL32(255, 255, 255, alpha);
         int rounding = 10.0f;
