@@ -181,6 +181,8 @@ target_link_libraries(Server PRIVATE nlohmann_json::nlohmann_json sockpp)
 add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
+    tests/test_turn_manager.cpp
+    tests/test_ticket_manager.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
