@@ -54,6 +54,7 @@ private:
     // Simple node structure
     struct Node {
         ImVec2 pos;
+        int index = -1;
         bool marked = false;
     };
 
@@ -140,4 +141,6 @@ private:
 
     GameState m_gameState;
     int m_localPlayerId = -1;
+
+    std::optional<TicketType> m_selectedTicket;
 };

@@ -71,7 +71,10 @@ public:
      * @brief Submits a move (ticket + destination) to the server.
      */
     void submitMove(TicketType ticket, int destination);
-
+    /**
+     * @brief Initializes double move. Server prompts Mr.X twice.
+     */
+    void submitDoubleMove();
     /**
      * @brief Sends a chat message to the shared lobby channel.
      */

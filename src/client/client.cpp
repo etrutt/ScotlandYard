@@ -33,6 +33,9 @@ Client::Client(const std::string &serverAddress, int port, std::string playerNam
 
 Client::~Client() {
     running = false;
+    // Unblock the listener thread's blocking read before joining
+    connection.shutdown();
+    connection.close();
     if (listenerThread.joinable()) {
         listenerThread.join();
     }
@@ -186,6 +189,13 @@ void Client::submitMove(TicketType ticket, int destination) {
     message.player_id = playerId;
     message.ticket = ticket;
     message.destination = destination;
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
+
+void Client::submitDoubleMove() {
+    DoubleMoveMessage message;
+    message.player_id = playerId;
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
