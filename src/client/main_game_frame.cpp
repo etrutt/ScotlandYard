@@ -277,6 +277,7 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
                 if (isPointInsideCircle(local_mouse, node_screen, node_radius) && m_selectedTicket) {
                     client_->submitMove(m_selectedTicket.value(), node.index);
                     clicked_on_node = true;
+                    if (doublemove_ > 0) doublemove_--;
                     break;
                 }
             }
@@ -384,7 +385,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
     for (const auto &msg: m_messages) {
         if (msg.senderId == client_->getPlayerId()) {
-            ImGui::TextWrapped("(You): %s", msg.text.c_str());
+            ImGui::TextWrapped("You: %s", msg.text.c_str());
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
@@ -552,11 +553,14 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
 
         int alpha = 255;
 
+        if (doublemove_ > 0 && type == TicketType::Halbtax)
+            alpha = 120;
+
         if (m_selectedTicket && m_selectedTicket.value() != type)
-            alpha = 100;
+                alpha = 120;
 
         if (inventory.tickets.at(type) == 0)
-            alpha = 100;
+            alpha = 120;
 
         ImU32 pictureColor = IM_COL32(255, 255, 255, alpha);
         int rounding = 10.0f;
@@ -573,11 +577,15 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
                 // Deselect
                 if (m_selectedTicket.value() == TicketType::Halbtax) {
                     client_->submitDoubleMove();
+                    doublemove_ = 2;
                 }
                 m_selectedTicket.reset();
-            } else if (inventory.tickets.at(type) != 0) {
-                m_selectedTicket = type;
+            } else if (inventory.tickets.at(type) != 0 && doublemove_ == 0) {
+                    m_selectedTicket = type;
+            } else if (inventory.tickets.at(type) != 0 && type != TicketType::Halbtax){
+                    m_selectedTicket = type;
             }
+
         }
 
         int count = inventory.tickets.at(type);
