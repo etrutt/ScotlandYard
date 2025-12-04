@@ -9,6 +9,18 @@
 #include <unordered_set>
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
+
+
+std::vector<ImVec4> detective_color_float = {
+    ImVec4(0.2f, 0.9f, 1.0f, 0.8f),     //Cyan
+    ImVec4(1.0f, 0.5f, 0.9f, 0.8f),     //Magenta
+    ImVec4(0.8f, 0.4f, 0.9f, 0.8f),     //Purple
+    ImVec4(0.3f, 0.3f, 1.0f, 0.8f),     // Blue
+    ImVec4(0.3f, 1.0f, 0.4f, 0.8f),     // Green
+    ImVec4(1.0f, 0.8f, 0.3f, 0.8f),     // Yellow
+};
+
+
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
     std::string ticketTypeToString(TicketType type) {
@@ -339,6 +351,13 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
         }
     }
 
+
+    std::vector<ImU32> detective_color_int;
+
+    for (const auto& col : detective_color_float) {
+        detective_color_int.push_back(ImGui::ColorConvertFloat4ToU32(col));
+    }
+
     for (auto &node: m_nodes) {
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
         float node_radius = m_base_node_radius * m_zoom;
@@ -352,28 +371,34 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             node.marked = false;
         }
 
-        ImU32 color = node.marked ? IM_COL32(255, 50, 50, 255) // Red
-                                  : IM_COL32(0, 200, 255, 255); // Blue
+        ImU32 nodeFillColor = node.marked ? IM_COL32(255, 50, 50, 255)  // Red (Reachable)
+                                          : IM_COL32(255, 255, 255, 255); // Blue (Default)
 
-        // Mark positions of players
-        if (node.index == currentNode) {
-            color = IM_COL32(0, 255, 0, 255); // Green (own position)
-        }
+        // 2. DRAW THE BASE NODE
+        draw_list->AddCircleFilled(node_screen_pos, node_radius, nodeFillColor);
+        draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 0.5f); // Node Border
+
+        // 3. DRAW HALOS FOR PLAYERS
+        // We use a dynamic radius so if multiple people are on one node, the rings stack outward
+        float halo_gap = 2.0f * m_zoom;       // Gap between node and halo
+        float halo_thickness = 3.0f * m_zoom; // How thick the ring is
+        float current_halo_radius = node_radius + halo_gap;
+
 
         for (auto &player: m_gameState.players) {
             if (player.position == node.index) {
-                if (player.role == PlayerRole::Detective && player.id != m_localPlayerId) {
-                    color = IM_COL32(255, 255, 255, 255); // white, friendly detective
-                } else if (player.role == PlayerRole::MisterX && player.id != m_localPlayerId &&
-                           m_gameState.isRevealRound)
-                    color = IM_COL32(0, 0, 0, 255); // black, reveal Mr.X
+                if (player.role == PlayerRole::Detective) {
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, detective_color_int.at(player.id), 0, halo_thickness);
+                }
+                else if (player.id == m_localPlayerId){
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0, halo_thickness);
+                }
+                else if (m_gameState.isRevealRound) {
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0, halo_thickness);
+                }
             }
         }
-
-        draw_list->AddCircleFilled(node_screen_pos, node_radius, color);
-        draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 2.0f);
     }
-
     ImGui::End();
 }
 
@@ -387,7 +412,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     for (const auto &msg: m_messages) {
         if (msg.senderId == client_->getPlayerId()) {
             ImGui::PushTextWrapPos();
-            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", msg.text.c_str());
+            ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "You: %s", msg.text.c_str());
             ImGui::PopTextWrapPos();
             // ImGui::TextWrappedColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", msg.text.c_str());
         } else {
@@ -445,7 +470,7 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
         // 1. Setup Background Color
         // Green if active, Transparent if not.
         if (isActive) {
-            ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.2f, 0.6f, 0.2f, 0.5f));
+            ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.6f, 0.6f, 0.6f, 0.5f));
         } else {
             ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
         }
@@ -461,15 +486,15 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
             // Distinguish "You" vs others
             if (player.role == PlayerRole::MisterX) {
                 if (player.id == m_localPlayerId) {
-                    ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "%s as Mister X (You)", player.name.c_str());
+                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "Mister %s (You)", player.name.c_str());
                 } else {
-                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s as Mister X", player.name.c_str());
+                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "Mister %s", player.name.c_str());
                 }
             } else {
                 if (player.id == m_localPlayerId) {
-                    ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "Detective %s (You)", player.name.c_str());
+                    ImGui::TextColored(detective_color_float.at(player.id), "Detective %s (You)", player.name.c_str());
                 } else {
-                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "Detective %s", player.name.c_str());
+                    ImGui::TextColored(detective_color_float.at(player.id), "Detective %s", player.name.c_str());
                 }
             }
 
