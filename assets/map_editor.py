@@ -1,19 +1,19 @@
 import tkinter as tk
+from tkinter import Menu
 import math
 import re
 import os
-from collections import deque
 
 # Check for Pillow
 try:
     from PIL import Image, ImageTk
 except ImportError:
     print("CRITICAL ERROR: 'Pillow' library is not installed.")
-    print("Please run: sudo pacman -S python-pillow")
+    print("Please run: pip install Pillow")
     exit(1)
 
 # ================= CONFIGURATION =================
-IMAGE_FILE = "switzerland.png" # You might want to change this to 'london.jpg' if you have it
+IMAGE_FILE = "switzerland.png"
 OUTPUT_FILE = "game_board_data.cpp"
 
 # PHYSICS CONSTANTS
@@ -23,13 +23,13 @@ PHYSICS_ANCHOR_K = 0.1
 PHYSICS_DAMPING = 0.85
 PHYSICS_DT = 0.4
 
-# Visual colors (Updated for London/Standard Types)
+# Visual colors
 COLORS = {
     "taxi": "#FFFFFF",         # White
-    "bus": "#00FFFF",          # Cyan/Turquoise
+    "bus": "#00FFFF",          # Cyan
     "underground": "#FF0000",  # Red
-    "s_bahn": "#FFCC00",       # Yellow (Swiss legacy)
-    "ic": "#FF0000",           # Red (Swiss legacy)
+    "s_bahn": "#FFCC00",       # Yellow
+    "ic": "#FF0000",           # Red
     "ga": "#00CC00",           # Green
     "halbtax": "#00CCFF"       # Blue
 }
@@ -46,7 +46,7 @@ CPP_ENUM_MAP = {
     "halbtax": "TransportType::HALBTAX"
 }
 
-# STARTING POSITIONS (London Coordinates)
+# STARTING POSITIONS
 PREDEFINED_POSITIONS = {
     1: [456.0, 251.0], 2: [596.0, 214.0], 3: [665.0, 195.0], 4: [753.0, 190.0],
     5: [987.0, 180.0], 6: [1051.0, 230.0], 7: [1085.0, 218.0], 8: [408.0, 246.0],
@@ -100,11 +100,6 @@ PREDEFINED_POSITIONS = {
     197: [603.0, 779.0], 198: [968.0, 675.0], 199: [924.0, 803.0]
 }
 
-
-
-
-# Graph Data (NOTE: This is  still the SWISS topology based on previous messages.
-# If you are switching maps, you will need to update this RAW_DATA with the London connections)
 RAW_DATA = """
 199 470
 1 8 bus1 9 bus1 58 s_bahn1 46 s_bahn1 46 ic2 20 bus2 10 bus3 11 bus3 12 bus3 4 bus3 22 s_bahn3 23 s_bahn4 13 bus5 15 bus5 16 bus6 29 bus6 7 bus7 17 bus7 42 s_bahn8 18 bus8 19 bus9 19 bus9 20 bus10 11 bus10 21 bus10 34 bus11 22 bus12 23 bus13 23 bus13 14 bus13 24 bus13 23 s_bahn13 14 s_bahn13 52 s_bahn13 46 ic13 67 ic13 89 ic14 15 bus14 25 bus14 15 s_bahn15 16 bus15 26 bus15 28 bus15 41 s_bahn15 29 s_bahn16 28 bus16 29 bus17 29 bus17 30 bus18 31 bus18 43 bus19 32 bus20 33 bus21 33 bus22 34 bus22 23 bus22 35 bus22 34 s_bahn22 23 s_bahn22 65 s_bahn23 37 bus23 67 s_bahn24 37 bus24 38 bus25 38 bus25 39 bus26 39 bus26 27 bus27 28 bus27 40 bus28 41 bus29 41 bus29 42 bus29 41 s_bahn29 42 s_bahn29 55 s_bahn30 42 bus31 43 bus31 44 bus32 44 bus32 33 bus32 45 bus33 46 bus34 47 bus34 48 bus34 46 s_bahn34 63 s_bahn35 36 bus35 48 bus35 65 bus36 37 bus36 49 bus37 50 bus38 50 bus38 51 bus39 51 bus39 52 bus40 52 bus40 41 bus40 53 bus41 54 bus41 52 s_bahn41 87 s_bahn42 56 bus42 72 bus42 72 s_bahn43 57 bus44 58 bus45 58 bus45 60 bus45 59 bus45 46 bus46 47 bus46 61 bus46 58 s_bahn46 78 s_bahn46 74 ic46 79 ic47 62 bus48 62 bus48 63 bus49 50 bus49 66 bus51 67 bus51 52 bus51 68 bus52 69 bus52 67 s_bahn52 86 s_bahn53 54 bus53 69 bus54 55 bus54 70 bus55 71 bus55 89 s_bahn56 91 bus57 58 bus57 73 bus58 59 bus58 74 bus58 74 s_bahn58 75 bus58 77 s_bahn59 75 bus59 76 bus60 61 bus60 76 bus61 62 bus61 76 bus61 78 bus62 79 bus63 64 bus63 80 bus63 79 bus63 79 s_bahn63 65 s_bahn63 100 s_bahn64 65 bus64 81 bus65 66 bus65 82 bus65 67 s_bahn65 82 s_bahn66 67 bus66 82 bus67 68 bus67 84 bus67 82 s_bahn67 102 s_bahn67 79 ic67 111 ic67 89 ic68 69 bus68 85 bus69 86 bus70 71 bus70 87 bus71 72 bus71 89 bus72 91 bus72 90 bus72 105 s_bahn72 107 s_bahn73 74 bus73 92 bus74 92 bus74 75 bus74 94 s_bahn75 94 bus76 77 bus77 78 bus77 95 bus77 96 bus77 94 s_bahn77 78 s_bahn77 124 s_bahn78 79 bus78 97 bus78 79 s_bahn79 98 bus79 93 ic79 111 ic80 99 bus80 100 bus81 82 bus81 100 bus82 101 bus82 100 s_bahn82 140 s_bahn83 101 bus83 102 bus84 85 bus85 103 bus86 103 bus86 104 bus86 87 s_bahn86 102 s_bahn86 116 s_bahn87 88 bus87 105 s_bahn88 117 bus88 89 bus89 105 bus89 105 s_bahn89 140 ic89 128 ic90 105 bus90 91 bus91 105 bus91 107 bus92 93 bus93 94 bus93 94 s_bahn94 95 bus95 122 bus96 97 bus96 109 bus97 98 bus97 109 bus98 99 bus98 110 bus99 110 bus99 112 bus100 101 bus100 112 bus100 113 bus100 111 s_bahn101 114 bus102 103 bus102 115 bus102 127 s_bahn104 116 bus105 106 bus105 107 s_bahn105 108 bus105 108 s_bahn 106 107 bus
@@ -153,7 +148,6 @@ RAW_DATA = """
 108 115 ga 115 157 ga 157 194 ga
 """
 
-# ================= DATA PARSING =================
 def parse_graph(raw):
     # Fix stuck text: "bus1" -> "bus 1"
     normalized = re.sub(r'([a-zA-Z_]+)(\d+)', r'\1 \2', raw)
@@ -202,30 +196,29 @@ class MapEditor:
         self.physics_running = False
         self.velocities = {n: [0.0, 0.0] for n in nodes_list}
         self.node_pos = {}
-        missing_nodes = []
+
         for node in nodes_list:
             if node in PREDEFINED_POSITIONS:
                 self.node_pos[node] = PREDEFINED_POSITIONS[node][:]
             else:
-                missing_nodes.append(node)
                 self.node_pos[node] = [100.0, 100.0]
 
         self.node_items = {}
         self.selected_node = None
+        self.clicked_node_id = None
 
         # 2. LOAD IMAGE
         try:
-            if not os.path.exists(img_path):
-                 raise FileNotFoundError(f"File '{img_path}' does not exist.")
-            pil_image = Image.open(img_path)
-            self.width, self.height = pil_image.size
-            self.orig_img = ImageTk.PhotoImage(pil_image)
-            print(f"Successfully loaded {img_path}")
+            if os.path.exists(img_path):
+                pil_image = Image.open(img_path)
+                self.width, self.height = pil_image.size
+                self.orig_img = ImageTk.PhotoImage(pil_image)
+            else:
+                print(f"Warning: {img_path} not found. Using gray background.")
         except Exception as e:
             print(f"[ERROR] Could not load image: {e}")
 
-        # 3. GUI LAYOUT (BUTTONS FIRST!)
-        # Pack buttons at the bottom so they are always visible
+        # 3. GUI LAYOUT
         frame_btns = tk.Frame(root, bg="gray")
         frame_btns.pack(side=tk.BOTTOM, fill=tk.X)
 
@@ -235,21 +228,151 @@ class MapEditor:
         self.btn_physics = tk.Button(frame_btns, text="Start Physics (Bus Only)", command=self.toggle_physics)
         self.btn_physics.pack(side="left", padx=5, pady=5)
 
-        # Pack Canvas last to fill remaining space
+        lbl_info = tk.Label(frame_btns, text="Right-click (Empty) to Add Node | Right-click (Node) to Connect", bg="gray", fg="white")
+        lbl_info.pack(side="right", padx=10)
+
         self.canvas = tk.Canvas(root, width=self.width, height=self.height, bg="grey")
         self.canvas.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        # 4. DRAW
+        # 4. DRAW INITIAL
         if self.orig_img:
             self.canvas.create_image(0, 0, image=self.orig_img, anchor="nw", tags="bg")
 
         self.draw_edges()
         self.draw_nodes()
 
-        # Events
+        # 5. MENUS
+        self.node_menu = Menu(self.root, tearoff=0)
+        self.node_menu.add_command(label="Delete Node", command=self.delete_selected_node_context)
+
+        self.bg_menu = Menu(self.root, tearoff=0)
+        self.bg_menu.add_command(label="Add Node Here", command=self.add_node_context)
+
+        # 6. BINDINGS
         self.canvas.tag_bind("node", "<ButtonPress-1>", self.on_press)
         self.canvas.tag_bind("node", "<B1-Motion>", self.on_drag)
         self.canvas.tag_bind("node", "<ButtonRelease-1>", self.on_release)
+
+        # UNIVERSAL RIGHT CLICK BINDING (ONE HANDLER TO RULE THEM ALL)
+        self.canvas.bind("<Button-2>", self.on_right_click)
+        self.canvas.bind("<Button-3>", self.on_right_click)
+
+    # ================= CONTEXT MENUS =================
+
+    def on_right_click(self, event):
+        # 1. Determine where we clicked
+        canvas_x = self.canvas.canvasx(event.x)
+        canvas_y = self.canvas.canvasy(event.y)
+
+        # 2. Check if we clicked ON TOP of a node
+        # We search a small 10px box around the cursor for overlapping items
+        items = self.canvas.find_overlapping(canvas_x-5, canvas_y-5, canvas_x+5, canvas_y+5)
+
+        found_node_id = None
+        for item in items:
+            tags = self.canvas.gettags(item)
+            for tag in tags:
+                if tag.startswith("n") and tag[1:].isdigit():
+                    found_node_id = int(tag[1:])
+                    break
+            if found_node_id is not None:
+                break
+
+        # 3. Branch Logic
+        if found_node_id is not None:
+            # We clicked a node -> Trigger Node Menu
+            self.show_node_menu(event, found_node_id)
+        else:
+            # We clicked empty space -> Trigger Background Menu
+            self.click_x = canvas_x
+            self.click_y = canvas_y
+            self.bg_menu.post(event.x_root, event.y_root)
+
+    def show_node_menu(self, event, node_id):
+        self.clicked_node_id = node_id
+
+        # Rebuild Menu
+        self.node_menu.delete(0, "end")
+        self.node_menu.add_command(label=f"Delete Node {node_id}", command=self.delete_selected_node_context)
+
+        if self.selected_node is not None and self.selected_node != node_id:
+            self.node_menu.add_separator()
+
+            existing_edges = []
+            for i, (u, v, t) in enumerate(edges_list):
+                if (u == self.selected_node and v == node_id) or (v == self.selected_node and u == node_id):
+                    existing_edges.append((i, t))
+
+            if not existing_edges:
+                connect_menu = Menu(self.node_menu, tearoff=0)
+                for t_name in COLORS.keys():
+                    connect_menu.add_command(label=f"Add {t_name}", command=lambda t=t_name: self.add_edge_context(t))
+                self.node_menu.add_cascade(label=f"Connect {self.selected_node} -> {node_id}", menu=connect_menu)
+            else:
+                for idx, t_type in existing_edges:
+                    self.node_menu.add_command(label=f"Remove {t_type} link", command=lambda i=idx: self.remove_edge_context(i))
+
+        self.node_menu.post(event.x_root, event.y_root)
+
+    def add_node_context(self):
+        new_id = 1
+        if nodes_list:
+            new_id = max(nodes_list) + 1
+
+        nodes_list.append(new_id)
+        nodes_list.sort()
+
+        self.node_pos[new_id] = [float(self.click_x), float(self.click_y)]
+        self.velocities[new_id] = [0.0, 0.0]
+
+        self.draw_single_node(new_id)
+        self.canvas.tag_raise("node") # Ensure correct layer
+        print(f"Added Node {new_id} at ({self.click_x}, {self.click_y})")
+
+    def delete_selected_node_context(self):
+        if self.clicked_node_id is None: return
+        target = self.clicked_node_id
+
+        if target in nodes_list: nodes_list.remove(target)
+        if target in self.node_pos: del self.node_pos[target]
+        if target in self.velocities: del self.velocities[target]
+
+        # Remove edges
+        global edges_list
+        edges_list = [e for e in edges_list if e[0] != target and e[1] != target]
+
+        # Remove Visuals
+        if target in self.node_items:
+            oval, txt = self.node_items[target]
+            self.canvas.delete(oval)
+            self.canvas.delete(txt)
+            del self.node_items[target]
+
+        if self.selected_node == target:
+            self.selected_node = None
+
+        self.draw_edges()
+        print(f"Deleted Node {target}")
+
+    def add_edge_context(self, transport_type):
+        u, v = self.selected_node, self.clicked_node_id
+        if u is None or v is None: return
+
+        edges_list.append((u, v, transport_type))
+        self.draw_edges()
+        print(f"Added Edge {u}-{v} ({transport_type})")
+
+    def remove_edge_context(self, edge_index):
+        try:
+            global edges_list
+            if 0 <= edge_index < len(edges_list):
+                del edges_list[edge_index]
+                self.draw_edges()
+                print("Edge removed")
+        except IndexError:
+            pass
+
+    # ================= PHYSICS & DRAWING =================
 
     def toggle_physics(self):
         if self.physics_running:
@@ -264,10 +387,10 @@ class MapEditor:
         if not self.physics_running:
             return
 
-        # --- PHYSICS STEP ---
-        # 1. Repulsion (O(N^2)) - Nodes push apart
+        # 1. Forces Init
         forces = {n: [0.0, 0.0] for n in nodes_list}
 
+        # 2. Repulsion
         for i in nodes_list:
             if i not in self.node_pos: continue
             pos_i = self.node_pos[i]
@@ -280,15 +403,13 @@ class MapEditor:
                 dist_sq = dx*dx + dy*dy
 
                 if dist_sq < 0.1: dist_sq = 0.1
-
-                # Coulomb Law: Repel if close
                 if dist_sq < 40000:
                     force = PHYSICS_REPULSION / dist_sq
                     dist = math.sqrt(dist_sq)
                     forces[i][0] += (dx / dist) * force
                     forces[i][1] += (dy / dist) * force
 
-        # 2. Attraction (Bus Edges Only) - Pull connected nodes
+        # 3. Attraction (Bus)
         for u, v, t in edges_list:
             if 'bus' not in t.lower(): continue
             if u not in self.node_pos or v not in self.node_pos: continue
@@ -300,9 +421,7 @@ class MapEditor:
             dy = pos_v[1] - pos_u[1]
             dist = math.sqrt(dx*dx + dy*dy)
 
-            # Hooke's Law: F = k * d
             force = PHYSICS_SPRING_K * dist
-
             fx = (dx / dist) * force
             fy = (dy / dist) * force
 
@@ -311,22 +430,21 @@ class MapEditor:
             forces[v][0] -= fx
             forces[v][1] -= fy
 
-        # 3. Anchor Force - Gravity towards original position
+        # 4. Anchor
         for n in nodes_list:
             if n in PREDEFINED_POSITIONS:
                 orig = PREDEFINED_POSITIONS[n]
                 curr = self.node_pos[n]
-
                 dx = orig[0] - curr[0]
                 dy = orig[1] - curr[1]
-
                 forces[n][0] += dx * PHYSICS_ANCHOR_K
                 forces[n][1] += dy * PHYSICS_ANCHOR_K
 
-        # 4. Integrate (Update Position)
+        # 5. Integrate
         for n in nodes_list:
             if n == self.selected_node: continue
             if n not in self.node_pos: continue
+            if n not in self.velocities: self.velocities[n] = [0.0, 0.0]
 
             self.velocities[n][0] = (self.velocities[n][0] + forces[n][0] * PHYSICS_DT) * PHYSICS_DAMPING
             self.velocities[n][1] = (self.velocities[n][1] + forces[n][1] * PHYSICS_DT) * PHYSICS_DAMPING
@@ -334,20 +452,26 @@ class MapEditor:
             self.node_pos[n][0] += self.velocities[n][0] * PHYSICS_DT
             self.node_pos[n][1] += self.velocities[n][1] * PHYSICS_DT
 
-        # 5. Redraw
         self.draw_edges()
         self.draw_nodes()
-
         self.root.after(16, self.run_physics_loop)
 
+    def draw_single_node(self, node):
+        if node in self.node_pos:
+            x, y = self.node_pos[node]
+            r = 10
+            # Draw Oval
+            item = self.canvas.create_oval(x-r, y-r, x+r, y+r, fill="white", outline="black", tags=("node", f"n{node}"))
+            # Draw Text
+            text = self.canvas.create_text(x, y, text=str(node), tags=("node", f"n{node}", "text"))
+            self.node_items[node] = (item, text)
+
     def draw_nodes(self):
-        # Update node coords efficiently
         for node in nodes_list:
             if node in self.node_items and node in self.node_pos:
                 x, y = self.node_pos[node]
                 r = 10
                 item, text = self.node_items[node]
-
                 self.canvas.coords(item, x-r, y-r, x+r, y+r)
                 self.canvas.coords(text, x, y)
 
@@ -355,16 +479,8 @@ class MapEditor:
                     self.canvas.itemconfig(item, outline="red", width=3)
                 else:
                     self.canvas.itemconfig(item, outline="black", width=1)
-
-        # Create if missing (first run)
-        if not self.node_items:
-            for node in nodes_list:
-                if node in self.node_pos:
-                    x, y = self.node_pos[node]
-                    r = 10
-                    item = self.canvas.create_oval(x-r, y-r, x+r, y+r, fill="white", outline="black", tags=("node", f"n{node}"))
-                    text = self.canvas.create_text(x, y, text=str(node), tags=("node", f"n{node}"))
-                    self.node_items[node] = (item, text)
+            elif node not in self.node_items:
+                self.draw_single_node(node)
 
     def draw_edges(self):
         self.canvas.delete("edge")
@@ -376,11 +492,13 @@ class MapEditor:
                 width = 3 if t in ['ic', 's_bahn'] else 2
                 self.canvas.create_line(x1, y1, x2, y2, fill=color, width=width, tags="edge")
 
+        # Explicit Z-Order
         self.canvas.tag_lower("edge")
         self.canvas.tag_lower("bg")
+        self.canvas.tag_raise("node")
 
     def on_press(self, event):
-        closest = self.canvas.find_closest(event.x, event.y)
+        closest = self.canvas.find_closest(self.canvas.canvasx(event.x), self.canvas.canvasy(event.y))
         tags = self.canvas.gettags(closest)
         for tag in tags:
             if tag.startswith("n") and tag[1:].isdigit():
@@ -390,7 +508,7 @@ class MapEditor:
 
     def on_drag(self, event):
         if self.selected_node is not None:
-            self.node_pos[self.selected_node] = [float(event.x), float(event.y)]
+            self.node_pos[self.selected_node] = [float(self.canvas.canvasx(event.x)), float(self.canvas.canvasy(event.y))]
             self.velocities[self.selected_node] = [0.0, 0.0]
             self.draw_nodes()
             self.draw_edges()
