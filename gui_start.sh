@@ -42,9 +42,13 @@ echo "Starting Client 1..."
 ./Client --gui-testing&
 CLIENT1_PID=$!
 
+sleep .5
+
 echo "Starting Client 2..."
 ./Client --gui-testing&
 CLIENT2_PID=$!
+
+sleep .5
 
 echo "Starting Client 3..."
 ./Client --gui-testing&

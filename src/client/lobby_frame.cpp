@@ -236,23 +236,23 @@ void LobbyFrame::Draw() {
     }
     ImGui::SameLine();
 
-    // for GuiTesting flag
+    // for GuiTesting flag and trying to dodge race condtions
     if (GuiTesting) {
-        // Step 0: Send Ready
-        if (gui_test_step == 0) {
+        int id = client_->getPlayerId();
+
+        if (gui_test_step < id * 30) {
+            gui_test_step++;
+        } else if (gui_test_step == id * 30) {
             isReady_ = true;
             HandleReadyToggle();
-            gui_test_step++;
+            gui_test_step = 900;
         }
-        // Step 1: Wait ~30 frames (approx 0.5s at 60FPS) to allow network buffer to flush
-        else if (gui_test_step > 0 && gui_test_step < 90) {
-            gui_test_step++;
-        }
-        // Step 30: If conditions met, Send Start
-        else if (gui_test_step == 90 && client_->areAllPlayersReady()) {
+    }
+
+    if (GuiTesting && isHost_ && client_->areAllPlayersReady()) {
+        gui_test_step++;
+        if (gui_test_step == 930)
             HandleStartGame();
-            gui_test_step++; // Prevent firing repeatedly
-        }
     }
 
     // Ready Button
