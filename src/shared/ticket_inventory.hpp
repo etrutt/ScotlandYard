@@ -2,8 +2,8 @@
 #define TICKET_INVENTORY_HPP
 
 #include <nlohmann/json.hpp>
+#include <string>
 #include <unordered_map>
-
 /**
 <<<<<<< HEAD
  * @enum TicketType
@@ -25,6 +25,23 @@ NLOHMANN_JSON_SERIALIZE_ENUM(TicketType, {
                                          })
 
 std::ostream &operator<<(std::ostream &os, TicketType type);
+
+inline std::string ticketTypeToString(TicketType type) {
+    switch (type) {
+        case TicketType::Bus:
+            return "Bus";
+        case TicketType::S_Bahn:
+            return "SBahn";
+        case TicketType::Intercity:
+            return "IC";
+        case TicketType::Halbtax:
+            return "HalbTax";
+        case TicketType::Generalabonnement:
+            return "GA";
+        default:
+            return "Bus";
+    }
+}
 /**
 <<<<<<< HEAD
  * @struct TicketInventory
