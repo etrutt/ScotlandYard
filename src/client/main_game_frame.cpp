@@ -386,7 +386,10 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
     for (const auto &msg: m_messages) {
         if (msg.senderId == client_->getPlayerId()) {
-            ImGui::TextWrapped("You: %s", msg.text.c_str());
+            ImGui::PushTextWrapPos();
+            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", msg.text.c_str());
+            ImGui::PopTextWrapPos();
+            // ImGui::TextWrappedColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", msg.text.c_str());
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
@@ -400,7 +403,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     ImGui::Separator();
 
     // Chat input
-    ImGui::PushItemWidth(-ImGui::GetFrameHeightWithSpacing() - 10);
+    ImGui::PushItemWidth(-ImGui::GetFrameHeightWithSpacing() - 25);
     bool enter_pressed = ImGui::InputText("##ChatInput", m_input_buf, IM_ARRAYSIZE(m_input_buf),
                                           ImGuiInputTextFlags_EnterReturnsTrue);
     ImGui::SameLine();
@@ -421,7 +424,8 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
     ImGui::Begin("Player Tickets", nullptr,
-                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
+                         ImGuiWindowFlags_NoTitleBar);
     ImGui::Separator();
 
     // If no players yet, show waiting text
@@ -436,70 +440,91 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
     // Loop through all players in the state
     for (const auto &player: m_gameState.players) {
 
-        // 1. Draw Player Name
-        if (player.id == m_gameState.currentPlayerId && player.id == m_localPlayerId) {
-            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
-            ImGui::SameLine();
-            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
-        } else if (player.id == m_localPlayerId)
-            ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
-        else if (player.id == m_gameState.currentPlayerId) {
-            ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
-            ImGui::SameLine();
-            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "active");
-        } else
-            ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s", player.name.c_str());
+        bool isActive = (player.id == m_gameState.currentPlayerId);
 
-        // 2. Check if they have an inventory
-        if (m_gameState.ticketInventories.count(player.id)) {
-            const auto &inventory = m_gameState.ticketInventories.at(player.id);
+        // 1. Setup Background Color
+        // Green if active, Transparent if not.
+        if (isActive) {
+            ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.2f, 0.6f, 0.2f, 0.5f));
+        } else {
+            ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+        }
 
-            // Create a table for icons
-            if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
+        // 2. Create a Child frame for this player's row
+        // Using a unique ID ensures ImGui tracks the state correctly
+        std::string childId = "Row_" + std::to_string(player.id);
 
-                for (int i = 0; i < 5; i++)
-                    ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50.0f);
+        // Height ~65-70 is usually enough for the Name + Icon Table
+        if (ImGui::BeginChild(childId.c_str(), ImVec2(0, 65), true, ImGuiWindowFlags_None)) {
 
-                // Helper lambda to draw one ticket type
-                auto drawTicker = [&](const std::string &label, TicketType type) {
-                    ImGui::TableNextColumn();
-
-                    // Draw Icon
-                    GLuint texID = m_ticket_textures[label];
-                    if (texID)
-                        ImGui::Image((void *) (intptr_t) texID, ImVec2(20, 20));
-
-                    ImGui::SameLine();
-
-                    // Draw Count (Accessing the map inside TicketInventory)
-                    // Note: Ensure TicketInventory has a public map or 'at' method.
-                    // Standard approach: inventory.tickets.at(type)
-                    int count = 0;
-                    if (inventory.tickets.count(type))
-                        count = inventory.tickets.at(type);
-                    ImGui::PushFont(numberfont);
-                    ImGui::Text("%d", count);
-                    ImGui::PopFont();
-                };
-
-                // Draw the 3 main types
-                drawTicker("Bus", TicketType::Bus);
-                drawTicker("SBahn", TicketType::S_Bahn); // "SBahn" usually maps to Underground
-                drawTicker("IC", TicketType::Intercity); // "IC" usually maps to Taxi
-
-                if (player.role == PlayerRole::MisterX) {
-                    drawTicker("HalbTax", TicketType::Halbtax);
-                    drawTicker("GA", TicketType::Generalabonnement);
+            // 3. Draw Player Name
+            // Distinguish "You" vs others
+            if (player.role == PlayerRole::MisterX) {
+                if (player.id == m_localPlayerId) {
+                    ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "%s as Mister X (You)", player.name.c_str());
+                } else {
+                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "%s as Mister X", player.name.c_str());
                 }
+            } else {
+                if (player.id == m_localPlayerId) {
+                    ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "Detective %s (You)", player.name.c_str());
+                } else {
+                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), "Detective %s", player.name.c_str());
+                }
+            }
 
-                ImGui::EndTable();
+            // 4. Draw Ticket Inventory Table
+            if (m_gameState.ticketInventories.count(player.id)) {
+                const auto &inventory = m_gameState.ticketInventories.at(player.id);
+
+                // Create a table for icons
+                if (ImGui::BeginTable(("Inv" + std::to_string(player.id)).c_str(), 5)) {
+
+                    for (int i = 0; i < 5; i++)
+                        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50.0f);
+
+                    // Helper lambda to draw one ticket type
+                    auto drawTicker = [&](const std::string &label, TicketType type) {
+                        ImGui::TableNextColumn();
+
+                        // Draw Icon
+                        if (m_ticket_textures.count(label)) {
+                            GLuint texID = m_ticket_textures[label];
+                            if (texID)
+                                ImGui::Image((void *) (intptr_t) texID, ImVec2(20, 20));
+                        }
+
+                        ImGui::SameLine();
+
+                        // Draw Count
+                        int count = inventory.tickets.at(type);
+
+                        ImGui::PushFont(numberfont);
+                        ImGui::Text("%d", count);
+                        ImGui::PopFont();
+                    };
+
+                    // Draw the ticket types
+                    drawTicker("Bus", TicketType::Bus);
+                    drawTicker("SBahn", TicketType::S_Bahn);
+                    drawTicker("IC", TicketType::Intercity);
+
+                    if (player.role == PlayerRole::MisterX) {
+                        drawTicker("HalbTax", TicketType::Halbtax);
+                        drawTicker("GA", TicketType::Generalabonnement);
+                    }
+
+                    ImGui::EndTable();
+                }
             }
         }
-        ImGui::Separator();
+        ImGui::EndChild();
+        ImGui::PopStyleColor();
     }
     ImGui::EndChild();
     ImGui::End();
 }
+
 
 void MainFrame::drawOwnTickets(float map_width, float map_height) {
     // 1. Safety Checks
