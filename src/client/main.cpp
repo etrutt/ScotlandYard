@@ -257,6 +257,19 @@ int main(int argc, char *argv[]) {
                     g_pendingMessage = newEntry;
                 }
             }
+
+            if (jsonMsg.contains("action") && jsonMsg["action"] == "error") {
+                if (jsonMsg.contains("message")) {
+                    ChatEntry errorEntry;
+                    std::string errorText;
+                    from_json(jsonMsg["message"], errorText);
+
+                    errorEntry.text = errorText;
+                    errorEntry.senderName = "[System]";
+                    std::lock_guard<std::mutex> lock(g_stateMutex);
+                    g_pendingMessage = errorEntry;
+                }
+            }
         } catch (...) {
         }
     });

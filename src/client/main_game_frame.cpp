@@ -9,25 +9,6 @@
 #include <unordered_set>
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
-// enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
-namespace {
-    std::string ticketTypeToString(TicketType type) {
-        switch (type) {
-            case TicketType::Bus:
-                return "Bus";
-            case TicketType::S_Bahn:
-                return "SBahn";
-            case TicketType::Intercity:
-                return "IC";
-            case TicketType::Halbtax:
-                return "HalbTax";
-            case TicketType::Generalabonnement:
-                return "GA";
-            default:
-                return "Bus";
-        }
-    }
-} // namespace
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
@@ -387,6 +368,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
     for (const auto &msg: m_messages) {
         if (msg.senderId == client_->getPlayerId()) {
             ImGui::TextWrapped("You: %s", msg.text.c_str());
+        } else if (msg.senderId == -1) {
+            // ErrorMsg
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }

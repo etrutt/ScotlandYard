@@ -413,11 +413,19 @@ TEST(GameSessionTest, RejectsInvalidMoves) {
     EXPECT_FALSE(session.applyMove(inactiveId, TicketType::Bus, 10));
 
     const PlayerInfo *activeP = getPlayer(state, activeId);
-    auto validMoves = state.map.getConnections(activeP->position);
 
-    // Find a destination that is definitely NOT in validMoves
     int invalidDest = activeP->position;
     EXPECT_FALSE(session.applyMove(activeId, TicketType::Bus, invalidDest));
+
+    auto validMoves = state.map.getConnections(activeP->position);
+    auto hasBusConnection = std::find_if(validMoves.begin(), validMoves.end(),
+                                         [](const MapGraph::Connection &conn) { return conn.via == TicketType::Bus; });
+
+    if (hasBusConnection == validMoves.end()) {
+        return;
+    }
+    int validDest = hasBusConnection->destination;
+    EXPECT_FALSE(session.applyMove(activeId, TicketType::Intercity, validDest));
 }
 
 TEST(GameSessionTest, DoubleMoveSequence) {
@@ -594,8 +602,6 @@ TEST(GameSessionTest, DetectivesCannotMoveToOccupiedStation) {
     players[1].role = PlayerRole::Detective;
     players[2].id = 3;
     players[2].role = PlayerRole::Detective;
-    players[3].id = 4;
-    players[3].role = PlayerRole::Detective;
 
     GameSession session(players);
     session.start();
