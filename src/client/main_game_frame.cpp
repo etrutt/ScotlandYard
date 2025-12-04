@@ -10,14 +10,13 @@
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
 
-
 std::vector<ImVec4> detective_color_float = {
-    ImVec4(0.2f, 0.9f, 1.0f, 0.8f),     //Cyan
-    ImVec4(1.0f, 0.5f, 0.9f, 0.8f),     //Magenta
-    ImVec4(0.8f, 0.4f, 0.9f, 0.8f),     //Purple
-    ImVec4(0.3f, 0.3f, 1.0f, 0.8f),     // Blue
-    ImVec4(0.3f, 1.0f, 0.4f, 0.8f),     // Green
-    ImVec4(1.0f, 0.8f, 0.3f, 0.8f),     // Yellow
+        ImVec4(0.2f, 0.9f, 1.0f, 0.8f), // Cyan
+        ImVec4(1.0f, 0.5f, 0.9f, 0.8f), // Magenta
+        ImVec4(0.8f, 0.4f, 0.9f, 0.8f), // Purple
+        ImVec4(0.3f, 0.3f, 1.0f, 0.8f), // Blue
+        ImVec4(0.3f, 1.0f, 0.4f, 0.8f), // Green
+        ImVec4(1.0f, 0.8f, 0.3f, 0.8f), // Yellow
 };
 
 
@@ -40,6 +39,7 @@ namespace {
         }
     }
 } // namespace
+
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
@@ -354,7 +354,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
 
     std::vector<ImU32> detective_color_int;
 
-    for (const auto& col : detective_color_float) {
+    for (const auto &col: detective_color_float) {
         detective_color_int.push_back(ImGui::ColorConvertFloat4ToU32(col));
     }
 
@@ -371,7 +371,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             node.marked = false;
         }
 
-        ImU32 nodeFillColor = node.marked ? IM_COL32(255, 50, 50, 255)  // Red (Reachable)
+        ImU32 nodeFillColor = node.marked ? IM_COL32(255, 50, 50, 255) // Red (Reachable)
                                           : IM_COL32(255, 255, 255, 255); // Blue (Default)
 
         // 2. DRAW THE BASE NODE
@@ -380,7 +380,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
 
         // 3. DRAW HALOS FOR PLAYERS
         // We use a dynamic radius so if multiple people are on one node, the rings stack outward
-        float halo_gap = 2.0f * m_zoom;       // Gap between node and halo
+        float halo_gap = 2.0f * m_zoom; // Gap between node and halo
         float halo_thickness = 3.0f * m_zoom; // How thick the ring is
         float current_halo_radius = node_radius + halo_gap;
 
@@ -388,13 +388,14 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
         for (auto &player: m_gameState.players) {
             if (player.position == node.index) {
                 if (player.role == PlayerRole::Detective) {
-                    draw_list->AddCircle(node_screen_pos, current_halo_radius, detective_color_int.at(player.id), 0, halo_thickness);
-                }
-                else if (player.id == m_localPlayerId){
-                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0, halo_thickness);
-                }
-                else if (m_gameState.isRevealRound) {
-                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0, halo_thickness);
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, detective_color_int.at(player.id), 0,
+                                         halo_thickness);
+                } else if (player.id == m_localPlayerId) {
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0,
+                                         halo_thickness);
+                } else if (m_gameState.isRevealRound) {
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0,
+                                         halo_thickness);
                 }
             }
         }
@@ -414,7 +415,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
             ImGui::PushTextWrapPos();
             ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "You: %s", msg.text.c_str());
             ImGui::PopTextWrapPos();
-            // ImGui::TextWrappedColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", msg.text.c_str());
+        } else if (msg.senderId == -1) {
+            // ErrorMsg
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
