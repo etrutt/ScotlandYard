@@ -58,7 +58,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     std::cout << "Client " << playerId << " connected!" << std::endl;
 
     WelcomeMessage welcomeMessage(playerId);
-    clientSocket->write(welcomeMessage.toJson().dump());
+    clientSocket->write(welcomeMessage.toJson().dump() + "\n");
     std::cout << "[SEND] Welcome message" << std::endl;
 
     char buf[1024];
@@ -87,6 +87,7 @@ void Server::processPlayerActions(int playerId) {
         return;
     }
 
+    std::string recvBuffer;
     while (running_) {
         try {
             char buf[1024];
@@ -97,99 +98,108 @@ void Server::processPlayerActions(int playerId) {
                 break;
             }
 
-            std::string message(buf, n);
-            nlohmann::json messageJson = nlohmann::json::parse(message);
-            auto parsedMessage = Message::fromJson(messageJson);
-
-            switch (parsedMessage->getMessageType()) {
-                case MessageType::READY: {
-                    std::cout << "[RECV] ReadyMessage" << std::endl;
-                    auto info = lobbyManager_.getPlayerInfo(playerId);
-                    if (!info.has_value() || info->state == PlayerState::InGame) {
-                        break;
-                    }
-                    const auto target = info->state == PlayerState::Ready ? PlayerState::Lobby : PlayerState::Ready;
-                    if (lobbyManager_.setPlayerState(playerId, target)) {
-                        broadcastPlayerList();
-                    }
-                    break;
+            recvBuffer.append(buf, n);
+            std::size_t pos = 0;
+            while ((pos = recvBuffer.find('\n')) != std::string::npos) {
+                std::string message = recvBuffer.substr(0, pos);
+                recvBuffer.erase(0, pos + 1);
+                if (message.empty()) {
+                    continue;
                 }
-                case MessageType::START_GAME: {
-                    std::cout << "[RECV] StartGameMessage" << std::endl;
-                    if (lobbyManager_.areAllPlayersReady()) {
-                        startGame();
-                    } else {
-                        std::cerr << "Start Game request denied: Not all players are ready" << std::endl;
-                    }
-                    break;
-                }
-                case MessageType::ROLE_PREFERENCE: {
-                    std::cout << "[RECV] RolePreferenceMessage" << std::endl;
-                    auto *rolePreference = static_cast<RolePreferenceMessage *>(parsedMessage.get());
-                    if (lobbyManager_.setPlayerRole(playerId, rolePreference->role)) {
-                        broadcastPlayerList();
-                    }
-                    break;
-                }
-                case MessageType::SEND_CHAT: {
-                    std::cout << "[RECV] SendChatMessage" << std::endl;
-                    // TODO implement
-                    if (!activeGame_) {
-                        break;
-                    }
 
-                    auto info = lobbyManager_.getPlayerInfo(playerId);
-                    if (!info.has_value() || info->state != PlayerState::InGame) {
+                nlohmann::json messageJson = nlohmann::json::parse(message);
+                auto parsedMessage = Message::fromJson(messageJson);
+
+                switch (parsedMessage->getMessageType()) {
+                    case MessageType::READY: {
+                        std::cout << "[RECV] ReadyMessage" << std::endl;
+                        auto info = lobbyManager_.getPlayerInfo(playerId);
+                        if (!info.has_value() || info->state == PlayerState::InGame) {
+                            break;
+                        }
+                        const auto target = info->state == PlayerState::Ready ? PlayerState::Lobby : PlayerState::Ready;
+                        if (lobbyManager_.setPlayerState(playerId, target)) {
+                            broadcastPlayerList();
+                        }
                         break;
                     }
-                    auto *message = static_cast<SendChatMessage *>(parsedMessage.get());
-                    activeGame_->processChatMessage(playerId, message->message);
+                    case MessageType::START_GAME: {
+                        std::cout << "[RECV] StartGameMessage" << std::endl;
+                        if (lobbyManager_.areAllPlayersReady()) {
+                            startGame();
+                        } else {
+                            std::cerr << "Start Game request denied: Not all players are ready" << std::endl;
+                        }
+                        break;
+                    }
+                    case MessageType::ROLE_PREFERENCE: {
+                        std::cout << "[RECV] RolePreferenceMessage" << std::endl;
+                        auto *rolePreference = static_cast<RolePreferenceMessage *>(parsedMessage.get());
+                        if (lobbyManager_.setPlayerRole(playerId, rolePreference->role)) {
+                            broadcastPlayerList();
+                        }
+                        break;
+                    }
+                    case MessageType::SEND_CHAT: {
+                        std::cout << "[RECV] SendChatMessage" << std::endl;
+                        // TODO implement
+                        if (!activeGame_) {
+                            break;
+                        }
 
-                    const ChatEntry &newMsg = activeGame_->chatLog().back();
-                    broadcastChat(newMsg);
-                    break;
+                        auto info = lobbyManager_.getPlayerInfo(playerId);
+                        if (!info.has_value() || info->state != PlayerState::InGame) {
+                            break;
+                        }
+                        auto *message = static_cast<SendChatMessage *>(parsedMessage.get());
+                        activeGame_->processChatMessage(playerId, message->message);
+
+                        const ChatEntry &newMsg = activeGame_->chatLog().back();
+                        broadcastChat(newMsg);
+                        break;
+                    }
+                    case MessageType::SUBMIT_MOVE: {
+                        std::cout << "[RECV] SubmitMoveMessage" << std::endl;
+                        if (!activeGame_) {
+                            break;
+                        }
+
+                        auto info = lobbyManager_.getPlayerInfo(playerId);
+                        if (!info.has_value() || info->state != PlayerState::InGame) {
+                            break;
+                        }
+
+                        auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
+                        bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
+                        if (valid) {
+                            broadcastGameState();
+                        } else {
+                            std::cout << "Invalid move from player " << playerId << std::endl;
+                        }
+                        break;
+                    }
+                    case MessageType::DOUBLE_MOVE: {
+                        std::cout << "[RECV] DoubleMoveMessage" << std::endl;
+                        if (!activeGame_) {
+                            break;
+                        }
+
+                        auto info = lobbyManager_.getPlayerInfo(playerId);
+                        if (!info.has_value() || info->state != PlayerState::InGame) {
+                            break;
+                        }
+                        bool valid = activeGame_->doubleMove(playerId);
+                        if (valid) {
+                            broadcastGameState();
+                        } else {
+                            std::cout << "Invalid double move from player " << playerId << std::endl;
+                        }
+                        break;
+                    }
+                    default:
+                        std::cerr << "Unhandled message type from player " << playerId << std::endl;
+                        break;
                 }
-                case MessageType::SUBMIT_MOVE: {
-                    std::cout << "[RECV] SubmitMoveMessage" << std::endl;
-                    if (!activeGame_) {
-                        break;
-                    }
-
-                    auto info = lobbyManager_.getPlayerInfo(playerId);
-                    if (!info.has_value() || info->state != PlayerState::InGame) {
-                        break;
-                    }
-
-                    auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
-                    bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
-                    if (valid) {
-                        broadcastGameState();
-                    } else {
-                        std::cout << "Invalid move from player " << playerId << std::endl;
-                    }
-                    break;
-                }
-                case MessageType::DOUBLE_MOVE: {
-                    std::cout << "[RECV] DoubleMoveMessage" << std::endl;
-                    if (!activeGame_) {
-                        break;
-                    }
-
-                    auto info = lobbyManager_.getPlayerInfo(playerId);
-                    if (!info.has_value() || info->state != PlayerState::InGame) {
-                        break;
-                    }
-                    bool valid = activeGame_->doubleMove(playerId);
-                    if (valid) {
-                        broadcastGameState();
-                    } else {
-                        std::cout << "Invalid double move from player " << playerId << std::endl;
-                    }
-                    break;
-                }
-                default:
-                    std::cerr << "Unhandled message type from player " << playerId << std::endl;
-                    break;
             }
         } catch (const std::exception &ex) {
             std::cerr << "Error handling action from player " << playerId << ": " << ex.what() << std::endl;
@@ -211,7 +221,7 @@ void Server::startGame() {
     const std::string payload = startMessage.toJson().dump();
     for (const auto &socket: gameClientSockets()) {
         if (socket) {
-            socket->write(payload);
+            socket->write(payload + "\n");
         }
     }
     std::cout << "[SEND] GameStartNotificationMessage" << std::endl;
@@ -228,7 +238,7 @@ void Server::broadcastPlayerList() {
     const std::string payload = playerListMessage.toJson().dump();
     for (const auto &socket: sockets) {
         if (socket) {
-            socket->write(payload);
+            socket->write(payload + "\n");
         }
     }
     std::cout << "[SEND] PlayerListUpdateMessage" << std::endl;
@@ -245,7 +255,7 @@ void Server::broadcastGameState() {
     const std::string payload = updateMessage.toJson().dump();
     for (const auto &socket: sockets) {
         if (socket) {
-            socket->write(payload);
+            socket->write(payload + "\n");
         }
     }
     std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
@@ -262,7 +272,7 @@ void Server::broadcastChat(const ChatEntry &entry) {
 
     for (const auto &socket: sockets) {
         if (socket) {
-            socket->write(payload);
+            socket->write(payload + "\n");
         }
     }
     std::cout << "[SEND] BroadcastChatMessage" << std::endl;
