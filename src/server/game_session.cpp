@@ -218,7 +218,9 @@ void GameSession::updatePlayerTurn() {}
 
 void GameSession::updatePlayerPosition(int playerId, int destination) {
     auto playerIt = findPlayer(playerId);
-    playerIt->position = destination;
+    if (playerIt) {
+        playerIt->position = destination;
+    }
 }
 
 void GameSession::endTurn() {
@@ -303,8 +305,10 @@ void GameSession::checkWinCondition() {
 PlayerInfo *GameSession::findPlayer(int playerId) {
     auto playerIt = std::find_if(state_.players.begin(), state_.players.end(),
                                  [playerId](const PlayerInfo &p) { return p.id == playerId; });
-    PlayerInfo *player = &(*playerIt);
-    return player;
+    if (playerIt == state_.players.end()) {
+        return nullptr;
+    }
+    return &(*playerIt);
 }
 
 void GameSession::syncSharedPlayers(bool forceReveal) { (void) forceReveal; }
