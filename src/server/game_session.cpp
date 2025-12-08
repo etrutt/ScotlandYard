@@ -75,8 +75,11 @@ void GameSession::start() {
 
 const GameState &GameSession::state() const { return state_; }
 
-bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
+bool GameSession::applyMove(int playerId, TicketType ticket, int destination, std::string *errorReason) {
     if (state_.currentPlayerId != playerId) {
+        if (errorReason) {
+            *errorReason = "It is not your turn!";
+        }
         std::cerr << "Not player " << playerId << "'s turn." << std::endl;
         return false;
     }
@@ -102,12 +105,20 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     });
 
     if (connectionIt == connections.end()) {
+        if (errorReason) {
+            *errorReason = "Illegal move: You have no connection from " + std::to_string(currentLocation) + " to " +
+                           std::to_string(destination) + ".";
+        }
         std::cerr << "Illegal move: player " << playerId << " has no connection from " << currentLocation << " to "
                   << destination << std::endl;
         return false;
     }
     // Subtract used ticket
     if (!ticketManager_.useTicket(playerId, ticket, 1)) {
+        if (errorReason) {
+            *errorReason = "Illegal move: You have no tickets of type " + ticketTypeToString(ticket) + " to get from " +
+                           std::to_string(currentLocation) + " to " + std::to_string(destination) + ".";
+        }
         std::cerr << "Illegal move: player " << playerId << " has no tickets of type " << ticket << " to get from "
                   << currentLocation << " to " << destination << std::endl;
         return false;
@@ -119,6 +130,10 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
             return p.role != PlayerRole::MisterX && p.position == destination;
         });
         if (sameField != state_.players.end()) {
+            if (errorReason) {
+                *errorReason = "The Destination field is already occupied by another detective : Player " +
+                               std::to_string(sameField->id);
+            }
             std::cerr << "The Destination field is already occuped by another detective : Player " << sameField->id
                       << std::endl;
             ticketManager_.grantTicket(playerId, ticket, 1);
@@ -145,13 +160,19 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination) {
     return true;
 }
 
-bool GameSession::doubleMove(int playerId) {
+bool GameSession::doubleMove(int playerId, std::string *errorReason) {
     if (state_.currentPlayerId != playerId) {
+        if (errorReason) {
+            *errorReason = "It is not your turn!";
+        }
         std::cerr << "Not player " << playerId << "'s turn." << std::endl;
         return false;
     }
 
     if (turnManager_.isDoubleMove()) {
+        if (errorReason) {
+            *errorReason = "Double Move is already active!";
+        }
         std::cerr << "Double Move is already active" << std::endl;
         return false;
     }
@@ -163,16 +184,25 @@ bool GameSession::doubleMove(int playerId) {
     }
 
     if (playerIt->role != PlayerRole::MisterX) {
+        if (errorReason) {
+            *errorReason = "You cannot double move, you are a detective!";
+        }
         std::cerr << "Detective attempted double move" << std::endl;
         return false;
     }
 
     if (!ticketManager_.useTicket(playerId, TicketType::Halbtax)) {
+        if (errorReason) {
+            *errorReason = "You have no double moves left!";
+        }
         std::cerr << "Mr. X has no double moves left" << std::endl;
         return false;
     }
 
     if (turnManager_.wasDoubleMove()) {
+        if (errorReason) {
+            *errorReason = "You cannot chain a double move into a double move!";
+        }
         std::cerr << "Mr. X can not use a double move in a double move " << std::endl;
         return false;
     }

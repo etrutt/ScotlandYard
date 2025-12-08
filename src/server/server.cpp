@@ -168,12 +168,13 @@ void Server::processPlayerActions(int playerId) {
                         if (!info.has_value() || info->state != PlayerState::InGame) {
                             break;
                         }
-
+                        std::string errorMsg;
                         auto *move = static_cast<SubmitMoveMessage *>(parsedMessage.get());
-                        bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination);
+                        bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination, &errorMsg);
                         if (valid) {
                             broadcastGameState();
                         } else {
+                            sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid move from player " << playerId << std::endl;
                         }
                         break;
@@ -188,10 +189,12 @@ void Server::processPlayerActions(int playerId) {
                         if (!info.has_value() || info->state != PlayerState::InGame) {
                             break;
                         }
-                        bool valid = activeGame_->doubleMove(playerId);
+                        std::string errorMsg;
+                        bool valid = activeGame_->doubleMove(playerId, &errorMsg);
                         if (valid) {
                             broadcastGameState();
                         } else {
+                            sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid double move from player " << playerId << std::endl;
                         }
                         break;
@@ -328,6 +331,21 @@ std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::gameClientSockets() con
         }
     }
     return sockets;
+}
+
+void Server::sendErrorMsg(int playerId, const std::string &text) {
+    if (!activeGame_) {
+        return;
+    }
+    auto socket = lobbyManager_.socketFor(playerId);
+    if (!socket) {
+        return;
+    }
+
+    ErrorMessage message(text);
+    const std::string payload = message.toJson().dump();
+    socket->write(payload);
+    std::cout << "[SEND] ErrorMessage" << std::endl;
 }
 
 void Server::endGameIfOver() {

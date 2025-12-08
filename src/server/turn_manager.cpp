@@ -68,15 +68,11 @@ void TurnManager::removePlayer(int playerId) {
         return;
     }
 
-    if (idx < turn_index_ || turn_index_ >= turnOrder_.size()) {
-        if (turn_index_ > 0) {
-            --turn_index_;
-        } else {
-            turn_index_ = 0;
-        }
+    if (idx < turn_index_) {
+        --turn_index_;
+    } else if (turn_index_ >= turnOrder_.size()) {
+        turn_index_ %= turnOrder_.size(); // wrap to start if we removed the last element
     }
-
-    turn_index_ %= turnOrder_.size();
 }
 
 void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {

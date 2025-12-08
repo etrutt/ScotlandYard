@@ -181,6 +181,9 @@ target_link_libraries(Server PRIVATE nlohmann_json::nlohmann_json sockpp)
 add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
+    tests/test_turn_manager.cpp
+    tests/test_ticket_manager.cpp
+    tests/test_map_graph.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
@@ -195,6 +198,7 @@ target_include_directories(test_game PRIVATE
 target_link_libraries(test_game PRIVATE
     gtest gtest_main
     nlohmann_json::nlohmann_json
+    sockpp
 )
 
 # ========================================
