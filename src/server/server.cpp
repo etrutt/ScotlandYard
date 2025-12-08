@@ -343,7 +343,7 @@ void Server::sendErrorMsg(int playerId, const std::string &text) {
     }
 
     ErrorMessage message(text);
-    const std::string payload = message.toJson().dump();
+    const std::string payload = message.toJson().dump() + "\n";
     socket->write(payload);
     std::cout << "[SEND] ErrorMessage" << std::endl;
 }
