@@ -361,7 +361,6 @@ void GameSession::skipStuckDetectives() {
         if (player->role == PlayerRole::MisterX || detectiveHasMoves(*player)) {
             state_.currentPlayerId = currentId;
             state_.round = turnManager_.currentRound();
-            state_.isRevealRound = turnManager_.shouldRevealRound(state_.round);
             return;
         }
 
