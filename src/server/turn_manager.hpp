@@ -56,6 +56,11 @@ public:
      */
     bool wasDoubleMove() const;
 
+    /**
+     * @brief Removes a player id from the current turn order.
+     */
+    void removePlayer(int playerId);
+
 private:
     /**
      * @brief Builds the cyclic turn order from the provided players.

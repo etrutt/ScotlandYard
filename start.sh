@@ -17,9 +17,11 @@ fi
 
 cleanup() {
     echo "Shutting down..."
+    [ -n "$CLIENT3_PID" ] && kill "$CLIENT3_PID" 2>/dev/null || true
     [ -n "$CLIENT2_PID" ] && kill "$CLIENT2_PID" 2>/dev/null || true
     [ -n "$CLIENT1_PID" ] && kill "$CLIENT1_PID" 2>/dev/null || true
     [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true
+    [ -n "$CLIENT3_PID" ] && wait "$CLIENT3_PID" 2>/dev/null || true
     [ -n "$CLIENT2_PID" ] && wait "$CLIENT2_PID" 2>/dev/null || true
     [ -n "$CLIENT1_PID" ] && wait "$CLIENT1_PID" 2>/dev/null || true
     [ -n "$SERVER_PID" ] && wait "$SERVER_PID" 2>/dev/null || true
@@ -43,6 +45,10 @@ CLIENT1_PID=$!
 echo "Starting Client 2..."
 ./Client &
 CLIENT2_PID=$!
+
+# echo "Starting Client 3..."
+# ./Client &
+# CLIENT3_PID=$!
 
 echo "All components started. Close any window or press Ctrl+C to stop."
 

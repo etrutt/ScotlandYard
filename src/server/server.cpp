@@ -259,6 +259,7 @@ void Server::broadcastGameState() {
         }
     }
     std::cout << "[SEND] GameStateUpdateMessage" << std::endl;
+    endGameIfOver();
 }
 
 void Server::broadcastChat(const ChatEntry &entry) {
@@ -287,6 +288,11 @@ void Server::handleDisconnect(int playerId) {
 
     if (releasedConnection->socket) {
         releasedConnection->socket->shutdown();
+    }
+
+    if (activeGame_) {
+        activeGame_->removePlayer(playerId);
+        broadcastGameState();
     }
 
     std::cout << "Client " << playerId;
@@ -322,4 +328,48 @@ std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::gameClientSockets() con
         }
     }
     return sockets;
+}
+
+void Server::endGameIfOver() {
+    if (!activeGame_) {
+        return;
+    }
+    const auto &state = activeGame_->state();
+    if (state.gameOver == GameOver::None) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
+
+    std::string winnerStr = state.gameOver == GameOver::Detectives ? "Detectives" : "Mr X";
+    std::string reasonStr = winnerStr + " win";
+
+    GameEndMessage endMessage;
+    endMessage.winner = winnerStr;
+    endMessage.reason = reasonStr;
+    endMessage.history = state.travelLog;
+    const std::string payload = endMessage.toJson().dump() + "\n";
+
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
+    std::cout << "[SEND] GameEndMessage" << std::endl;
+
+    ChatEntry chat;
+    chat.senderId = -1;
+    chat.senderName = "Server";
+    chat.text = reasonStr;
+    BroadcastChatMessage chatMessage(chat);
+    const std::string chatPayload = chatMessage.toJson().dump() + "\n";
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(chatPayload);
+        }
+    }
+
+    lobbyManager_.setAllPlayersState(PlayerState::Lobby);
+    activeGame_.reset();
+    broadcastPlayerList();
 }
