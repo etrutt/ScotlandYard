@@ -245,6 +245,7 @@ void LobbyFrame::Draw() {
         } else if (gui_test_step == id * 30) {
             isReady_ = true;
             HandleReadyToggle();
+            gui_test_step++;
         }
     }
 
