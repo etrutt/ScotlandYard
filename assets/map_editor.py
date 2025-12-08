@@ -47,6 +47,7 @@ CPP_ENUM_MAP = {
 
 # 1. SWISS NODE DATA
 CPP_SWISS_NODES_DATA = """
+       nodes = {
     { ImVec2(1648.0f, 410.0f), 2, false, "Baden" },
     { ImVec2(1959.0f, 330.0f), 3, false, "Winterthur" },
     { ImVec2(2084.0f, 261.0f), 4, false, "Frauenfeld" },
@@ -70,8 +71,8 @@ CPP_SWISS_NODES_DATA = """
     { ImVec2(1979.0f, 1341.0f), 22, false, "Faido" },
     { ImVec2(2079.0f, 1436.0f), 23, false, "Biasca" },
     { ImVec2(2133.0f, 1607.0f), 24, false, "Bellinzona" },
-    { ImVec2(1971.0f, 1633.0f), 25, false, "Locarno" },
-    { ImVec2(2065.0f, 1790.0f), 26, false, "Lugano" },
+    { ImVec2(2002.0f, 1613.0f), 25, false, "Locarno" },
+    { ImVec2(2112.0f, 1769.0f), 26, false, "Lugano" },
     { ImVec2(2946.0f, 1041.0f), 27, false, "Scuol" },
     { ImVec2(2310.0f, 473.0f), 28, false, "Herisau" },
     { ImVec2(1880.0f, 121.0f), 29, false, "Schaffhausen" },
@@ -162,6 +163,7 @@ CPP_SWISS_NODES_DATA = """
     { ImVec2(1250.0f, 1159.0f), 115, false, "Spiez" },
     { ImVec2(814.0f, 1211.0f), 116, false, "Bulle" },
     { ImVec2(708.0f, 693.0f), 117, false, "La Chaux-de-Fonds" },
+
 """
 
 # 2. ORIGINAL MAP DATA
