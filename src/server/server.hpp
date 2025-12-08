@@ -114,6 +114,7 @@ private:
      * @brief Returns sockets for players currently participating in the active game.
      */
     std::vector<std::shared_ptr<sockpp::tcp_socket>> gameClientSockets() const;
+    void endGameIfOver();
 
     int port_;
     std::string serverAddress_;

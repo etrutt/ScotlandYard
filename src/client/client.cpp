@@ -43,6 +43,7 @@ Client::~Client() {
 
 void Client::listenForServerMessages() {
     char buf[4096];
+    std::string recvBuffer;
     while (running) {
         try {
             ssize_t n = connection.read(buf, sizeof(buf));
@@ -51,9 +52,17 @@ void Client::listenForServerMessages() {
                 break;
             }
 
-            std::string message(buf, n);
-            nlohmann::json receivedJson = nlohmann::json::parse(message);
-            handleServerMessage(receivedJson);
+            recvBuffer.append(buf, n);
+            std::size_t pos = 0;
+            while ((pos = recvBuffer.find('\n')) != std::string::npos) {
+                std::string message = recvBuffer.substr(0, pos);
+                recvBuffer.erase(0, pos + 1);
+                if (message.empty()) {
+                    continue;
+                }
+                nlohmann::json receivedJson = nlohmann::json::parse(message);
+                handleServerMessage(receivedJson);
+            }
         } catch (const std::exception &ex) {
             std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
             break;
@@ -138,6 +147,7 @@ bool Client::areAllPlayersReady() const {
 
 void Client::sendAction(nlohmann::json &actionJson) {
     std::string message = actionJson.dump();
+    message.push_back('\n'); // newline frames messages so multiple can share one TCP read
     if (connection.write(message) != message.size()) {
         throw std::runtime_error("Failed to send action to server");
     }

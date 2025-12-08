@@ -54,6 +54,27 @@ bool TurnManager::isDoubleMove() const { return double_move_active_; }
 
 bool TurnManager::wasDoubleMove() const { return double_move_was_active_; }
 
+void TurnManager::removePlayer(int playerId) {
+    auto it = std::find(turnOrder_.begin(), turnOrder_.end(), playerId);
+    if (it == turnOrder_.end()) {
+        return;
+    }
+
+    std::size_t idx = static_cast<std::size_t>(std::distance(turnOrder_.begin(), it));
+    turnOrder_.erase(it);
+
+    if (turnOrder_.empty()) {
+        turn_index_ = 0;
+        return;
+    }
+
+    if (idx < turn_index_) {
+        --turn_index_;
+    } else if (turn_index_ >= turnOrder_.size()) {
+        turn_index_ %= turnOrder_.size(); // wrap to start if we removed the last element
+    }
+}
+
 void TurnManager::buildTurnOrder(const std::vector<PlayerInfo> &players) {
     turnOrder_.clear();
     turnOrder_.reserve(players.size());
