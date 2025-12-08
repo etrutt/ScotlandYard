@@ -127,6 +127,7 @@ add_executable(Client
     src/shared/ticket_inventory.cpp
     src/client/connection_frame.cpp
     src/client/lobby_frame.cpp
+    src/client/map_data.cpp
     # ImGui backend files
     ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
     ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
