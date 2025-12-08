@@ -59,14 +59,9 @@ MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(cl
     }
     // 5. Initialize Nodes directly into the vector
     // Format: { {x, y}, index, marked }
-    m_nodes = GetSwitzerlandMapNodes();
-    /* int w = window_width;
-     int h = window_height;
+   m_nodes = GetSwitzerlandMapNodes();
+   //m_nodes = GetOriginalMapNodes();
 
-     // Layout split
-     float chat_width = std::min(450.0f, std::max(w / 4.0f, 300.0f));
-     float map_width = (float) w - chat_width;
-     */
 }
 
 MainFrame::~MainFrame() {

@@ -217,7 +217,9 @@ int main() {
     if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
         return -1;
 
-    auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
+   // auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
+    auto mainFrame = std::make_unique<MainFrame>("../assets/map_export.png", currentClient.get());
+
     mainFrame->setLocalPlayerId(currentClient->getPlayerId());
     mainFrame->updateGameState(initialGameState);
 

@@ -31,9 +31,12 @@ namespace {
 MapGraph::MapGraph() {
     // Attempt to load the bundled asset using a couple of sensible relative paths.
     static constexpr std::array<const char *, 3> kCandidatePaths = {
-            "assets/scotmap.txt",
-            "../assets/scotmap.txt",
-            "../../assets/scotmap.txt",
+           // "assets/scotmap.txt",
+          //  "../assets/scotmap.txt",
+          //  "../../assets/scotmap.txt",
+          "assets/swissmap.txt",
+          "../assets/swissmap.txt",
+          "../../assets/swissmap.txt",
     };
 
     bool loaded = false;
