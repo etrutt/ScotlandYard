@@ -5,10 +5,10 @@
 #include <vector>
 #include "client.hpp"
 #include "imgui.h"
+#include "map_data.hpp"
 #include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp"
 #include "style.hpp"
-
 
 // We only need the type, so forward-declare GLuint
 // to avoid including heavy OpenGL headers in our .hpp
@@ -49,15 +49,6 @@ public:
 
 
 private:
-    // --- Private Structures ---
-
-    // Simple node structure
-    struct Node {
-        ImVec2 pos;
-        int index = -1;
-        bool marked = false;
-    };
-
     // --- Private Methods ---
 
     /**
@@ -133,6 +124,7 @@ private:
 
     // Node Data
     std::vector<Node> m_nodes;
+
     const float m_base_node_radius = 5.0f;
 
     // Chat Data
