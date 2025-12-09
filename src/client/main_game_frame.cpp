@@ -71,9 +71,8 @@ MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(cl
     }
     // 5. Initialize Nodes directly into the vector
     // Format: { {x, y}, index, marked }
-   m_nodes = GetSwitzerlandMapNodes();
-   //m_nodes = GetOriginalMapNodes();
-
+    m_nodes = GetSwitzerlandMapNodes();
+    // m_nodes = GetOriginalMapNodes();
 }
 
 MainFrame::~MainFrame() {

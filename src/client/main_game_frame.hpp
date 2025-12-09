@@ -5,10 +5,10 @@
 #include <vector>
 #include "client.hpp"
 #include "imgui.h"
+#include "map_data.hpp"
 #include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp"
 #include "style.hpp"
-#include "map_data.hpp"
 
 // We only need the type, so forward-declare GLuint
 // to avoid including heavy OpenGL headers in our .hpp
@@ -49,8 +49,6 @@ public:
 
 
 private:
-
-
     // --- Private Methods ---
 
     /**

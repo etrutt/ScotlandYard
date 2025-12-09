@@ -1,7 +1,7 @@
 #pragma once
-#include <vector>
 #include <imgui.h> // Required for ImVec2
 #include <string>
+#include <vector>
 // Define the struct here so both MainFrame and the data file know what a 'Node' is
 struct Node {
     ImVec2 pos;
