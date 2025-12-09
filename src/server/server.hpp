@@ -95,6 +95,11 @@ private:
     void broadcastChat(const ChatEntry &entry);
 
     /**
+     * @brief Relays an Error Message to a specific player.
+     */
+    void sendErrorMsg(int playerId, const std::string &text);
+
+    /**
      * @brief Cleans up local state after a disconnect or read failure.
      *
      * Removes the player from the directory, broadcasts the new roster, and frees sockets.
@@ -109,6 +114,7 @@ private:
      * @brief Returns sockets for players currently participating in the active game.
      */
     std::vector<std::shared_ptr<sockpp::tcp_socket>> gameClientSockets() const;
+    void endGameIfOver();
 
     int port_;
     std::string serverAddress_;

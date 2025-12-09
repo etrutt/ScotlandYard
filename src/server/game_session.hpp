@@ -37,12 +37,12 @@ public:
     /**
      * @brief Applies a player's move and updates the authoritative models.
      */
-    bool applyMove(int playerId, TicketType ticket, int destination);
+    bool applyMove(int playerId, TicketType ticket, int destination, std::string *errorReason = nullptr);
 
     /**
      * @brief Prepares turn logic for a double move
      */
-    bool doubleMove(int playerId);
+    bool doubleMove(int playerId, std::string *errorReason = nullptr);
 
     /**
      * @brief Refreshes the shared round/turn indicators.
@@ -82,8 +82,16 @@ public:
     ChatService &chatService() { return chatService_; }
     const ChatService &chatService() const { return chatService_; }
 
+    /**
+     * @brief Removes a player from the active game (used on disconnects).
+     */
+    bool removePlayer(int playerId);
+
 private:
     PlayerInfo *findPlayer(int playerId);
+    bool detectiveHasMoves(const PlayerInfo &player) const;
+    bool anyDetectiveCanMove() const;
+    void skipStuckDetectives();
     void syncSharedPlayers(bool forceReveal);
     void recordTravel(int playerId, TicketType ticket, int destination, bool revealed);
 

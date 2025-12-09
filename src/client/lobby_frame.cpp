@@ -19,6 +19,9 @@
 
 const char *ROLE_LABELS[] = {"None", "Mister X", "Detective"};
 
+extern bool GuiTesting;
+int gui_test_step = 0;
+
 // Helper Functions
 namespace {
     std::string formatPlayerStateSuffix(PlayerState state) {
@@ -232,6 +235,25 @@ void LobbyFrame::Draw() {
         HandleSetRolePreference();
     }
     ImGui::SameLine();
+
+    // for GuiTesting flag and trying to dodge race condtions
+    if (GuiTesting) {
+        int id = client_->getPlayerId();
+
+        if (gui_test_step < id * 30) {
+            gui_test_step++;
+        } else if (gui_test_step == id * 30) {
+            isReady_ = true;
+            HandleReadyToggle();
+            gui_test_step = 900;
+        }
+    }
+
+    if (GuiTesting && isHost_ && client_->areAllPlayersReady()) {
+        gui_test_step++;
+        if (gui_test_step == 930)
+            HandleStartGame();
+    }
 
     // Ready Button
     const char *readyLabel = isReady_ ? "Cancel Ready" : "Ready";
