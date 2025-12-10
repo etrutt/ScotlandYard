@@ -114,8 +114,14 @@ private:
      * @brief Returns sockets for players currently participating in the active game.
      */
     std::vector<std::shared_ptr<sockpp::tcp_socket>> gameClientSockets() const;
+
     void endGameIfOver();
 
+    /**
+     * @brief updates the game edition for all clients.
+     */
+    void updateEdition(GameEdition newGameEdition);
+    GameEdition serverGameEdition_;
     int port_;
     std::string serverAddress_;
     sockpp::tcp_acceptor acceptor_;

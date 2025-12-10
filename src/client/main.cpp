@@ -213,6 +213,7 @@ int main(int argc, char *argv[]) {
     bool gameStarted = RunPhaseLoop<LobbyFrame>(window, lobbyFrame.get(),
                                                 [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
+
     CleanupCurrentWindow(window, gl_context);
     if (!gameStarted) {
         SDL_Quit();
@@ -227,10 +228,19 @@ int main(int argc, char *argv[]) {
         return -1;
 
     // auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
-    auto mainFrame = std::make_unique<MainFrame>("../assets/map_export.png", currentClient.get());
-
+    GameEdition finalEdition = currentClient->getTempEdition();
+    std::string path;
+    if(finalEdition == GameEdition::SWISS){
+        path = "../assets/map_export.png";
+    }
+    else{
+         path = "../assets/map_export.png";
+    }
+    auto mainFrame = std::make_unique<MainFrame>(path, currentClient.get(), finalEdition);
+    initialGameState.map.set_GameEdition(finalEdition);
     mainFrame->setLocalPlayerId(currentClient->getPlayerId());
     mainFrame->updateGameState(initialGameState);
+
 
     // Hook up network updates
 
@@ -241,7 +251,6 @@ int main(int argc, char *argv[]) {
                 if (jsonMsg.contains("gameState")) {
                     GameState newState;
                     from_json(jsonMsg["gameState"], newState);
-
                     // Thread-Safe Mailbox delivery
                     std::lock_guard<std::mutex> lock(g_stateMutex);
                     g_pendingState = newState;
@@ -292,8 +301,7 @@ int main(int argc, char *argv[]) {
     // ==========================================
     // CLEANUP
     // ==========================================
-    mainFrame.reset();
-    CleanupCurrentWindow(window, gl_context);
+    mainFrame.reset();    CleanupCurrentWindow(window, gl_context);
     SDL_Quit();
 
     return 0;

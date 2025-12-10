@@ -20,7 +20,7 @@ public:
      * @brief Constructor.
      * @param image_path Path to the background map image.
      */
-    MainFrame(const std::string &image_path, Client *client);
+    MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition);
 
     /**
      * @brief Destructor. Cleans up the OpenGL texture.

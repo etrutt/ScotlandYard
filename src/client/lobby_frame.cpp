@@ -115,6 +115,9 @@ void LobbyFrame::ProcessServerUpdates() {
                     shouldStartGame_ = true;
                     break;
                 }
+                case MessageType::UPDATE_EDITION: {
+                    break;
+                }
                 default:
                     std::cerr << "Unexpected message type in lobby: " << static_cast<int>(message->getMessageType())
                               << std::endl;
@@ -229,6 +232,44 @@ void LobbyFrame::Draw() {
     }
 
     ImGui::Separator();
+    ImGui::SetWindowFontScale(1.1f);
+    ImGui::Text("Game Settings");
+    ImGui::SetWindowFontScale(1.0f);
+
+    // Get the current edition from the client's local state to display it
+    GameEdition currentEdition = client_->getTempEdition();
+
+    if (isHost_) {
+        // HOST VIEW: Show a ComboBox to change the edition
+        const char* edition_items[] = { "Swiss Edition", "Original (London)" };
+        int current_item_idx = (currentEdition == GameEdition::SWISS) ? 0 : 1;
+        const char* combo_preview_value = edition_items[current_item_idx];
+
+        if (ImGui::BeginCombo("Map Edition", combo_preview_value)) {
+            for (int n = 0; n < IM_ARRAYSIZE(edition_items); n++) {
+                const bool is_selected = (current_item_idx == n);
+                if (ImGui::Selectable(edition_items[n], is_selected)) {
+                    // Host selected a new edition
+                    GameEdition newEdition = (n == 0) ? GameEdition::SWISS : GameEdition::ORIGINAL;
+
+                    // Send the message to the server
+                    // Make sure you include "shared/messages.hpp" in this file
+                    client_->sendNewEdition(newEdition);
+                }
+
+                // Set the initial focus when opening the combo (scrolling + keyboard navigation support)
+                if (is_selected)
+                    ImGui::SetItemDefaultFocus();
+            }
+            ImGui::EndCombo();
+        }
+    } else {
+        // GUEST VIEW: Read-only text
+        const char* editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (Scotland)";
+        ImGui::Text("Map Edition: ");
+        ImGui::SameLine();
+        ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", editionLabel);
+    }
 
     // Button For setting Preference
     if (ImGui::Button("Set Preference", ImVec2(120, 0))) {

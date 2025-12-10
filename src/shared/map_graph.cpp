@@ -28,29 +28,12 @@ namespace {
 
 } // namespace
 
-MapGraph::MapGraph() {
-    // Attempt to load the bundled asset using a couple of sensible relative paths.
-    static constexpr std::array<const char *, 3> kCandidatePaths = {
-            // "assets/scotmap.txt",
-            //  "../assets/scotmap.txt",
-            //  "../../assets/scotmap.txt",
-            "assets/swissmap.txt",
-            "../assets/swissmap.txt",
-            "../../assets/swissmap.txt",
-    };
+MapGraph::MapGraph(){
 
-    bool loaded = false;
-    for (const char *path: kCandidatePaths) {
-        if (loadFromFile(path)) {
-            loaded = true;
-            break;
-        }
-    }
+    set_GameEdition(GameEdition::SWISS);
 
-    if (!loaded) {
-        std::cerr << "MapGraph: failed to load map data (checked assets/scotmap.txt with relative fallbacks)."
-                  << std::endl;
-    }
+
+
 }
 
 bool MapGraph::loadFromFile(const std::string &path) {
@@ -118,4 +101,46 @@ std::vector<MapGraph::Connection> MapGraph::getConnections(int location) const {
         return {};
     }
     return connections_[static_cast<std::size_t>(location)];
+}
+
+void MapGraph::set_GameEdition(GameEdition selectedGameEdition) {
+    selectedGameEdition_ = selectedGameEdition;
+
+    // 1. Create a simple list of paths to check based on the edition
+    std::vector<std::string> pathsToTry;
+
+    if (selectedGameEdition_ == GameEdition::SWISS) {
+        pathsToTry = {
+            "assets/swissmap.txt",
+            "../assets/swissmap.txt",
+            "../../assets/swissmap.txt"
+        };
+    } else {
+        pathsToTry = {
+            "assets/scotmap.txt",
+            "../assets/scotmap.txt",
+            "../../assets/scotmap.txt"
+        };
+    }
+
+    // 2. Loop through the list comfortably
+    bool loaded = false;
+    for (const std::string& path : pathsToTry) {
+        if (loadFromFile(path)) {
+            loaded = true;
+            std::cout << "MapGraph: Loaded map from " << path << std::endl;
+            break; // Stop looking once we find it
+        }
+    }
+
+    // 3. Handle failure
+    if (!loaded) {
+        std::cerr << "MapGraph: Failed to load map data." << std::endl;
+        connections_.clear();
+        num_nodes = 0;
+    }
+}
+
+GameEdition MapGraph::get_GameEdition(){
+    return selectedGameEdition_;
 }
