@@ -907,19 +907,22 @@ class MapEditor:
     def draw_single_node(self, node):
         if node in self.node_pos:
             x, y = self.node_pos[node]
-            r = 10
+            r = 5
 
+            text_y = y-r-5
             name_str = self.node_names.get(node, "")
             display_text = f"{node}\n{name_str}" if name_str else str(node)
 
             if node in self.node_items:
                 oval, txt = self.node_items[node]
                 self.canvas.coords(oval, x-r, y-r, x+r, y+r)
-                self.canvas.coords(txt, x, y)
+                self.canvas.coords(txt, x, text_y)
                 self.canvas.itemconfig(txt, text=display_text)
+                self.canvas.itemconfig(txt,anchor ="s")
             else:
                 item = self.canvas.create_oval(x-r, y-r, x+r, y+r, fill="white", outline="black", tags=("node", f"n{node}"))
-                text = self.canvas.create_text(x, y, text=display_text, font=("Arial", 8), tags=("node", f"n{node}", "text"))
+
+                text = self.canvas.create_text(x, text_y, text=display_text, font=("Arial", 8), anchor ="s",tags=("node", f"n{node}", "text"))
                 self.node_items[node] = (item, text)
 
     def draw_nodes(self):
@@ -939,7 +942,7 @@ class MapEditor:
                 x1, y1 = self.node_pos[u]
                 x2, y2 = self.node_pos[v]
                 color = COLORS.get(t, DEFAULT_COLOR)
-                width = 3 if t in ['ic', 's_bahn'] else 2
+                width = 5 if t in ['ic', 's_bahn'] else 5
                 self.canvas.create_line(x1, y1, x2, y2, fill=color, width=width, tags="edge")
         self.canvas.tag_lower("edge")
         self.canvas.tag_lower("bg")
@@ -965,6 +968,7 @@ class MapEditor:
         pass
 
     def export_cpp(self):
+        scale = 1
         print(f"Exporting to {OUTPUT_FILE}...")
         with open(OUTPUT_FILE, "w") as f:
             f.write("// AUTO-GENERATED MAP DATA\n")
@@ -976,7 +980,9 @@ class MapEditor:
             f.write("std::vector<Node> nodes = {\n")
             for node in sorted(nodes_list):
                 if node in self.node_pos:
-                    x, y = self.node_pos[node]
+                    ox, oy = self.node_pos[node]
+                    x = ox * scale
+                    y = oy * scale
                     name_val = self.node_names.get(node, "")
                     name_val = name_val.replace('"', '\\"')
                     f.write(f"    {{ ImVec2({int(x)}.0f, {int(y)}.0f), {node}, false, \"{name_val}\" }},\n")
@@ -991,6 +997,10 @@ class MapEditor:
         print("Done! Check 'game_board_data.cpp'.")
 
     def export_png(self):
+        scale = 1
+
+        w = self.width * scale
+        h = self.height * scale
         # Create base image
         if hasattr(self, 'pil_bg'):
             # Create a blank canvas matching the defined dimensions
@@ -1000,36 +1010,68 @@ class MapEditor:
             # img.paste(self.pil_bg, (0,0))
             # Or resizing:
             # PASTE WITHOUT RESIZING to match GUI exactly
+            #img = self.pil_bg.resize((w, h), Image.Resampling.LANCZOS)
             img.paste(self.pil_bg, (0,0))
+
         else:
-            img = Image.new("RGBA", (self.width, self.height), "white")
+            img = Image.new("RGBA", (w,h), "white")
 
         draw = ImageDraw.Draw(img)
-
+        try:
+            # Base size 12 -> scaled size
+            font_size = int(12 * scale)
+            font = ImageFont.truetype("arial.ttf", font_size)
+        except IOError:
+            # Fallback if arial is not found
+            try:
+                font = ImageFont.truetype("DejaVuSans.ttf", font_size)
+            except IOError:
+                print("Warning: Could not load TrueType font. Text might be pixelated.")
+                font = ImageFont.load_default()
         # Draw Edges
         for u, v, t in edges_list:
             if u in self.node_pos and v in self.node_pos:
                 x1, y1 = self.node_pos[u]
                 x2, y2 = self.node_pos[v]
+
+                sx1, sy1 = x1 * scale, y1 * scale
+                sx2, sy2 = x2 * scale, y2 * scale
+                base_w = 5
                 c = COLORS.get(t, "#000000")
                 w = 3 if t in ['ic', 's_bahn'] else 2
-                draw.line([(x1, y1), (x2, y2)], fill=c, width=w)
+                draw.line([(sx1, sy1), (sx2, sy2)], fill=c, width=base_w * scale)
 
         # Draw Nodes
-        for n in nodes_list:
-            if n in self.node_pos:
-                x, y = self.node_pos[n]
-                r = 10
-                # Draw Circle
-                draw.ellipse([x-r, y-r, x+r, y+r], fill="white", outline="black", width=2)
+        # for n in nodes_list:
+        #     if n in self.node_pos:
+        #         ox, oy = self.node_pos[n]
+        #         r = 5 * scale
+        #         x = ox * scale
+        #         y = oy * scale
 
-                # Draw Text
-                name = self.node_names.get(n, "")
-                txt = f"{n}\n{name}" if name else str(n)
+        #         # Draw Circle
+        #         draw.ellipse([x-r, y-r, x+r, y+r], fill="white", outline="black", width=2)
 
-                # Rough center positioning for text
-                # For better centering, use draw.textbbox in newer Pillow, but this is safe default
-                draw.text((x+r+2, y-r), txt, fill="black")
+        #         # Draw Text
+        #         name = self.node_names.get(n, "")
+        #         txt = f"{n}\n{name}" if name else str(n)
+
+        #         # Rough center positioning for text
+        #         # For better centering, use draw.textbbox in newer Pillow, but this is safe default
+        #         text_y = y-r-(5*scale)
+        #         draw.text(
+        #             (x, text_y),
+        #             txt,
+        #             fill="black",
+        #             font=font,
+        #             anchor="ms",
+        #             align="center",
+        #             stroke_width=int(1 * scale), # Optional: adds small white border to text
+        #             stroke_fill="white"
+        #         )
+
+
+                #draw.text((x+r+2, y-r), txt, fill="black")
 
         img.save(PNG_OUTPUT_FILE)
         print(f"Saved graph to {PNG_OUTPUT_FILE}")

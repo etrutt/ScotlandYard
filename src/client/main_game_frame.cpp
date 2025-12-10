@@ -325,6 +325,31 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
                 }
             }
         }
+
+        if(!node.name.empty() && m_zoom > 0.6f) {
+            ImGui::PushFont(regularfont);
+
+            ImVec2 textSize = ImGui::CalcTextSize(node.name.c_str());
+
+            ImVec2 textPos;
+            textPos.x = node_screen_pos.x - (textSize.x * 0.5f);
+            // Position Y: Center Y - Radius - TextHeight - Small Padding
+            textPos.y = node_screen_pos.y - node_radius - textSize.y - (5.0f * m_zoom);
+
+            // Optional: Draw a semi-transparent black box behind text for readability
+            float boxPad = 3.0f;
+            draw_list->AddRectFilled(
+                ImVec2(textPos.x - boxPad, textPos.y - boxPad),
+                ImVec2(textPos.x + textSize.x + boxPad, textPos.y + textSize.y + boxPad),
+                IM_COL32(0, 0, 0, 180), // Black background with 180 alpha
+                4.0f // Rounded corners
+            );
+
+            // Draw the text itself
+            draw_list->AddText(textPos, IM_COL32(255, 255, 255, 255), node.name.c_str());
+
+            ImGui::PopFont();
+        }
     }
     ImGui::End();
 }
