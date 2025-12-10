@@ -22,7 +22,7 @@ std::vector<ImVec4> detective_color_float = {
 
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
-    std::string ticketTypeToString(TicketType type) {
+    std::string ticketTypeToStringloc(TicketType type) {
         switch (type) {
             case TicketType::Bus:
                 return "Bus";
@@ -243,6 +243,18 @@ void MainFrame::Draw(int window_width, int window_height) {
     drawOwnTickets(map_width, (float) h);
     drawChatPanel(chat_width, (float) h, map_width);
     drawTicketCounter(chat_width, (float) h, map_width);
+
+
+    // // --- NEW: Draw Mr. X Log ---
+    // // Width: 200px, Height: 40% of screen, Position: Left of Chat (which starts at map_width)
+    // float mrx_table_width = 220.0f;
+    // float mrx_table_height = (float)h * 0.4f;
+
+    // // We pass 'map_width' as the 'right_offset' because the chat starts exactly there.
+    // // The function calculates (right_offset - table_width).
+    // drawMrXTable(mrx_table_width, mrx_table_height, map_width);
+    drawMrXTable(&m_showMrXLog);
+
 }
 
 
@@ -324,7 +336,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     ImGui::SetNextWindowSize(ImVec2(map_width, map_height));
     ImGui::Begin("Map", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
-                         ImGuiWindowFlags_NoCollapse);
+                         ImGuiWindowFlags_NoCollapse); // | ImGuiWindowFlags_NoBringToFrontOnFocus);
 
     // Handle all mouse interactions (zoom, pan, click)
     handleMapControls(map_width, map_height, min_zoom);
@@ -444,6 +456,12 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
         }
         ImGui::SetKeyboardFocusHere(-1); // Refocus input text
     }
+
+    ImGui::SameLine();
+    if (ImGui::Button("Tracker")) {
+        m_showMrXLog = !m_showMrXLog; // Toggle the window
+    }
+
     ImGui::PopItemWidth();
 
     ImGui::End();
@@ -677,3 +695,207 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         drawSlot("GA", TicketType::Generalabonnement);
     }
 }
+
+
+
+
+
+
+
+
+
+void MainFrame::drawMrXTable(bool* p_open) {
+    if (!*p_open) return; // Do not draw if the window is closed
+
+    // 1. Position & Size:
+    // We remove the fixed "Upper Right" position.
+    // We set a default size and center it once, then let the user drag it.
+    ImGui::SetNextWindowSize(ImVec2(200, 550), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
+
+    // Styling: Dark background
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.1f, 0.1f, 0.1f, 0.95f));
+
+    // Pass p_open to Begin() so it renders a Close (X) button automatically
+    if (ImGui::Begin("Mister X Tracker", p_open, ImGuiWindowFlags_NoCollapse)) {
+
+        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Mister X Moves");
+        ImGui::Separator();
+
+        // 2. Define Reveal Rounds
+        const std::unordered_set<int> reveal_rounds = {3, 8, 13, 18, 24};
+
+        // Table: Only 2 Columns now ("No." and "Ticket")
+        if (ImGui::BeginTable("LogTable", 2, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersOuter)) {
+            ImGui::TableSetupColumn("No.", ImGuiTableColumnFlags_WidthFixed, 30.0f);
+            ImGui::TableSetupColumn("Ticket", ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+
+            // 3. Iterate 1 to 24 (Fixed Board Slots)
+            const auto& history = m_gameState.travelLog.entries();
+            int double_move_brackets = 0; // Tracks the Double Move highlighting
+
+            for (int i = 0; i < 24; ++i) {
+                ImGui::TableNextRow();
+                int turn_num = i + 1;
+
+                // Check if this move has happened yet
+                bool has_move = (i < history.size());
+
+                // Get ticket if available, otherwise use a dummy value
+                auto ticket = has_move ? history[i].ticket : (TicketType)-1;
+
+                // --- A. Background Coloring ---
+                bool isReveal = reveal_rounds.count(turn_num);
+
+                if (isReveal) {
+                    // Red for Reveal Rounds
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, IM_COL32(80, 0, 0, 200));
+                } else if (double_move_brackets > 0 && has_move) {
+                    // Purple for moves INSIDE a Double Move chain
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, IM_COL32(60, 20, 70, 150));
+                }
+
+                // --- B. Turn Number ---
+                ImGui::TableSetColumnIndex(0);
+                ImGui::TextDisabled("%02d", turn_num);
+
+                // --- C. Ticket Icon ---
+                ImGui::TableSetColumnIndex(1);
+
+                if (has_move) {
+                    // Update Double Move Logic
+                    if (ticket == TicketType::Halbtax) {
+                        double_move_brackets = 2; // Trigger for NEXT 2 moves
+                    } else if (double_move_brackets > 0) {
+                        double_move_brackets--;
+                    }
+
+                    // Display Icon
+                    std::string label = ticketTypeToStringloc(ticket);
+                    if (m_ticket_textures.count(label)) {
+                        ImGui::Image((void*)(intptr_t)m_ticket_textures[label], ImVec2(25, 25));
+                    } else {
+                        ImGui::Text("%s", label.c_str());
+                    }
+                }
+                // If no move yet, the cell remains empty, but the row exists.
+            }
+            ImGui::EndTable();
+        }
+    }
+    ImGui::End();
+    ImGui::PopStyleColor();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// void MainFrame::drawMrXTable(float table_width, float table_height, float right_offset) {
+//     // 1. Position: Top Right, immediately to the left of the Chat Panel
+//     ImGui::SetNextWindowPos(ImVec2(right_offset - table_width, 0));
+//     ImGui::SetNextWindowSize(ImVec2(table_width, table_height));
+
+//     // Styling: Dark semi-transparent background for "Spy" aesthetic
+//     ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.1f, 0.1f, 0.1f, 0.85f));
+//     ImGui::Begin("Mr. X Log", nullptr,
+//                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
+//                  ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+
+//     // Header
+//     ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Mister X Tracker");
+//     ImGui::Separator();
+
+//     ImGui::BeginChild("MoveLog", ImVec2(0, 0), false, ImGuiWindowFlags_AlwaysVerticalScrollbar);
+
+//     // 2. Define Reveal Rounds (Standard Scotland Yard rules)
+//     const std::unordered_set<int> reveal_rounds = {3, 8, 13, 18, 24};
+
+//     if (ImGui::BeginTable("LogTable", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY)) {
+//         // Column setup
+//         ImGui::TableSetupColumn("No.", ImGuiTableColumnFlags_WidthFixed, 30.0f);
+//         ImGui::TableSetupColumn("Ticket", ImGuiTableColumnFlags_WidthFixed, 40.0f);
+//         ImGui::TableSetupColumn("Info", ImGuiTableColumnFlags_WidthStretch);
+//         ImGui::TableHeadersRow();
+
+//         // 3. Iterate through History
+//         // Note: Ensure m_gameState has a vector<TicketType> mrXMoveHistory;
+//         int turn_index = 1;
+
+//         // We track if we are currently inside a "Double Move" sequence to visualize brackets
+//         int double_move_brackets = 0;
+
+//         for (const auto& entry: m_gameState.travelLog.entries()) {
+//             ImGui::TableNextRow();
+
+//             auto ticket = entry.ticket;
+
+//             // --- A. Reveal Round Highlight ---
+//             bool isReveal = reveal_rounds.count(turn_index);
+//             if (isReveal) {
+//                 // Highlight row red
+//                 ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, IM_COL32(80, 0, 0, 200));
+//             } else if (double_move_brackets > 0) {
+//                  // Highlight double move parts in subtle purple
+//                 ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, IM_COL32(50, 20, 50, 150));
+//             }
+
+//             // --- B. Turn Number ---
+//             ImGui::TableSetColumnIndex(0);
+//             ImGui::TextDisabled("%02d", turn_index);
+
+//             // --- C. Ticket Icon ---
+//             ImGui::TableSetColumnIndex(1);
+//             std::string label = ticketTypeToStringloc(ticket);
+
+//             // Special handling for Double Move (HalbTax)
+//             // If the ticket is Halbtax, we don't increment the turn counter immediately in some variants,
+//             // but usually, it is logged as a move.
+//             // Here we treat it as a trigger that highlights the NEXT two moves.
+//             if (ticket == TicketType::Halbtax) {
+//                 double_move_brackets = 2; // The next 2 entries are part of this
+//             } else if (double_move_brackets > 0) {
+//                 double_move_brackets--;
+//             }
+
+//             if (m_ticket_textures.count(label)) {
+//                 // Draw Icon
+//                 ImGui::Image((void*)(intptr_t)m_ticket_textures[label], ImVec2(25, 25));
+//             } else {
+//                 ImGui::Text("?");
+//             }
+
+//             // --- D. Info / Reveal Text ---
+//             ImGui::TableSetColumnIndex(2);
+//             if (ticket == TicketType::Halbtax) {
+//                  ImGui::TextColored(ImVec4(0.8f, 0.4f, 1.0f, 1.0f), "Double Move");
+//             } else if (isReveal) {
+//                 ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "REVEAL");
+//             } else if (ticket == TicketType::Generalabonnement) {
+//                 ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "Black Ticket");
+//             }
+
+//             turn_index++;
+//         }
+//         ImGui::EndTable();
+
+//         // Auto-scroll to bottom if new move arrives
+//         if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
+//             ImGui::SetScrollHereY(1.0f);
+//         }
+//     }
+//     ImGui::EndChild();
+//     ImGui::End();
+//     ImGui::PopStyleColor();
+// }
