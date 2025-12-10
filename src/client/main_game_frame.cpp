@@ -314,7 +314,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             textPos.x = node_screen_pos.x - (textSize.x * 0.5f);
             textPos.y = node_screen_pos.y - (textSize.y * 0.5f);
 
-            draw_list->AddText(numberfont,dynamicFontSize,textPos,IM_COL32(0,0,0,255), id_str.c_str());
+            draw_list->AddText(numberfont, dynamicFontSize, textPos, IM_COL32(0, 0, 0, 255), id_str.c_str());
         }
 
         // 3. DRAW HALOS FOR PLAYERS
@@ -339,7 +339,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             }
         }
 
-        if(!node.name.empty() && m_zoom > 0.6f) {
+        if (!node.name.empty() && m_zoom > 0.6f) {
             ImGui::PushFont(regularfont);
 
             ImVec2 textSize = ImGui::CalcTextSize(node.name.c_str());
@@ -351,11 +351,10 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
 
             // Optional: Draw a semi-transparent black box behind text for readability
             float boxPad = 3.0f;
-            draw_list->AddRectFilled(
-                ImVec2(textPos.x - boxPad, textPos.y - boxPad),
-                ImVec2(textPos.x + textSize.x + boxPad, textPos.y + textSize.y + boxPad),
-                IM_COL32(0, 0, 0, 180), // Black background with 180 alpha
-                4.0f // Rounded corners
+            draw_list->AddRectFilled(ImVec2(textPos.x - boxPad, textPos.y - boxPad),
+                                     ImVec2(textPos.x + textSize.x + boxPad, textPos.y + textSize.y + boxPad),
+                                     IM_COL32(0, 0, 0, 180), // Black background with 180 alpha
+                                     4.0f // Rounded corners
             );
 
             // Draw the text itself
