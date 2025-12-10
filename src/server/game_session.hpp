@@ -36,18 +36,21 @@ public:
 
     /**
      * @brief Applies a player's move and updates the authoritative models.
+     * @param playerId Id of player submitting move
+     * @param ticket TicketType used for travel
+     * @param destination Destintation of travel
+     * @param errorReason Captures reason for failure for broadcasting
+     * @return true on success, false on failure
      */
     bool applyMove(int playerId, TicketType ticket, int destination, std::string *errorReason = nullptr);
 
     /**
      * @brief Prepares turn logic for a double move
+     * @param playerId Id of player submitting move, has to be the one of Mr.X
+     * @param errorReason Captures reason for failure for broadcasting
+     * @return true on success, false on failure
      */
     bool doubleMove(int playerId, std::string *errorReason = nullptr);
-
-    /**
-     * @brief Refreshes the shared round/turn indicators.
-     */
-    void updatePlayerTurn();
 
     /**
      * @brief Synchronises a single player's location for the shared snapshot.
@@ -56,8 +59,9 @@ public:
 
     /**
      * @brief Advances to the next player's turn and updates reveal state.
+     * @param helpMessage Captures if a reveal round is activated for broadcasting
      */
-    void endTurn(std::string *helpmessage = nullptr);
+    void endTurn(std::string *helpMessage = nullptr);
 
     /**
      * @brief Records a chat message originating from the given player.
