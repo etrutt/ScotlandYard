@@ -119,6 +119,7 @@ endif()
 add_executable(Client
     src/client/main.cpp
     src/client/main_game_frame.cpp
+    src/client/game_end_frame.cpp
     src/client/client.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
