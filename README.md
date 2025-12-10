@@ -2,13 +2,21 @@
 
 This repository is a stripped-down starting point for the Software Engineering project. It keeps the build system, networking layer, and client/server structure from the LAMA reference implementation, but replaces the game-specific logic with minimal placeholders.
 
+# Scotland Yard - Switzerland Edition
+This project is a C++ implementation of the boad game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
 ## Project Layout
 
-- `src/` – Client and server sources plus minimal shared data structures.
-- `tests/` – Example GoogleTest suites exercising the placeholder code.
-- `assets/` – Empty directory reserved for future GUI assets.
-- `help/`, `diagrams/`, `RunnerSetup.md` – Documentation stubs ready for your project notes.
-- `CMakeLists.txt`, `.gitlab-ci.yml`, `Doxyfile` – Build, CI, and documentation configuration already wired up.
+- [`src/`](src): Source Code of the Scotland Yard game 
+- [`tests/`](tests): Unit test for the core game logic. 
+- [`assets/`](assets):  Contains image files for the graphical user interface, the documentation website and the Graphs for the game. (A tool to create own graphs is also included)
+- [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration already wired up.
+
+## Game Rules
+
+For a complete ruleset, please refer to the official rules: [Ruleset (TODO NU KEI VALIDÄ LiNK)](scotland yard).
+
+The game is played on a map of Switzerland (or London) and the goal of the detectives is to catch the infamous Mr. X, whilst he is trying to avoid them. The location of Mr.X is hidden and only revealed every few rounds. The detectives have to colaborate and work together to try and catch him. On each turn, the players can submit a move with one of the three available methods of transport. Additionally, Mr. X has the ability to double move and also to do a hidden move, as for a normal turn, his means of transport is recorded on a Travel Log. The game Ends when either Mr.X is caught or cornered by the detectives or if Mr. X is not caught in the 24 turns of play.
+ 
 
 ## Building
 
@@ -20,6 +28,7 @@ Dependencies mirror the original teaching template:
 
 Note: ImGUI requires SDL2 to run. CMake will install it via the CPM-Package Manager, after checking if it is installed system wide. We recommend installing it system wide, if it is not already, as other programms might use it in the future.
 
+Clone the
 Example build run:
 
 ```sh
@@ -44,6 +53,11 @@ The produced `Server` and `Client` binaries start a lobby, allow players to read
 
 Start additional clients in separate terminals to mimic multiple participants.
 
+## Setting up the game
+
+## Playing the Game
+
+## End of Game Recap
 ## Ruleset and Instructions
 The game itself adheres to the rules of the original "Scotland Yard". The detectives try to catch Mr.X, who's location is hidden and only revealed every few turns. The Tickets of each type are limited and the map shows what location is accessible for each ticket type. The rules are all enforced via the game server, it is therefore impossible to make an illegal move.  A general move works as follows:
 
@@ -61,3 +75,6 @@ The game itself adheres to the rules of the original "Scotland Yard". The detect
 - Architectural notes live in `help/architecture-description.md` and highlight how lobby ownership and message flow work.
 - UML `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
 - Class-level documentation is embedded directly in the headers and mirrors the PlantUML diagrams to keep code and docs aligned.
+ 
+
+## Playing the Game
