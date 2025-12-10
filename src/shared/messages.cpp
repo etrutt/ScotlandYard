@@ -19,6 +19,8 @@ std::string messageTypeToString(MessageType type) {
             return "receive_chat";
         case MessageType::ERROR:
             return "error";
+        case MessageType::HELP:
+            return "help";
 
         // Client-to-server
         case MessageType::SET_NAME:
@@ -56,6 +58,8 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::BROADCAST_CHAT;
     if (typeStr == "error")
         return MessageType::ERROR;
+    if (typeStr == "help")
+        return MessageType::HELP;
 
     // Client-to-server
     if (typeStr == "set_name")
@@ -103,6 +107,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
                 return BroadcastChatMessage::fromJson(json);
             case MessageType::ERROR:
                 return ErrorMessage::fromJson(json);
+            case MessageType::HELP:
+                return HelpMessage::fromJson(json);
 
             // Client-to-server
             case MessageType::SET_NAME:

@@ -30,6 +30,7 @@ enum class MessageType {
     GAME_END,
     BROADCAST_CHAT,
     ERROR,
+    HELP,
 
     // Client-to-server messages
     SET_NAME,
@@ -384,6 +385,12 @@ public:
 /**
  * @class ErrorMessage
  * @brief Server notification carrying a human-readable error string.
+
+
+
+
+
+
  */
 class ErrorMessage : public Message {
 public:
@@ -400,6 +407,21 @@ public:
     }
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, message)
+};
+
+class HelpMessage : public Message {
+public:
+    std::string message;
+
+    explicit HelpMessage(std::string text) : message(std::move(text)) {}
+    HelpMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::HELP; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<HelpMessage> fromJson(const nlohmann::json &json) { return fromJsonImpl<HelpMessage>(json); }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(HelpMessage, message)
 };
 
 #endif // MESSAGES_HPP

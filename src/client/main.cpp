@@ -226,7 +226,9 @@ int main(int argc, char *argv[]) {
     if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
         return -1;
 
-    auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
+    // auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
+    auto mainFrame = std::make_unique<MainFrame>("../assets/map_export.png", currentClient.get());
+
     mainFrame->setLocalPlayerId(currentClient->getPlayerId());
     mainFrame->updateGameState(initialGameState);
 
@@ -268,6 +270,20 @@ int main(int argc, char *argv[]) {
                     errorEntry.senderName = "[System]";
                     std::lock_guard<std::mutex> lock(g_stateMutex);
                     g_pendingMessage = errorEntry;
+                }
+            }
+
+            if (jsonMsg.contains("action") && jsonMsg["action"] == "help") {
+                if (jsonMsg.contains("message")) {
+                    ChatEntry helpEntry;
+                    std::string helpText;
+                    from_json(jsonMsg["message"], helpText);
+
+                    helpEntry.senderId = -2;
+                    helpEntry.text = helpText;
+                    helpEntry.senderName = "[System]";
+                    std::lock_guard<std::mutex> lock(g_stateMutex);
+                    g_pendingMessage = helpEntry;
                 }
             }
         } catch (...) {
