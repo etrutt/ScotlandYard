@@ -27,7 +27,7 @@ public:
     /**
      * @brief Initializes the game state and assigns roles/starting positions.
      */
-    void start();
+    void start(GameEdition finalEdition);
 
     /**
      * @brief Returns the immutable shared snapshot for broadcasting.

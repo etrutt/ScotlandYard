@@ -69,7 +69,7 @@ TEST(GameSessionTest, ApplyMoveAcceptsValidMisterXMove) {
     players.push_back(misterX);
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     EXPECT_EQ(session.state().currentPlayerId, 1);
     EXPECT_TRUE(session.applyMove(1, TicketType::Bus, 101));
@@ -88,7 +88,7 @@ TEST(GameSessionTest, RejectsMovesWhenNotPlayersTurn) {
     players[1].state = PlayerState::Ready;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     EXPECT_EQ(session.state().currentPlayerId, 11);
     EXPECT_FALSE(session.applyMove(10, TicketType::Bus, 41));
@@ -110,7 +110,7 @@ TEST(GameSessionTest, AssignsUniqueDetectiveStartingPositions) {
     players.push_back(mrX);
 
     GameSession session(players);
-    session.start();
+     session.start(GameEdition::ORIGINAL);
 
     std::vector<int> detectivePositions;
     for (const auto &player: session.state().players) {
@@ -145,7 +145,7 @@ TEST(WinConditionTest, DetectiveWinsByCatchingMrX) {
     players.push_back(misterX);
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
 
     session.updatePlayerPosition(11, 102);
@@ -170,7 +170,7 @@ TEST(WinConditionTest, MrXWinsByEvadingAllRounds) {
     players[1].state = PlayerState::Ready;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     const int FINAL_ROUND = 24;
     const int PLAYERS_PER_ROUND = players.size();
@@ -216,7 +216,7 @@ TEST(WinConditionTest, MrXIsCornered) {
     players.push_back(misterX);
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
 
     session.updatePlayerPosition(11, 13); // goes to 4
@@ -254,7 +254,7 @@ TEST(WinConditionTest, MrXIsCorneredButNotHisTurn) {
     players.push_back(misterX);
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     session.updatePlayerPosition(11, 13); // goes to 4
     session.updatePlayerPosition(10, 3);
@@ -286,7 +286,7 @@ TEST(DoubleMoveLogic, MrXCanApplyDoubleMove) {
     players.push_back(misterX);
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     EXPECT_EQ(session.state().currentPlayerId, 11);
     EXPECT_EQ(session.turnManager().isDoubleMove(), false);
@@ -317,7 +317,7 @@ TEST(DoubleMoveLogic, DetectiveCantDoubleMove) {
     players[1].state = PlayerState::Ready;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     EXPECT_EQ(session.state().currentPlayerId, 11);
     EXPECT_FALSE(session.doubleMove(10));
@@ -335,8 +335,7 @@ TEST(GameSessionTest, InitializesCorrectly) {
     players[3].name = "D";
 
     GameSession session(players);
-    session.start();
-
+    session.start(GameEdition::ORIGINAL);
     const auto &state = session.state();
 
     EXPECT_EQ(state.round, 1);
@@ -369,7 +368,7 @@ TEST(GameSessionTest, ApplyValidMove) {
     players[1].role = PlayerRole::Detective;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
 
     const auto &state = session.state();
@@ -404,7 +403,7 @@ TEST(GameSessionTest, RejectsInvalidMoves) {
     players[1].id = 2;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     const auto &state = session.state();
     int activeId = state.currentPlayerId;
@@ -436,7 +435,7 @@ TEST(GameSessionTest, DoubleMoveSequence) {
     players[1].role = PlayerRole::Detective;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     int mrXId = -1;
     for (auto &p: session.state().players)
@@ -474,7 +473,7 @@ TEST(GameSessionTest, TravelLogUpdates) {
     players[1].role = PlayerRole::Detective;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     int mrXId = session.state().currentPlayerId;
     const PlayerInfo *pInfo = getPlayer(session.state(), mrXId);
@@ -567,7 +566,7 @@ TEST(GameSessionTest, DetectivesWinWhenMrXCorneredNoTickets) {
 
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
     session.updatePlayerPosition(2, 1);
     session.updatePlayerPosition(1, 2);
 
@@ -604,7 +603,7 @@ TEST(GameSessionTest, DetectivesCannotMoveToOccupiedStation) {
     players[2].role = PlayerRole::Detective;
 
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     session.updatePlayerPosition(2, 102);
     session.updatePlayerPosition(3, 103);
@@ -628,7 +627,7 @@ TEST(GameSessionTest, ResourceExhaustionPreventsMove) {
     players[3].id = 4;
     players[3].role = PlayerRole::Detective;
     GameSession session(players);
-    session.start();
+    session.start(GameEdition::ORIGINAL);
 
     int detId = 2;
     session.updatePlayerPosition(detId, 102);

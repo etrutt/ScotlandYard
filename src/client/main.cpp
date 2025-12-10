@@ -221,6 +221,7 @@ int main(int argc, char *argv[]) {
         bool gameStarted = RunPhaseLoop<LobbyFrame>(
                 window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
+
         CleanupCurrentWindow(window, gl_context);
         lobbyFrame.reset();
         if (!gameStarted) {
@@ -233,7 +234,16 @@ int main(int argc, char *argv[]) {
         if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
             return -1;
 
-        auto mainFrame = std::make_unique<MainFrame>("../assets/map_export.png", currentClient.get());
+
+        GameEdition finalEdition = currentClient->getTempEdition();
+        std::string path;
+        if(finalEdition == GameEdition::SWISS){
+            path = "../assets/map_export.png";
+        }
+        else{
+            path = "../assets/map_export.png";
+        }
+        auto mainFrame = std::make_unique<MainFrame>(path, currentClient.get(), finalEdition);
 
         mainFrame->setLocalPlayerId(currentClient->getPlayerId());
         mainFrame->updateGameState(initialGameState);
@@ -354,6 +364,7 @@ int main(int argc, char *argv[]) {
         CleanupCurrentWindow(window, gl_context);
         // loop back to lobby
     }
+
 
     SDL_Quit();
 

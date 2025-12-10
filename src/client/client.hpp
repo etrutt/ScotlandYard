@@ -80,6 +80,8 @@ public:
      */
     void sendChat(const std::string &text);
 
+    void sendNewEdition(GameEdition selectedGameEdition);
+
     // --- Local state --------------------------------------------------------
 
     /**
@@ -97,6 +99,9 @@ public:
      */
     bool areAllPlayersReady() const;
 
+
+    void setTempEdition(GameEdition temp);
+    GameEdition getTempEdition();
 private:
     sockpp::tcp_connector connection;
     std::thread listenerThread;
@@ -105,7 +110,7 @@ private:
     std::string pendingMessage;
     bool running = true;
     std::vector<PlayerInfo> playerList_;
-
+    GameEdition tempEdition_ = GameEdition::SWISS;
     /**
      * @brief Background loop reading from the socket while connected.
      *
@@ -113,6 +118,7 @@ private:
      */
     void listenForServerMessages();
 
+  
     /**
      * @brief Deserializes a server message and applies the corresponding side effects.
      *
