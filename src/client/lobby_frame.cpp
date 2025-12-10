@@ -241,9 +241,9 @@ void LobbyFrame::Draw() {
 
     if (isHost_) {
         // HOST VIEW: Show a ComboBox to change the edition
-        const char* edition_items[] = { "Swiss Edition", "Original (London)" };
+        const char *edition_items[] = {"Swiss Edition", "Original (London)"};
         int current_item_idx = (currentEdition == GameEdition::SWISS) ? 0 : 1;
-        const char* combo_preview_value = edition_items[current_item_idx];
+        const char *combo_preview_value = edition_items[current_item_idx];
 
         if (ImGui::BeginCombo("Map Edition", combo_preview_value)) {
             for (int n = 0; n < IM_ARRAYSIZE(edition_items); n++) {
@@ -265,7 +265,7 @@ void LobbyFrame::Draw() {
         }
     } else {
         // GUEST VIEW: Read-only text
-        const char* editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (Scotland)";
+        const char *editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (Scotland)";
         ImGui::Text("Map Edition: ");
         ImGui::SameLine();
         ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", editionLabel);

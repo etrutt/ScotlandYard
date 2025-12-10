@@ -204,11 +204,11 @@ void Server::processPlayerActions(int playerId) {
                         break;
                     }
                     case MessageType::SET_EDITION: {
-                        if(activeGame_){
+                        if (activeGame_) {
                             break;
                         }
                         std::cout << "[RECV] SetEditionMessage" << std::endl;
-                        auto* editionMessage = static_cast<SetEditionMessage * >(parsedMessage.get());
+                        auto *editionMessage = static_cast<SetEditionMessage *>(parsedMessage.get());
 
                         updateEdition(editionMessage->newGameEdition);
                         serverGameEdition_ = editionMessage->newGameEdition;
@@ -425,8 +425,6 @@ void Server::endGameIfOver() {
     activeGame_.reset();
     broadcastPlayerList();
 }
-
-
 
 
 void Server::updateEdition(GameEdition newGameEdition) {

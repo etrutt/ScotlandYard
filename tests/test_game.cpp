@@ -110,7 +110,7 @@ TEST(GameSessionTest, AssignsUniqueDetectiveStartingPositions) {
     players.push_back(mrX);
 
     GameSession session(players);
-     session.start(GameEdition::ORIGINAL);
+    session.start(GameEdition::ORIGINAL);
 
     std::vector<int> detectivePositions;
     for (const auto &player: session.state().players) {

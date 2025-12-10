@@ -179,3 +179,23 @@ TEST(MessagesTest, HelpMessageRoundtrip) {
 
     EXPECT_EQ(help->message, "This is a test help message!");
 }
+
+TEST(MessagesTest, SetEditionMessageRoundtrip) {
+    GameEdition edition = GameEdition::ORIGINAL;
+    SetEditionMessage message(edition);
+    auto json = message.toJson();
+    auto parsed = Message::fromJson(json);
+    auto *setEdition = static_cast<SetEditionMessage *>(parsed.get());
+
+    EXPECT_EQ(setEdition->newGameEdition, edition);
+}
+
+TEST(MessagesTest, UpdateEditionMessageRoundtrip) {
+    GameEdition edition = GameEdition::ORIGINAL;
+    UpdateEditionMessage message(edition);
+    auto json = message.toJson();
+    auto parsed = Message::fromJson(json);
+    auto *updateEdition = static_cast<UpdateEditionMessage *>(parsed.get());
+
+    EXPECT_EQ(updateEdition->selectedGameEdition, edition);
+}

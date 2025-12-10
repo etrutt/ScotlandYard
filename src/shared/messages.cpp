@@ -62,7 +62,7 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::BROADCAST_CHAT;
     if (typeStr == "error")
         return MessageType::ERROR;
-    if(typeStr == "update_edition")
+    if (typeStr == "update_edition")
         return MessageType::UPDATE_EDITION;
     if (typeStr == "help")
         return MessageType::HELP;
@@ -83,9 +83,9 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::DOUBLE_MOVE;
     if (typeStr == "send_chat")
         return MessageType::SEND_CHAT;
-    if(typeStr == "set_edition")
+    if (typeStr == "set_edition")
         return MessageType::SET_EDITION;
-    
+
     std::cerr << "Unknown message type string: '" << typeStr << "'" << std::endl;
     std::abort();
 }

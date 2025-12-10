@@ -73,13 +73,11 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
     }
     // 5. Initialize Nodes directly into the vector
 
-    if(finalEdition == GameEdition::SWISS){
-         m_nodes = GetSwitzerlandMapNodes();
-    }
-    else{
+    if (finalEdition == GameEdition::SWISS) {
+        m_nodes = GetSwitzerlandMapNodes();
+    } else {
         m_nodes = GetOriginalMapNodes();
     }
-
 }
 
 MainFrame::~MainFrame() {
