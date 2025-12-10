@@ -28,13 +28,7 @@ namespace {
 
 } // namespace
 
-MapGraph::MapGraph(){
-
-    set_GameEdition(GameEdition::SWISS);
-
-
-
-}
+MapGraph::MapGraph() {}
 
 bool MapGraph::loadFromFile(const std::string &path) {
     std::ifstream file(path);
@@ -110,22 +104,14 @@ void MapGraph::set_GameEdition(GameEdition selectedGameEdition) {
     std::vector<std::string> pathsToTry;
 
     if (selectedGameEdition_ == GameEdition::SWISS) {
-        pathsToTry = {
-            "assets/swissmap.txt",
-            "../assets/swissmap.txt",
-            "../../assets/swissmap.txt"
-        };
+        pathsToTry = {"assets/swissmap.txt", "../assets/swissmap.txt", "../../assets/swissmap.txt"};
     } else {
-        pathsToTry = {
-            "assets/scotmap.txt",
-            "../assets/scotmap.txt",
-            "../../assets/scotmap.txt"
-        };
+        pathsToTry = {"assets/scotmap.txt", "../assets/scotmap.txt", "../../assets/scotmap.txt"};
     }
 
     // 2. Loop through the list comfortably
     bool loaded = false;
-    for (const std::string& path : pathsToTry) {
+    for (const std::string &path: pathsToTry) {
         if (loadFromFile(path)) {
             loaded = true;
             std::cout << "MapGraph: Loaded map from " << path << std::endl;
@@ -141,6 +127,4 @@ void MapGraph::set_GameEdition(GameEdition selectedGameEdition) {
     }
 }
 
-GameEdition MapGraph::get_GameEdition(){
-    return selectedGameEdition_;
-}
+GameEdition MapGraph::get_GameEdition() { return selectedGameEdition_; }

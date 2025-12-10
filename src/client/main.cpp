@@ -237,10 +237,9 @@ int main(int argc, char *argv[]) {
 
         GameEdition finalEdition = currentClient->getTempEdition();
         std::string path;
-        if(finalEdition == GameEdition::SWISS){
+        if (finalEdition == GameEdition::SWISS) {
             path = "../assets/map_export.png";
-        }
-        else{
+        } else {
             path = "../assets/map_export.png";
         }
         auto mainFrame = std::make_unique<MainFrame>(path, currentClient.get(), finalEdition);
@@ -355,8 +354,8 @@ int main(int argc, char *argv[]) {
             return -1;
 
         GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
-        auto endFrame =
-                std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, "../assets/map_export.png");
+
+        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition);
 
         RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
 

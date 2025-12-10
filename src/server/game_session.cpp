@@ -18,7 +18,7 @@ void GameSession::start(GameEdition finalEdition) {
     state_.currentPlayerId = -1;
     state_.players.clear();
     state_.players.reserve(players_.size());
-   // state_.map = MapGraph(); // loads map from file
+    // state_.map = MapGraph(); // loads map from file
     state_.map.set_GameEdition(finalEdition);
     state_.travelLog = TravelLog();
     state_.ticketInventories.clear();

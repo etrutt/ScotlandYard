@@ -24,10 +24,7 @@
  *
  *
  */
-enum class GameEdition{
-    SWISS,
-    ORIGINAL
-};
+enum class GameEdition { SWISS, ORIGINAL };
 
 
 class MapGraph {

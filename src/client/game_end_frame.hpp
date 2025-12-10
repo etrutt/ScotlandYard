@@ -25,7 +25,8 @@ typedef unsigned int GLuint;
  */
 class GameEndFrame {
 public:
-    GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath);
+    GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath,
+                 const GameEdition &edition);
     ~GameEndFrame();
 
     void Draw(int window_width, int window_height);
@@ -44,6 +45,7 @@ private:
     std::string reason_;
     TravelLog history_;
     GameState finalState_;
+    GameEdition edition_;
 
     // rendering helpers
     GLuint mapTexture_ = 0;

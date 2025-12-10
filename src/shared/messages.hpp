@@ -44,9 +44,9 @@ enum class MessageType {
     SET_EDITION
 };
 NLOHMANN_JSON_SERIALIZE_ENUM(GameEdition, {
-    {GameEdition::SWISS, "SWISS"},
-    {GameEdition::ORIGINAL, "ORIGINAL"} // Map all your enum cases here
-})
+                                                  {GameEdition::SWISS, "SWISS"},
+                                                  {GameEdition::ORIGINAL, "ORIGINAL"} // Map all your enum cases here
+                                          })
 /**
  * @brief Converts a message type enum into its JSON string representation.
  */
@@ -414,12 +414,6 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, message)
 };
 
-
-
-
-
-
-
 /**
  * @class UpdateEditionMessage
  * @brief Sent by the server to update clients Game Edition, carrying the chosen Game Edition.
@@ -441,8 +435,6 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(UpdateEditionMessage, selectedGameEdition)
 };
 
-
-
 /**
  * @class SetGameEdtionMessage
  * @brief Client sends selected Game Edition to server.
@@ -463,9 +455,6 @@ public:
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetEditionMessage, newGameEdition)
 };
-
-
-
 
 class HelpMessage : public Message {
 public:

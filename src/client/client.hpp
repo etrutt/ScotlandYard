@@ -102,6 +102,7 @@ public:
 
     void setTempEdition(GameEdition temp);
     GameEdition getTempEdition();
+
 private:
     sockpp::tcp_connector connection;
     std::thread listenerThread;
@@ -118,7 +119,7 @@ private:
      */
     void listenForServerMessages();
 
-  
+
     /**
      * @brief Deserializes a server message and applies the corresponding side effects.
      *

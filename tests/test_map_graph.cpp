@@ -6,19 +6,25 @@
 #include "shared/ticket_inventory.hpp"
 
 TEST(MapGraphTest, AssignsMisterXPosition) {
+    GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
+    graph.set_GameEdition(edition);
     int idx = 0;
     EXPECT_EQ(graph.assign_starting_position(PlayerRole::MisterX, idx), 82);
 }
 
 TEST(MapGraphTest, AssignsDetectivePosition) {
+    GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
+    graph.set_GameEdition(edition);
     int idx = 0;
     EXPECT_EQ(graph.assign_starting_position(PlayerRole::Detective, idx), 41);
 }
 
 TEST(MapGraphTest, ContainsExpectedConnections) {
+    GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
+    graph.set_GameEdition(edition);
     const auto fromMrX = graph.getConnections(82);
 
     auto hasBusTo101 = std::any_of(fromMrX.begin(), fromMrX.end(), [](const MapGraph::Connection &conn) {
@@ -33,7 +39,9 @@ TEST(MapGraphTest, ContainsExpectedConnections) {
 }
 
 TEST(MapGraphTest, ReturnsEmptyConnectionsForInvalidNode) {
+    GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
+    graph.set_GameEdition(edition);
     EXPECT_TRUE(graph.getConnections(-5).empty());
     EXPECT_TRUE(graph.getConnections(9999).empty());
 }

@@ -113,16 +113,16 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 notifyUpdate(message.dump());
                 break;
             }
-            case MessageType::ERROR:{
+            case MessageType::ERROR: {
                 notifyUpdate(message.dump());
                 break;
             }
             case MessageType::UPDATE_EDITION: {
-                auto *updatedEdition = static_cast<UpdateEditionMessage*>(parsedMessage.get());
+                auto *updatedEdition = static_cast<UpdateEditionMessage *>(parsedMessage.get());
 
                 tempEdition_ = updatedEdition->selectedGameEdition;
                 notifyUpdate(message.dump());
-                std::cout<< "client received updated game Edition"<< std::endl;
+                std::cout << "client received updated game Edition" << std::endl;
                 break;
             }
             case MessageType::HELP:
@@ -225,16 +225,12 @@ void Client::submitDoubleMove() {
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
-void Client::sendNewEdition(GameEdition selectedGameEdition){
+void Client::sendNewEdition(GameEdition selectedGameEdition) {
     SetEditionMessage message;
     message.newGameEdition = selectedGameEdition;
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
 
-void Client::setTempEdition(GameEdition temp){
-    tempEdition_ = temp;
-}
-GameEdition Client::getTempEdition(){
-    return tempEdition_;
-}
+void Client::setTempEdition(GameEdition temp) { tempEdition_ = temp; }
+GameEdition Client::getTempEdition() { return tempEdition_; }
