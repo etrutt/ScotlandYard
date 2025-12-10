@@ -346,6 +346,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
             ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
             ImGui::PopStyleColor();
+        } else if (msg.senderId == -2) {
+            // HelpMsg
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }

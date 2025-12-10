@@ -95,6 +95,11 @@ private:
     void broadcastChat(const ChatEntry &entry);
 
     /**
+     * @brief Relays a help message from the server to every connected player.
+     */
+    void broadcastHelp(const std::string &text);
+
+    /**
      * @brief Relays an Error Message to a specific player.
      */
     void sendErrorMsg(int playerId, const std::string &text);
