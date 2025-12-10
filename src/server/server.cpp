@@ -381,7 +381,7 @@ void Server::endGameIfOver() {
     auto sockets = gameClientSockets();
 
     std::string winnerStr = state.gameOver == GameOver::Detectives ? "Detectives" : "Mr X";
-    std::string reasonStr = winnerStr + " win";
+    std::string reasonStr = !state.gameOverReason.empty() ? state.gameOverReason : (winnerStr + " win");
 
     GameEndMessage endMessage;
     endMessage.winner = winnerStr;

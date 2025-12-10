@@ -20,8 +20,8 @@
 #include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp" // GameState structure
 
-#include "client/main_game_frame.hpp"
 #include "client/game_end_frame.hpp"
+#include "client/main_game_frame.hpp"
 #include "client/style.hpp"
 #include "shared/game_state.hpp"
 
@@ -218,8 +218,8 @@ int main(int argc, char *argv[]) {
         GameState initialGameState;
         auto lobbyFrame = std::make_unique<LobbyFrame>(currentClient.get());
 
-        bool gameStarted = RunPhaseLoop<LobbyFrame>(window, lobbyFrame.get(),
-                                                    [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
+        bool gameStarted = RunPhaseLoop<LobbyFrame>(
+                window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
         CleanupCurrentWindow(window, gl_context);
         lobbyFrame.reset();
@@ -345,7 +345,8 @@ int main(int argc, char *argv[]) {
             return -1;
 
         GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
-        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, "../assets/map_export.png");
+        auto endFrame =
+                std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, "../assets/map_export.png");
 
         RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
 

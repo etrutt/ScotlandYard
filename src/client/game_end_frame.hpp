@@ -5,10 +5,10 @@
 #include <string>
 #include <vector>
 
+#include "map_data.hpp"
 #include "shared/game_state.hpp"
 #include "shared/messages.hpp"
 #include "style.hpp"
-#include "map_data.hpp"
 
 #include "imgui.h"
 

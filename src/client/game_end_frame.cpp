@@ -28,11 +28,9 @@ namespace {
     }
 } // namespace
 
-GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath) :
-    winner_(message.winner),
-    reason_(message.reason),
-    history_(message.history),
-    finalState_(finalState) {
+GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &finalState,
+                           const std::string &mapImagePath) :
+    winner_(message.winner), reason_(message.reason), history_(message.history), finalState_(finalState) {
     nodes_ = GetSwitzerlandMapNodes();
     for (const auto &node: nodes_) {
         nodeById_[node.index] = node;
@@ -237,7 +235,8 @@ void GameEndFrame::Draw(int window_width, int window_height) {
     ImGui::SetNextWindowPos(windowPos);
     ImGui::SetNextWindowSize(windowSize);
 
-    ImGui::Begin("Game Over", nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
+    ImGui::Begin("Game Over", nullptr,
+                 ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
 
     ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), "Winner: %s", winner_.c_str());
     ImGui::TextWrapped("%s", reason_.c_str());
@@ -310,7 +309,8 @@ void GameEndFrame::Draw(int window_width, int window_height) {
 
             ImGui::TableNextColumn();
             auto nodeIt = nodeById_.find(entry.destination);
-            std::string name = nodeIt != nodeById_.end() ? nodeIt->second.name : ("#" + std::to_string(entry.destination));
+            std::string name =
+                    nodeIt != nodeById_.end() ? nodeIt->second.name : ("#" + std::to_string(entry.destination));
             ImGui::TextWrapped("%s", name.c_str());
 
             ImGui::TableNextColumn();
