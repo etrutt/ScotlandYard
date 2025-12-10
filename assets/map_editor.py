@@ -33,8 +33,8 @@ PHYSICS_DAMPING = 0.85
 PHYSICS_DT = 0.4
 
 COLORS = {
-    "taxi": "#FFFFFF", "bus": "#00FFFF", "underground": "#FF0000",
-    "s_bahn": "#FFCC00", "ic": "#FF0000", "ga": "#00CC00", "halbtax": "#00CCFF"
+    "taxi": "#FFFFFF", "bus": "#ffcc03", "underground": "#FF0000",
+    "s_bahn": "#26348b", "ic": "#df3c2d", "ga": "#000000", "halbtax": "#00CCFF"
 }
 
 CPP_ENUM_MAP = {
