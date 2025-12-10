@@ -14,12 +14,12 @@
 
 
 std::vector<ImVec4> detective_color_float = {
-        ImVec4(0.2f, 0.9f, 1.0f, 0.8f), // Cyan
-        ImVec4(1.0f, 0.5f, 0.9f, 0.8f), // Magenta
-        ImVec4(0.8f, 0.4f, 0.9f, 0.8f), // Purple
-        ImVec4(0.3f, 0.3f, 1.0f, 0.8f), // Blue
-        ImVec4(0.3f, 1.0f, 0.4f, 0.8f), // Green
-        ImVec4(1.0f, 0.8f, 0.3f, 0.8f), // Yellow
+        ImVec4(0.2f, 0.9f, 1.0f, 1.0f), // Cyan
+        ImVec4(1.0f, 0.5f, 0.9f, 1.0f), // Magenta
+        ImVec4(0.8f, 0.4f, 0.9f, 1.0f), // Purple
+        ImVec4(0.3f, 0.3f, 1.0f, 1.0f), // Blue
+        ImVec4(0.3f, 1.0f, 0.4f, 1.0f), // Green
+        ImVec4(1.0f, 0.8f, 0.3f, 1.0f), // Yellow
 };
 
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
@@ -311,10 +311,23 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
         draw_list->AddCircleFilled(node_screen_pos, node_radius, nodeFillColor);
         draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 0.5f); // Node Border
 
+        if (numberfont) {
+            std::string id_str = std::to_string(node.index);
+
+            float dynamicFontSize = node_radius * 1.1f;
+            ImVec2 textSize = numberfont->CalcTextSizeA(dynamicFontSize, FLT_MAX, 0.0f, id_str.c_str());
+
+            ImVec2 textPos;
+            textPos.x = node_screen_pos.x - (textSize.x * 0.5f);
+            textPos.y = node_screen_pos.y - (textSize.y * 0.5f);
+
+            draw_list->AddText(numberfont, dynamicFontSize, textPos, IM_COL32(0, 0, 0, 255), id_str.c_str());
+        }
+
         // 3. DRAW HALOS FOR PLAYERS
         // We use a dynamic radius so if multiple people are on one node, the rings stack outward
-        float halo_gap = 2.0f * m_zoom; // Gap between node and halo
-        float halo_thickness = 3.0f * m_zoom; // How thick the ring is
+        float halo_gap = 7.0f * m_zoom; // Gap between node and halo
+        float halo_thickness = 11.0f * m_zoom; // How thick the ring is
         float current_halo_radius = node_radius + halo_gap;
 
 
@@ -324,13 +337,37 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
                     draw_list->AddCircle(node_screen_pos, current_halo_radius, detective_color_int.at(player.id), 0,
                                          halo_thickness);
                 } else if (player.id == m_localPlayerId) {
-                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0,
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 255), 0,
                                          halo_thickness);
                 } else if (m_gameState.isRevealRound) {
-                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 160), 0,
+                    draw_list->AddCircle(node_screen_pos, current_halo_radius, IM_COL32(0, 0, 0, 255), 0,
                                          halo_thickness);
                 }
             }
+        }
+
+        if (!node.name.empty() && m_zoom > 0.6f) {
+            ImGui::PushFont(regularfont);
+
+            ImVec2 textSize = ImGui::CalcTextSize(node.name.c_str());
+
+            ImVec2 textPos;
+            textPos.x = node_screen_pos.x - (textSize.x * 0.5f);
+            // Position Y: Center Y - Radius - TextHeight - Small Padding
+            textPos.y = node_screen_pos.y - node_radius - textSize.y - (5.0f * m_zoom);
+
+            // Optional: Draw a semi-transparent black box behind text for readability
+            float boxPad = 3.0f;
+            draw_list->AddRectFilled(ImVec2(textPos.x - boxPad, textPos.y - boxPad),
+                                     ImVec2(textPos.x + textSize.x + boxPad, textPos.y + textSize.y + boxPad),
+                                     IM_COL32(0, 0, 0, 180), // Black background with 180 alpha
+                                     4.0f // Rounded corners
+            );
+
+            // Draw the text itself
+            draw_list->AddText(textPos, IM_COL32(255, 255, 255, 255), node.name.c_str());
+
+            ImGui::PopFont();
         }
     }
     ImGui::End();
@@ -351,6 +388,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
         } else if (msg.senderId == -1) {
             // ErrorMsg
             ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
+        } else if (msg.senderId == -2) {
+            // HelpMsg
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
             ImGui::PopStyleColor();
         } else {

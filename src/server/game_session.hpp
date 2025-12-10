@@ -57,7 +57,7 @@ public:
     /**
      * @brief Advances to the next player's turn and updates reveal state.
      */
-    void endTurn();
+    void endTurn(std::string *helpmessage = nullptr);
 
     /**
      * @brief Records a chat message originating from the given player.
@@ -100,6 +100,8 @@ private:
     GameState state_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
+
+    void setGameOver(GameOver result, const std::string &reason);
 };
 
 #endif // GAMESESSION_HPP

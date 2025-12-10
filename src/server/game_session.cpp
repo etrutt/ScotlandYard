@@ -8,6 +8,7 @@
 GameSession::GameSession(std::vector<PlayerInfo> players) :
     players_(std::move(players)), chatService_(&players_), state_() {
     state_.started = false;
+    state_.gameOverReason.clear();
 }
 
 
@@ -23,6 +24,7 @@ void GameSession::start(GameEdition finalEdition) {
     state_.ticketInventories.clear();
     state_.isRevealRound = false;
     state_.gameOver = GameOver::None;
+    state_.gameOverReason.clear();
 
     // assign player role
     std::vector<int> preferMisterX;
@@ -157,7 +159,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination, st
     // TODO: work in progress
     updatePlayerPosition(playerId, destination);
 
-    endTurn();
+    endTurn(errorReason);
     return true;
 }
 
@@ -224,13 +226,16 @@ void GameSession::updatePlayerPosition(int playerId, int destination) {
     }
 }
 
-void GameSession::endTurn() {
+void GameSession::endTurn(std::string *helpMessage) {
     int playerId = turnManager_.getCurrentPlayerId();
     auto playerIt = findPlayer(playerId);
     int currentRound = turnManager_.currentRound();
     // Handle reveal rounds, only hide Mr.X after a round of him being shown
     if (turnManager_.shouldRevealRound(currentRound) && playerIt->role == PlayerRole::MisterX) {
         state_.isRevealRound = true;
+        if (helpMessage) {
+            *helpMessage = "Mr. X is revealed for the duration of this round";
+        }
     } else if (playerIt->role == PlayerRole::MisterX) {
         state_.isRevealRound = false;
     }
@@ -260,14 +265,14 @@ void GameSession::checkWinCondition() {
     // Was Mr. X captured?
     for (auto p: state_.players) {
         if (p.position == location && p.role != PlayerRole::MisterX) {
-            state_.gameOver = GameOver::Detectives;
+            setGameOver(GameOver::Detectives, "Mister X was caught");
             std::cout << "Mr X was captured at node " << p.position << std::endl;
             return;
         }
     }
     // Did Mr.X sucessfully evade the detectives
     if (state_.round > 24) {
-        state_.gameOver = GameOver::MisterX;
+        setGameOver(GameOver::MisterX, "Mr X survived all rounds");
         std::cout << "Mr X evaded all of the detectives " << std::endl;
         return;
     }
@@ -296,7 +301,7 @@ void GameSession::checkWinCondition() {
             }
         }
         if (!movePossible) {
-            state_.gameOver = GameOver::Detectives;
+            setGameOver(GameOver::Detectives, "Mister X cannot move anymore");
             std::cout << "Mr X was cornered by the detectives" << std::endl;
             return;
         }
@@ -344,7 +349,7 @@ void GameSession::skipStuckDetectives() {
         int currentId = turnManager_.getCurrentPlayerId();
         if (currentId == -1) {
             state_.currentPlayerId = -1;
-            state_.gameOver = GameOver::MisterX;
+            setGameOver(GameOver::MisterX, "No players left in game");
             return;
         }
 
@@ -354,7 +359,7 @@ void GameSession::skipStuckDetectives() {
         }
 
         if (player->role == PlayerRole::MisterX && !anyDetectiveCanMove()) {
-            state_.gameOver = GameOver::MisterX;
+            setGameOver(GameOver::MisterX, "No detectives can move anymore");
             state_.currentPlayerId = -1;
             return;
         }
@@ -371,7 +376,7 @@ void GameSession::skipStuckDetectives() {
         bool detectivesRemain = std::any_of(state_.players.begin(), state_.players.end(),
                                             [](const PlayerInfo &p) { return p.role == PlayerRole::Detective; });
         if (!detectivesRemain) {
-            state_.gameOver = GameOver::MisterX;
+            setGameOver(GameOver::MisterX, "Detectives all left");
             state_.currentPlayerId = -1;
             return;
         }
@@ -408,14 +413,22 @@ bool GameSession::removePlayer(int playerId) {
     state_.isRevealRound = turnManager_.shouldRevealRound(state_.round);
 
     if (removedMrX) {
-        state_.gameOver = GameOver::Detectives;
+        setGameOver(GameOver::Detectives, "Mister X left the game");
     } else if (removedDetective) {
         auto remainingDetective = std::find_if(state_.players.begin(), state_.players.end(),
                                                [](const PlayerInfo &p) { return p.role == PlayerRole::Detective; });
         if (remainingDetective == state_.players.end()) {
-            state_.gameOver = GameOver::MisterX;
+            setGameOver(GameOver::MisterX, "Detectives all left");
         }
     }
 
     return true;
+}
+
+void GameSession::setGameOver(GameOver result, const std::string &reason) {
+    if (state_.gameOver != GameOver::None) {
+        return;
+    }
+    state_.gameOver = result;
+    state_.gameOverReason = reason;
 }

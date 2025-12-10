@@ -125,6 +125,10 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 std::cout<< "client received updated game Edition"<< std::endl;
                 break;
             }
+            case MessageType::HELP:
+                notifyUpdate(message.dump());
+                break;
+
             default:
                 std::cerr << "Unexpected message type from server: " << static_cast<int>(messageType) << std::endl;
                 break;

@@ -173,6 +173,9 @@ void Server::processPlayerActions(int playerId) {
                         bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination, &errorMsg);
                         if (valid) {
                             broadcastGameState();
+                            if (!errorMsg.empty()) {
+                                broadcastHelp(errorMsg);
+                            }
                         } else {
                             sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid move from player " << playerId << std::endl;
@@ -193,6 +196,7 @@ void Server::processPlayerActions(int playerId) {
                         bool valid = activeGame_->doubleMove(playerId, &errorMsg);
                         if (valid) {
                             broadcastGameState();
+
                         } else {
                             sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid double move from player " << playerId << std::endl;
@@ -295,6 +299,23 @@ void Server::broadcastChat(const ChatEntry &entry) {
     std::cout << "[SEND] BroadcastChatMessage" << std::endl;
 }
 
+void Server::broadcastHelp(const std::string &text) {
+    if (!activeGame_) {
+        return;
+    }
+
+    auto sockets = gameClientSockets();
+    HelpMessage help(text);
+    const std::string payload = help.toJson().dump();
+
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload + "\n");
+        }
+    }
+    std::cout << "[SEND] BroadcastHelp" << std::endl;
+}
+
 void Server::handleDisconnect(int playerId) {
     auto playerInfo = lobbyManager_.getPlayerInfo(playerId);
     auto releasedConnection = lobbyManager_.removePlayer(playerId);
@@ -373,7 +394,7 @@ void Server::endGameIfOver() {
     auto sockets = gameClientSockets();
 
     std::string winnerStr = state.gameOver == GameOver::Detectives ? "Detectives" : "Mr X";
-    std::string reasonStr = winnerStr + " win";
+    std::string reasonStr = !state.gameOverReason.empty() ? state.gameOverReason : (winnerStr + " win");
 
     GameEndMessage endMessage;
     endMessage.winner = winnerStr;

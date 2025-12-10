@@ -21,6 +21,9 @@ std::string messageTypeToString(MessageType type) {
             return "error";
         case MessageType::UPDATE_EDITION:
             return "update_edition";
+        case MessageType::HELP:
+            return "help";
+
         // Client-to-server
         case MessageType::SET_NAME:
             return "set_name";
@@ -61,7 +64,10 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::ERROR;
     if(typeStr == "update_edition")
         return MessageType::UPDATE_EDITION;
-    
+    if (typeStr == "help")
+        return MessageType::HELP;
+
+
     // Client-to-server
     if (typeStr == "set_name")
         return MessageType::SET_NAME;
@@ -112,6 +118,10 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
                 return ErrorMessage::fromJson(json);
             case MessageType::UPDATE_EDITION:
                 return UpdateEditionMessage::fromJson(json);
+            case MessageType::HELP:
+                return HelpMessage::fromJson(json);
+
+
             // Client-to-server
             case MessageType::SET_NAME:
                 return SetNameMessage::fromJson(json);
