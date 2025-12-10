@@ -16,7 +16,9 @@ Dependencies mirror the original teaching template:
 
 - CMake 3.24+
 - A recent C++ compiler (clang++ or g++)
-- wxWidgets, sockpp, nlohmann/json, GoogleTest
+- sockpp, nlohmann/json, GoogleTest, ImGUI, SDL2
+
+Note: ImGUI requires SDL2 to run. CMake will install it via the CPM-Package Manager, after checking if it is installed system wide. We recommend installing it system wide, if it is not already, as other programms might use it in the future.
 
 Example build run:
 
@@ -41,6 +43,18 @@ The produced `Server` and `Client` binaries start a lobby, allow players to read
 ```
 
 Start additional clients in separate terminals to mimic multiple participants.
+
+## Ruleset and Instructions
+The game itself adheres to the rules of the original "Scotland Yard". The detectives try to catch Mr.X, who's location is hidden and only revealed every few turns. The Tickets of each type are limited and the map shows what location is accessible for each ticket type. The rules are all enforced via the game server, it is therefore impossible to make an illegal move.  A general move works as follows:
+
+- Select a ticket type by clicking it. The accessible nodes accessible from your location are highlighted.
+- Select the node you want to go to by clicking it.
+- The move is submitted and it is the next players turn.
+- If the node you clicked is not accessible, an error message will be displayed in the chat
+- You can type in the chat to communicate with your teammates, which is essential if you want to catch Mr. X!
+- Mr. X can double move. To do so, simply double click the "Halbtax" ticket. You will then be able to submit your move twice.
+
+
 
 ## Documentation & Diagrams
 

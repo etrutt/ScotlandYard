@@ -170,3 +170,12 @@ TEST(MessagesTest, ErrorMessageRoundtrip) {
 
     EXPECT_EQ(error->message, "This is a test error message!");
 }
+
+TEST(MessagesTest, HelpMessageRoundtrip) {
+    ErrorMessage message("This is a test help message!");
+    auto json = message.toJson();
+    auto parsed = Message::fromJson(json);
+    auto *help = static_cast<HelpMessage *>(parsed.get());
+
+    EXPECT_EQ(help->message, "This is a test help message!");
+}
