@@ -1,6 +1,7 @@
 #ifndef GAME_STATE_HPP
 #define GAME_STATE_HPP
 
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -24,6 +25,7 @@ struct GameState {
     bool started = false;
     bool isRevealRound = false;
     GameOver gameOver = GameOver::None;
+    std::string gameOverReason;
     std::vector<PlayerInfo> players;
     TravelLog travelLog;
     std::unordered_map<int, TicketInventory> ticketInventories;

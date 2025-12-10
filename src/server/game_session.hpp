@@ -100,6 +100,8 @@ private:
     GameState state_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
+
+    void setGameOver(GameOver result, const std::string &reason);
 };
 
 #endif // GAMESESSION_HPP
