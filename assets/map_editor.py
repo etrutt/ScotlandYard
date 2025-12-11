@@ -649,6 +649,7 @@ class MapEditor:
             if os.path.exists(img_path):
                 pil_image = Image.open(img_path)
                 self.pil_bg = pil_image.copy() # Store for PNG Export
+                self.width, self.height = pil_image.size
                 self.orig_img = ImageTk.PhotoImage(pil_image)
             else:
                 print(f"Warning: {img_path} not found. Using gray background.")
@@ -1004,7 +1005,8 @@ class MapEditor:
         # Create base image
         if hasattr(self, 'pil_bg'):
             # Create a blank canvas matching the defined dimensions
-            img = Image.new("RGBA", (self.width, self.height), (200, 200, 200, 255))
+            w,h = self.pil_bg.size
+            img = Image.new("RGBA", (w, h), (200, 200, 200, 255))
             # Paste the background (if it's smaller, it pastes at top-left)
             # You might want to resize it if it's meant to cover the whole area
             # img.paste(self.pil_bg, (0,0))
@@ -1014,6 +1016,7 @@ class MapEditor:
             img.paste(self.pil_bg, (0,0))
 
         else:
+
             img = Image.new("RGBA", (w,h), "white")
 
         draw = ImageDraw.Draw(img)
@@ -1038,7 +1041,7 @@ class MapEditor:
                 sx2, sy2 = x2 * scale, y2 * scale
                 base_w = 5
                 c = COLORS.get(t, "#000000")
-                w = 3 if t in ['ic', 's_bahn'] else 2
+                w = 3 if t in ['ic', 's_bahn'] else 3
                 draw.line([(sx1, sy1), (sx2, sy2)], fill=c, width=base_w * scale)
 
         # Draw Nodes

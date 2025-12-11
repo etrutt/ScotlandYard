@@ -215,9 +215,6 @@ bool GameSession::doubleMove(int playerId, std::string *errorReason) {
 
     return true;
 }
-// Becomes obsolete as player turn update is handled in endTurn(). Kept around
-// As it might become handy for double move implementation
-void GameSession::updatePlayerTurn() {}
 
 void GameSession::updatePlayerPosition(int playerId, int destination) {
     auto playerIt = findPlayer(playerId);
