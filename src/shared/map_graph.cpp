@@ -3,11 +3,11 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cstdlib>
+#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <optional>
-#include <cstdlib>
-#include <ctime>
 
 namespace {
 

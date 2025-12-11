@@ -176,6 +176,13 @@ void Server::processPlayerActions(int playerId) {
                             if (!errorMsg.empty()) {
                                 broadcastHelp(errorMsg);
                             }
+                            std::string helpMessage;
+                            auto info = lobbyManager_.getPlayerInfo(activeGame_->state().currentPlayerId);
+                            if (!info.has_value()) {
+                                break;
+                            }
+                            helpMessage = "It is " + info->name + "'s turn";
+                            broadcastHelp(helpMessage);
                         } else {
                             sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid move from player " << playerId << std::endl;
@@ -196,7 +203,8 @@ void Server::processPlayerActions(int playerId) {
                         bool valid = activeGame_->doubleMove(playerId, &errorMsg);
                         if (valid) {
                             broadcastGameState();
-
+                            errorMsg = "Mr. X used a double Move, it is now twice his turn.";
+                            broadcastHelp(errorMsg);
                         } else {
                             sendErrorMsg(playerId, errorMsg);
                             std::cout << "Invalid double move from player " << playerId << std::endl;
