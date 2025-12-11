@@ -12,6 +12,9 @@
 
 #include "map_data.hpp"
 
+std::unordered_set<int> double_rounds = {};
+bool first_double_used = 1;
+bool second_double_used = 1;
 
 std::vector<ImVec4> detective_color_float = {
         ImVec4(0.2f, 0.9f, 1.0f, 1.0f), // Cyan
@@ -24,7 +27,7 @@ std::vector<ImVec4> detective_color_float = {
 
 // enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
 namespace {
-    std::string ticketTypeToString(TicketType type) {
+    std::string ticketTypeToStringloc(TicketType type) {
         switch (type) {
             case TicketType::Bus:
                 return "Bus";
@@ -173,7 +176,9 @@ void MainFrame::Draw(int window_width, int window_height) {
     drawMapPanel(map_width, (float) h, min_zoom);
     drawOwnTickets(map_width, (float) h);
     drawChatPanel(chat_width, (float) h, map_width);
-    drawTicketCounter(chat_width, (float) h, map_width);
+    drawTicketCounterandLog(chat_width, (float) h, map_width);
+
+    drawMrXTable(&m_showMrXLog);
 }
 
 
@@ -255,7 +260,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     ImGui::SetNextWindowSize(ImVec2(map_width, map_height));
     ImGui::Begin("Map", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
-                         ImGuiWindowFlags_NoCollapse);
+                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBringToFrontOnFocus);
 
     // Handle all mouse interactions (zoom, pan, click)
     handleMapControls(map_width, map_height, min_zoom);
@@ -417,12 +422,48 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
         }
         ImGui::SetKeyboardFocusHere(-1); // Refocus input text
     }
+
     ImGui::PopItemWidth();
 
     ImGui::End();
 }
 
-void MainFrame::drawTicketCounter(float counter_width, float counter_height, float counter_pos_x) {
+void MainFrame::drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x) {
+
+
+    float row_height = 65.0f;
+    float button_width = 25.0f;
+
+    // Compute vertical alignment
+    float playerTicketsTopY = counter_height * 3.0f / 5.0f;
+    float windowPaddingY = ImGui::GetStyle().WindowPadding.y;
+    float separatorHeight = ImGui::GetTextLineHeightWithSpacing(); // includes spacing
+
+    float buttonPosY = playerTicketsTopY + separatorHeight - windowPaddingY + 1;
+
+    ImGui::SetNextWindowPos(ImVec2(counter_pos_x - 30.0f, buttonPosY));
+    ImGui::SetNextWindowSize(ImVec2(button_width, row_height));
+
+
+    // Styling: Transparent window background so only the button is visible
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0, 0, 0, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0)); // No padding inside the window
+
+    ImGui::Begin("TrackerButton", nullptr,
+                 ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                         ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+
+    // The Button fills the entire small window
+    const char *sign = m_showMrXLog ? "<" : ">";
+    if (ImGui::Button(sign, ImVec2(button_width, row_height))) {
+        m_showMrXLog = !m_showMrXLog; // Toggle the table window
+    }
+
+    ImGui::End();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
+
+
     ImGui::SetNextWindowPos(ImVec2(counter_pos_x, counter_height * 3.0f / 5.0f));
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
@@ -439,6 +480,9 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
     }
 
     ImGui::BeginChild("InventoryList");
+
+
+    const auto &history = m_gameState.travelLog.entries();
 
     // Loop through all players in the state
     for (const auto &player: m_gameState.players) {
@@ -502,6 +546,14 @@ void MainFrame::drawTicketCounter(float counter_width, float counter_height, flo
                         // Draw Count
                         int count = inventory.tickets.at(type);
 
+                        if (inventory.tickets.at(TicketType::Halbtax) == 1 && first_double_used) {
+                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                            first_double_used = 0;
+                        } else if (inventory.tickets.at(TicketType::Halbtax) == 0 && second_double_used) {
+                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                            second_double_used = 0;
+                        }
+
                         ImGui::PushFont(numberfont);
                         ImGui::Text("%d", count);
                         ImGui::PopFont();
@@ -557,51 +609,58 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     float total_width = (num_tickets * icon_size) + ((num_tickets - 1) * padding);
     float total_height = icon_size + text_height;
 
-    // 4. Calculate Position
+    // 4. Calculate Position (same as your original)
     ImVec2 viewportPos = ImGui::GetMainViewport()->Pos;
     float start_x = viewportPos.x + map_width - total_width - 20.0f;
     float start_y = viewportPos.y + map_height - total_height - 20.0f;
 
-    // 5. Draw to Foreground
-    ImDrawList *draw_list = ImGui::GetForegroundDrawList();
-
     float current_x = start_x;
 
+    // ------------------------------------------------------------
+    // 5. Create a transparent, input-enabled overlay window
+    // ------------------------------------------------------------
+    ImGui::SetNextWindowPos(ImVec2(start_x, start_y));
+    ImGui::SetNextWindowSize(ImVec2(total_width, total_height));
+    ImGui::SetNextWindowBgAlpha(0.0f); // fully transparent
+
+    ImGui::Begin("TicketOverlay", nullptr,
+                 ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar |
+                         ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoCollapse);
+
+    ImDrawList *draw_list = ImGui::GetForegroundDrawList();
+
+    // ------------------------------------------------------------
+    // DRAW A SINGLE SLOT (logic unchanged)
+    // ------------------------------------------------------------
     auto drawSlot = [&](const std::string &label, TicketType type) {
-        // Draw Icon
         ImVec2 iconMin(current_x, start_y);
         ImVec2 iconMax(current_x + icon_size, start_y + icon_size);
 
-        std::string buttonId = "ticket_btn_" + label;
-
+        // 1. Create an invisible button INSIDE a valid window
         ImGui::SetCursorScreenPos(iconMin);
-        ImGui::InvisibleButton(buttonId.c_str(), ImVec2(icon_size, icon_size));
+        ImGui::InvisibleButton(("ticket_btn_" + label).c_str(), ImVec2(icon_size, icon_size));
 
-        ImVec2 mouse = ImGui::GetMousePos();
-        bool clicked = ImGui::IsMouseClicked(0);
+        bool hovered = ImGui::IsItemHovered();
+        bool clicked = ImGui::IsItemClicked();
 
+        // 2. Determine icon transparency (unchanged)
         int alpha = 255;
-
-        if (doublemove_ > 0 && type == TicketType::Halbtax)
+        if ((doublemove_ > 0 && type == TicketType::Halbtax) ||
+            (m_selectedTicket && m_selectedTicket.value() != type) || inventory.tickets.at(type) == 0) {
             alpha = 100;
-
-        if (m_selectedTicket && m_selectedTicket.value() != type)
-            alpha = 100;
-
-        if (inventory.tickets.at(type) == 0)
-            alpha = 100;
+        }
 
         ImU32 pictureColor = IM_COL32(255, 255, 255, alpha);
-        int rounding = 10.0f;
 
+        // 3. Draw the icon (foreground layer as before)
         GLuint texID = m_ticket_textures[label];
         if (texID) {
             draw_list->AddImageRounded((void *) (intptr_t) texID, iconMin, iconMax, ImVec2(0, 0), ImVec2(1, 1),
-                                       pictureColor, rounding);
+                                       pictureColor, 10.0f);
         }
 
-        if (clicked && mouse.x >= iconMin.x && mouse.x <= iconMax.x && mouse.y >= iconMin.y && mouse.y <= iconMax.y &&
-            m_localPlayerId == m_gameState.currentPlayerId) {
+        // 4. Handle clicks (logic unchanged)
+        if (clicked && m_localPlayerId == m_gameState.currentPlayerId) {
             if (m_selectedTicket && m_selectedTicket.value() == type) {
                 // Deselect
                 if (m_selectedTicket.value() == TicketType::Halbtax) {
@@ -616,31 +675,23 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             }
         }
 
+        // 5. Draw the ticket count (unchanged)
         int count = inventory.tickets.at(type);
-
-
         std::string countText = std::to_string(count);
 
-        // Calculate Text Position
-        ImGui::PushFont(numberfont);
-        ImVec2 textSize = ImGui::CalcTextSize(countText.c_str());
-        ImGui::PopFont();
-
-        float text_x = current_x + (icon_size - textSize.x) * 0.5f;
-        float text_y = start_y + icon_size;
-
-        ImU32 color = IM_COL32(0, 0, 0, 255);
-        // FIX: Pass 0.0f as the font size. ImGui will use the font's native size.
         if (numberfont) {
-            // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x + 1, text_y + 1), IM_COL32(0, 0, 0, 200),
-            // countText.c_str()); // Shadow
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), color,
-                               countText.c_str()); // Text
+            ImGui::PushFont(numberfont);
+            ImVec2 textSize = ImGui::CalcTextSize(countText.c_str());
+            ImGui::PopFont();
+
+            float text_x = current_x + (icon_size - textSize.x) * 0.5f;
+            float text_y = start_y + icon_size;
+
+            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
         }
 
         current_x += icon_size + padding;
     };
-
     drawSlot("Bus", TicketType::Bus);
     drawSlot("SBahn", TicketType::S_Bahn);
     drawSlot("IC", TicketType::Intercity);
@@ -649,4 +700,167 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
         drawSlot("HalbTax", TicketType::Halbtax);
         drawSlot("GA", TicketType::Generalabonnement);
     }
+
+    ImGui::End();
+}
+
+
+void MainFrame::drawMrXTable(bool *p_open) {
+    if (!*p_open)
+        return;
+
+    // Window position & size
+    ImGui::SetNextWindowPos(ImVec2(10, 10), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(300, 440), ImGuiCond_Always);
+
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.1f, 0.1f, 0.1f, 0.95f));
+
+    std::vector<ImU32> color_bg = {IM_COL32(50, 50, 50, 150), IM_COL32(200, 50, 50, 200)};
+
+    if (ImGui::Begin("Travel Log Mister X", p_open,
+                     ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize)) {
+        ImGui::Separator();
+        ImGui::Text("Round - Tickettype - Location");
+
+        const std::unordered_set<int> reveal_rounds = {3, 8, 13, 18, 24};
+
+        if (ImGui::BeginTable("LogTable", 6,
+                              ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersOuter)) {
+            ImGui::TableSetupColumn("Round", ImGuiTableColumnFlags_WidthFixed, 20.0f);
+            ImGui::TableSetupColumn("Ticket", ImGuiTableColumnFlags_WidthFixed, 70.0f);
+            ImGui::TableSetupColumn("Location", ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn("Round", ImGuiTableColumnFlags_WidthFixed, 20.0f);
+            ImGui::TableSetupColumn("Ticket", ImGuiTableColumnFlags_WidthFixed, 70.0f);
+            ImGui::TableSetupColumn("Location", ImGuiTableColumnFlags_WidthStretch);
+            // ImGui::TableHeadersRow();
+
+            const auto &history = m_gameState.travelLog.entries();
+
+            for (int row = 0; row < 12; ++row) {
+                ImGui::TableNextRow(0, 30);
+
+                // --- LEFT CELL ---
+                int left_turn = row + 1;
+                bool left_has_move = left_turn - 1 < history.size();
+                auto left_ticket = left_has_move ? history[left_turn - 1].ticket : (TicketType) -1;
+                bool left_isReveal = reveal_rounds.count(left_turn);
+
+                // Number column
+                ImGui::TableSetColumnIndex(0);
+                if (left_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+                ImGui::TextDisabled("%02d", left_turn);
+
+                // Ticket column
+                ImGui::TableSetColumnIndex(1);
+                if (left_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+
+                if (left_has_move) {
+                    if (left_isReveal) {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                    } else {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
+                    }
+
+                    std::string label = ticketTypeToStringloc(left_ticket);
+                    if (m_ticket_textures.count(label)) {
+                        ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
+
+                        if (double_rounds.count(left_turn)) {
+                            ImGui::SameLine();
+                            std::string halbtax_label = ticketTypeToStringloc(TicketType::Halbtax);
+                            if (m_ticket_textures.count(halbtax_label)) {
+                                ImGui::Image((void *) (intptr_t) m_ticket_textures[halbtax_label], ImVec2(25, 25));
+                            } else {
+                                ImGui::Text("%s", halbtax_label.c_str());
+                            }
+                        }
+                    } else {
+                        ImGui::Text("%s", label.c_str());
+                    }
+                }
+
+                // Location column
+                ImGui::TableSetColumnIndex(2);
+                if (left_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+
+                if (left_has_move) {
+                    if (left_isReveal) {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                        ImGui::PushFont(numberfont);
+                        ImGui::Text("%d", history.back().destination);
+                        ImGui::PopFont();
+                    } else {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
+                        // ImGui::PushFont(numberfont);
+                        ImGui::Text("-");
+                        // ImGui::PopFont();
+                    }
+                }
+
+                // --- RIGHT CELL ---
+                int right_turn = row + 13;
+                bool right_has_move = right_turn - 1 < history.size();
+                auto right_ticket = right_has_move ? history[right_turn - 1].ticket : (TicketType) -1;
+                bool right_isReveal = reveal_rounds.count(right_turn);
+
+                // Number column
+                ImGui::TableSetColumnIndex(3);
+                if (right_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+                ImGui::TextDisabled("%02d", right_turn);
+
+                // Ticket column
+                ImGui::TableSetColumnIndex(4);
+                if (right_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+                if (right_has_move) {
+                    if (right_isReveal) {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                    } else {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
+                    }
+
+                    std::string label = ticketTypeToStringloc(right_ticket);
+                    if (m_ticket_textures.count(label)) {
+                        ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
+                    } else {
+                        ImGui::Text("%s", label.c_str());
+                    }
+                }
+
+                // Location column
+                ImGui::TableSetColumnIndex(5);
+                if (right_isReveal) {
+                    ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                }
+
+                if (right_has_move) {
+                    if (right_isReveal) {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
+                        ImGui::PushFont(numberfont);
+                        ImGui::Text("%d", history.back().destination);
+                        ImGui::PopFont();
+                    } else {
+                        ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
+                        ImGui::PushFont(numberfont);
+                        ImGui::Text("-");
+                        ImGui::PopFont();
+                    }
+                }
+            }
+
+            ImGui::EndTable();
+        }
+    }
+
+    ImGui::End();
+    ImGui::PopStyleColor();
 }
