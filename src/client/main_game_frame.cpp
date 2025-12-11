@@ -13,7 +13,6 @@
 #include "map_data.hpp"
 
 std::unordered_set<int> double_rounds = {};
-std::vector<int> mrx_locations = {};
 bool first_double_used = 1;
 bool second_double_used = 1;
 
