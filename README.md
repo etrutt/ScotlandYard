@@ -1,6 +1,7 @@
 # Scotland Yard - Switzerland Edition
 
 ![Scotland Yard Logo](./assets/connection_example.png)
+
 [![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
 [![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
 
@@ -34,7 +35,7 @@ The project relies on the following dependencies:
 - **nlohmann/json** (Serialization)
 - **GoogleTest**
 
-> **Note:** ImGui requires SDL to run. CMake is configured to insstall it via the CPM Package Manager if not found. However, we recommend installing SDL2 system-wide.
+> **Note:** ImGui requires SDL to run. CMake is configured to install it via the CPM Package Manager if not found. However, we recommend installing SDL2 system-wide.
 
 ### Installing Dependencies (Ubuntu/Debian)
 
@@ -97,7 +98,7 @@ We implemented two versions of the game. For the people that want to enjoy a fun
 
 For the purists that want to have a well balanced graph, just like in the original version, we recommend playing the original version (London).
 
-> **Disclaimer:** Even though the Swiss-Edtion's Map Graph might not be balanced, it is still more fun to play than the original one.
+> **Disclaimer:** Even though the Swiss-Edition's Map Graph might not be balanced, it is still more fun to play than the original one.
 
 ### Main Game
 
