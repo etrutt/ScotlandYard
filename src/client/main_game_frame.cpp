@@ -45,12 +45,14 @@ namespace {
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
+    m_gameState.map.set_GameEdition(client_->getTempEdition());
+
     m_selectedTicket.reset();
 }
 
 void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
 
-MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(client) {
+MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition) : client_(client) {
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
@@ -70,9 +72,12 @@ MainFrame::MainFrame(const std::string &image_path, Client *client) : client_(cl
         // Handle error appropriately (e.g., throw exception or set error state)
     }
     // 5. Initialize Nodes directly into the vector
-    // Format: { {x, y}, index, marked }
-    m_nodes = GetSwitzerlandMapNodes();
-    // m_nodes = GetOriginalMapNodes();
+
+    if (finalEdition == GameEdition::SWISS) {
+        m_nodes = GetSwitzerlandMapNodes();
+    } else {
+        m_nodes = GetOriginalMapNodes();
+    }
 }
 
 MainFrame::~MainFrame() {

@@ -38,6 +38,7 @@ public:
      * @enum RolePreference
      * @brief Used to track the selected role preference index in the UI.
      */
+
     enum class RolePreference {
         // These map to the indices used to select roles in allPlayerRoles
         ANY = 0, // Corresponds to PlayerRole::NONE if you use a specific array index
@@ -52,6 +53,7 @@ private:
     RolePreference selectedRolePreference_ = RolePreference::ANY;
     bool isReady_ = false;
     bool isHost_ = false;
+
 
     // --- State for Thread-Safe Updates ---
     std::mutex updateMutex_;

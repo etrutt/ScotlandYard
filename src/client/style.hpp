@@ -1,6 +1,7 @@
 #ifndef STYLE_H_
 #define STYLE_H_
 
+#include "imgui.h"
 
 extern ImFont *regularfont;
 extern ImFont *numberfont;
