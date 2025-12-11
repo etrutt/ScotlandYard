@@ -26,14 +26,10 @@ NLOHMANN_JSON_SERIALIZE_ENUM(PlayerState, {{PlayerState::Lobby, "lobby"},
                                            {PlayerState::Disconnected, "disconnected"}})
 
 /**
-<<<<<<< HEAD
  * @enum PlayerRole
  * @brief Roles a player may assume in a Scotland Yard match.
  *
  * Works hand in hand with TicketInventory to determine available moves.
-=======
- * @brief Possible roles the client while playing the game.
->>>>>>> develop
  */
 enum class PlayerRole {
     None,

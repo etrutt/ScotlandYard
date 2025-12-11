@@ -71,9 +71,16 @@ TEST(GameSessionTest, ApplyMoveAcceptsValidMisterXMove) {
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
 
-    EXPECT_EQ(session.state().currentPlayerId, 1);
-    EXPECT_TRUE(session.applyMove(1, TicketType::Bus, 101));
-    EXPECT_FALSE(session.applyMove(1, TicketType::Bus, 999));
+    const auto *mrX = getPlayer(session.state(), 1);
+    ASSERT_NE(mrX, nullptr);
+    EXPECT_EQ(session.state().currentPlayerId, mrX->id);
+
+    const auto connections = session.state().map.getConnections(mrX->position);
+    ASSERT_FALSE(connections.empty());
+    const auto &validMove = connections.front();
+
+    EXPECT_TRUE(session.applyMove(mrX->id, validMove.via, validMove.destination));
+    EXPECT_FALSE(session.applyMove(mrX->id, validMove.via, session.state().map.num_nodes + 999));
 }
 
 TEST(GameSessionTest, RejectsMovesWhenNotPlayersTurn) {
@@ -184,12 +191,23 @@ TEST(WinConditionTest, MrXWinsByEvadingAllRounds) {
     EXPECT_EQ(session.turnManager().currentRound(), FINAL_ROUND);
     EXPECT_EQ(session.state().currentPlayerId, 11);
 
+    const auto *mrX = getPlayer(session.state(), 11);
+    ASSERT_NE(mrX, nullptr);
+    auto mrXConnections = session.state().map.getConnections(mrX->position);
+    ASSERT_FALSE(mrXConnections.empty());
+    const auto &mrXMove = mrXConnections.front();
 
-    EXPECT_TRUE(session.applyMove(11, TicketType::Bus, 101));
+    EXPECT_TRUE(session.applyMove(11, mrXMove.via, mrXMove.destination));
 
     EXPECT_EQ(session.state().currentPlayerId, 10);
 
-    EXPECT_TRUE(session.applyMove(10, TicketType::Bus, 40));
+    const auto *detective = getPlayer(session.state(), 10);
+    ASSERT_NE(detective, nullptr);
+    auto detectiveConnections = session.state().map.getConnections(detective->position);
+    ASSERT_FALSE(detectiveConnections.empty());
+    const auto &detectiveMove = detectiveConnections.front();
+
+    EXPECT_TRUE(session.applyMove(10, detectiveMove.via, detectiveMove.destination));
     EXPECT_EQ(session.turnManager().currentRound(), 25);
 
     EXPECT_EQ(session.state().gameOver, GameOver::MisterX);
@@ -288,21 +306,34 @@ TEST(DoubleMoveLogic, MrXCanApplyDoubleMove) {
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
 
+    const auto *mrX = getPlayer(session.state(), 11);
+    ASSERT_NE(mrX, nullptr);
+    const auto *detectivePtr = getPlayer(session.state(), 10);
+    ASSERT_NE(detectivePtr, nullptr);
+
     EXPECT_EQ(session.state().currentPlayerId, 11);
     EXPECT_EQ(session.turnManager().isDoubleMove(), false);
 
     EXPECT_TRUE(session.doubleMove(11));
     EXPECT_EQ(session.turnManager().isDoubleMove(), true);
 
-    EXPECT_TRUE(session.applyMove(11, TicketType::Bus, 101));
-    EXPECT_EQ(session.state().players[0].position, 101); // Assuming Mister X is index 1
+    auto firstConnections = session.state().map.getConnections(mrX->position);
+    ASSERT_FALSE(firstConnections.empty());
+    const auto &firstMove = firstConnections.front();
+
+    EXPECT_TRUE(session.applyMove(11, firstMove.via, firstMove.destination));
+    EXPECT_EQ(getPlayer(session.state(), 11)->position, firstMove.destination);
     EXPECT_EQ(session.state().currentPlayerId, 11);
 
     EXPECT_EQ(session.turnManager().isDoubleMove(), false);
 
-    EXPECT_TRUE(session.applyMove(11, TicketType::Bus, 100));
-    EXPECT_EQ(session.state().players[0].position, 100);
-    EXPECT_EQ(session.state().currentPlayerId, 10);
+    auto secondConnections = session.state().map.getConnections(firstMove.destination);
+    ASSERT_FALSE(secondConnections.empty());
+    const auto &secondMove = secondConnections.front();
+
+    EXPECT_TRUE(session.applyMove(11, secondMove.via, secondMove.destination));
+    EXPECT_EQ(getPlayer(session.state(), 11)->position, secondMove.destination);
+    EXPECT_EQ(session.state().currentPlayerId, detectivePtr->id);
 }
 
 TEST(DoubleMoveLogic, DetectiveCantDoubleMove) {
@@ -605,14 +636,31 @@ TEST(GameSessionTest, DetectivesCannotMoveToOccupiedStation) {
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
 
-    session.updatePlayerPosition(2, 102);
-    session.updatePlayerPosition(3, 103);
+    const auto &map = session.state().map;
+    MapGraph::Connection attemptedMove{};
+    int sourceNode = -1;
+    for (int node = 1; node <= map.num_nodes; ++node) {
+        const auto connections = map.getConnections(node);
+        if (!connections.empty()) {
+            sourceNode = node;
+            attemptedMove = connections.front();
+            break;
+        }
+    }
 
-    EXPECT_TRUE(session.applyMove(1, TicketType::Bus, 65));
+    ASSERT_NE(sourceNode, -1);
+    session.updatePlayerPosition(2, sourceNode);
+    session.updatePlayerPosition(3, attemptedMove.destination);
+
+    const auto *mrX = getPlayer(session.state(), 1);
+    ASSERT_NE(mrX, nullptr);
+    const auto mrXConnections = map.getConnections(mrX->position);
+    ASSERT_FALSE(mrXConnections.empty());
+    EXPECT_TRUE(session.applyMove(1, mrXConnections.front().via, mrXConnections.front().destination));
 
     EXPECT_EQ(session.state().currentPlayerId, 2);
 
-    EXPECT_FALSE(session.applyMove(2, TicketType::Bus, 103));
+    EXPECT_FALSE(session.applyMove(2, attemptedMove.via, attemptedMove.destination));
 }
 
 

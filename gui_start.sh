@@ -17,14 +17,19 @@ fi
 
 cleanup() {
     echo "Shutting down..."
-    [ -n "$CLIENT3_PID" ] && kill "$CLIENT3_PID" 2>/dev/null || true
-    [ -n "$CLIENT2_PID" ] && kill "$CLIENT2_PID" 2>/dev/null || true
-    [ -n "$CLIENT1_PID" ] && kill "$CLIENT1_PID" 2>/dev/null || true
-    [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true
-    [ -n "$CLIENT3_PID" ] && wait "$CLIENT3_PID" 2>/dev/null || true
-    [ -n "$CLIENT2_PID" ] && wait "$CLIENT2_PID" 2>/dev/null || true
-    [ -n "$CLIENT1_PID" ] && wait "$CLIENT1_PID" 2>/dev/null || true
-    [ -n "$SERVER_PID" ] && wait "$SERVER_PID" 2>/dev/null || true
+    for pid in $CLIENT3_PID $CLIENT2_PID $CLIENT1_PID $SERVER_PID; do
+        [ -n "$pid" ] || continue
+        kill "$pid" 2>/dev/null || true
+    done
+    # Give processes a moment to exit cleanly, then force-kill any stragglers
+    sleep 1
+    for pid in $CLIENT3_PID $CLIENT2_PID $CLIENT1_PID $SERVER_PID; do
+        [ -n "$pid" ] || continue
+        if kill -0 "$pid" 2>/dev/null; then
+            kill -9 "$pid" 2>/dev/null || true
+        fi
+        wait "$pid" 2>/dev/null || true
+    done
     echo "Shutdown complete"
 }
 
