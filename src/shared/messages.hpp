@@ -30,8 +30,9 @@ enum class MessageType {
     GAME_END,
     BROADCAST_CHAT,
     ERROR,
+    HEAD,
+    UPDATE_EDITION,
     HELP,
-
     // Client-to-server messages
     SET_NAME,
     ROLE_PREFERENCE,
@@ -39,9 +40,13 @@ enum class MessageType {
     START_GAME,
     SUBMIT_MOVE,
     DOUBLE_MOVE,
-    SEND_CHAT
+    SEND_CHAT,
+    SET_EDITION
 };
-
+NLOHMANN_JSON_SERIALIZE_ENUM(GameEdition, {
+                                                  {GameEdition::SWISS, "SWISS"},
+                                                  {GameEdition::ORIGINAL, "ORIGINAL"} // Map all your enum cases here
+                                          })
 /**
  * @brief Converts a message type enum into its JSON string representation.
  */
@@ -409,6 +414,48 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, message)
 };
 
+/**
+ * @class UpdateEditionMessage
+ * @brief Sent by the server to update clients Game Edition, carrying the chosen Game Edition.
+ */
+class UpdateEditionMessage : public Message {
+public:
+    GameEdition selectedGameEdition;
+
+    explicit UpdateEditionMessage(GameEdition newGameEdition) : selectedGameEdition(newGameEdition) {}
+    UpdateEditionMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::UPDATE_EDITION; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<UpdateEditionMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<UpdateEditionMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(UpdateEditionMessage, selectedGameEdition)
+};
+
+/**
+ * @class SetGameEdtionMessage
+ * @brief Client sends selected Game Edition to server.
+ */
+class SetEditionMessage : public Message {
+public:
+    GameEdition newGameEdition;
+
+    explicit SetEditionMessage(GameEdition selectedGameEdition) : newGameEdition(selectedGameEdition) {}
+    SetEditionMessage() = default;
+
+    MessageType getMessageType() const override { return MessageType::SET_EDITION; }
+    IMPLEMENT_MESSAGE_TOJSON()
+
+    static std::unique_ptr<SetEditionMessage> fromJson(const nlohmann::json &json) {
+        return fromJsonImpl<SetEditionMessage>(json);
+    }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetEditionMessage, newGameEdition)
+};
+
 class HelpMessage : public Message {
 public:
     std::string message;
@@ -423,5 +470,6 @@ public:
 
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(HelpMessage, message)
 };
+
 
 #endif // MESSAGES_HPP

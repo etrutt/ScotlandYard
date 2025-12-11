@@ -203,6 +203,19 @@ void Server::processPlayerActions(int playerId) {
                         }
                         break;
                     }
+                    case MessageType::SET_EDITION: {
+                        if (activeGame_) {
+                            break;
+                        }
+                        std::cout << "[RECV] SetEditionMessage" << std::endl;
+                        auto *editionMessage = static_cast<SetEditionMessage *>(parsedMessage.get());
+
+                        updateEdition(editionMessage->newGameEdition);
+                        serverGameEdition_ = editionMessage->newGameEdition;
+                        break;
+                    }
+
+
                     default:
                         std::cerr << "Unhandled message type from player " << playerId << std::endl;
                         break;
@@ -222,7 +235,7 @@ void Server::startGame() {
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
 
     activeGame_ = std::make_unique<GameSession>(playerInfos);
-    activeGame_->start();
+    activeGame_->start(serverGameEdition_);
 
     GameStartNotificationMessage startMessage(activeGame_->state());
     const std::string payload = startMessage.toJson().dump();
@@ -381,7 +394,7 @@ void Server::endGameIfOver() {
     auto sockets = gameClientSockets();
 
     std::string winnerStr = state.gameOver == GameOver::Detectives ? "Detectives" : "Mr X";
-    std::string reasonStr = winnerStr + " win";
+    std::string reasonStr = !state.gameOverReason.empty() ? state.gameOverReason : (winnerStr + " win");
 
     GameEndMessage endMessage;
     endMessage.winner = winnerStr;
@@ -411,4 +424,20 @@ void Server::endGameIfOver() {
     lobbyManager_.setAllPlayersState(PlayerState::Lobby);
     activeGame_.reset();
     broadcastPlayerList();
+}
+
+
+void Server::updateEdition(GameEdition newGameEdition) {
+
+    auto sockets = snapshotSockets();
+    UpdateEditionMessage message(newGameEdition);
+    const std::string payload = message.toJson().dump() + "\n";
+
+    for (const auto &socket: sockets) {
+        if (socket) {
+            socket->write(payload);
+        }
+    }
+
+    std::cout << "[SEND] updateEdition" << std::endl;
 }

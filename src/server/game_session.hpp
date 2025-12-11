@@ -27,7 +27,7 @@ public:
     /**
      * @brief Initializes the game state and assigns roles/starting positions.
      */
-    void start();
+    void start(GameEdition finalEdition);
 
     /**
      * @brief Returns the immutable shared snapshot for broadcasting.
@@ -100,6 +100,8 @@ private:
     GameState state_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
+
+    void setGameOver(GameOver result, const std::string &reason);
 };
 
 #endif // GAMESESSION_HPP
