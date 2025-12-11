@@ -330,7 +330,7 @@ void LobbyFrame::Draw() {
         }
     } else {
         // GUEST VIEW: Read-only text
-        const char *editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (Scotland)";
+        const char *editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (London)";
         ImGui::Text("Map Edition: ");
         ImGui::SameLine();
         ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", editionLabel);

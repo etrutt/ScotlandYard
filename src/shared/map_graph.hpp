@@ -1,9 +1,9 @@
 #ifndef MAP_GRAPH_HPP
 #define MAP_GRAPH_HPP
 
+#include <set>
 #include <string>
 #include <vector>
-#include <set>
 
 #include <nlohmann/json.hpp>
 
