@@ -42,6 +42,7 @@ public:
      * @param errorReason Captures reason for failure for broadcasting
      * @return true on success, false on failure
      */
+
     bool applyMove(int playerId, TicketType ticket, int destination, std::string *errorReason = nullptr);
 
     /**

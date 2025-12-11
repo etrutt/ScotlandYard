@@ -11,8 +11,8 @@
 #include <string>
 #include <vector>
 
-extern bool GuiTesting;
 
+extern bool GuiTesting;
 ConnectionFrame::ConnectionFrame() {
     // Set default values for the text fields
     serverAddressBuffer_ = "127.0.0.1";

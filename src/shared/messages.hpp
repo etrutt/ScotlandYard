@@ -390,12 +390,6 @@ public:
 /**
  * @class ErrorMessage
  * @brief Server notification carrying a human-readable error string.
-
-
-
-
-
-
  */
 class ErrorMessage : public Message {
 public:

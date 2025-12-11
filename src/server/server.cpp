@@ -249,6 +249,7 @@ void Server::startGame() {
     const std::string payload = startMessage.toJson().dump();
     for (const auto &socket: gameClientSockets()) {
         if (socket) {
+
             socket->write(payload + "\n");
         }
     }

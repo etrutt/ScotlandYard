@@ -9,6 +9,7 @@
 #include "server/game_session.hpp"
 #include "server/lobby_manager.hpp"
 #include "server/player_directory.hpp"
+
 #include "server/turn_manager.hpp"
 #include "shared/game_state.hpp"
 #include "shared/map_graph.hpp"
@@ -277,6 +278,7 @@ TEST(WinConditionTest, MrXIsCorneredButNotHisTurn) {
     session.updatePlayerPosition(11, 13); // goes to 4
     session.updatePlayerPosition(10, 3);
     session.updatePlayerPosition(12, 46); // goes to 13
+
 
     EXPECT_EQ(session.state().currentPlayerId, 11);
     EXPECT_TRUE(session.applyMove(11, TicketType::Bus, 4));

@@ -16,6 +16,7 @@
 #include "shared/player_info.hpp"
 #include "shared/player_types.hpp"
 
+
 #include <SDL.h>
 #include <SDL_image.h>
 #include <SDL_opengl.h>
@@ -25,6 +26,7 @@ const char *ROLE_LABELS[] = {"None", "Mister X", "Detective"};
 
 extern bool GuiTesting;
 int gui_test_step = 0;
+
 
 // Helper Functions
 namespace {
@@ -41,6 +43,7 @@ namespace {
                 return " (Not Ready)";
         }
     }
+
 
     PlayerRole mapPreferenceToRole(LobbyFrame::RolePreference pref) {
         int index = static_cast<int>(pref);
@@ -156,9 +159,11 @@ void LobbyFrame::ProcessServerUpdates() {
                     shouldStartGame_ = true;
                     break;
                 }
+
                 case MessageType::UPDATE_EDITION: {
                     break;
                 }
+
                 default:
                     std::cerr << "Unexpected message type in lobby: " << static_cast<int>(message->getMessageType())
                               << std::endl;
@@ -190,6 +195,7 @@ void LobbyFrame::Draw() {
     // Process updates before drawing the new frame
     ProcessServerUpdates();
 
+
     // load image once
     if (!lobbyImageLoaded_) {
         LoadLobbyImage();
@@ -200,6 +206,7 @@ void LobbyFrame::Draw() {
     ImGui::Begin("Player List", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
+
 
     // ---- IMAGE: centered at the top ----
     if (lobbyImageLoaded_) {
@@ -336,11 +343,13 @@ void LobbyFrame::Draw() {
         ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", editionLabel);
     }
 
+
     // Button For setting Preference
     if (ImGui::Button("Set Preference", ImVec2(120, 0))) {
         HandleSetRolePreference();
     }
     ImGui::SameLine();
+
 
     // for GuiTesting flag and trying to dodge race condtions
     if (GuiTesting) {

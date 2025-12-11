@@ -38,7 +38,9 @@ bool g_hasStateSnapshot = false;
 ImFont *regularfont = nullptr;
 ImFont *numberfont = nullptr;
 
+
 bool GuiTesting = false;
+
 
 // --- Draw Helpers (The Fix) ---
 // These overloads allow the template to call Draw() uniformly,

@@ -267,6 +267,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     ImGui::SetNextWindowSize(ImVec2(map_width, map_height));
     ImGui::Begin("Map", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
+
                          ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBringToFrontOnFocus);
 
     // Handle all mouse interactions (zoom, pan, click)
@@ -453,6 +454,7 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
 
     // Chat input
     ImGui::PushItemWidth(-ImGui::GetFrameHeightWithSpacing() - 25);
+
     bool enter_pressed = ImGui::InputText("##ChatInput", m_input_buf, IM_ARRAYSIZE(m_input_buf),
                                           ImGuiInputTextFlags_EnterReturnsTrue);
     ImGui::SameLine();
@@ -463,11 +465,11 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
         }
         ImGui::SetKeyboardFocusHere(-1); // Refocus input text
     }
-
     ImGui::PopItemWidth();
 
     ImGui::End();
 }
+
 
 void MainFrame::drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x) {
 
@@ -509,6 +511,7 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
     ImGui::Begin("Player Tickets", nullptr,
+
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
     ImGui::Separator();
@@ -641,6 +644,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     bool isMisterX = (it->role == PlayerRole::MisterX);
 
     // 3. Configuration
+
     float icon_size = 60.0f;
     float padding = 15.0f;
     float text_height = 20.0f;
@@ -652,7 +656,8 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
     float total_width = (num_tickets * icon_size) + ((num_tickets - 1) * padding);
     float total_height = icon_size + text_height;
 
-    // 4. Calculate Position (same as your original)
+
+    // 4. Calculate Position
     ImVec2 viewportPos = ImGui::GetMainViewport()->Pos;
     float start_x = viewportPos.x + map_width - total_width - 20.0f;
     float start_y = viewportPos.y + map_height - total_height - 20.0f;
@@ -735,6 +740,7 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
 
         current_x += icon_size + padding;
     };
+
     drawSlot("Bus", TicketType::Bus);
     drawSlot("SBahn", TicketType::S_Bahn);
     drawSlot("IC", TicketType::Intercity);
