@@ -91,6 +91,11 @@ private:
 
 
     /**
+     * @brief Centers the map view on the local player's current node.
+     */
+    void centerMapOnPlayer(float map_width, float map_height);
+
+    /**
      * @brief Draws the Counter for Tickets
      */
     void drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x);

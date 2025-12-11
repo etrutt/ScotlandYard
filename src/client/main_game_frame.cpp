@@ -255,6 +255,33 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
 }
 
 
+void MainFrame::centerMapOnPlayer(float map_width, float map_height) {
+    // 1. Find the local player in the game state
+    auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
+                                 [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
+
+    if (playerIt == m_gameState.players.end())
+        return;
+
+    // 2. Find the coordinate of the node the player is currently on
+    // We iterate m_nodes because the vector index might not strictly match the Node ID
+    auto nodeIt =
+            std::find_if(m_nodes.begin(), m_nodes.end(), [&](const Node &n) { return n.index == playerIt->position; });
+
+    if (nodeIt != m_nodes.end()) {
+        // 3. Calculate the new origin to center this node
+        // Formula: CenterScreen - (NodePos * Zoom)
+        m_origin.x = (map_width * 0.5f) - (nodeIt->pos.x * m_zoom);
+        m_origin.y = (map_height * 0.5f) - (nodeIt->pos.y * m_zoom);
+
+        // 4. Clamp the values so we don't pan past the edge of the image
+        // (Reusing the same logic from handleMapControls)
+        m_origin.x = std::min(0.0f, std::max(m_origin.x, map_width - m_image_w * m_zoom));
+        m_origin.y = std::min(0.0f, std::max(m_origin.y, map_height - m_image_h * m_zoom));
+    }
+}
+
+
 void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom) {
     ImGui::SetNextWindowPos(ImVec2(0, 0));
     ImGui::SetNextWindowSize(ImVec2(map_width, map_height));
@@ -373,6 +400,22 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             ImGui::PopFont();
         }
     }
+
+    // === NEW: Center Button Overlay ===
+    // We place it in the top-right corner with some padding
+    float padding = 10.0f;
+    float btn_w = 100.0f;
+    float btn_h = 30.0f;
+
+    ImGui::SetCursorPos(ImVec2(map_width - btn_w - padding, padding));
+
+    // Optional: Make it slightly transparent so it doesn't block the map view too much
+    ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.8f);
+    if (ImGui::Button("Center View", ImVec2(btn_w, btn_h))) {
+        centerMapOnPlayer(map_width, map_height);
+    }
+    ImGui::PopStyleVar();
+
     ImGui::End();
 }
 
