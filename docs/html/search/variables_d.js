@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['text_0',['text',['../structChatEntry.html#a1eaf80cc15bbcb03f4bc9279f3b37d17',1,'ChatEntry']]],
-  ['ticket_1',['ticket',['../classSubmitMoveMessage.html#af9fbb4cc90dd86058a12268f57a03542',1,'SubmitMoveMessage::ticket'],['../structTravelLogEntry.html#a057bb5b21436b9594baade2e4a3ce5e0',1,'TravelLogEntry::ticket']]],
-  ['ticketinventories_2',['ticketInventories',['../structGameState.html#a4266f48cd33c390f9686a2d00dc9581a',1,'GameState']]],
-  ['ticketmanager_5f_3',['ticketManager_',['../classGameSession.html#ab65fad1178b45c783978cc16b000ff91',1,'GameSession']]],
-  ['tickets_4',['tickets',['../structTicketInventory.html#ac305cff0c91e58f5d5f107e67969c542',1,'TicketInventory']]],
-  ['tickets_5f_5',['tickets_',['../classTicketManager.html#af4543a9865bc7c14e6c78fefc837e576',1,'TicketManager']]],
-  ['travellog_6',['travelLog',['../structGameState.html#a3ae39bc63bbb39ba69dd249132a247ee',1,'GameState']]],
-  ['turn_5findex_5f_7',['turn_index_',['../classTurnManager.html#a509c104841d42b21a03120759b904dc5',1,'TurnManager']]],
-  ['turnmanager_5f_8',['turnManager_',['../classGameSession.html#a27d4190a3ef80c2fc6207ae20afcea84',1,'GameSession']]],
-  ['turnorder_5f_9',['turnOrder_',['../classTurnManager.html#a465f55ff4d7607fbd02a2fbce808d59a',1,'TurnManager']]]
+  ['reason_0',['reason',['../classGameEndMessage.html#a0b0f5096fcdb8a9b976ea0b50944161d',1,'GameEndMessage']]],
+  ['reason_5f_1',['reason_',['../classGameEndFrame.html#a23322d1a71996241bd95a3b09d9a3b73',1,'GameEndFrame']]],
+  ['regularfont_2',['regularfont',['../client_2main_8cpp.html#ae15cdf1b5163affc6ca7274ff7a53e5b',1,'regularfont:&#160;main.cpp'],['../style_8hpp.html#ae15cdf1b5163affc6ca7274ff7a53e5b',1,'regularfont:&#160;main.cpp']]],
+  ['revealed_3',['revealed',['../structTravelLogEntry.html#ab81b06e67f6c20b71048867a10b7351d',1,'TravelLogEntry']]],
+  ['revealrounds_5f_4',['revealRounds_',['../classTurnManager.html#acfa5dc908742897fbb8ef3c9052e0f79',1,'TurnManager']]],
+  ['role_5',['role',['../classRolePreferenceMessage.html#aa08ebbf83a0f345aca666ae0d4b1ea32',1,'RolePreferenceMessage::role'],['../structPlayerInfo.html#a9209aa1055305a601bc41b559e8a3610',1,'PlayerInfo::role']]],
+  ['role_5flabels_6',['ROLE_LABELS',['../lobby__frame_8cpp.html#ad30193cebbdf940f3e9210d462d34e8f',1,'lobby_frame.cpp']]],
+  ['round_7',['round',['../structGameState.html#acb38817aae619ae540ce3014992dec5c',1,'GameState::round'],['../structTravelLogEntry.html#afd7889fd3afad8d21e8bb63a116872b1',1,'TravelLogEntry::round']]],
+  ['running_8',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
+  ['running_5f_9',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
 ];

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['lobbyframe_0',['LobbyFrame',['../classLobbyFrame.html',1,'']]],
-  ['lobbymanager_1',['LobbyManager',['../classLobbyManager.html',1,'']]]
+  ['helpmessage_0',['HelpMessage',['../classHelpMessage.html',1,'']]]
 ];

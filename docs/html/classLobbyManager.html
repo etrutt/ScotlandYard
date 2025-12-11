@@ -123,45 +123,45 @@ Collaboration diagram for LobbyManager:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:af7d03b283034b1efd700a15a60f4fe2f" id="r_af7d03b283034b1efd700a15a60f4fe2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> = <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td></tr>
+<tr class="memitem:af7d03b283034b1efd700a15a60f4fe2f" id="r_af7d03b283034b1efd700a15a60f4fe2f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> = <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td></tr>
 <tr class="separator:af7d03b283034b1efd700a15a60f4fe2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a90c9e058037a31608cdd7fcbf0fd5f33" id="r_a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a90c9e058037a31608cdd7fcbf0fd5f33">LobbyManager</a> (<a class="el" href="classPlayerDirectory.html">PlayerDirectory</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">directory</a>)</td></tr>
+<tr class="memitem:a90c9e058037a31608cdd7fcbf0fd5f33" id="r_a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a90c9e058037a31608cdd7fcbf0fd5f33">LobbyManager</a> (<a class="el" href="classPlayerDirectory.html">PlayerDirectory</a> &amp;directory)</td></tr>
 <tr class="memdesc:a90c9e058037a31608cdd7fcbf0fd5f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a reference to the authoritative directory—no data copies are made.  <br /></td></tr>
 <tr class="separator:a90c9e058037a31608cdd7fcbf0fd5f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a75f48f3b602c01b7b858a8b688fbd610" id="r_a75f48f3b602c01b7b858a8b688fbd610"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a75f48f3b602c01b7b858a8b688fbd610">registerPlayer</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;name, std::shared_ptr&lt; sockpp::tcp_socket &gt; socket)</td></tr>
+<tr class="memitem:a75f48f3b602c01b7b858a8b688fbd610" id="r_a75f48f3b602c01b7b858a8b688fbd610"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structPlayerInfo.html">PlayerInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a75f48f3b602c01b7b858a8b688fbd610">registerPlayer</a> (int playerId, const std::string &amp;name, std::shared_ptr&lt; sockpp::tcp_socket &gt; socket)</td></tr>
 <tr class="memdesc:a75f48f3b602c01b7b858a8b688fbd610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a player and links the socket to the directory.  <br /></td></tr>
 <tr class="separator:a75f48f3b602c01b7b858a8b688fbd610"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0add3c75d533842133db6c86ce825e43" id="r_a0add3c75d533842133db6c86ce825e43"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a0add3c75d533842133db6c86ce825e43">getPlayerInfo</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:a0add3c75d533842133db6c86ce825e43" id="r_a0add3c75d533842133db6c86ce825e43"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a0add3c75d533842133db6c86ce825e43">getPlayerInfo</a> (int playerId) const</td></tr>
 <tr class="memdesc:a0add3c75d533842133db6c86ce825e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns lobby information for a single player.  <br /></td></tr>
 <tr class="separator:a0add3c75d533842133db6c86ce825e43"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a77e2b296c909190c32fc11a136243600" id="r_a77e2b296c909190c32fc11a136243600"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a77e2b296c909190c32fc11a136243600">removePlayer</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId)</td></tr>
+<tr class="memitem:a77e2b296c909190c32fc11a136243600" id="r_a77e2b296c909190c32fc11a136243600"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a77e2b296c909190c32fc11a136243600">removePlayer</a> (int playerId)</td></tr>
 <tr class="memdesc:a77e2b296c909190c32fc11a136243600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a player and returns the released connection handle.  <br /></td></tr>
 <tr class="separator:a77e2b296c909190c32fc11a136243600"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f4d143d339deb4c4273633ad0607b63" id="r_a7f4d143d339deb4c4273633ad0607b63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a7f4d143d339deb4c4273633ad0607b63">setPlayerState</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
+<tr class="memitem:a7f4d143d339deb4c4273633ad0607b63" id="r_a7f4d143d339deb4c4273633ad0607b63"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a7f4d143d339deb4c4273633ad0607b63">setPlayerState</a> (int playerId, <a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
 <tr class="memdesc:a7f4d143d339deb4c4273633ad0607b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the player's lobby state (ready/in lobby/in game).  <br /></td></tr>
 <tr class="separator:a7f4d143d339deb4c4273633ad0607b63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab05cc26276676c57a3ef854318c601ab" id="r_ab05cc26276676c57a3ef854318c601ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab05cc26276676c57a3ef854318c601ab">setPlayerRole</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a> role)</td></tr>
+<tr class="memitem:ab05cc26276676c57a3ef854318c601ab" id="r_ab05cc26276676c57a3ef854318c601ab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab05cc26276676c57a3ef854318c601ab">setPlayerRole</a> (int playerId, PlayerRole role)</td></tr>
 <tr class="memdesc:ab05cc26276676c57a3ef854318c601ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the requested role for a player still in the lobby.  <br /></td></tr>
 <tr class="separator:ab05cc26276676c57a3ef854318c601ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14f9526d3820a6f6aceb6fe1307e91f3" id="r_a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a14f9526d3820a6f6aceb6fe1307e91f3">areAllPlayersReady</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:a14f9526d3820a6f6aceb6fe1307e91f3" id="r_a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a14f9526d3820a6f6aceb6fe1307e91f3">areAllPlayersReady</a> () const</td></tr>
 <tr class="memdesc:a14f9526d3820a6f6aceb6fe1307e91f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the lobby can transition into a game.  <br /></td></tr>
 <tr class="separator:a14f9526d3820a6f6aceb6fe1307e91f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a059e27f8d830603625c1556e7cbec071" id="r_a059e27f8d830603625c1556e7cbec071"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a059e27f8d830603625c1556e7cbec071">hasPlayers</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:a059e27f8d830603625c1556e7cbec071" id="r_a059e27f8d830603625c1556e7cbec071"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a059e27f8d830603625c1556e7cbec071">hasPlayers</a> () const</td></tr>
 <tr class="memdesc:a059e27f8d830603625c1556e7cbec071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if any players are currently registered.  <br /></td></tr>
 <tr class="separator:a059e27f8d830603625c1556e7cbec071"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acb48669211186f99c3419833d1b3d1ef" id="r_acb48669211186f99c3419833d1b3d1ef"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; sockpp::tcp_socket &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#acb48669211186f99c3419833d1b3d1ef">socketFor</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> playerId) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:acb48669211186f99c3419833d1b3d1ef" id="r_acb48669211186f99c3419833d1b3d1ef"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; sockpp::tcp_socket &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#acb48669211186f99c3419833d1b3d1ef">socketFor</a> (int playerId) const</td></tr>
 <tr class="memdesc:acb48669211186f99c3419833d1b3d1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches the current socket for the specified player.  <br /></td></tr>
 <tr class="separator:acb48669211186f99c3419833d1b3d1ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af717cc848717509194797e761c273546" id="r_af717cc848717509194797e761c273546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af717cc848717509194797e761c273546">snapshotConnections</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:af717cc848717509194797e761c273546" id="r_af717cc848717509194797e761c273546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#af717cc848717509194797e761c273546">snapshotConnections</a> () const</td></tr>
 <tr class="memdesc:af717cc848717509194797e761c273546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns copies of the currently tracked connections.  <br /></td></tr>
 <tr class="separator:af717cc848717509194797e761c273546"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c50617a5a42ab8cc470b4553ac32e7b" id="r_a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a2c50617a5a42ab8cc470b4553ac32e7b">snapshotPlayerInfos</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:a2c50617a5a42ab8cc470b4553ac32e7b" id="r_a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a2c50617a5a42ab8cc470b4553ac32e7b">snapshotPlayerInfos</a> () const</td></tr>
 <tr class="memdesc:a2c50617a5a42ab8cc470b4553ac32e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns player info snapshots for every tracked player.  <br /></td></tr>
 <tr class="separator:a2c50617a5a42ab8cc470b4553ac32e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab684d53a3fb348ed5b107791816e1f6e" id="r_ab684d53a3fb348ed5b107791816e1f6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab684d53a3fb348ed5b107791816e1f6e">setAllPlayersState</a> (<a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
+<tr class="memitem:ab684d53a3fb348ed5b107791816e1f6e" id="r_ab684d53a3fb348ed5b107791816e1f6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ab684d53a3fb348ed5b107791816e1f6e">setAllPlayersState</a> (<a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a> state)</td></tr>
 <tr class="memdesc:ab684d53a3fb348ed5b107791816e1f6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the same state for every tracked player.  <br /></td></tr>
 <tr class="separator:ab684d53a3fb348ed5b107791816e1f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96d24fc34d3ab3144ab3bbabe2f8c49c" id="r_a96d24fc34d3ab3144ab3bbabe2f8c49c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#a96d24fc34d3ab3144ab3bbabe2f8c49c">releaseAllPlayers</a> ()</td></tr>
@@ -170,7 +170,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
-<tr class="memitem:ad2515ec73e58100dde750b89cb2344d3" id="r_ad2515ec73e58100dde750b89cb2344d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">static</a> std::vector&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ad2515ec73e58100dde750b89cb2344d3">connectionIds</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">connections</a>)</td></tr>
+<tr class="memitem:ad2515ec73e58100dde750b89cb2344d3" id="r_ad2515ec73e58100dde750b89cb2344d3"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLobbyManager.html#ad2515ec73e58100dde750b89cb2344d3">connectionIds</a> (const std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;connections)</td></tr>
 <tr class="memdesc:ad2515ec73e58100dde750b89cb2344d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper to extract player ids from connection snapshots.  <br /></td></tr>
 <tr class="separator:ad2515ec73e58100dde750b89cb2344d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -192,7 +192,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">using</a> <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> =  <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td>
+          <td class="memname">using <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> =  <a class="el" href="structPlayerDirectory_1_1PlayerConnection.html">PlayerDirectory::PlayerConnection</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -240,7 +240,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::areAllPlayersReady </td>
+          <td class="memname">bool LobbyManager::areAllPlayersReady </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -265,9 +265,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> &gt; LobbyManager::connectionIds </td>
+          <td class="memname">std::vector&lt; int &gt; LobbyManager::connectionIds </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">PlayerConnection</a> &gt; &amp;&#160;</td>
           <td class="paramname"><em>connections</em></td><td>)</td>
           <td></td>
         </tr>
@@ -295,7 +295,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::optional&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt; LobbyManager::getPlayerInfo </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td> const</td>
         </tr>
@@ -316,7 +316,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::hasPlayers </td>
+          <td class="memname">bool LobbyManager::hasPlayers </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -339,13 +339,13 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structPlayerInfo.html">PlayerInfo</a> LobbyManager::registerPlayer </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>name</em>, </td>
         </tr>
         <tr>
@@ -400,7 +400,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::optional&lt; <a class="el" href="classLobbyManager.html#af7d03b283034b1efd700a15a60f4fe2f">LobbyManager::PlayerConnection</a> &gt; LobbyManager::removePlayer </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td></td>
         </tr>
@@ -421,7 +421,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> LobbyManager::setAllPlayersState </td>
+          <td class="memname">void LobbyManager::setAllPlayersState </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1">PlayerState</a>&#160;</td>
           <td class="paramname"><em>state</em></td><td>)</td>
@@ -443,15 +443,15 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::setPlayerRole </td>
+          <td class="memname">bool LobbyManager::setPlayerRole </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a>&#160;</td>
+          <td class="paramtype">PlayerRole&#160;</td>
           <td class="paramname"><em>role</em>&#160;</td>
         </tr>
         <tr>
@@ -476,9 +476,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> LobbyManager::setPlayerState </td>
+          <td class="memname">bool LobbyManager::setPlayerState </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
         <tr>
@@ -555,7 +555,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">std::shared_ptr&lt; sockpp::tcp_socket &gt; LobbyManager::socketFor </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em></td><td>)</td>
           <td> const</td>
         </tr>

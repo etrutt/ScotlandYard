@@ -1,10 +1,15 @@
 <map id="src/client/style.hpp" name="src/client/style.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="64,5,209,31"/>
-<area shape="rect" id="Node000002" href="$client_2main_8cpp.html" title=" " alt="" coords="5,174,151,199"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,44,106,80,90,132,82,174,77,173,85,131,101,78,119,41"/>
-<area shape="rect" id="Node000003" href="$main__game__frame_8hpp.html" title=" " alt="" coords="115,79,278,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,40,184,77,180,80,152,43"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="161,129,96,176,92,172,158,125"/>
-<area shape="rect" id="Node000004" href="$main__game__frame_8cpp.html" title=" " alt="" coords="175,167,338,207"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="220,128,246,165,241,168,216,131"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="183,5,328,31"/>
+<area shape="rect" id="Node000002" href="$game__end__frame_8hpp.html" title=" " alt="" coords="64,79,217,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,41,170,81,167,76,225,36"/>
+<area shape="rect" id="Node000004" href="$client_2main_8cpp.html" title=" " alt="" coords="183,174,328,199"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="258,44,258,174,253,174,253,44"/>
+<area shape="rect" id="Node000005" href="$main__game__frame_8hpp.html" title=" " alt="" coords="293,79,455,119"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="286,36,347,76,344,81,283,41"/>
+<area shape="rect" id="Node000003" href="$game__end__frame_8cpp.html" title=" " alt="" coords="5,167,159,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,131,97,168,93,165,118,128"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="179,125,241,171,238,176,176,129"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="338,129,273,176,270,172,335,125"/>
+<area shape="rect" id="Node000006" href="$main__game__frame_8cpp.html" title=" " alt="" coords="353,167,515,207"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="397,128,423,165,419,168,393,131"/>
 </map>

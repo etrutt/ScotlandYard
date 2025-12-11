@@ -15,6 +15,9 @@ var messages_8hpp =
     [ "SendChatMessage", "classSendChatMessage.html", "classSendChatMessage" ],
     [ "BroadcastChatMessage", "classBroadcastChatMessage.html", "classBroadcastChatMessage" ],
     [ "ErrorMessage", "classErrorMessage.html", "classErrorMessage" ],
+    [ "UpdateEditionMessage", "classUpdateEditionMessage.html", "classUpdateEditionMessage" ],
+    [ "SetEditionMessage", "classSetEditionMessage.html", "classSetEditionMessage" ],
+    [ "HelpMessage", "classHelpMessage.html", "classHelpMessage" ],
     [ "IMPLEMENT_EMPTY_MESSAGE_TOJSON", "messages_8hpp.html#a6187b3a1b101367f57900df630748fb0", null ],
     [ "IMPLEMENT_MESSAGE_TOJSON", "messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a", null ],
     [ "MessageType", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013", [
@@ -25,14 +28,17 @@ var messages_8hpp =
       [ "GAME_END", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaf8eed899b8468ec048ca80310aec862", null ],
       [ "BROADCAST_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713", null ],
       [ "ERROR", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5", null ],
+      [ "HEAD", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8", null ],
+      [ "UPDATE_EDITION", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86", null ],
+      [ "HELP", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff", null ],
       [ "SET_NAME", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2", null ],
       [ "ROLE_PREFERENCE", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaa1bb6526351bac0322f3e953dac0e5f", null ],
       [ "READY", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489", null ],
       [ "START_GAME", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec", null ],
       [ "SUBMIT_MOVE", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481", null ],
       [ "DOUBLE_MOVE", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665", null ],
-      [ "SEND_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d", null ]
+      [ "SEND_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d", null ],
+      [ "SET_EDITION", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a", null ]
     ] ],
-    [ "messageTypeToString", "messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a", null ],
-    [ "stringToMessageType", "messages_8hpp.html#a996ecfe2babea256a4649aadbf0661be", null ]
+    [ "stringToMessageType", "messages_8hpp.html#a5b9e83775e331acaf15d7c2ce157f3f9", null ]
 ];

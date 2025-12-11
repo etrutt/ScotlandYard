@@ -1,13 +1,14 @@
 var classMainFrame =
 [
-    [ "Node", "structMainFrame_1_1Node.html", "structMainFrame_1_1Node" ],
-    [ "MainFrame", "classMainFrame.html#affe79dcb9b32aaf5b4b1563272c327c1", null ],
+    [ "MainFrame", "classMainFrame.html#a026e420233e7dc6b9c1a20aa5994fc48", null ],
     [ "~MainFrame", "classMainFrame.html#a0cfd88ece4836e0ea5430bd55370bf11", null ],
+    [ "centerMapOnPlayer", "classMainFrame.html#a8960ff415086cb2aff292fc4609aae83", null ],
     [ "Draw", "classMainFrame.html#a6f0c7878f823e07507daee125751b7a7", null ],
     [ "drawChatPanel", "classMainFrame.html#a58f105132f6adaf97744d0b938e0b630", null ],
     [ "drawMapPanel", "classMainFrame.html#a51ee89af7f417ca815540ee95e68a01a", null ],
+    [ "drawMrXTable", "classMainFrame.html#a7e1e5a33551c574a48103ed0674c1a38", null ],
     [ "drawOwnTickets", "classMainFrame.html#a0b8bffe948dfef10be81e433876ba421", null ],
-    [ "drawTicketCounter", "classMainFrame.html#a27c8a608e5d26920613fd75c8c95a509", null ],
+    [ "drawTicketCounterandLog", "classMainFrame.html#aff426e4908d25843202642dd8c5f1f4d", null ],
     [ "handleMapControls", "classMainFrame.html#ac946e403ff417a2612dc9fd714e2d71e", null ],
     [ "isPointInsideCircle", "classMainFrame.html#a0e7610bd93f8a52d0066662e102e300f", null ],
     [ "loadMapTexture", "classMainFrame.html#a1c54a16c416d3c7d6b1cff5a2d7653d3", null ],
@@ -16,7 +17,10 @@ var classMainFrame =
     [ "updateGameState", "classMainFrame.html#a461b819cbb5dcf55a1fd8d709cea8cfc", null ],
     [ "updateMessages", "classMainFrame.html#a800b0c866f4fb0d182a1441f678e3646", null ],
     [ "client_", "classMainFrame.html#a1ba3aa08180f01d64a9777253c08b840", null ],
-    [ "m_base_node_radius", "classMainFrame.html#ab4073f2f8ad89a396670c74e63e5e9bc", null ],
+    [ "double_rounds", "classMainFrame.html#a7bbd1f81617589ea39dd75192bc0230c", null ],
+    [ "doublemove_", "classMainFrame.html#a5b74cfdd87470527df93b5e0fd7adb01", null ],
+    [ "first_double_used", "classMainFrame.html#ad1deae529440c37b6fc6811b1b5931b4", null ],
+    [ "m_base_node_radius", "classMainFrame.html#aea136cadfde2279352104cc9e62e3eaa", null ],
     [ "m_gameState", "classMainFrame.html#ad1d83f70435668f9e0c15e567499bd2e", null ],
     [ "m_image_h", "classMainFrame.html#a25fa4488ad56ead642845c0ba870114f", null ],
     [ "m_image_w", "classMainFrame.html#a53ffee4ca39e189894fba4eb7073e60b", null ],
@@ -30,8 +34,11 @@ var classMainFrame =
     [ "m_origin", "classMainFrame.html#abd9c599896d9d67cdac241e714476b4d", null ],
     [ "m_pan_start_mouse", "classMainFrame.html#aa434fec52cd775dbeed27aed6eb5e4da", null ],
     [ "m_pan_start_origin", "classMainFrame.html#a99a05ef8e3121c8272fd79c4e75ad614", null ],
+    [ "m_selectedTicket", "classMainFrame.html#a6cee9d4b87c485b7dbd4264d69327e9f", null ],
+    [ "m_showMrXLog", "classMainFrame.html#af44d0f39e37ab26ee8f9a2eb94b3f291", null ],
     [ "m_textureID", "classMainFrame.html#a5e5bdcb18a2653d0caf4a785c3536487", null ],
     [ "m_ticket_textures", "classMainFrame.html#ab167bd03cb44fae28a695c4b9c18240e", null ],
     [ "m_zoom", "classMainFrame.html#a4d39493bb1b4964d95e9dfe85737763d", null ],
-    [ "m_zoom_speed", "classMainFrame.html#a472912b9acad0169934dffce49d105df", null ]
+    [ "m_zoom_speed", "classMainFrame.html#a472912b9acad0169934dffce49d105df", null ],
+    [ "second_double_used", "classMainFrame.html#a6bfa37cad22b69d8b19a16f8b7c83dac", null ]
 ];

@@ -1,6 +1,23 @@
 var searchData=
 [
-  ['keep_20the_20ui_20familiar_0',['Aliases mirror the German naming used in the board game to keep the UI familiar.',['../ticket__inventory_8hpp.html#autotoc_md4',1,'']]],
-  ['keeps_20raw_20identifiers_20so_20uis_20can_20decide_20whether_20to_20render_20names_20or_20avatar_20placeholders_1',['The structure keeps raw identifiers so UIs can decide whether to render names or avatar placeholders.',['../structChatEntry.html#autotoc_md0',1,'']]],
-  ['known_20position_2',['Captures lobby state, claimed role, and—once the game starts—the player&apos;s latest known position.',['../structPlayerInfo.html#autotoc_md2',1,'']]]
+  ['lastviewh_5f_0',['lastViewH_',['../classGameEndFrame.html#a4e1d915346d96a70b6187b32f48b79a3',1,'GameEndFrame']]],
+  ['lastvieww_5f_1',['lastViewW_',['../classGameEndFrame.html#abdd2815acc2d3d5a4cc4eb1174152534',1,'GameEndFrame']]],
+  ['listenerthread_2',['listenerThread',['../classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7',1,'Client']]],
+  ['listenforservermessages_3',['listenForServerMessages',['../classClient.html#a4bf5378d96ec3b1106d89d62518d2437',1,'Client']]],
+  ['loadfromfile_4',['loadFromFile',['../classMapGraph.html#a23d448317cc38b6a33563c7fcc95d0ae',1,'MapGraph']]],
+  ['loadlobbyimage_5',['LoadLobbyImage',['../classLobbyFrame.html#a6556d28b90380c102891109d39b26523',1,'LobbyFrame']]],
+  ['loadmaptexture_6',['loadmaptexture',['../classMainFrame.html#a1c54a16c416d3c7d6b1cff5a2d7653d3',1,'MainFrame::loadMapTexture()'],['../classGameEndFrame.html#aedff3df746724125916711460d7b1571',1,'GameEndFrame::loadMapTexture()']]],
+  ['loadtexturefromfile_7',['loadtexturefromfile',['../classMainFrame.html#a70c16c95c782e9af6b9f864c02629766',1,'MainFrame::loadTextureFromFile()'],['../classGameEndFrame.html#a612bf6fa0f21f8e883feabb8204b64f7',1,'GameEndFrame::loadTextureFromFile()']]],
+  ['lobby_8',['Lobby',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1a0d4c3d1b3f0c14e4aae9e9598ed745db',1,'player_types.hpp']]],
+  ['lobby_5fframe_2ecpp_9',['lobby_frame.cpp',['../lobby__frame_8cpp.html',1,'']]],
+  ['lobby_5fframe_2ehpp_10',['lobby_frame.hpp',['../lobby__frame_8hpp.html',1,'']]],
+  ['lobby_5fmanager_2ecpp_11',['lobby_manager.cpp',['../lobby__manager_8cpp.html',1,'']]],
+  ['lobby_5fmanager_2ehpp_12',['lobby_manager.hpp',['../lobby__manager_8hpp.html',1,'']]],
+  ['lobbyframe_13',['lobbyframe',['../classLobbyFrame.html#a0317bfbedc229a347508897980d7bc97',1,'LobbyFrame::LobbyFrame()'],['../classLobbyFrame.html',1,'LobbyFrame']]],
+  ['lobbyimageheight_5f_14',['lobbyImageHeight_',['../classLobbyFrame.html#af8bf3e2d8f17c5ee740d3f4d862e0d20',1,'LobbyFrame']]],
+  ['lobbyimageloaded_5f_15',['lobbyImageLoaded_',['../classLobbyFrame.html#ac95269053323782b9c5accc6b566ebd7',1,'LobbyFrame']]],
+  ['lobbyimagetex_5f_16',['lobbyImageTex_',['../classLobbyFrame.html#a3d731c0e204b009ead5c190791e4d826',1,'LobbyFrame']]],
+  ['lobbyimagewidth_5f_17',['lobbyImageWidth_',['../classLobbyFrame.html#acf36a4dfdb90e0fa703695597e1ba597',1,'LobbyFrame']]],
+  ['lobbymanager_18',['lobbymanager',['../classLobbyManager.html',1,'LobbyManager'],['../classLobbyManager.html#a90c9e058037a31608cdd7fcbf0fd5f33',1,'LobbyManager::LobbyManager()']]],
+  ['lobbymanager_5f_19',['lobbyManager_',['../classServer.html#a9dacff849f4f883b81ddebd5c6dfa79d',1,'Server']]]
 ];

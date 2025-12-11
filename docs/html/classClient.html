@@ -112,55 +112,64 @@ $(document).ready(function(){initNavTree('classClient.html',''); initResizable()
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a33caf028d863692b9ba451c0db3a52d9" id="r_a33caf028d863692b9ba451c0db3a52d9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a33caf028d863692b9ba451c0db3a52d9">Client</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">serverAddress</a>, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">port</a>, std::string <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">playerName</a>)</td></tr>
+<tr class="memitem:a33caf028d863692b9ba451c0db3a52d9" id="r_a33caf028d863692b9ba451c0db3a52d9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a33caf028d863692b9ba451c0db3a52d9">Client</a> (const std::string &amp;serverAddress, int port, std::string playerName)</td></tr>
 <tr class="memdesc:a33caf028d863692b9ba451c0db3a52d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes a connection and starts the background receive loop.  <br /></td></tr>
 <tr class="separator:a33caf028d863692b9ba451c0db3a52d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a840e519ca781888cbd54181572ebe3a7" id="r_a840e519ca781888cbd54181572ebe3a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a840e519ca781888cbd54181572ebe3a7">~Client</a> ()</td></tr>
 <tr class="memdesc:a840e519ca781888cbd54181572ebe3a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joins the receive thread and closes the socket on destruction.  <br /></td></tr>
 <tr class="separator:a840e519ca781888cbd54181572ebe3a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa212e5ed6feef81f285b99b72bf7ab6a" id="r_aa212e5ed6feef81f285b99b72bf7ab6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#aa212e5ed6feef81f285b99b72bf7ab6a">sendAction</a> (nlohmann::json &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">actionJson</a>)</td></tr>
+<tr class="memitem:aa212e5ed6feef81f285b99b72bf7ab6a" id="r_aa212e5ed6feef81f285b99b72bf7ab6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#aa212e5ed6feef81f285b99b72bf7ab6a">sendAction</a> (nlohmann::json &amp;actionJson)</td></tr>
 <tr class="memdesc:aa212e5ed6feef81f285b99b72bf7ab6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a raw JSON payload with no additional validation.  <br /></td></tr>
 <tr class="separator:aa212e5ed6feef81f285b99b72bf7ab6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f73e02bcf5e128fe7d645a32a73a441" id="r_a7f73e02bcf5e128fe7d645a32a73a441"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a7f73e02bcf5e128fe7d645a32a73a441">setUpdateCallback</a> (std::function&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>(<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;)&gt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">callback</a>)</td></tr>
+<tr class="memitem:a7f73e02bcf5e128fe7d645a32a73a441" id="r_a7f73e02bcf5e128fe7d645a32a73a441"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a7f73e02bcf5e128fe7d645a32a73a441">setUpdateCallback</a> (std::function&lt; void(const std::string &amp;)&gt; callback)</td></tr>
 <tr class="memdesc:a7f73e02bcf5e128fe7d645a32a73a441"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a listener that receives every JSON payload emitted by the server.  <br /></td></tr>
 <tr class="separator:a7f73e02bcf5e128fe7d645a32a73a441"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6230d9875850ae2720a943e104abedf0" id="r_a6230d9875850ae2720a943e104abedf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a6230d9875850ae2720a943e104abedf0">sendName</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">playerName</a>)</td></tr>
+<tr class="memitem:a6230d9875850ae2720a943e104abedf0" id="r_a6230d9875850ae2720a943e104abedf0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a6230d9875850ae2720a943e104abedf0">sendName</a> (const std::string &amp;playerName)</td></tr>
 <tr class="memdesc:a6230d9875850ae2720a943e104abedf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the local player's name to the server.  <br /></td></tr>
 <tr class="separator:a6230d9875850ae2720a943e104abedf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a11466999f9d2382458b227ca20f7081e" id="r_a11466999f9d2382458b227ca20f7081e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a11466999f9d2382458b227ca20f7081e">sendRolePreference</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">selectedRole</a>)</td></tr>
+<tr class="memitem:a11466999f9d2382458b227ca20f7081e" id="r_a11466999f9d2382458b227ca20f7081e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a11466999f9d2382458b227ca20f7081e">sendRolePreference</a> (PlayerRole selectedRole)</td></tr>
 <tr class="memdesc:a11466999f9d2382458b227ca20f7081e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Informs the server about the preferred role.  <br /></td></tr>
 <tr class="separator:a11466999f9d2382458b227ca20f7081e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28374c7076ea25cd94413dea82238e9d" id="r_a28374c7076ea25cd94413dea82238e9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a28374c7076ea25cd94413dea82238e9d">toggleReady</a> ()</td></tr>
+<tr class="memitem:a28374c7076ea25cd94413dea82238e9d" id="r_a28374c7076ea25cd94413dea82238e9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a28374c7076ea25cd94413dea82238e9d">toggleReady</a> ()</td></tr>
 <tr class="memdesc:a28374c7076ea25cd94413dea82238e9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggles the ready state for this client.  <br /></td></tr>
 <tr class="separator:a28374c7076ea25cd94413dea82238e9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a413a49ec5f73926885b4615eae6c8df6" id="r_a413a49ec5f73926885b4615eae6c8df6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a413a49ec5f73926885b4615eae6c8df6">sendStartGame</a> ()</td></tr>
+<tr class="memitem:a413a49ec5f73926885b4615eae6c8df6" id="r_a413a49ec5f73926885b4615eae6c8df6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a413a49ec5f73926885b4615eae6c8df6">sendStartGame</a> ()</td></tr>
 <tr class="memdesc:a413a49ec5f73926885b4615eae6c8df6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the host to start the game.  <br /></td></tr>
 <tr class="separator:a413a49ec5f73926885b4615eae6c8df6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae69080c3a43951af4c45ef895089f33b" id="r_ae69080c3a43951af4c45ef895089f33b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#ae69080c3a43951af4c45ef895089f33b">submitMove</a> (<a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> destination)</td></tr>
+<tr class="memitem:ae69080c3a43951af4c45ef895089f33b" id="r_ae69080c3a43951af4c45ef895089f33b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#ae69080c3a43951af4c45ef895089f33b">submitMove</a> (<a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a> ticket, int destination)</td></tr>
 <tr class="memdesc:ae69080c3a43951af4c45ef895089f33b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Submits a move (ticket + destination) to the server.  <br /></td></tr>
 <tr class="separator:ae69080c3a43951af4c45ef895089f33b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a988a1ef39d0e9afa2434acf659b89b02" id="r_a988a1ef39d0e9afa2434acf659b89b02"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a988a1ef39d0e9afa2434acf659b89b02">sendChat</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;text)</td></tr>
+<tr class="memitem:affd8b0b27d87ba9b3bf66310d0b4e385" id="r_affd8b0b27d87ba9b3bf66310d0b4e385"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#affd8b0b27d87ba9b3bf66310d0b4e385">submitDoubleMove</a> ()</td></tr>
+<tr class="memdesc:affd8b0b27d87ba9b3bf66310d0b4e385"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes double move. <a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> prompts Mr.X twice.  <br /></td></tr>
+<tr class="separator:affd8b0b27d87ba9b3bf66310d0b4e385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a988a1ef39d0e9afa2434acf659b89b02" id="r_a988a1ef39d0e9afa2434acf659b89b02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a988a1ef39d0e9afa2434acf659b89b02">sendChat</a> (const std::string &amp;text)</td></tr>
 <tr class="memdesc:a988a1ef39d0e9afa2434acf659b89b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a chat message to the shared lobby channel.  <br /></td></tr>
 <tr class="separator:a988a1ef39d0e9afa2434acf659b89b02"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2e42126e96eaf9bd36c5e72ff6a3aca0" id="r_a2e42126e96eaf9bd36c5e72ff6a3aca0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a2e42126e96eaf9bd36c5e72ff6a3aca0">getPlayerId</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:afd10344af9d2fad05a88462c1fb203c2" id="r_afd10344af9d2fad05a88462c1fb203c2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#afd10344af9d2fad05a88462c1fb203c2">sendNewEdition</a> (<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a> selectedGameEdition)</td></tr>
+<tr class="separator:afd10344af9d2fad05a88462c1fb203c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e42126e96eaf9bd36c5e72ff6a3aca0" id="r_a2e42126e96eaf9bd36c5e72ff6a3aca0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a2e42126e96eaf9bd36c5e72ff6a3aca0">getPlayerId</a> () const</td></tr>
 <tr class="memdesc:a2e42126e96eaf9bd36c5e72ff6a3aca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the server-assigned player id.  <br /></td></tr>
 <tr class="separator:a2e42126e96eaf9bd36c5e72ff6a3aca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aab530f2940b354f151bc6bee5e9256b3" id="r_aab530f2940b354f151bc6bee5e9256b3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#aab530f2940b354f151bc6bee5e9256b3">getPlayerList</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:aab530f2940b354f151bc6bee5e9256b3" id="r_aab530f2940b354f151bc6bee5e9256b3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#aab530f2940b354f151bc6bee5e9256b3">getPlayerList</a> () const</td></tr>
 <tr class="memdesc:aab530f2940b354f151bc6bee5e9256b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the latest cached lobby snapshot for UI consumption.  <br /></td></tr>
 <tr class="separator:aab530f2940b354f151bc6bee5e9256b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3cc33a42f3100bb9cbcb9778aea099ba" id="r_a3cc33a42f3100bb9cbcb9778aea099ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba">areAllPlayersReady</a> () <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a></td></tr>
+<tr class="memitem:a3cc33a42f3100bb9cbcb9778aea099ba" id="r_a3cc33a42f3100bb9cbcb9778aea099ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba">areAllPlayersReady</a> () const</td></tr>
 <tr class="memdesc:a3cc33a42f3100bb9cbcb9778aea099ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the cached lobby snapshot against the server readiness rules.  <br /></td></tr>
 <tr class="separator:a3cc33a42f3100bb9cbcb9778aea099ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22614c3e4c3bf22a73ac32ed8074b33a" id="r_a22614c3e4c3bf22a73ac32ed8074b33a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a22614c3e4c3bf22a73ac32ed8074b33a">setTempEdition</a> (<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a> temp)</td></tr>
+<tr class="separator:a22614c3e4c3bf22a73ac32ed8074b33a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9805da35e090c1cb9032c9553db588a8" id="r_a9805da35e090c1cb9032c9553db588a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a9805da35e090c1cb9032c9553db588a8">getTempEdition</a> ()</td></tr>
+<tr class="separator:a9805da35e090c1cb9032c9553db588a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a4bf5378d96ec3b1106d89d62518d2437" id="r_a4bf5378d96ec3b1106d89d62518d2437"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a4bf5378d96ec3b1106d89d62518d2437">listenForServerMessages</a> ()</td></tr>
+<tr class="memitem:a4bf5378d96ec3b1106d89d62518d2437" id="r_a4bf5378d96ec3b1106d89d62518d2437"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a4bf5378d96ec3b1106d89d62518d2437">listenForServerMessages</a> ()</td></tr>
 <tr class="memdesc:a4bf5378d96ec3b1106d89d62518d2437"><td class="mdescLeft">&#160;</td><td class="mdescRight">Background loop reading from the socket while connected.  <br /></td></tr>
 <tr class="separator:a4bf5378d96ec3b1106d89d62518d2437"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adcb8fbaa3bb23e335f07410535b1a3e7" id="r_adcb8fbaa3bb23e335f07410535b1a3e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7">handleServerMessage</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;message)</td></tr>
+<tr class="memitem:adcb8fbaa3bb23e335f07410535b1a3e7" id="r_adcb8fbaa3bb23e335f07410535b1a3e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7">handleServerMessage</a> (const nlohmann::json &amp;message)</td></tr>
 <tr class="memdesc:adcb8fbaa3bb23e335f07410535b1a3e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deserializes a server message and applies the corresponding side effects.  <br /></td></tr>
 <tr class="separator:adcb8fbaa3bb23e335f07410535b1a3e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a13fe800af42975242c07d6bee59bfdc9" id="r_a13fe800af42975242c07d6bee59bfdc9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a13fe800af42975242c07d6bee59bfdc9">notifyUpdate</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;message)</td></tr>
+<tr class="memitem:a13fe800af42975242c07d6bee59bfdc9" id="r_a13fe800af42975242c07d6bee59bfdc9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a13fe800af42975242c07d6bee59bfdc9">notifyUpdate</a> (const std::string &amp;message)</td></tr>
 <tr class="memdesc:a13fe800af42975242c07d6bee59bfdc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delivers the raw JSON payload to the callback, buffering if none is set yet.  <br /></td></tr>
 <tr class="separator:a13fe800af42975242c07d6bee59bfdc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -170,16 +179,18 @@ Private Attributes</h2></td></tr>
 <tr class="separator:afb5752ddf8e204237a79d16fe6f14849"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83cb2e17f2254fd7b36d197426ef2fb7" id="r_a83cb2e17f2254fd7b36d197426ef2fb7"><td class="memItemLeft" align="right" valign="top">std::thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7">listenerThread</a></td></tr>
 <tr class="separator:a83cb2e17f2254fd7b36d197426ef2fb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afdba4546c270e572428d05e9c3ff2f54" id="r_afdba4546c270e572428d05e9c3ff2f54"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#afdba4546c270e572428d05e9c3ff2f54">playerId</a> = -1</td></tr>
+<tr class="memitem:afdba4546c270e572428d05e9c3ff2f54" id="r_afdba4546c270e572428d05e9c3ff2f54"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#afdba4546c270e572428d05e9c3ff2f54">playerId</a> = -1</td></tr>
 <tr class="separator:afdba4546c270e572428d05e9c3ff2f54"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5fc755bb86b0a21800550bd0d9dae821" id="r_a5fc755bb86b0a21800550bd0d9dae821"><td class="memItemLeft" align="right" valign="top">std::function&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>(<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a5fc755bb86b0a21800550bd0d9dae821">updateCallback</a></td></tr>
+<tr class="memitem:a5fc755bb86b0a21800550bd0d9dae821" id="r_a5fc755bb86b0a21800550bd0d9dae821"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const std::string &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a5fc755bb86b0a21800550bd0d9dae821">updateCallback</a></td></tr>
 <tr class="separator:a5fc755bb86b0a21800550bd0d9dae821"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a01ccca9b7ee80dc295837600199ad452" id="r_a01ccca9b7ee80dc295837600199ad452"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a01ccca9b7ee80dc295837600199ad452">pendingMessage</a></td></tr>
 <tr class="separator:a01ccca9b7ee80dc295837600199ad452"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adeacd725b6a8822d1a2174b74bda385a" id="r_adeacd725b6a8822d1a2174b74bda385a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#adeacd725b6a8822d1a2174b74bda385a">running</a> = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">true</a></td></tr>
+<tr class="memitem:adeacd725b6a8822d1a2174b74bda385a" id="r_adeacd725b6a8822d1a2174b74bda385a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#adeacd725b6a8822d1a2174b74bda385a">running</a> = true</td></tr>
 <tr class="separator:adeacd725b6a8822d1a2174b74bda385a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3abeb802ddbda14f0a5c43796970454d" id="r_a3abeb802ddbda14f0a5c43796970454d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPlayerInfo.html">PlayerInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#a3abeb802ddbda14f0a5c43796970454d">playerList_</a></td></tr>
 <tr class="separator:a3abeb802ddbda14f0a5c43796970454d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa942f8daced704e3bef8f005cabc5fd5" id="r_aa942f8daced704e3bef8f005cabc5fd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClient.html#aa942f8daced704e3bef8f005cabc5fd5">tempEdition_</a> = <a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a></td></tr>
+<tr class="separator:aa942f8daced704e3bef8f005cabc5fd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates. </p>
@@ -196,13 +207,13 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">Client::Client </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>serverAddress</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>port</em>, </td>
         </tr>
         <tr>
@@ -254,7 +265,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> Client::areAllPlayersReady </td>
+          <td class="memname">bool Client::areAllPlayersReady </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -264,7 +275,7 @@ Private Attributes</h2></td></tr>
 
 <p>Evaluates the cached lobby snapshot against the server readiness rules. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00126">126</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00150">150</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -275,7 +286,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> Client::getPlayerId </td>
+          <td class="memname">int Client::getPlayerId </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -285,7 +296,7 @@ Private Attributes</h2></td></tr>
 
 <p>Returns the server-assigned player id. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00161">161</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00186">186</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -306,7 +317,26 @@ Private Attributes</h2></td></tr>
 
 <p>Returns the latest cached lobby snapshot for UI consumption. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00124">124</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00148">148</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9805da35e090c1cb9032c9553db588a8" name="a9805da35e090c1cb9032c9553db588a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9805da35e090c1cb9032c9553db588a8">&#9670;&#160;</a></span>getTempEdition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a> Client::getTempEdition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00235">235</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -320,9 +350,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::handleServerMessage </td>
+          <td class="memname">void Client::handleServerMessage </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> nlohmann::json &amp;&#160;</td>
+          <td class="paramtype">const nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>message</em></td><td>)</td>
           <td></td>
         </tr>
@@ -337,7 +367,7 @@ Private Attributes</h2></td></tr>
 <p>Deserializes a server message and applies the corresponding side effects. </p>
 <p>Updates cached lobby data and fires the update callback if one is registered. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00066">66</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00075">75</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -351,7 +381,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::listenForServerMessages </td>
+          <td class="memname">void Client::listenForServerMessages </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -381,9 +411,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::notifyUpdate </td>
+          <td class="memname">void Client::notifyUpdate </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>message</em></td><td>)</td>
           <td></td>
         </tr>
@@ -397,7 +427,7 @@ Private Attributes</h2></td></tr>
 
 <p>Delivers the raw JSON payload to the callback, buffering if none is set yet. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00116">116</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00140">140</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -408,7 +438,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::sendAction </td>
+          <td class="memname">void Client::sendAction </td>
           <td>(</td>
           <td class="paramtype">nlohmann::json &amp;&#160;</td>
           <td class="paramname"><em>actionJson</em></td><td>)</td>
@@ -420,7 +450,7 @@ Private Attributes</h2></td></tr>
 <p>Sends a raw JSON payload with no additional validation. </p>
 <p>Used internally by the typed helper methods; callers are expected to pass already-formed protocol messages. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00139">139</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00163">163</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -431,9 +461,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::sendChat </td>
+          <td class="memname">void Client::sendChat </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>text</em></td><td>)</td>
           <td></td>
         </tr>
@@ -442,7 +472,7 @@ Private Attributes</h2></td></tr>
 
 <p>Sends a chat message to the shared lobby channel. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00181">181</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00206">206</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -453,9 +483,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::sendName </td>
+          <td class="memname">void Client::sendName </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>playerName</em></td><td>)</td>
           <td></td>
         </tr>
@@ -464,7 +494,27 @@ Private Attributes</h2></td></tr>
 
 <p>Sends the local player's name to the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00155">155</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00180">180</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+
+</div>
+</div>
+<a id="afd10344af9d2fad05a88462c1fb203c2" name="afd10344af9d2fad05a88462c1fb203c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd10344af9d2fad05a88462c1fb203c2">&#9670;&#160;</a></span>sendNewEdition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Client::sendNewEdition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>&#160;</td>
+          <td class="paramname"><em>selectedGameEdition</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00227">227</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -475,9 +525,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::sendRolePreference </td>
+          <td class="memname">void Client::sendRolePreference </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">PlayerRole</a>&#160;</td>
+          <td class="paramtype">PlayerRole&#160;</td>
           <td class="paramname"><em>selectedRole</em></td><td>)</td>
           <td></td>
         </tr>
@@ -486,7 +536,7 @@ Private Attributes</h2></td></tr>
 
 <p>Informs the server about the preferred role. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00163">163</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00188">188</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -497,7 +547,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::sendStartGame </td>
+          <td class="memname">void Client::sendStartGame </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -507,7 +557,27 @@ Private Attributes</h2></td></tr>
 
 <p>Requests the host to start the game. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00175">175</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00200">200</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a22614c3e4c3bf22a73ac32ed8074b33a" name="a22614c3e4c3bf22a73ac32ed8074b33a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22614c3e4c3bf22a73ac32ed8074b33a">&#9670;&#160;</a></span>setTempEdition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Client::setTempEdition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>&#160;</td>
+          <td class="paramname"><em>temp</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00234">234</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -518,9 +588,9 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::setUpdateCallback </td>
+          <td class="memname">void Client::setUpdateCallback </td>
           <td>(</td>
-          <td class="paramtype">std::function&lt; <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>(<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;)&gt;&#160;</td>
+          <td class="paramtype">std::function&lt; void(const std::string &amp;)&gt;&#160;</td>
           <td class="paramname"><em>callback</em></td><td>)</td>
           <td></td>
         </tr>
@@ -530,7 +600,28 @@ Private Attributes</h2></td></tr>
 <p>Registers a listener that receives every JSON payload emitted by the server. </p>
 <p>The callback is invoked from the listening thread. Keep handlers lightweight and defer long work to the UI thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00146">146</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00171">171</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+
+</div>
+</div>
+<a id="affd8b0b27d87ba9b3bf66310d0b4e385" name="affd8b0b27d87ba9b3bf66310d0b4e385"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affd8b0b27d87ba9b3bf66310d0b4e385">&#9670;&#160;</a></span>submitDoubleMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Client::submitDoubleMove </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes double move. <a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> prompts Mr.X twice. </p>
+
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00221">221</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -541,7 +632,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::submitMove </td>
+          <td class="memname">void Client::submitMove </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="ticket__inventory_8hpp.html#a4c0ab886570eedf7c4ab55ac06a3ce40">TicketType</a>&#160;</td>
           <td class="paramname"><em>ticket</em>, </td>
@@ -549,7 +640,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a>&#160;</td>
+          <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>destination</em>&#160;</td>
         </tr>
         <tr>
@@ -562,7 +653,7 @@ Private Attributes</h2></td></tr>
 
 <p>Submits a move (ticket + destination) to the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00187">187</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00212">212</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -573,7 +664,7 @@ Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a> Client::toggleReady </td>
+          <td class="memname">void Client::toggleReady </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -583,7 +674,7 @@ Private Attributes</h2></td></tr>
 
 <p>Toggles the ready state for this client. </p>
 
-<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00169">169</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8cpp_source.html#l00194">194</a> of file <a class="el" href="client_8cpp_source.html">client.cpp</a>.</p>
 
 </div>
 </div>
@@ -608,7 +699,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00098">98</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00107">107</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -632,7 +723,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00099">99</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00108">108</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -656,7 +747,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00102">102</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00111">111</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -670,7 +761,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">int</a> Client::playerId = -1</td>
+          <td class="memname">int Client::playerId = -1</td>
         </tr>
       </table>
   </td>
@@ -680,7 +771,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00100">100</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00109">109</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -704,7 +795,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00104">104</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00113">113</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -718,7 +809,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">bool</a> Client::running = <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">true</a></td>
+          <td class="memname">bool Client::running = true</td>
         </tr>
       </table>
   </td>
@@ -728,7 +819,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00103">103</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00112">112</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aa942f8daced704e3bef8f005cabc5fd5" name="aa942f8daced704e3bef8f005cabc5fd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa942f8daced704e3bef8f005cabc5fd5">&#9670;&#160;</a></span>tempEdition_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a> Client::tempEdition_ = <a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00114">114</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>
@@ -742,7 +857,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::function&lt;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">void</a>(<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> std::string &amp;)&gt; Client::updateCallback</td>
+          <td class="memname">std::function&lt;void(const std::string &amp;)&gt; Client::updateCallback</td>
         </tr>
       </table>
   </td>
@@ -752,7 +867,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00101">101</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8hpp_source.html#l00110">110</a> of file <a class="el" href="client_8hpp_source.html">client.hpp</a>.</p>
 
 </div>
 </div>

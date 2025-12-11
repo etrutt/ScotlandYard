@@ -1,13 +1,19 @@
 var searchData=
 [
-  ['selectedrolepreference_5f_0',['selectedRolePreference_',['../classLobbyFrame.html#aaf48e1ab0b2a8644bb4029a45930b9f3',1,'LobbyFrame']]],
-  ['senderid_1',['senderId',['../structChatEntry.html#a5643924dbaed862a9fd84d1cd7ca66ce',1,'ChatEntry']]],
-  ['sendername_2',['senderName',['../structChatEntry.html#ab84a6728a9b5272ff1db4c3a0fbe6199',1,'ChatEntry']]],
-  ['serveraddress_5f_3',['serverAddress_',['../classServer.html#a0e3a55e91c596e3574af291f26debf9e',1,'Server']]],
-  ['serveraddressbuffer_5f_4',['serverAddressBuffer_',['../classConnectionFrame.html#a4b07aba4b0a4fb777eb80705ca5c94d7',1,'ConnectionFrame']]],
-  ['shouldstartgame_5f_5',['shouldStartGame_',['../classLobbyFrame.html#ad11f97308ba2963605e70d84e3832d94',1,'LobbyFrame']]],
-  ['socket_6',['socket',['../structPlayerDirectory_1_1PlayerConnection.html#aa7ae1ef56bb089ef11f9b5e75217be2f',1,'PlayerDirectory::PlayerConnection::socket'],['../structPlayerDirectory_1_1PlayerRecord.html#adc657e97912ea4265e41c5aa466b173d',1,'PlayerDirectory::PlayerRecord::socket']]],
-  ['started_7',['started',['../structGameState.html#ac54555d78a1b1efce717d04d77b3ab34',1,'GameState']]],
-  ['state_8',['state',['../structPlayerInfo.html#a328d4e45aacdecec3d1cf1eb81e55cd1',1,'PlayerInfo']]],
-  ['state_5f_9',['state_',['../classGameSession.html#a6d04e1400f9e5f4bc4488b1702ae236f',1,'GameSession']]]
+  ['panstartmouse_5f_0',['panStartMouse_',['../classGameEndFrame.html#a9e34ea736ca865abef43f1b7a63ac0d5',1,'GameEndFrame']]],
+  ['panstartorigin_5f_1',['panStartOrigin_',['../classGameEndFrame.html#af9b1d308f3c194ab0e1fab092837b80c',1,'GameEndFrame']]],
+  ['pendingmessage_2',['pendingMessage',['../classClient.html#a01ccca9b7ee80dc295837600199ad452',1,'Client']]],
+  ['pendingupdates_5f_3',['pendingUpdates_',['../classLobbyFrame.html#abb4fdc0cde0b2f43d09f1e62e617856f',1,'LobbyFrame']]],
+  ['player_5fid_4',['player_id',['../classWelcomeMessage.html#a5248ec3d0f82721bd197ed6ee95128e7',1,'WelcomeMessage::player_id'],['../classSubmitMoveMessage.html#acaab9a6e703b928dd5655eedffdc85b0',1,'SubmitMoveMessage::player_id'],['../classDoubleMoveMessage.html#a22df6fdf4a4196b58b72e4eeba3851fb',1,'DoubleMoveMessage::player_id']]],
+  ['playerdirectory_5f_5',['playerDirectory_',['../classServer.html#ae3f807d60ee86c8ce808ce4c6ccf7b8e',1,'Server']]],
+  ['playerid_6',['playerid',['../classClient.html#afdba4546c270e572428d05e9c3ff2f54',1,'Client::playerId'],['../structPlayerDirectory_1_1PlayerConnection.html#aba9fb2dd5dca095f9d03606e33556ad7',1,'PlayerDirectory::PlayerConnection::playerId'],['../structTravelLogEntry.html#af52482254d5789f6e7169f0a8fb51402',1,'TravelLogEntry::playerId']]],
+  ['playerlist_5f_7',['playerList_',['../classClient.html#a3abeb802ddbda14f0a5c43796970454d',1,'Client']]],
+  ['playernamebuffer_5f_8',['playerNameBuffer_',['../classConnectionFrame.html#a23a5bad6c04b6a5715d318787c497a91',1,'ConnectionFrame']]],
+  ['players_9',['players',['../structGameState.html#ab349170ae12186fe10be70bc2bf8f15e',1,'GameState::players'],['../classPlayerListUpdateMessage.html#a3b925d8a11d95cd4b3975a7416493ba8',1,'PlayerListUpdateMessage::players']]],
+  ['players_5f_10',['players_',['../classChatService.html#a4faadee3d1e1033098b1c778475b6b99',1,'ChatService::players_'],['../classGameSession.html#ad14f009b74e8d914e5e4340547f3c06f',1,'GameSession::players_'],['../classPlayerDirectory.html#aafcc4d2a5932fce83d6df49a035c81fa',1,'PlayerDirectory::players_']]],
+  ['playersmutex_5f_11',['playersMutex_',['../classPlayerDirectory.html#accf8ee1d60d611c0437f52201b49747d',1,'PlayerDirectory']]],
+  ['port_5f_12',['port_',['../classServer.html#afae16357ea27fbd44c37e63cc9481c13',1,'Server']]],
+  ['portbuffer_5f_13',['portBuffer_',['../classConnectionFrame.html#aae42df5fb2e724459bf1cc7e42884ef0',1,'ConnectionFrame']]],
+  ['pos_14',['pos',['../structNode.html#ae2a46f56ebbdfd5c48db7b24ba95dbc5',1,'Node']]],
+  ['position_15',['position',['../structPlayerInfo.html#ab2190a612c2565230eb4f25424a31113',1,'PlayerInfo']]]
 ];

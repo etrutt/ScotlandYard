@@ -1,0 +1,5 @@
+<map id="UpdateEditionMessage" name="UpdateEditionMessage">
+<area shape="rect" id="Node000001" title="Sent by the server to update clients Game Edition, carrying the chosen Game Edition." alt="" coords="5,79,177,104"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="51,5,131,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,44,94,79,89,79,89,44"/>
+</map>

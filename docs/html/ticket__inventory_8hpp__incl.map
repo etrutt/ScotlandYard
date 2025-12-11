@@ -1,7 +1,9 @@
 <map id="src/shared/ticket_inventory.hpp" name="src/shared/ticket_inventory.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="47,5,271,31"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="93,5,317,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,152,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,33,104,72,100,68,144,29"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="177,79,301,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,29,217,68,214,72,170,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,33,113,74,110,69,184,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="176,79,235,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,31,208,65,203,65,203,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="259,79,383,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="225,28,292,69,289,74,223,33"/>
 </map>

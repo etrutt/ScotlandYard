@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['mainframe_0',['MainFrame',['../classMainFrame.html',1,'']]],
-  ['mapgraph_1',['MapGraph',['../classMapGraph.html',1,'']]],
-  ['message_2',['Message',['../classMessage.html',1,'']]]
+  ['lobbyframe_0',['LobbyFrame',['../classLobbyFrame.html',1,'']]],
+  ['lobbymanager_1',['LobbyManager',['../classLobbyManager.html',1,'']]]
 ];

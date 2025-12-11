@@ -1,25 +1,11 @@
 var searchData=
 [
-  ['m_5fbase_5fnode_5fradius_0',['m_base_node_radius',['../classMainFrame.html#ab4073f2f8ad89a396670c74e63e5e9bc',1,'MainFrame']]],
-  ['m_5fgamestate_1',['m_gameState',['../classMainFrame.html#ad1d83f70435668f9e0c15e567499bd2e',1,'MainFrame']]],
-  ['m_5fimage_5fh_2',['m_image_h',['../classMainFrame.html#a25fa4488ad56ead642845c0ba870114f',1,'MainFrame']]],
-  ['m_5fimage_5fw_3',['m_image_w',['../classMainFrame.html#a53ffee4ca39e189894fba4eb7073e60b',1,'MainFrame']]],
-  ['m_5finput_5fbuf_4',['m_input_buf',['../classMainFrame.html#a1f4295548e02c7cf42ce7d43fa735e12',1,'MainFrame']]],
-  ['m_5fis_5fpanning_5',['m_is_panning',['../classMainFrame.html#a6f055287cba6ba03402c96a46e0466dc',1,'MainFrame']]],
-  ['m_5flast_5fh_6',['m_last_h',['../classMainFrame.html#a6607dd2087bb098eb7254b210d12afda',1,'MainFrame']]],
-  ['m_5flast_5fw_7',['m_last_w',['../classMainFrame.html#afa5ff805632aa3cd2614214df68bb60b',1,'MainFrame']]],
-  ['m_5flocalplayerid_8',['m_localPlayerId',['../classMainFrame.html#a8c601cdffb48a5aa8b7297dbdd90dccd',1,'MainFrame']]],
-  ['m_5fmessages_9',['m_messages',['../classMainFrame.html#aedb3d91110a44289920f361f6e82ec23',1,'MainFrame']]],
-  ['m_5fnodes_10',['m_nodes',['../classMainFrame.html#a325620b49e3d092c95b26a64d7392193',1,'MainFrame']]],
-  ['m_5forigin_11',['m_origin',['../classMainFrame.html#abd9c599896d9d67cdac241e714476b4d',1,'MainFrame']]],
-  ['m_5fpan_5fstart_5fmouse_12',['m_pan_start_mouse',['../classMainFrame.html#aa434fec52cd775dbeed27aed6eb5e4da',1,'MainFrame']]],
-  ['m_5fpan_5fstart_5forigin_13',['m_pan_start_origin',['../classMainFrame.html#a99a05ef8e3121c8272fd79c4e75ad614',1,'MainFrame']]],
-  ['m_5ftextureid_14',['m_textureID',['../classMainFrame.html#a5e5bdcb18a2653d0caf4a785c3536487',1,'MainFrame']]],
-  ['m_5fticket_5ftextures_15',['m_ticket_textures',['../classMainFrame.html#ab167bd03cb44fae28a695c4b9c18240e',1,'MainFrame']]],
-  ['m_5fzoom_16',['m_zoom',['../classMainFrame.html#a4d39493bb1b4964d95e9dfe85737763d',1,'MainFrame']]],
-  ['m_5fzoom_5fspeed_17',['m_zoom_speed',['../classMainFrame.html#a472912b9acad0169934dffce49d105df',1,'MainFrame']]],
-  ['map_18',['map',['../structGameState.html#ad40b1dac529626d49011cc84290668db',1,'GameState']]],
-  ['marked_19',['marked',['../structMainFrame_1_1Node.html#a87a5eeaf0e04f1262f87f4c8e34b2022',1,'MainFrame::Node']]],
-  ['message_20',['message',['../classSendChatMessage.html#a79d0d1dc37e8fa50f7bd3e359a8ab1db',1,'SendChatMessage::message'],['../classErrorMessage.html#a891809daa9afcfba5edf5900588710c3',1,'ErrorMessage::message']]],
-  ['messages_5f_21',['messages_',['../classChatService.html#ac71273d5fd7a885911ec0d9999e37d55',1,'ChatService']]]
+  ['lastviewh_5f_0',['lastViewH_',['../classGameEndFrame.html#a4e1d915346d96a70b6187b32f48b79a3',1,'GameEndFrame']]],
+  ['lastvieww_5f_1',['lastViewW_',['../classGameEndFrame.html#abdd2815acc2d3d5a4cc4eb1174152534',1,'GameEndFrame']]],
+  ['listenerthread_2',['listenerThread',['../classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7',1,'Client']]],
+  ['lobbyimageheight_5f_3',['lobbyImageHeight_',['../classLobbyFrame.html#af8bf3e2d8f17c5ee740d3f4d862e0d20',1,'LobbyFrame']]],
+  ['lobbyimageloaded_5f_4',['lobbyImageLoaded_',['../classLobbyFrame.html#ac95269053323782b9c5accc6b566ebd7',1,'LobbyFrame']]],
+  ['lobbyimagetex_5f_5',['lobbyImageTex_',['../classLobbyFrame.html#a3d731c0e204b009ead5c190791e4d826',1,'LobbyFrame']]],
+  ['lobbyimagewidth_5f_6',['lobbyImageWidth_',['../classLobbyFrame.html#acf36a4dfdb90e0fa703695597e1ba597',1,'LobbyFrame']]],
+  ['lobbymanager_5f_7',['lobbyManager_',['../classServer.html#a9dacff849f4f883b81ddebd5c6dfa79d',1,'Server']]]
 ];

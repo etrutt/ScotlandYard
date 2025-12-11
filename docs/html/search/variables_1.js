@@ -7,5 +7,6 @@ var searchData=
   ['connections_5f_4',['connections_',['../classMapGraph.html#a0d1e3c729548d3e0a6777594d66705e6',1,'MapGraph']]],
   ['current_5fround_5',['current_round',['../classTurnManager.html#ae2e17a82bdd1bc0b2d4248139c271513',1,'TurnManager']]],
   ['currentclient_6',['currentClient',['../client_2main_8cpp.html#a2c4a0811c958908f2e855d21ca94c759',1,'main.cpp']]],
-  ['currentplayerid_7',['currentPlayerId',['../structGameState.html#ac5afabfedbbb3426672b1db889a12c6e',1,'GameState']]]
+  ['currentplayerid_7',['currentPlayerId',['../structGameState.html#ac5afabfedbbb3426672b1db889a12c6e',1,'GameState']]],
+  ['currentstep_5f_8',['currentStep_',['../classGameEndFrame.html#a02aee07ba318c3d4b6bcc8223dd26d34',1,'GameEndFrame']]]
 ];

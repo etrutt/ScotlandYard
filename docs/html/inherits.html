@@ -117,130 +117,151 @@ $(document).ready(function(){initNavTree('hierarchy.html',''); initResizable(); 
 <area shape="rect" href="classClient.html" title="Owns the TCP connection, translates UI intents into protocol messages, and dispatches server updates." alt="" coords="5,5,65,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_3.png" border="0" usemap="#aConnectionFrame" alt=""/>
+<tr><td><img src="inherit_graph_3.png" border="0" usemap="#aConnection" alt=""/>
+<map name="aConnection" id="aConnection">
+<area shape="rect" href="structConnection.html" title=" " alt="" coords="5,5,100,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_4.png" border="0" usemap="#aConnectionFrame" alt=""/>
 <map name="aConnectionFrame" id="aConnectionFrame">
 <area shape="rect" href="classConnectionFrame.html" title="Manages state and draws the ImGui dialog for server connection." alt="" coords="5,5,141,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_4.png" border="0" usemap="#aGameSession" alt=""/>
+<tr><td><img src="inherit_graph_5.png" border="0" usemap="#aGameEndFrame" alt=""/>
+<map name="aGameEndFrame" id="aGameEndFrame">
+<area shape="rect" href="classGameEndFrame.html" title="Renders the recap screen after the server ends a game session." alt="" coords="5,5,132,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_6.png" border="0" usemap="#aGameSession" alt=""/>
 <map name="aGameSession" id="aGameSession">
 <area shape="rect" href="classGameSession.html" title="Owns in&#45;progress game state and applies moves once a session starts." alt="" coords="5,5,116,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_5.png" border="0" usemap="#aGameState" alt=""/>
+<tr><td><img src="inherit_graph_7.png" border="0" usemap="#aGameState" alt=""/>
 <map name="aGameState" id="aGameState">
 <area shape="rect" href="structGameState.html" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="5,5,100,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_6.png" border="0" usemap="#aLobbyFrame" alt=""/>
+<tr><td><img src="inherit_graph_8.png" border="0" usemap="#aLobbyFrame" alt=""/>
 <map name="aLobbyFrame" id="aLobbyFrame">
 <area shape="rect" href="classLobbyFrame.html" title="Manages the lobby state and draws the ImGui interface for the lobby." alt="" coords="5,5,108,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_7.png" border="0" usemap="#aLobbyManager" alt=""/>
+<tr><td><img src="inherit_graph_9.png" border="0" usemap="#aLobbyManager" alt=""/>
 <map name="aLobbyManager" id="aLobbyManager">
 <area shape="rect" href="classLobbyManager.html" title="Policy layer that implements lobby rules on top of PlayerDirectory." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_8.png" border="0" usemap="#aMainFrame" alt=""/>
+<tr><td><img src="inherit_graph_10.png" border="0" usemap="#aMainFrame" alt=""/>
 <map name="aMainFrame" id="aMainFrame">
 <area shape="rect" href="classMainFrame.html" title=" " alt="" coords="5,5,100,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_9.png" border="0" usemap="#aMainFrame_1_1Node" alt=""/>
-<map name="aMainFrame_1_1Node" id="aMainFrame_1_1Node">
-<area shape="rect" href="structMainFrame_1_1Node.html" title=" " alt="" coords="5,5,143,31"/>
-</map>
-</td></tr>
-<tr><td><img src="inherit_graph_10.png" border="0" usemap="#aMapGraph" alt=""/>
+<tr><td><img src="inherit_graph_11.png" border="0" usemap="#aMapGraph" alt=""/>
 <map name="aMapGraph" id="aMapGraph">
 <area shape="rect" href="classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="5,5,95,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_11.png" border="0" usemap="#aMapGraph_1_1Connection" alt=""/>
+<tr><td><img src="inherit_graph_12.png" border="0" usemap="#aMapGraph_1_1Connection" alt=""/>
 <map name="aMapGraph_1_1Connection" id="aMapGraph_1_1Connection">
 <area shape="rect" href="structMapGraph_1_1Connection.html" title="Edge definition containing a destination and required ticket." alt="" coords="5,5,176,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_12.png" border="0" usemap="#aMessage" alt=""/>
+<tr><td><img src="inherit_graph_13.png" border="0" usemap="#aMessage" alt=""/>
 <map name="aMessage" id="aMessage">
-<area shape="rect" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="5,327,85,352"/>
+<area shape="rect" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="5,400,85,425"/>
 <area shape="rect" href="classBroadcastChatMessage.html" title="Server broadcast relaying a chat message to all connected players." alt="" coords="159,5,333,31"/>
-<area shape="poly" title=" " alt="" coords="43,313,46,256,58,182,69,143,84,106,105,71,132,40,157,24,160,29,135,44,109,74,89,108,74,145,63,183,51,256,49,313"/>
+<area shape="poly" title=" " alt="" coords="47,386,56,307,73,203,98,105,113,66,131,40,157,24,160,28,135,44,118,69,103,106,78,204,61,308,52,387"/>
 <area shape="rect" href="classDoubleMoveMessage.html" title="Client telling server to expect a double move." alt="" coords="165,55,327,80"/>
-<area shape="poly" title=" " alt="" coords="45,312,51,264,65,204,90,142,109,114,132,89,163,72,166,77,135,93,113,117,95,144,70,205,56,265,50,313"/>
+<area shape="poly" title=" " alt="" coords="48,386,59,316,77,228,101,144,115,112,131,89,147,78,163,71,166,76,149,83,135,93,120,114,106,146,82,229,64,317,53,387"/>
 <area shape="rect" href="classErrorMessage.html" title="Server notification carrying a human&#45;readable error string." alt="" coords="191,104,301,129"/>
-<area shape="poly" title=" " alt="" coords="48,312,56,273,72,226,96,179,113,157,132,139,159,123,190,116,191,121,161,128,135,143,117,161,101,182,77,228,61,275,53,313"/>
+<area shape="poly" title=" " alt="" coords="44,386,48,333,61,267,72,232,87,198,107,166,132,139,159,122,190,115,191,120,161,127,135,143,111,169,92,200,77,234,66,268,54,334,50,386"/>
 <area shape="rect" href="classGameEndMessage.html" title="Server broadcast sent once the session ends, including the winner and travel history." alt="" coords="175,153,317,179"/>
-<area shape="poly" title=" " alt="" coords="52,313,80,250,103,216,132,188,152,177,174,169,175,174,154,182,135,192,107,219,84,252,57,315"/>
+<area shape="poly" title=" " alt="" coords="46,386,53,343,68,289,93,234,111,210,132,188,152,175,174,168,175,173,154,180,135,192,115,213,98,237,73,291,59,344,52,387"/>
 <area shape="rect" href="classGameStartNotificationMessage.html" title="Server broadcast announcing that the match has started along with the initial game snapshot." alt="" coords="133,203,359,228"/>
-<area shape="poly" title=" " alt="" coords="59,313,89,274,109,254,132,237,157,226,159,231,135,242,113,258,93,277,63,317"/>
+<area shape="poly" title=" " alt="" coords="50,386,60,352,76,311,100,271,132,237,151,226,154,230,135,241,104,274,81,314,65,353,55,387"/>
 <area shape="rect" href="classGameStateUpdateMessage.html" title="Server broadcast carrying the authoritative game state after each turn." alt="" coords="146,252,346,277"/>
-<area shape="poly" title=" " alt="" coords="75,316,132,286,169,275,170,280,134,291,78,321"/>
-<area shape="rect" href="classPlayerListUpdateMessage.html" title="Server broadcast containing the current lobby roster and metadata." alt="" coords="151,301,341,327"/>
-<area shape="poly" title=" " alt="" coords="99,330,150,323,151,329,99,335"/>
-<area shape="rect" href="classReadyMessage.html" title="Client toggle marking the local player as ready for the match." alt="" coords="185,351,307,376"/>
-<area shape="poly" title=" " alt="" coords="100,343,185,353,185,359,99,348"/>
-<area shape="rect" href="classRolePreferenceMessage.html" title="Client request to claim a preferred role while still in the lobby." alt="" coords="157,400,335,425"/>
-<area shape="poly" title=" " alt="" coords="78,357,134,385,176,397,174,403,132,390,76,361"/>
-<area shape="rect" href="classSendChatMessage.html" title="Client request to send a chat line to the lobby." alt="" coords="175,449,317,475"/>
-<area shape="poly" title=" " alt="" coords="64,362,94,400,113,419,135,434,175,450,173,455,132,439,110,423,90,403,59,365"/>
-<area shape="rect" href="classSetNameMessage.html" title="Client request to register or update the player&#39;s display name." alt="" coords="176,499,316,524"/>
-<area shape="poly" title=" " alt="" coords="57,364,85,425,107,457,135,484,155,495,176,502,175,507,152,500,132,488,103,461,81,428,52,366"/>
-<area shape="rect" href="classStartGameMessage.html" title="Client request asking the server to transition from lobby to gameplay." alt="" coords="171,548,321,573"/>
-<area shape="poly" title=" " alt="" coords="53,365,62,403,77,449,101,495,117,515,135,533,152,544,171,551,169,556,150,549,132,537,113,519,97,498,73,451,57,405,48,367"/>
-<area shape="rect" href="classSubmitMoveMessage.html" title="Client payload representing a player&#39;s proposed move during their turn." alt="" coords="165,597,327,623"/>
-<area shape="poly" title=" " alt="" coords="51,366,56,413,70,472,95,532,113,559,135,583,166,600,163,604,132,587,109,562,91,534,65,473,51,414,45,366"/>
-<area shape="rect" href="classWelcomeMessage.html" title="Sent by the server after a successful join, carrying the assigned player id." alt="" coords="176,647,316,672"/>
-<area shape="poly" title=" " alt="" coords="49,366,52,421,63,494,74,531,89,568,110,602,135,632,154,645,176,653,175,658,152,650,132,636,105,606,85,571,69,533,58,495,46,422,43,366"/>
+<area shape="poly" title=" " alt="" coords="55,386,84,335,106,308,132,286,154,275,156,280,135,291,110,312,89,338,60,389"/>
+<area shape="rect" href="classHelpMessage.html" title=" " alt="" coords="191,301,301,327"/>
+<area shape="poly" title=" " alt="" coords="65,388,95,360,132,336,161,325,190,318,191,323,162,330,135,340,98,364,69,392"/>
+<area shape="rect" href="classPlayerListUpdateMessage.html" title="Server broadcast containing the current lobby roster and metadata." alt="" coords="151,351,341,376"/>
+<area shape="poly" title=" " alt="" coords="98,394,133,385,181,373,183,379,134,390,99,399"/>
+<area shape="rect" href="classReadyMessage.html" title="Client toggle marking the local player as ready for the match." alt="" coords="185,400,307,425"/>
+<area shape="poly" title=" " alt="" coords="99,410,185,410,185,415,99,415"/>
+<area shape="rect" href="classRolePreferenceMessage.html" title="Client request to claim a preferred role while still in the lobby." alt="" coords="157,449,335,475"/>
+<area shape="poly" title=" " alt="" coords="99,425,134,434,187,447,186,452,133,439,98,430"/>
+<area shape="rect" href="classSendChatMessage.html" title="Client request to send a chat line to the lobby." alt="" coords="175,499,317,524"/>
+<area shape="poly" title=" " alt="" coords="70,434,99,460,135,484,175,498,174,503,132,488,96,464,66,438"/>
+<area shape="rect" href="classSetEditionMessage.html" title=" " alt="" coords="173,548,319,573"/>
+<area shape="poly" title=" " alt="" coords="60,436,89,486,110,512,135,533,174,550,172,555,132,538,106,516,85,490,55,439"/>
+<area shape="rect" href="classSetNameMessage.html" title="Client request to register or update the player&#39;s display name." alt="" coords="176,597,316,623"/>
+<area shape="poly" title=" " alt="" coords="55,438,65,471,81,511,104,550,135,583,155,594,177,602,175,607,152,599,132,587,100,553,76,513,60,473,50,439"/>
+<area shape="rect" href="classStartGameMessage.html" title="Client request asking the server to transition from lobby to gameplay." alt="" coords="171,647,321,672"/>
+<area shape="poly" title=" " alt="" coords="52,439,59,482,74,534,98,587,115,611,135,632,152,643,171,650,169,655,150,648,132,636,111,615,94,590,69,536,54,483,47,440"/>
+<area shape="rect" href="classSubmitMoveMessage.html" title="Client payload representing a player&#39;s proposed move during their turn." alt="" coords="165,696,327,721"/>
+<area shape="poly" title=" " alt="" coords="50,439,54,491,67,556,78,591,92,624,111,655,135,681,166,699,163,703,132,685,107,658,88,626,73,593,62,558,49,491,44,439"/>
+<area shape="rect" href="classUpdateEditionMessage.html" title="Sent by the server to update clients Game Edition, carrying the chosen Game Edition." alt="" coords="160,745,332,771"/>
+<area shape="poly" title=" " alt="" coords="53,439,64,508,82,596,106,678,120,710,135,731,161,747,159,751,132,735,116,712,101,680,77,597,59,509,48,439"/>
+<area shape="rect" href="classWelcomeMessage.html" title="Sent by the server after a successful join, carrying the assigned player id." alt="" coords="176,795,316,820"/>
+<area shape="poly" title=" " alt="" coords="52,439,62,518,79,621,103,718,118,755,135,780,154,793,177,801,175,806,152,798,131,784,114,758,98,719,73,622,56,519,47,440"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_13.png" border="0" usemap="#aPlayerDirectory" alt=""/>
+<tr><td><img src="inherit_graph_14.png" border="0" usemap="#aNode" alt=""/>
+<map name="aNode" id="aNode">
+<area shape="rect" href="structNode.html" title=" " alt="" coords="5,5,61,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_15.png" border="0" usemap="#aPlayerDirectory" alt=""/>
 <map name="aPlayerDirectory" id="aPlayerDirectory">
 <area shape="rect" href="classPlayerDirectory.html" title="Thread&#45;safe registry owning authoritative player records and sockets." alt="" coords="5,5,128,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_14.png" border="0" usemap="#aPlayerDirectory_1_1PlayerConnection" alt=""/>
+<tr><td><img src="inherit_graph_16.png" border="0" usemap="#aPlayerDirectory_1_1PlayerConnection" alt=""/>
 <map name="aPlayerDirectory_1_1PlayerConnection" id="aPlayerDirectory_1_1PlayerConnection">
 <area shape="rect" href="structPlayerDirectory_1_1PlayerConnection.html" title="Lightweight view exposing a player&#39;s socket." alt="" coords="5,5,249,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_15.png" border="0" usemap="#aPlayerDirectory_1_1PlayerRecord" alt=""/>
+<tr><td><img src="inherit_graph_17.png" border="0" usemap="#aPlayerDirectory_1_1PlayerRecord" alt=""/>
 <map name="aPlayerDirectory_1_1PlayerRecord" id="aPlayerDirectory_1_1PlayerRecord">
 <area shape="rect" href="structPlayerDirectory_1_1PlayerRecord.html" title="Internal storage combining player info and socket handle." alt="" coords="5,5,221,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_16.png" border="0" usemap="#aPlayerInfo" alt=""/>
+<tr><td><img src="inherit_graph_18.png" border="0" usemap="#aPlayerInfo" alt=""/>
 <map name="aPlayerInfo" id="aPlayerInfo">
 <area shape="rect" href="structPlayerInfo.html" title="Snapshot of player metadata broadcast between client and server." alt="" coords="5,5,93,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_17.png" border="0" usemap="#aServer" alt=""/>
+<tr><td><img src="inherit_graph_19.png" border="0" usemap="#aServer" alt=""/>
 <map name="aServer" id="aServer">
 <area shape="rect" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions." alt="" coords="5,5,69,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_18.png" border="0" usemap="#aTicketInventory" alt=""/>
+<tr><td><img src="inherit_graph_20.png" border="0" usemap="#aSetGameEdtionMessage" alt=""/>
+<map name="aSetGameEdtionMessage" id="aSetGameEdtionMessage">
+<area shape="rect" href="classSetGameEdtionMessage.html" title="Client sends selected Game Edition to server." alt="" coords="5,5,187,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_21.png" border="0" usemap="#aTicketInventory" alt=""/>
 <map name="aTicketInventory" id="aTicketInventory">
 <area shape="rect" href="structTicketInventory.html" title="Mutable helper storing ticket balances per player." alt="" coords="5,5,128,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_19.png" border="0" usemap="#aTicketManager" alt=""/>
+<tr><td><img src="inherit_graph_22.png" border="0" usemap="#aTicketManager" alt=""/>
 <map name="aTicketManager" id="aTicketManager">
 <area shape="rect" href="classTicketManager.html" title="Owns the ticket stock for each player and enforces consumption rules." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_20.png" border="0" usemap="#aTravelLog" alt=""/>
+<tr><td><img src="inherit_graph_23.png" border="0" usemap="#aTravelLog" alt=""/>
 <map name="aTravelLog" id="aTravelLog">
 <area shape="rect" href="classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="5,5,89,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_21.png" border="0" usemap="#aTravelLogEntry" alt=""/>
+<tr><td><img src="inherit_graph_24.png" border="0" usemap="#aTravelLogEntry" alt=""/>
 <map name="aTravelLogEntry" id="aTravelLogEntry">
 <area shape="rect" href="structTravelLogEntry.html" title="Captures a single move within Mr. X&#39;s travel history." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_22.png" border="0" usemap="#aTurnManager" alt=""/>
+<tr><td><img src="inherit_graph_25.png" border="0" usemap="#aTurnManager" alt=""/>
 <map name="aTurnManager" id="aTurnManager">
 <area shape="rect" href="classTurnManager.html" title="Manages the turn order for all players in a session." alt="" coords="5,5,112,31"/>
 </map>

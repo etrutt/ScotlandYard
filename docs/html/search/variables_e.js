@@ -1,5 +1,19 @@
 var searchData=
 [
-  ['updatecallback_0',['updateCallback',['../classClient.html#a5fc755bb86b0a21800550bd0d9dae821',1,'Client']]],
-  ['updatemutex_5f_1',['updateMutex_',['../classLobbyFrame.html#a967f3973538758ff44da43c8e8f573c0',1,'LobbyFrame']]]
+  ['second_5fdouble_5fused_0',['second_double_used',['../classMainFrame.html#a6bfa37cad22b69d8b19a16f8b7c83dac',1,'MainFrame']]],
+  ['selectedgameedition_1',['selectedGameEdition',['../classUpdateEditionMessage.html#adb0b76f51e0696c5efca9f934844c614',1,'UpdateEditionMessage']]],
+  ['selectedgameedition_5f_2',['selectedGameEdition_',['../classMapGraph.html#aa52a25538985142e119c4d8814527f24',1,'MapGraph']]],
+  ['selectedrolepreference_5f_3',['selectedRolePreference_',['../classLobbyFrame.html#aaf48e1ab0b2a8644bb4029a45930b9f3',1,'LobbyFrame']]],
+  ['senderid_4',['senderId',['../structChatEntry.html#a5643924dbaed862a9fd84d1cd7ca66ce',1,'ChatEntry']]],
+  ['sendername_5',['senderName',['../structChatEntry.html#ab84a6728a9b5272ff1db4c3a0fbe6199',1,'ChatEntry']]],
+  ['serveraddress_5f_6',['serverAddress_',['../classServer.html#a0e3a55e91c596e3574af291f26debf9e',1,'Server']]],
+  ['serveraddressbuffer_5f_7',['serverAddressBuffer_',['../classConnectionFrame.html#a4b07aba4b0a4fb777eb80705ca5c94d7',1,'ConnectionFrame']]],
+  ['servergameedition_5f_8',['serverGameEdition_',['../classServer.html#ac681bfc1a3cf1105e28de86f1f666d4c',1,'Server']]],
+  ['shouldclose_5f_9',['shouldClose_',['../classGameEndFrame.html#a23832cf89863912248547c7f82533817',1,'GameEndFrame']]],
+  ['shouldstartgame_5f_10',['shouldStartGame_',['../classLobbyFrame.html#ad11f97308ba2963605e70d84e3832d94',1,'LobbyFrame']]],
+  ['socket_11',['socket',['../structPlayerDirectory_1_1PlayerConnection.html#aa7ae1ef56bb089ef11f9b5e75217be2f',1,'PlayerDirectory::PlayerConnection::socket'],['../structPlayerDirectory_1_1PlayerRecord.html#adc657e97912ea4265e41c5aa466b173d',1,'PlayerDirectory::PlayerRecord::socket']]],
+  ['started_12',['started',['../structGameState.html#ac54555d78a1b1efce717d04d77b3ab34',1,'GameState']]],
+  ['starting_5fcandidates_5f_13',['starting_candidates_',['../classMapGraph.html#ab92bc8ed7ab631bf3de8578a2f54f914',1,'MapGraph']]],
+  ['state_14',['state',['../structPlayerInfo.html#a328d4e45aacdecec3d1cf1eb81e55cd1',1,'PlayerInfo']]],
+  ['state_5f_15',['state_',['../classGameSession.html#a6d04e1400f9e5f4bc4488b1702ae236f',1,'GameSession']]]
 ];
