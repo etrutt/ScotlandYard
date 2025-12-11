@@ -4,8 +4,10 @@
 #include <vector>
 
 // External dependencies confirmed by project headers
+
 #include <SDL.h>
 #include <SDL_opengl.h>
+
 #include "client.hpp"
 #include "shared/game_state.hpp"
 #include "shared/player_info.hpp"
@@ -40,7 +42,6 @@ public:
      * @enum RolePreference
      * @brief Used to track the selected role preference index in the UI.
      */
-
     enum class RolePreference {
         // These map to the indices used to select roles in allPlayerRoles
         ANY = 0, // Corresponds to PlayerRole::NONE if you use a specific array index
@@ -59,6 +60,7 @@ private:
 
     // --- State for Thread-Safe Updates ---
     void LoadLobbyImage();
+
     std::mutex updateMutex_;
     std::vector<std::string> pendingUpdates_; // Raw JSON strings queued by the client thread
     GameState initialGameState_;

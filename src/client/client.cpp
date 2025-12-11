@@ -95,10 +95,8 @@ void Client::handleServerMessage(const nlohmann::json &message) {
             case MessageType::GAME_STATE_UPDATE: {
                 auto *state = static_cast<GameStateUpdateMessage *>(parsedMessage.get());
                 // Dump message for testing purposes
-                // TODO: Remove once testing is over
-                std::cout << message.dump() << std::endl;
-                notifyUpdate(message.dump());
 
+                notifyUpdate(message.dump());
                 break;
             }
 
@@ -107,6 +105,7 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 notifyUpdate(message.dump());
                 break;
             }
+
             case MessageType::WELCOME: {
                 auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
                 playerId = welcome->player_id;

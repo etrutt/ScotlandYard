@@ -132,7 +132,7 @@ private:
     // Node Data
     std::vector<Node> m_nodes;
 
-    const float m_base_node_radius = 10.0f;
+    float m_base_node_radius = 10.0f;
 
     // Chat Data
     std::vector<ChatEntry> m_messages;

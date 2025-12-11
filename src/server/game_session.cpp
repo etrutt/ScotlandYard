@@ -18,6 +18,7 @@ void GameSession::start(GameEdition finalEdition) {
     state_.currentPlayerId = -1;
     state_.players.clear();
     state_.players.reserve(players_.size());
+
     // state_.map = MapGraph(); // loads map from file
     state_.map.set_GameEdition(finalEdition);
     state_.travelLog = TravelLog();
@@ -62,7 +63,7 @@ void GameSession::start(GameEdition finalEdition) {
     // setup player states
     int detective_idx = 0;
     for (auto &player: players_) {
-        player.position = state_.map.assign_starting_position(player.role, detective_idx);
+        player.position = state_.map.assign_starting_position();
         player.state = PlayerState::InGame;
     }
     state_.players = players_;
@@ -156,7 +157,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination, st
     if (playerIt->role == PlayerRole::MisterX) {
         recordTravel(playerId, ticket, destination, state_.isRevealRound);
     }
-    // TODO: work in progress
+
     updatePlayerPosition(playerId, destination);
 
     endTurn(errorReason);

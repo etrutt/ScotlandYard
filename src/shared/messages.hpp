@@ -44,8 +44,8 @@ enum class MessageType {
     SET_EDITION
 };
 NLOHMANN_JSON_SERIALIZE_ENUM(GameEdition, {
-                                                  {GameEdition::SWISS, "SWISS"},
-                                                  {GameEdition::ORIGINAL, "ORIGINAL"} // Map all your enum cases here
+                                                  {GameEdition::SWISS, "SWISS"}, {GameEdition::ORIGINAL, "ORIGINAL"}
+                                                  // Map all your enum cases here
                                           })
 /**
  * @brief Converts a message type enum into its JSON string representation.
@@ -390,12 +390,6 @@ public:
 /**
  * @class ErrorMessage
  * @brief Server notification carrying a human-readable error string.
-
-
-
-
-
-
  */
 class ErrorMessage : public Message {
 public:
