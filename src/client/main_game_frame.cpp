@@ -589,12 +589,14 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
                         // Draw Count
                         int count = inventory.tickets.at(type);
 
-                        if (inventory.tickets.at(TicketType::Halbtax) == 1 && first_double_used) {
-                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
-                            first_double_used = 0;
-                        } else if (inventory.tickets.at(TicketType::Halbtax) == 0 && second_double_used) {
-                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
-                            second_double_used = 0;
+                        if (player.role == PlayerRole::MisterX) {
+                            if (inventory.tickets.at(TicketType::Halbtax) == 1 && first_double_used) {
+                                double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                                first_double_used = 0;
+                            } else if (inventory.tickets.at(TicketType::Halbtax) == 0 && second_double_used) {
+                                double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                                second_double_used = 0;
+                            }
                         }
 
                         ImGui::PushFont(numberfont);
@@ -835,9 +837,13 @@ void MainFrame::drawMrXTable(bool *p_open) {
                 if (left_has_move) {
                     if (left_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
-                        ImGui::PushFont(numberfont);
-                        ImGui::Text("%d", history.back().destination);
-                        ImGui::PopFont();
+                        for (auto it: reveal_rounds) {
+                            if (it <= history.size()) {
+                                ImGui::PushFont(numberfont);
+                                ImGui::Text("%d", history.at(it - 1).destination);
+                                ImGui::PopFont();
+                            }
+                        }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                         // ImGui::PushFont(numberfont);
@@ -888,14 +894,18 @@ void MainFrame::drawMrXTable(bool *p_open) {
                 if (right_has_move) {
                     if (right_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
-                        ImGui::PushFont(numberfont);
-                        ImGui::Text("%d", history.back().destination);
-                        ImGui::PopFont();
+                        for (auto it: reveal_rounds) {
+                            if (it <= history.size()) {
+                                ImGui::PushFont(numberfont);
+                                ImGui::Text("%d", history.at(it - 1).destination);
+                                ImGui::PopFont();
+                            }
+                        }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        ImGui::PushFont(numberfont);
+                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        ImGui::PopFont();
+                        // ImGui::PopFont();
                     }
                 }
             }
