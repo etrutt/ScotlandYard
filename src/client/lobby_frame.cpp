@@ -17,7 +17,16 @@
 #include "shared/player_types.hpp"
 
 
+#include <SDL.h>
+#include <SDL_image.h>
+#include <SDL_opengl.h>
+
+
 const char *ROLE_LABELS[] = {"None", "Mister X", "Detective"};
+
+extern bool GuiTesting;
+int gui_test_step = 0;
+
 
 // Helper Functions
 namespace {
@@ -35,6 +44,7 @@ namespace {
         }
     }
 
+
     PlayerRole mapPreferenceToRole(LobbyFrame::RolePreference pref) {
         int index = static_cast<int>(pref);
 
@@ -43,7 +53,44 @@ namespace {
         }
         return PlayerRole::None;
     }
+
 } // namespace
+
+
+void LobbyFrame::LoadLobbyImage() {
+    if (lobbyImageLoaded_)
+        return;
+
+    SDL_Surface *surface = IMG_Load("../assets/connection_example.png");
+    if (!surface) {
+        std::cerr << "Failed to load image: " << IMG_GetError() << std::endl;
+        return;
+    }
+
+    // Convert to RGBA32 (ensures OpenGL-compatible format)
+    SDL_Surface *rgbaSurface = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA32, 0);
+    SDL_FreeSurface(surface);
+
+    if (!rgbaSurface) {
+        std::cerr << "Failed to convert surface to RGBA32\n";
+        return;
+    }
+
+    lobbyImageWidth_ = rgbaSurface->w;
+    lobbyImageHeight_ = rgbaSurface->h;
+
+    glGenTextures(1, &lobbyImageTex_);
+    glBindTexture(GL_TEXTURE_2D, lobbyImageTex_);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, rgbaSurface->w, rgbaSurface->h, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 rgbaSurface->pixels);
+
+    SDL_FreeSurface(rgbaSurface);
+    lobbyImageLoaded_ = true;
+}
 
 
 LobbyFrame::LobbyFrame(Client *client) : client_(client) {
@@ -112,6 +159,11 @@ void LobbyFrame::ProcessServerUpdates() {
                     shouldStartGame_ = true;
                     break;
                 }
+
+                case MessageType::UPDATE_EDITION: {
+                    break;
+                }
+
                 default:
                     std::cerr << "Unexpected message type in lobby: " << static_cast<int>(message->getMessageType())
                               << std::endl;
@@ -143,10 +195,36 @@ void LobbyFrame::Draw() {
     // Process updates before drawing the new frame
     ProcessServerUpdates();
 
+
+    // load image once
+    if (!lobbyImageLoaded_) {
+        LoadLobbyImage();
+    }
+
+
     // Begin the main lobby window
     ImGui::Begin("Player List", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
+
+
+    // ---- IMAGE: centered at the top ----
+    if (lobbyImageLoaded_) {
+        float windowWidth = ImGui::GetWindowSize().x;
+        float imageWidth = (float) lobbyImageWidth_;
+        float imageHeight = (float) lobbyImageHeight_;
+
+        // center horizontally
+        float offsetX = (windowWidth - imageWidth) * 0.5f;
+        if (offsetX < 0)
+            offsetX = 0;
+
+        ImGui::SetCursorPosX(offsetX);
+        ImGui::Image((void *) (intptr_t) lobbyImageTex_, ImVec2(windowWidth, windowWidth * imageHeight / imageWidth));
+    }
+
+    ImGui::Separator();
+
 
     ImGui::SetWindowFontScale(1.1f);
     ImGui::Text("Player List");
@@ -226,12 +304,65 @@ void LobbyFrame::Draw() {
     }
 
     ImGui::Separator();
+    ImGui::SetWindowFontScale(1.1f);
+    ImGui::Text("Game Settings");
+    ImGui::SetWindowFontScale(1.0f);
+
+    // Get the current edition from the client's local state to display it
+    GameEdition currentEdition = client_->getTempEdition();
+
+    if (isHost_) {
+        // HOST VIEW: Show a ComboBox to change the edition
+        const char *edition_items[] = {"Swiss Edition", "Original (London)"};
+        int current_item_idx = (currentEdition == GameEdition::SWISS) ? 0 : 1;
+        const char *combo_preview_value = edition_items[current_item_idx];
+
+        if (ImGui::BeginCombo("Map Edition", combo_preview_value)) {
+            for (int n = 0; n < IM_ARRAYSIZE(edition_items); n++) {
+                const bool is_selected = (current_item_idx == n);
+                if (ImGui::Selectable(edition_items[n], is_selected)) {
+                    // Host selected a new edition
+                    GameEdition newEdition = (n == 0) ? GameEdition::SWISS : GameEdition::ORIGINAL;
+
+                    // Send the message to the server
+                    // Make sure you include "shared/messages.hpp" in this file
+                    client_->sendNewEdition(newEdition);
+                }
+
+                // Set the initial focus when opening the combo (scrolling + keyboard navigation support)
+                if (is_selected)
+                    ImGui::SetItemDefaultFocus();
+            }
+            ImGui::EndCombo();
+        }
+    } else {
+        // GUEST VIEW: Read-only text
+        const char *editionLabel = (currentEdition == GameEdition::SWISS) ? "Swiss Edition" : "Original (London)";
+        ImGui::Text("Map Edition: ");
+        ImGui::SameLine();
+        ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", editionLabel);
+    }
+
 
     // Button For setting Preference
     if (ImGui::Button("Set Preference", ImVec2(120, 0))) {
         HandleSetRolePreference();
     }
     ImGui::SameLine();
+
+
+    // for GuiTesting flag and trying to dodge race condtions
+    if (GuiTesting) {
+        int id = client_->getPlayerId();
+
+        if (gui_test_step < id * 30) {
+            gui_test_step++;
+        } else if (gui_test_step == id * 30) {
+            isReady_ = true;
+            HandleReadyToggle();
+            gui_test_step++;
+        }
+    }
 
     // Ready Button
     const char *readyLabel = isReady_ ? "Cancel Ready" : "Ready";

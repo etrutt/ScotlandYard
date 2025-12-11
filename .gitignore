@@ -4,9 +4,11 @@ cmake-build-release/*
 docs/
 
 .idea/*
-<<<<<<< HEAD
+
 .vscode/*
-=======
->>>>>>> develop
+
+
+.vscode/*
+
 .DS_Store
 */.DS_Store

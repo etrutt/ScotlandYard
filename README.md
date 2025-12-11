@@ -1,49 +1,147 @@
-# Race-Condition Project Template
+# Scotland Yard - Switzerland Edition 🇨🇭
 
-This repository is a stripped-down starting point for the Software Engineering project. It keeps the build system, networking layer, and client/server structure from the LAMA reference implementation, but replaces the game-specific logic with minimal placeholders.
+![Scotland Yard Logo](./assets/connection_example.png)
 
-## Project Layout
+[![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
+[![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
 
-- `src/` – Client and server sources plus minimal shared data structures.
-- `tests/` – Example GoogleTest suites exercising the placeholder code.
-- `assets/` – Empty directory reserved for future GUI assets.
-- `help/`, `diagrams/`, `RunnerSetup.md` – Documentation stubs ready for your project notes.
-- `CMakeLists.txt`, `.gitlab-ci.yml`, `Doxyfile` – Build, CI, and documentation configuration already wired up.
 
-## Building
 
-Dependencies mirror the original teaching template:
+This project is a C++ implementation of the boad game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
 
-- CMake 3.24+
-- A recent C++ compiler (clang++ or g++)
-- wxWidgets, sockpp, nlohmann/json, GoogleTest
+## 🗺️ Project Overview
 
-Example build run:
+In this asymetric cooperative gamae, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
 
-```sh
+- **Detectives:** Must collaborate to corner or catch Mister X.
+- **Mister X:** Must evade capture for 24 turns. His location is hidden and only revealed on specific turns.
+
+## 📂 Project Layout
+
+- [`src/`](src): Source Code of the Scotland Yard game 
+- [`tests/`](tests): Unit test for the core game logic. 
+- [`assets/`](assets):  Contains image files for the graphical user interface, the documentation website and the Graphs for the game. (A tool to create own graphs is also included)
+- [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration already wired up.
+
+## ⚙️ Prerequisites
+
+The project relies on the following dependencies:
+
+- **CMake** 3.24+
+- A recent C++ cimpiler (**clang** or **g++**)
+- **SDL** & **OpenGL 3** (Required for the GUI)
+- **ImGui** (User Interface)
+- **sockpp** (Networking)
+- **nlohmann/json** (Serialization)
+- **GoogleTest**
+
+> **Note:** ImGui requires SDL to run. CMake is configured to install it via the CPM Package Manager if not found. However, we recommend installing SDL2 system-wide.
+
+### Installing Dependencies (Ubuntu/Debian)
+
+``` sh
+sudo apt update
+sudo apt install -y build-essential cmake git libsdl2-dev libsdl2-image-dev libgl1-mesa-deva
+```
+
+### Building
+
+**1. Clone the repository:**
+
+``` sh
+cd <your/local/folder>
+git clone https://gitlab.inf.ethz.ch/course-secse-2025/race-condition.git
+cd race-condition
+```
+
+**2.0  First-Time Compilation:**
+
+We use CPM (CMake Package Manager), which downloads and build dependencies automatically. This may take a bit longer.
+
+``` sh
 cmake -S . -B build
 cmake --build build
 ```
 
-To reformat all C++ sources in `src/` and `tests/`, run the helper script:
+**2.1 Recompiling the Code**
+To recompile after changes, run:
 
-```sh
-./format.sh
+``` sh
+cmake --build build
 ```
+# 🎮 Playing the Game
 
-## Running the Prototype
+## Starting the Programm
 
-The produced `Server` and `Client` binaries start a lobby, allow players to ready-up, and broadcast a "Game started" notification. The actual game logic is intentionally missing so you can implement your own.
+Once the game is compiled, the following executables will appear in the `build/` directory:
 
-```sh
-./build/Server 127.0.0.1 12345
-./build/Client
-```
+* Server: `./Server <address> <port>`
+* Client: `./Client`
+* Tests: `./test_game`
 
-Start additional clients in separate terminals to mimic multiple participants.
+> Use `./Server 127.0.0.1 12345` as a default value. Other vlaues may also work depending on your system/network.
+
+Alternatively, you can run the bash scrupt `start.sh`, which will start the server and tow clients.
+
+### 1. Connection Frame
+
+When the client ist started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default this is the value mentioned above.
+You can also add a name here, that will be displayed in game. Please refrain from using slurs as names.
+
+### 2. Lobby Frame
+
+Once connected to the server, you will see a lobby with all the other players and their readiness status listed. You can do two things here:
+1. Change your preferred role (**Detective** / **Mister X**).
+2. Change your readiness state.
+
+Additionally, if you are the first client to join (the host), you get the right to start the game and change the version
+
+#### Versions:
+
+We implemented two versions of the game:
+
+* **🇨🇭 Swiss-Edition:** For people who want to enjoy a fun game with friends. It is fitted to switzerland and has less connections and nodes. Additionally, the Ticket Types are named after switzerland's public transports.
+* **🇬🇧 Original (London):** For purists who want to have a well-balanced graph, just like in the original version.
+
+> **Disclaimer:** Even though the Swiss-Edition's Map Graph might not be balanced, it is still more fun to play than the original one.
+
+### 3. Main Game
+
+Once the game has started, each player makes their move in succession, until the game is over. The players can communicate through the in-game chat.
+
+If it is your turn, your name and ticket inventory will be highlighted on the right hand side bar. To submit a move, do the following steps in order:
+
+1. **Select a ticket type** by clicking on it in the bottom right corner. The accessible nodes accessible from your location are highlighted.
+2. **Select the node** you want to go to by clicking it.
+    * If the destination is not reachable from your current destination with the selected Ticket, an error message will be displayed in the chat.
+    * If you selected the wrong ticket type, you can change it by clicking the other one or deselect it by clicking it again.
+    * If you selected the wrong destination, click on a valid one.
+3. The move is submitted and it is the next player's turn.
+
+**Mister X. Special Moves & Events**
+- **Normal Move:** To submit a "normal" move, follow the steps above.
+- **Double Move:** To submit a double move, click the "Halbtax" symbol twice. One Halbtax will be removed from your counter. Then, submit two "normal" moves. Only after two valid moves is the turn handed to the next player.
+- **Reveal Round:** If it is a "reveal round", a message will be displayed in the in-game chat, noticing all player to look for Mr. X on the map. This is also indicated in the travel log.
+- **Center Map:** If you ever feel lost and don't know where you are located on the map, press the "Center Frame" button on the top right.
+
+### 4. End of Game Recap
+
+When the game is over, a summary of the game will be displayed, and the winners declared. You can click through a summary of all of Mister X.'s moves and think about were you were during that turn. If you are finished revising the finished game, you can close the summary and end up back in the lobby frame.
+  
+## 📖 Game Rules
+
+For a complete ruleset, please refer to the official rules: [Official Ravensburger Rules (PDF)](https://product-files.ravensburger.cloud/manuals/664682.pdf)
+
+The server will enforce the valid rules. It is thus not possible to "cheat" without hacking into the messaging between the client and server.
+If you are confused as why your move is not possible, refer to the rules.
 
 ## Documentation & Diagrams
 
-- Architectural notes live in `help/architecture-description.md` and highlight how lobby ownership and message flow work.
-- UML `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
-- Class-level documentation is embedded directly in the headers and mirrors the PlantUML diagrams to keep code and docs aligned.
+- **UML** `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
+- **Code Documentation** The Documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download it, unzip it and then open the file `index.html` with your prefered browser.
+ 
+## ❓ Help and Troubleshooting
+
+1. **"Connection Refused" Error**
+   * Ensure the **Server** is running before you start the Client.
+   

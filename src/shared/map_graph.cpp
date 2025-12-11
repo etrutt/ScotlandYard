@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cstdlib>
+#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <optional>
@@ -29,24 +31,10 @@ namespace {
 } // namespace
 
 MapGraph::MapGraph() {
-    // Attempt to load the bundled asset using a couple of sensible relative paths.
-    static constexpr std::array<const char *, 3> kCandidatePaths = {
-            "assets/scotmap.txt",
-            "../assets/scotmap.txt",
-            "../../assets/scotmap.txt",
-    };
-
-    bool loaded = false;
-    for (const char *path: kCandidatePaths) {
-        if (loadFromFile(path)) {
-            loaded = true;
-            break;
-        }
-    }
-
-    if (!loaded) {
-        std::cerr << "MapGraph: failed to load map data (checked assets/scotmap.txt with relative fallbacks)."
-                  << std::endl;
+    static bool seeded = false;
+    if (!seeded) {
+        std::srand(static_cast<unsigned>(std::time(nullptr)));
+        seeded = true;
     }
 }
 
@@ -98,16 +86,13 @@ bool MapGraph::loadFromFile(const std::string &path) {
     return true;
 }
 
-int MapGraph::assign_starting_position(PlayerRole role, int &detective_idx) const {
-    switch (role) {
-        case PlayerRole::MisterX:
-            return 82;
-        case PlayerRole::Detective:
-            return detective_starting_positions_[detective_idx++];
-        case PlayerRole::None:
-        default:
-            return -1;
-    }
+int MapGraph::assign_starting_position() {
+    auto r = rand() % starting_candidates_.size();
+    auto it = starting_candidates_.begin();
+    std::advance(it, r);
+    int pos = *it;
+    starting_candidates_.erase(it);
+    return pos;
 }
 
 std::vector<MapGraph::Connection> MapGraph::getConnections(int location) const {
@@ -116,3 +101,35 @@ std::vector<MapGraph::Connection> MapGraph::getConnections(int location) const {
     }
     return connections_[static_cast<std::size_t>(location)];
 }
+
+void MapGraph::set_GameEdition(GameEdition selectedGameEdition) {
+    selectedGameEdition_ = selectedGameEdition;
+
+    // 1. Create a simple list of paths to check based on the edition
+    std::vector<std::string> pathsToTry;
+
+    if (selectedGameEdition_ == GameEdition::SWISS) {
+        pathsToTry = {"assets/swissmap.txt", "../assets/swissmap.txt", "../../assets/swissmap.txt"};
+    } else {
+        pathsToTry = {"assets/scotmap.txt", "../assets/scotmap.txt", "../../assets/scotmap.txt"};
+    }
+
+    // 2. Loop through the list comfortably
+    bool loaded = false;
+    for (const std::string &path: pathsToTry) {
+        if (loadFromFile(path)) {
+            loaded = true;
+            std::cout << "MapGraph: Loaded map from " << path << std::endl;
+            break; // Stop looking once we find it
+        }
+    }
+
+    // 3. Handle failure
+    if (!loaded) {
+        std::cerr << "MapGraph: Failed to load map data." << std::endl;
+        connections_.clear();
+        num_nodes = 0;
+    }
+}
+
+GameEdition MapGraph::get_GameEdition() { return selectedGameEdition_; }

@@ -11,13 +11,30 @@
 #include <string>
 #include <vector>
 
+
+extern bool GuiTesting;
 ConnectionFrame::ConnectionFrame() {
     // Set default values for the text fields
     serverAddressBuffer_ = "127.0.0.1";
     portBuffer_ = "12345";
     // Player Name starts empty -> forces user to enter anything
-    playerNameBuffer_ = "";
-    connectAttemptPending_ = false;
+
+
+    // for GuiTesting falg
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> distrib('A', 'Z');
+    char randomChar = static_cast<char>(distrib(gen));
+
+    if (GuiTesting)
+        playerNameBuffer_ = randomChar;
+    else
+        playerNameBuffer_ = "";
+
+    if (GuiTesting)
+        connectAttemptPending_ = true;
+    else
+        connectAttemptPending_ = false;
 }
 
 void ConnectionFrame::OnConnectButtonClicked() {

@@ -27,7 +27,7 @@ public:
     /**
      * @brief Initializes the game state and assigns roles/starting positions.
      */
-    void start();
+    void start(GameEdition finalEdition);
 
     /**
      * @brief Returns the immutable shared snapshot for broadcasting.
@@ -36,18 +36,22 @@ public:
 
     /**
      * @brief Applies a player's move and updates the authoritative models.
+     * @param playerId Id of player submitting move
+     * @param ticket TicketType used for travel
+     * @param destination Destintation of travel
+     * @param errorReason Captures reason for failure for broadcasting
+     * @return true on success, false on failure
      */
-    bool applyMove(int playerId, TicketType ticket, int destination);
+
+    bool applyMove(int playerId, TicketType ticket, int destination, std::string *errorReason = nullptr);
 
     /**
      * @brief Prepares turn logic for a double move
+     * @param playerId Id of player submitting move, has to be the one of Mr.X
+     * @param errorReason Captures reason for failure for broadcasting
+     * @return true on success, false on failure
      */
-    bool doubleMove(int playerId);
-
-    /**
-     * @brief Refreshes the shared round/turn indicators.
-     */
-    void updatePlayerTurn();
+    bool doubleMove(int playerId, std::string *errorReason = nullptr);
 
     /**
      * @brief Synchronises a single player's location for the shared snapshot.
@@ -56,8 +60,9 @@ public:
 
     /**
      * @brief Advances to the next player's turn and updates reveal state.
+     * @param helpMessage Captures if a reveal round is activated for broadcasting
      */
-    void endTurn();
+    void endTurn(std::string *helpMessage = nullptr);
 
     /**
      * @brief Records a chat message originating from the given player.
@@ -82,8 +87,16 @@ public:
     ChatService &chatService() { return chatService_; }
     const ChatService &chatService() const { return chatService_; }
 
+    /**
+     * @brief Removes a player from the active game (used on disconnects).
+     */
+    bool removePlayer(int playerId);
+
 private:
     PlayerInfo *findPlayer(int playerId);
+    bool detectiveHasMoves(const PlayerInfo &player) const;
+    bool anyDetectiveCanMove() const;
+    void skipStuckDetectives();
     void syncSharedPlayers(bool forceReveal);
     void recordTravel(int playerId, TicketType ticket, int destination, bool revealed);
 
@@ -92,6 +105,8 @@ private:
     GameState state_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
+
+    void setGameOver(GameOver result, const std::string &reason);
 };
 
 #endif // GAMESESSION_HPP

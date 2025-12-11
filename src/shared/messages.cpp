@@ -19,6 +19,10 @@ std::string messageTypeToString(MessageType type) {
             return "receive_chat";
         case MessageType::ERROR:
             return "error";
+        case MessageType::UPDATE_EDITION:
+            return "update_edition";
+        case MessageType::HELP:
+            return "help";
 
         // Client-to-server
         case MessageType::SET_NAME:
@@ -35,6 +39,8 @@ std::string messageTypeToString(MessageType type) {
             return "double_move";
         case MessageType::SEND_CHAT:
             return "send_chat";
+        case MessageType::SET_EDITION:
+            return "set_edition";
     }
     std::cerr << "Unknown MessageType enum value: " << static_cast<int>(type) << std::endl;
     std::abort();
@@ -56,6 +62,11 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::BROADCAST_CHAT;
     if (typeStr == "error")
         return MessageType::ERROR;
+    if (typeStr == "update_edition")
+        return MessageType::UPDATE_EDITION;
+    if (typeStr == "help")
+        return MessageType::HELP;
+
 
     // Client-to-server
     if (typeStr == "set_name")
@@ -72,6 +83,8 @@ MessageType stringToMessageType(const std::string &typeStr) {
         return MessageType::DOUBLE_MOVE;
     if (typeStr == "send_chat")
         return MessageType::SEND_CHAT;
+    if (typeStr == "set_edition")
+        return MessageType::SET_EDITION;
 
     std::cerr << "Unknown message type string: '" << typeStr << "'" << std::endl;
     std::abort();
@@ -103,6 +116,11 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
                 return BroadcastChatMessage::fromJson(json);
             case MessageType::ERROR:
                 return ErrorMessage::fromJson(json);
+            case MessageType::UPDATE_EDITION:
+                return UpdateEditionMessage::fromJson(json);
+            case MessageType::HELP:
+                return HelpMessage::fromJson(json);
+
 
             // Client-to-server
             case MessageType::SET_NAME:
@@ -119,6 +137,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
                 return DoubleMoveMessage::fromJson(json);
             case MessageType::SEND_CHAT:
                 return SendChatMessage::fromJson(json);
+            case MessageType::SET_EDITION:
+                return SetEditionMessage::fromJson(json);
         }
 
         std::cerr << "Unhandled message type: " << json.dump() << std::endl;

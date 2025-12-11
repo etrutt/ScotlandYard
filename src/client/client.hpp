@@ -71,11 +71,16 @@ public:
      * @brief Submits a move (ticket + destination) to the server.
      */
     void submitMove(TicketType ticket, int destination);
-
+    /**
+     * @brief Initializes double move. Server prompts Mr.X twice.
+     */
+    void submitDoubleMove();
     /**
      * @brief Sends a chat message to the shared lobby channel.
      */
     void sendChat(const std::string &text);
+
+    void sendNewEdition(GameEdition selectedGameEdition);
 
     // --- Local state --------------------------------------------------------
 
@@ -94,6 +99,10 @@ public:
      */
     bool areAllPlayersReady() const;
 
+
+    void setTempEdition(GameEdition temp);
+    GameEdition getTempEdition();
+
 private:
     sockpp::tcp_connector connection;
     std::thread listenerThread;
@@ -102,7 +111,7 @@ private:
     std::string pendingMessage;
     bool running = true;
     std::vector<PlayerInfo> playerList_;
-
+    GameEdition tempEdition_ = GameEdition::SWISS;
     /**
      * @brief Background loop reading from the socket while connected.
      *

@@ -119,6 +119,7 @@ endif()
 add_executable(Client
     src/client/main.cpp
     src/client/main_game_frame.cpp
+    src/client/game_end_frame.cpp
     src/client/client.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
@@ -127,6 +128,9 @@ add_executable(Client
     src/shared/ticket_inventory.cpp
     src/client/connection_frame.cpp
     src/client/lobby_frame.cpp
+    src/client/map_data.cpp
+
+
     # ImGui backend files
     ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl2.cpp
     ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
@@ -181,6 +185,9 @@ target_link_libraries(Server PRIVATE nlohmann_json::nlohmann_json sockpp)
 add_executable(test_game
     tests/test_game.cpp
     tests/test_messages.cpp
+    tests/test_turn_manager.cpp
+    tests/test_ticket_manager.cpp
+    tests/test_map_graph.cpp
     src/shared/game_state.cpp
     src/shared/map_graph.cpp
     src/shared/messages.cpp
@@ -195,6 +202,7 @@ target_include_directories(test_game PRIVATE
 target_link_libraries(test_game PRIVATE
     gtest gtest_main
     nlohmann_json::nlohmann_json
+    sockpp
 )
 
 # ========================================

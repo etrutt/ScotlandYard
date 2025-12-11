@@ -20,6 +20,7 @@
 #include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp" // GameState structure
 
+#include "client/game_end_frame.hpp"
 #include "client/main_game_frame.hpp"
 #include "client/style.hpp"
 #include "shared/game_state.hpp"
@@ -29,10 +30,16 @@ std::unique_ptr<Client> currentClient = nullptr;
 std::mutex g_stateMutex;
 std::optional<GameState> g_pendingState;
 std::optional<ChatEntry> g_pendingMessage;
+std::optional<GameEndMessage> g_pendingEnd;
+GameState g_lastStateSnapshot;
+bool g_hasStateSnapshot = false;
 
 // Fonts defined in style.hpp (extern)
 ImFont *regularfont = nullptr;
 ImFont *numberfont = nullptr;
+
+
+bool GuiTesting = false;
 
 
 // --- Draw Helpers (The Fix) ---
@@ -44,6 +51,8 @@ inline void RenderFrameWrapper(ConnectionFrame *f, int, int) { f->Draw(); }
 inline void RenderFrameWrapper(LobbyFrame *f, int, int) { f->Draw(); }
 
 inline void RenderFrameWrapper(MainFrame *f, int width, int height) { f->Draw(width, height); }
+
+inline void RenderFrameWrapper(GameEndFrame *f, int width, int height) { f->Draw(width, height); }
 
 // --- Window Management Helpers ---
 
@@ -152,7 +161,15 @@ bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function<bool()>
     return proceedToNext;
 }
 
-int main() {
+int main(int argc, char *argv[]) {
+    // GuiTesting flag
+    for (int i = 1; i < argc; ++i) {
+        if (std::string(argv[i]) == "--gui-testing") {
+            GuiTesting = true;
+        }
+    }
+
+
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER) != 0) {
         return -1;
     }
@@ -192,83 +209,164 @@ int main() {
     }
 
 
-    // ==========================================
-    // PHASE 2: LOBBY
-    // ==========================================
-    if (!SetupNewWindow("Lobby", 500, 500, window, gl_context))
-        return -1;
+    // Repeat lobby -> game -> recap until the user closes during lobby/game.
+    while (true) {
+        // ==========================================
+        // PHASE 2: LOBBY
+        // ==========================================
+        if (!SetupNewWindow("Lobby", 500, 500, window, gl_context))
+            return -1;
 
-    GameState initialGameState;
-    auto lobbyFrame = std::make_unique<LobbyFrame>(currentClient.get());
+        GameState initialGameState;
+        auto lobbyFrame = std::make_unique<LobbyFrame>(currentClient.get());
 
-    bool gameStarted = RunPhaseLoop<LobbyFrame>(window, lobbyFrame.get(),
-                                                [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
+        bool gameStarted = RunPhaseLoop<LobbyFrame>(
+                window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
-    CleanupCurrentWindow(window, gl_context);
-    if (!gameStarted) {
-        SDL_Quit();
-        return 0;
+
+        CleanupCurrentWindow(window, gl_context);
+        lobbyFrame.reset();
+        if (!gameStarted) {
+            break; // user closed the lobby window
+        }
+
+        // ==========================================
+        // PHASE 3: MAIN GAME
+        // ==========================================
+        if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
+            return -1;
+
+
+        GameEdition finalEdition = currentClient->getTempEdition();
+        std::string path;
+        if (finalEdition == GameEdition::SWISS) {
+            path = "../assets/map_export.png";
+        } else {
+            path = "../assets/map_large.png";
+        }
+        auto mainFrame = std::make_unique<MainFrame>(path, currentClient.get(), finalEdition);
+
+        mainFrame->setLocalPlayerId(currentClient->getPlayerId());
+        mainFrame->updateGameState(initialGameState);
+
+        g_pendingState.reset();
+        g_pendingMessage.reset();
+        g_pendingEnd.reset();
+        g_hasStateSnapshot = true;
+        g_lastStateSnapshot = initialGameState;
+
+        // Hook up network updates
+
+        currentClient->setUpdateCallback([&](const std::string &msgPayload) {
+            try {
+                nlohmann::json jsonMsg = nlohmann::json::parse(msgPayload);
+                if (jsonMsg.contains("action") && jsonMsg["action"] == "update_game_state") {
+                    if (jsonMsg.contains("gameState")) {
+                        GameState newState;
+                        from_json(jsonMsg["gameState"], newState);
+
+                        // Thread-Safe Mailbox delivery
+                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                        g_pendingState = newState;
+                        g_lastStateSnapshot = newState;
+                        g_hasStateSnapshot = true;
+                    }
+                }
+
+                if (jsonMsg.contains("action") && jsonMsg["action"] == "receive_chat") {
+
+                    if (jsonMsg.contains("entry")) {
+                        ChatEntry newEntry;
+                        from_json(jsonMsg["entry"], newEntry);
+
+
+                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                        g_pendingMessage = newEntry;
+                    }
+                }
+
+                if (jsonMsg.contains("action") && jsonMsg["action"] == "error") {
+                    if (jsonMsg.contains("message")) {
+                        ChatEntry errorEntry;
+                        std::string errorText;
+                        from_json(jsonMsg["message"], errorText);
+
+                        errorEntry.text = errorText;
+                        errorEntry.senderName = "[System]";
+                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                        g_pendingMessage = errorEntry;
+                    }
+                }
+
+                if (jsonMsg.contains("action") && jsonMsg["action"] == "help") {
+                    if (jsonMsg.contains("message")) {
+                        ChatEntry helpEntry;
+                        std::string helpText;
+                        from_json(jsonMsg["message"], helpText);
+
+                        helpEntry.senderId = -2;
+                        helpEntry.text = helpText;
+                        helpEntry.senderName = "[System]";
+                        std::lock_guard<std::mutex> lock(g_stateMutex);
+                        g_pendingMessage = helpEntry;
+                    }
+                }
+
+                if (jsonMsg.contains("action") && jsonMsg["action"] == "game_end") {
+                    GameEndMessage endMessage;
+                    from_json(jsonMsg, endMessage);
+                    std::lock_guard<std::mutex> lock(g_stateMutex);
+                    g_pendingEnd = endMessage;
+                }
+            } catch (...) {
+            }
+        });
+
+        std::optional<GameEndMessage> receivedEndMessage;
+
+        RunPhaseLoop<MainFrame>(window, mainFrame.get(), [&]() -> bool {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            if (g_pendingState.has_value()) {
+                mainFrame->updateGameState(g_pendingState.value());
+                g_pendingState.reset();
+            }
+            if (g_pendingMessage.has_value()) {
+                mainFrame->updateMessages(g_pendingMessage.value());
+                g_pendingMessage.reset();
+            }
+            if (g_pendingEnd.has_value()) {
+                receivedEndMessage = g_pendingEnd;
+                g_pendingEnd.reset();
+                return true;
+            }
+            return false; // Game loop runs until window close
+        });
+
+        mainFrame.reset();
+        CleanupCurrentWindow(window, gl_context);
+
+        if (!receivedEndMessage.has_value()) {
+            break; // user closed the game window before receiving end message
+        }
+
+        // ==========================================
+        // PHASE 4: GAME END RECAP
+        // ==========================================
+        if (!SetupNewWindow("Game Over", 1000, 750, window, gl_context))
+            return -1;
+
+        GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
+
+        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition);
+
+        RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
+
+        endFrame.reset();
+        CleanupCurrentWindow(window, gl_context);
+        // loop back to lobby
     }
 
 
-    // ==========================================
-    // PHASE 3: MAIN GAME
-    // ==========================================
-    if (!SetupNewWindow("Race Condition Game", 1024, 768, window, gl_context))
-        return -1;
-
-    auto mainFrame = std::make_unique<MainFrame>("../assets/switzerland.png", currentClient.get());
-    mainFrame->setLocalPlayerId(currentClient->getPlayerId());
-    mainFrame->updateGameState(initialGameState);
-
-    // Hook up network updates
-    currentClient->setUpdateCallback([&](const std::string &msgPayload) {
-        try {
-            nlohmann::json jsonMsg = nlohmann::json::parse(msgPayload);
-            if (jsonMsg.contains("action") && jsonMsg["action"] == "update_game_state") {
-                if (jsonMsg.contains("gameState")) {
-                    GameState newState;
-                    from_json(jsonMsg["gameState"], newState);
-
-                    // Thread-Safe Mailbox delivery
-                    std::lock_guard<std::mutex> lock(g_stateMutex);
-                    g_pendingState = newState;
-                }
-            }
-
-            if (jsonMsg.contains("action") && jsonMsg["action"] == "receive_chat") {
-
-                if (jsonMsg.contains("entry")) {
-                    ChatEntry newEntry;
-                    from_json(jsonMsg["entry"], newEntry);
-
-
-                    std::lock_guard<std::mutex> lock(g_stateMutex);
-                    g_pendingMessage = newEntry;
-                }
-            }
-        } catch (...) {
-        }
-    });
-
-    RunPhaseLoop<MainFrame>(window, mainFrame.get(), [&]() -> bool {
-        std::lock_guard<std::mutex> lock(g_stateMutex);
-        if (g_pendingState.has_value()) {
-            mainFrame->updateGameState(g_pendingState.value());
-            g_pendingState.reset();
-        }
-        if (g_pendingMessage.has_value()) {
-            mainFrame->updateMessages(g_pendingMessage.value());
-            g_pendingMessage.reset();
-        }
-        return false; // Game loop runs until window close
-    });
-
-    // ==========================================
-    // CLEANUP
-    // ==========================================
-    mainFrame.reset();
-    CleanupCurrentWindow(window, gl_context);
     SDL_Quit();
 
     return 0;

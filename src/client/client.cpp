@@ -43,6 +43,7 @@ Client::~Client() {
 
 void Client::listenForServerMessages() {
     char buf[4096];
+    std::string recvBuffer;
     while (running) {
         try {
             ssize_t n = connection.read(buf, sizeof(buf));
@@ -51,9 +52,17 @@ void Client::listenForServerMessages() {
                 break;
             }
 
-            std::string message(buf, n);
-            nlohmann::json receivedJson = nlohmann::json::parse(message);
-            handleServerMessage(receivedJson);
+            recvBuffer.append(buf, n);
+            std::size_t pos = 0;
+            while ((pos = recvBuffer.find('\n')) != std::string::npos) {
+                std::string message = recvBuffer.substr(0, pos);
+                recvBuffer.erase(0, pos + 1);
+                if (message.empty()) {
+                    continue;
+                }
+                nlohmann::json receivedJson = nlohmann::json::parse(message);
+                handleServerMessage(receivedJson);
+            }
         } catch (const std::exception &ex) {
             std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
             break;
@@ -73,19 +82,20 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 auto *playerListMessage = static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
                 playerList_ = playerListMessage->players;
                 notifyUpdate(message.dump());
+
                 break;
             }
             case MessageType::GAME_START_NOTIFICATION: {
                 auto *state = static_cast<GameStartNotificationMessage *>(parsedMessage.get());
                 std::cout << message.dump() << std::endl;
                 notifyUpdate(message.dump());
+
                 break;
             }
             case MessageType::GAME_STATE_UPDATE: {
                 auto *state = static_cast<GameStateUpdateMessage *>(parsedMessage.get());
                 // Dump message for testing purposes
-                // TODO: Remove once testing is over
-                std::cout << message.dump() << std::endl;
+
                 notifyUpdate(message.dump());
                 break;
             }
@@ -95,15 +105,29 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                 notifyUpdate(message.dump());
                 break;
             }
+
             case MessageType::WELCOME: {
                 auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
                 playerId = welcome->player_id;
                 notifyUpdate(message.dump());
                 break;
             }
-            case MessageType::ERROR:
+            case MessageType::ERROR: {
                 notifyUpdate(message.dump());
                 break;
+            }
+            case MessageType::UPDATE_EDITION: {
+                auto *updatedEdition = static_cast<UpdateEditionMessage *>(parsedMessage.get());
+
+                tempEdition_ = updatedEdition->selectedGameEdition;
+                notifyUpdate(message.dump());
+                std::cout << "client received updated game Edition" << std::endl;
+                break;
+            }
+            case MessageType::HELP:
+                notifyUpdate(message.dump());
+                break;
+
             default:
                 std::cerr << "Unexpected message type from server: " << static_cast<int>(messageType) << std::endl;
                 break;
@@ -138,6 +162,7 @@ bool Client::areAllPlayersReady() const {
 
 void Client::sendAction(nlohmann::json &actionJson) {
     std::string message = actionJson.dump();
+    message.push_back('\n'); // newline frames messages so multiple can share one TCP read
     if (connection.write(message) != message.size()) {
         throw std::runtime_error("Failed to send action to server");
     }
@@ -192,3 +217,19 @@ void Client::submitMove(TicketType ticket, int destination) {
     nlohmann::json actionJson = message.toJson();
     sendAction(actionJson);
 }
+
+void Client::submitDoubleMove() {
+    DoubleMoveMessage message;
+    message.player_id = playerId;
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
+void Client::sendNewEdition(GameEdition selectedGameEdition) {
+    SetEditionMessage message;
+    message.newGameEdition = selectedGameEdition;
+    nlohmann::json actionJson = message.toJson();
+    sendAction(actionJson);
+}
+
+void Client::setTempEdition(GameEdition temp) { tempEdition_ = temp; }
+GameEdition Client::getTempEdition() { return tempEdition_; }

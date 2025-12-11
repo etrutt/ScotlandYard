@@ -4,6 +4,10 @@
 #include <vector>
 
 // External dependencies confirmed by project headers
+
+#include <SDL.h>
+#include <SDL_opengl.h>
+
 #include "client.hpp"
 #include "shared/game_state.hpp"
 #include "shared/player_info.hpp"
@@ -53,11 +57,22 @@ private:
     bool isReady_ = false;
     bool isHost_ = false;
 
+
     // --- State for Thread-Safe Updates ---
+    void LoadLobbyImage();
+
     std::mutex updateMutex_;
     std::vector<std::string> pendingUpdates_; // Raw JSON strings queued by the client thread
     GameState initialGameState_;
     bool shouldStartGame_ = false;
+
+
+    // loading picture
+    GLuint lobbyImageTex_ = 0;
+    int lobbyImageWidth_ = 0;
+    int lobbyImageHeight_ = 0;
+    bool lobbyImageLoaded_ = false;
+
 
     // --- Internal Logic Methods ---
 

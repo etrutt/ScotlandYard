@@ -19,7 +19,11 @@ void TravelLog::revealUpTo(int round) {
 }
 
 std::optional<TravelLogEntry> TravelLog::entryForRound(int round) const {
-    (void) round;
+    auto EntryIt = std::find_if(entries_.begin(), entries_.end(),
+                                [round](const TravelLogEntry &entry) { return entry.round == round; });
+    if (EntryIt != entries_.end()) {
+        return *EntryIt;
+    }
     return std::nullopt;
 }
 

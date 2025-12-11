@@ -95,6 +95,16 @@ private:
     void broadcastChat(const ChatEntry &entry);
 
     /**
+     * @brief Relays a help message from the server to every connected player.
+     */
+    void broadcastHelp(const std::string &text);
+
+    /**
+     * @brief Relays an Error Message to a specific player.
+     */
+    void sendErrorMsg(int playerId, const std::string &text);
+
+    /**
      * @brief Cleans up local state after a disconnect or read failure.
      *
      * Removes the player from the directory, broadcasts the new roster, and frees sockets.
@@ -110,6 +120,13 @@ private:
      */
     std::vector<std::shared_ptr<sockpp::tcp_socket>> gameClientSockets() const;
 
+    void endGameIfOver();
+
+    /**
+     * @brief updates the game edition for all clients.
+     */
+    void updateEdition(GameEdition newGameEdition);
+    GameEdition serverGameEdition_ = GameEdition::SWISS;
     int port_;
     std::string serverAddress_;
     sockpp::tcp_acceptor acceptor_;
