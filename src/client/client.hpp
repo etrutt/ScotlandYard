@@ -119,7 +119,10 @@ private:
      */
     void listenForServerMessages();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
     /**
      * @brief Deserializes a server message and applies the corresponding side effects.
      *

@@ -12,12 +12,14 @@ GameSession::GameSession(std::vector<PlayerInfo> players) :
 }
 
 
+
 void GameSession::start(GameEdition finalEdition) {
     // Derive the canonical player ordering and populate the shared game state snapshot.
     state_.round = 1;
     state_.currentPlayerId = -1;
     state_.players.clear();
     state_.players.reserve(players_.size());
+
     // state_.map = MapGraph(); // loads map from file
     state_.map.set_GameEdition(finalEdition);
     state_.travelLog = TravelLog();
@@ -156,7 +158,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination, st
     if (playerIt->role == PlayerRole::MisterX) {
         recordTravel(playerId, ticket, destination, state_.isRevealRound);
     }
-    // TODO: work in progress
+
     updatePlayerPosition(playerId, destination);
 
     endTurn(errorReason);

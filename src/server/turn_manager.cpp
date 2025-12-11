@@ -45,6 +45,7 @@ bool TurnManager::shouldRevealRound(int round) const {
     return revealRounds_.count(round) > 0;
 }
 
+
 void TurnManager::handleDoubleMove() {
     double_move_active_ = true;
     double_move_was_active_ = false;
