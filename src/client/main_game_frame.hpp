@@ -91,14 +91,20 @@ private:
 
 
     /**
+     * @brief Centers the map view on the local player's current node.
+     */
+    void centerMapOnPlayer(float map_width, float map_height);
+
+    /**
      * @brief Draws the Counter for Tickets
      */
-    void drawTicketCounter(float counter_width, float counter_height, float counter_pos_x);
+    void drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x);
 
     // In main_game_frame.hpp, inside class MainFrame { ... public:
     void drawOwnTickets(float map_width, float map_height);
 
 
+    void drawMrXTable(bool *p_open);
     // --- Private Member Variables ---
 
     Client *client_ = nullptr;
@@ -138,4 +144,5 @@ private:
 
     // helper for double move
     int doublemove_ = 0;
+    bool m_showMrXLog = false;
 };
