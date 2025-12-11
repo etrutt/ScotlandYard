@@ -9,12 +9,9 @@
 #include <unordered_set>
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
+#include "shared/ticket_inventory.hpp"
 
 #include "map_data.hpp"
-
-std::unordered_set<int> double_rounds = {};
-bool first_double_used = 1;
-bool second_double_used = 1;
 
 std::vector<ImVec4> detective_color_float = {
         ImVec4(0.2f, 0.9f, 1.0f, 1.0f), // Cyan
@@ -24,26 +21,6 @@ std::vector<ImVec4> detective_color_float = {
         ImVec4(0.3f, 1.0f, 0.4f, 1.0f), // Green
         ImVec4(1.0f, 0.8f, 0.3f, 1.0f), // Yellow
 };
-
-// enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
-namespace {
-    std::string ticketTypeToStringloc(TicketType type) {
-        switch (type) {
-            case TicketType::Bus:
-                return "Bus";
-            case TicketType::S_Bahn:
-                return "SBahn";
-            case TicketType::Intercity:
-                return "IC";
-            case TicketType::Halbtax:
-                return "HalbTax";
-            case TicketType::Generalabonnement:
-                return "GA";
-            default:
-                return "Bus";
-        }
-    }
-} // namespace
 
 
 void MainFrame::updateGameState(const GameState &state) {
@@ -589,12 +566,14 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
                         // Draw Count
                         int count = inventory.tickets.at(type);
 
-                        if (inventory.tickets.at(TicketType::Halbtax) == 1 && first_double_used) {
-                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
-                            first_double_used = 0;
-                        } else if (inventory.tickets.at(TicketType::Halbtax) == 0 && second_double_used) {
-                            double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
-                            second_double_used = 0;
+                        if (player.role == PlayerRole::MisterX) {
+                            if (inventory.tickets.at(TicketType::Halbtax) == 1 && first_double_used) {
+                                double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                                first_double_used = 0;
+                            } else if (inventory.tickets.at(TicketType::Halbtax) == 0 && second_double_used) {
+                                double_rounds.insert({(int) history.size() + 1, (int) history.size() + 2});
+                                second_double_used = 0;
+                            }
                         }
 
                         ImGui::PushFont(numberfont);
@@ -808,13 +787,13 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
-                    std::string label = ticketTypeToStringloc(left_ticket);
+                    std::string label = ticketTypeToString(left_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
 
                         if (double_rounds.count(left_turn)) {
                             ImGui::SameLine();
-                            std::string halbtax_label = ticketTypeToStringloc(TicketType::Halbtax);
+                            std::string halbtax_label = ticketTypeToString(TicketType::Halbtax);
                             if (m_ticket_textures.count(halbtax_label)) {
                                 ImGui::Image((void *) (intptr_t) m_ticket_textures[halbtax_label], ImVec2(25, 25));
                             } else {
@@ -835,9 +814,13 @@ void MainFrame::drawMrXTable(bool *p_open) {
                 if (left_has_move) {
                     if (left_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
-                        ImGui::PushFont(numberfont);
-                        ImGui::Text("%d", history.back().destination);
-                        ImGui::PopFont();
+                        for (auto it: reveal_rounds) {
+                            if (it <= history.size()) {
+                                ImGui::PushFont(numberfont);
+                                ImGui::Text("%d", history.at(it - 1).destination);
+                                ImGui::PopFont();
+                            }
+                        }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                         // ImGui::PushFont(numberfont);
@@ -871,7 +854,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
-                    std::string label = ticketTypeToStringloc(right_ticket);
+                    std::string label = ticketTypeToString(right_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
                     } else {
@@ -888,14 +871,18 @@ void MainFrame::drawMrXTable(bool *p_open) {
                 if (right_has_move) {
                     if (right_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
-                        ImGui::PushFont(numberfont);
-                        ImGui::Text("%d", history.back().destination);
-                        ImGui::PopFont();
+                        for (auto it: reveal_rounds) {
+                            if (it <= history.size()) {
+                                ImGui::PushFont(numberfont);
+                                ImGui::Text("%d", history.at(it - 1).destination);
+                                ImGui::PopFont();
+                            }
+                        }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        ImGui::PushFont(numberfont);
+                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        ImGui::PopFont();
+                        // ImGui::PopFont();
                     }
                 }
             }

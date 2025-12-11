@@ -1,63 +1,141 @@
-# Race-Condition Project Template
+# Scotland Yard - Switzerland Edition
 
-This repository is a stripped-down starting point for the Software Engineering project. It keeps the build system, networking layer, and client/server structure from the LAMA reference implementation, but replaces the game-specific logic with minimal placeholders.
+![Scotland Yard Logo](./assets/connection_example.png)
+
+[![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
+[![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/pipelines)
+
+
+
+This project is a C++ implementation of the boad game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
+
+## Project Overview
+
+In this asymetric cooperative gamae, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
+
+- **Detectives:** Must collaborate to corner or catch Mister X.
+- **Mister X:** Must evade capture for 24 turns. His location is hidden and only revealed on specific turns.
 
 ## Project Layout
 
-- `src/` – Client and server sources plus minimal shared data structures.
-- `tests/` – Example GoogleTest suites exercising the placeholder code.
-- `assets/` – Empty directory reserved for future GUI assets.
-- `help/`, `diagrams/`, `RunnerSetup.md` – Documentation stubs ready for your project notes.
-- `CMakeLists.txt`, `.gitlab-ci.yml`, `Doxyfile` – Build, CI, and documentation configuration already wired up.
+- [`src/`](src): Source Code of the Scotland Yard game 
+- [`tests/`](tests): Unit test for the core game logic. 
+- [`assets/`](assets):  Contains image files for the graphical user interface, the documentation website and the Graphs for the game. (A tool to create own graphs is also included)
+- [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration already wired up.
 
-## Building
+## Prerequisites
 
-Dependencies mirror the original teaching template:
+The project relies on the following dependencies:
 
-- CMake 3.24+
-- A recent C++ compiler (clang++ or g++)
-- sockpp, nlohmann/json, GoogleTest, ImGUI, SDL2
+- **CMake** 3.24+
+- A recent C++ cimpiler (**clang** or **g++**)
+- **SDL** & **OpenGL 3** (Required for the GUI)
+- **ImGui** (User Interface)
+- **sockpp** (Networking)
+- **nlohmann/json** (Serialization)
+- **GoogleTest**
 
-Note: ImGUI requires SDL2 to run. CMake will install it via the CPM-Package Manager, after checking if it is installed system wide. We recommend installing it system wide, if it is not already, as other programms might use it in the future.
+> **Note:** ImGui requires SDL to run. CMake is configured to install it via the CPM Package Manager if not found. However, we recommend installing SDL2 system-wide.
 
-Example build run:
+### Installing Dependencies (Ubuntu/Debian)
 
-```sh
+``` sh
+sudo apt update
+sudo apt install -y build-essential cmake git libsdl2-dev libgl1-mesa-deva
+```
+
+### Building
+
+**1. Clone the repository:**
+
+``` sh
+cd <your/local/folder>
+git clone https://gitlab.inf.ethz.ch/course-secse-2025/race-condition.git
+cd race-condition
+```
+
+**2.0  First-Time Compilation:**
+
+We use CPM (CMake Package Manager), which downloads and build dependencies automatically. This may take a bit longer.
+
+``` sh
 cmake -S . -B build
 cmake --build build
 ```
 
-To reformat all C++ sources in `src/` and `tests/`, run the helper script:
+**2.1 Recompiling the Code**
+To recompile after changes, run
 
-```sh
-./format.sh
+``` sh
+cmake --build build
 ```
+# Playing the Game
 
-## Running the Prototype
+## Starting the Programm
 
-The produced `Server` and `Client` binaries start a lobby, allow players to ready-up, and broadcast a "Game started" notification. The actual game logic is intentionally missing so you can implement your own.
+Once the game is compiled, the following executables will appear in the `build/` directory:
 
-```sh
-./build/Server 127.0.0.1 12345
-./build/Client
-```
+* Server: `./Server <address> <port>`
+* Client: `./Client`
+* Tests: `./test_game`
 
-Start additional clients in separate terminals to mimic multiple participants.
+> Use `./Server 127.0.0.1 12345` as a default value. Other vlaues may also work depending on your system/network.
 
-## Ruleset and Instructions
-The game itself adheres to the rules of the original "Scotland Yard". The detectives try to catch Mr.X, who's location is hidden and only revealed every few turns. The Tickets of each type are limited and the map shows what location is accessible for each ticket type. The rules are all enforced via the game server, it is therefore impossible to make an illegal move.  A general move works as follows:
+Alternatively, you can run the bash scrupt `start.sh`, which will start the server and tow clients.
 
-- Select a ticket type by clicking it. The accessible nodes accessible from your location are highlighted.
+### Connection Frame
+
+When the client ist started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default this is the value mentioned above.
+You can also add a name here, that will be displayed in game. Please refer from using slurs as names.
+
+### Lobby Frame
+
+Once connected to the server, you will see a lobby with all the other players and their readiness status listed. You can do two things here. Change your prefered role (Detective / Mister X) and change your readiness state. Additionally, if you are the first client to join, you get the right to start the game and change the version
+
+#### Versions:
+
+We implemented two versions of the game. For the people that want to enjoy a fun game with their friends, we recommend using our self-made Swiss-Edition Map. It is fitted to switzerland and has less connections and nodes. Additionally, the Ticket Types are named after switzerland's public transports.
+
+For the purists that want to have a well balanced graph, just like in the original version, we recommend playing the original version (London).
+
+> **Disclaimer:** Even though the Swiss-Edition's Map Graph might not be balanced, it is still more fun to play than the original one.
+
+### Main Game
+
+Once the game has started, each player makes their move in succession, until the game is over. The detectives can communicate through the in-game chat.
+
+If it is your turn, your name and ticket inventory will be highlighted on the right hand side bar. To submit a move, do the following steps in order:
+
+- Select a ticket type by clicking on it in the bottom right corner. The accessible nodes accessible from your location are highlighted.
 - Select the node you want to go to by clicking it.
-- The move is submitted and it is the next players turn.
-- If the node you clicked is not accessible, an error message will be displayed in the chat
-- You can type in the chat to communicate with your teammates, which is essential if you want to catch Mr. X!
-- Mr. X can double move. To do so, simply double click the "Halbtax" ticket. You will then be able to submit your move twice.
+  - If the destination is not reachable from your current destination with the selected Ticket a Error Message will be displayed in the chat.
+    - If you selected the wrong ticket type, you can change it by clicking the other one or deselect it by clicking it again.
+    - If you selected the wrong destination, click on a valid one.
+- The move is submitted and it is the next player's turn.
 
+**Mister X. Special Moves & Events**
+- To submit a "normal" move, follow the steps above.
+- To submit a double move, click the "Halbtax" symbol twice. One Halbtax will be removed from your counter.
+- Submit two "normal" moves. Only after two valid moves, the turn is handed to the next player.
+- If it is a so called "reveal round", a message will be displayed in the in-game chat, noticing all player to look for Mr. X on the map. This is also indicated in the travel log.
+- If you ever feel lost and don't know where you are located on the map, press the "center frame" button on the top right.
 
+### End of Game Recap
+
+When the game is over, a summary of the game will be displayed, as well as the winners declared. You can click to a summary of all of Mister X.'s moves and think about were you were during that turn. If you are finished revising the finished game, you can close the summary and end up back in the connection frame.
+  
+## Game Rules
+
+For a complete ruleset, please refer to the official rules: [Ruleset (TODO NU KEI VALIDÄ LiNK)](scotland yard).
+
+The server will enforce the valid rules. It is thus not possible to "cheat" without hacking into the messaging between the client and server.
+If you are confused as why your move is not possible, refer to the rules.
 
 ## Documentation & Diagrams
 
-- Architectural notes live in `help/architecture-description.md` and highlight how lobby ownership and message flow work.
 - UML `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
-- Class-level documentation is embedded directly in the headers and mirrors the PlantUML diagrams to keep code and docs aligned.
+- The Documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download, unzip it and then open the file `index.html` with your prefered browser.
+ 
+## Help and Troubleshooting
+
+TODO
