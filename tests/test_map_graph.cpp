@@ -1,4 +1,6 @@
 #include <gtest/gtest.h>
+#include <algorithm>
+#include <vector>
 
 #include "shared/game_state.hpp"
 #include "shared/map_graph.hpp"
@@ -9,16 +11,18 @@ TEST(MapGraphTest, AssignsMisterXPosition) {
     GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
     graph.set_GameEdition(edition);
-    int idx = 0;
-    EXPECT_EQ(graph.assign_starting_position(PlayerRole::MisterX, idx), 82);
+    std::vector<int> candidates{95, 44, 43, 54, 79, 102, 56, 36, 14, 88, 47, 52};
+    int pos = graph.assign_starting_position();
+    EXPECT_NE(std::find(candidates.begin(), candidates.end(), pos), candidates.end());
 }
 
 TEST(MapGraphTest, AssignsDetectivePosition) {
     GameEdition edition = GameEdition::ORIGINAL;
     MapGraph graph;
     graph.set_GameEdition(edition);
-    int idx = 0;
-    EXPECT_EQ(graph.assign_starting_position(PlayerRole::Detective, idx), 41);
+    int pos1 = graph.assign_starting_position();
+    int pos2 = graph.assign_starting_position();
+    EXPECT_NE(pos1, pos2);
 }
 
 TEST(MapGraphTest, ContainsExpectedConnections) {
