@@ -58,7 +58,6 @@ private:
     bool isHost_ = false;
 
 
-
     // --- State for Thread-Safe Updates ---
     void LoadLobbyImage();
 
@@ -66,7 +65,6 @@ private:
     std::vector<std::string> pendingUpdates_; // Raw JSON strings queued by the client thread
     GameState initialGameState_;
     bool shouldStartGame_ = false;
-
 
 
     // loading picture

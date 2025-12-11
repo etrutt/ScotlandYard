@@ -20,7 +20,6 @@ ConnectionFrame::ConnectionFrame() {
     // Player Name starts empty -> forces user to enter anything
 
 
-
     // for GuiTesting falg
     std::random_device rd;
     std::mt19937 gen(rd());

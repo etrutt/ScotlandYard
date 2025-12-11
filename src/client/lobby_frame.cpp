@@ -202,7 +202,6 @@ void LobbyFrame::Draw() {
     }
 
 
-
     // Begin the main lobby window
     ImGui::Begin("Player List", nullptr,
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse |
@@ -225,7 +224,6 @@ void LobbyFrame::Draw() {
     }
 
     ImGui::Separator();
-
 
 
     ImGui::SetWindowFontScale(1.1f);

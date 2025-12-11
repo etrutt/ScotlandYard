@@ -46,7 +46,6 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
     m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
 
 
-
     // Load the map texture
     if (!loadMapTexture(image_path)) {
         SDL_Log("Failed to load texture: %s", image_path.c_str());
@@ -236,7 +235,6 @@ void MainFrame::handleMapControls(float map_width, float map_height, double min_
 }
 
 
-
 void MainFrame::centerMapOnPlayer(float map_width, float map_height) {
     // 1. Find the local player in the game state
     auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
@@ -262,7 +260,6 @@ void MainFrame::centerMapOnPlayer(float map_width, float map_height) {
         m_origin.y = std::min(0.0f, std::max(m_origin.y, map_height - m_image_h * m_zoom));
     }
 }
-
 
 
 void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom) {
@@ -923,5 +920,4 @@ void MainFrame::drawMrXTable(bool *p_open) {
 
     ImGui::End();
     ImGui::PopStyleColor();
-
 }

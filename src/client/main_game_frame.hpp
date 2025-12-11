@@ -105,7 +105,6 @@ private:
     void drawOwnTickets(float map_width, float map_height);
 
 
-
     void drawMrXTable(bool *p_open);
     // --- Private Member Variables ---
 

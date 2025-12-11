@@ -12,7 +12,6 @@ GameSession::GameSession(std::vector<PlayerInfo> players) :
 }
 
 
-
 void GameSession::start(GameEdition finalEdition) {
     // Derive the canonical player ordering and populate the shared game state snapshot.
     state_.round = 1;

@@ -100,11 +100,6 @@
 40 53 bus
 41 52 s_bahn
 41 54 bus
-40 52 bus
-40 41 bus
-40 53 bus
-41 54 bus
-41 52 s_bahn
 41 87 s_bahn
 42 56 bus
 42 72 bus
@@ -126,19 +121,11 @@
 48 63 bus
 49 50 bus
 49 66 bus
-<<<<<<< HEAD
 51 52 bus
 51 67 bus
 51 68 bus
 52 67 s_bahn
 52 69 bus
-=======
-51 67 bus
-51 52 bus
-51 68 bus
-52 69 bus
-52 67 s_bahn
->>>>>>> origin/main
 52 86 s_bahn
 53 54 bus
 53 69 bus
@@ -293,8 +280,6 @@
 115 126 bus
 115 127 bus
 115 157 ga
-115 127 bus
-115 126 bus
 116 117 bus
 116 118 bus
 116 127 bus
