@@ -240,7 +240,7 @@ int main(int argc, char *argv[]) {
         if (finalEdition == GameEdition::SWISS) {
             path = "../assets/map_export.png";
         } else {
-            path = "../assets/map_export.png";
+            path = "../assets/map_large.png";
         }
         auto mainFrame = std::make_unique<MainFrame>(path, currentClient.get(), finalEdition);
 

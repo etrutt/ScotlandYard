@@ -62,7 +62,7 @@ void GameSession::start(GameEdition finalEdition) {
     // setup player states
     int detective_idx = 0;
     for (auto &player: players_) {
-        player.position = state_.map.assign_starting_position(player.role, detective_idx);
+        player.position = state_.map.assign_starting_position();
         player.state = PlayerState::InGame;
     }
     state_.players = players_;

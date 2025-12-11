@@ -9,12 +9,9 @@
 #include <unordered_set>
 #include "backends/imgui_impl_opengl3.h"
 #include "backends/imgui_impl_sdl2.h"
+#include "shared/ticket_inventory.hpp"
 
 #include "map_data.hpp"
-
-std::unordered_set<int> double_rounds = {};
-bool first_double_used = 1;
-bool second_double_used = 1;
 
 std::vector<ImVec4> detective_color_float = {
         ImVec4(0.2f, 0.9f, 1.0f, 1.0f), // Cyan
@@ -24,26 +21,6 @@ std::vector<ImVec4> detective_color_float = {
         ImVec4(0.3f, 1.0f, 0.4f, 1.0f), // Green
         ImVec4(1.0f, 0.8f, 0.3f, 1.0f), // Yellow
 };
-
-// enum class TicketType { Bus, S_Bahn, Intercity, Halbtax, Generalabonnement };
-namespace {
-    std::string ticketTypeToStringloc(TicketType type) {
-        switch (type) {
-            case TicketType::Bus:
-                return "Bus";
-            case TicketType::S_Bahn:
-                return "SBahn";
-            case TicketType::Intercity:
-                return "IC";
-            case TicketType::Halbtax:
-                return "HalbTax";
-            case TicketType::Generalabonnement:
-                return "GA";
-            default:
-                return "Bus";
-        }
-    }
-} // namespace
 
 
 void MainFrame::updateGameState(const GameState &state) {
@@ -77,8 +54,11 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
     // 5. Initialize Nodes directly into the vector
 
     if (finalEdition == GameEdition::SWISS) {
+        m_base_node_radius = 10.0f;
+
         m_nodes = GetSwitzerlandMapNodes();
     } else {
+        m_base_node_radius = 21.0f;
         m_nodes = GetOriginalMapNodes();
     }
 }
@@ -322,8 +302,13 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     }
 
     for (auto &node: m_nodes) {
+        GameEdition edition = m_gameState.map.get_GameEdition();
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
+
+
         float node_radius = m_base_node_radius * m_zoom;
+
+
         if (m_gameState.currentPlayerId == m_localPlayerId && m_selectedTicket) {
             if (available_nodes.find(node.index) != available_nodes.end()) {
                 node.marked = true;
@@ -334,14 +319,21 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
             node.marked = false;
         }
 
-        ImU32 nodeFillColor = node.marked ? IM_COL32(255, 50, 50, 255) // Red (Reachable)
-                                          : IM_COL32(255, 255, 255, 255); // Blue (Default)
+        ImU32 nodeFillColor;
+        if (node.marked) {
+            nodeFillColor = IM_COL32(255, 50, 50, 255);
+        } else if (edition == GameEdition::ORIGINAL) {
+            nodeFillColor = IM_COL32(255, 255, 255, 0);
+        } else {
+            nodeFillColor = IM_COL32(255, 255, 255, 255);
+        }
 
         // 2. DRAW THE BASE NODE
         draw_list->AddCircleFilled(node_screen_pos, node_radius, nodeFillColor);
-        draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 0.5f); // Node Border
-
-        if (numberfont) {
+        if (edition == GameEdition::SWISS || node.marked) {
+            draw_list->AddCircle(node_screen_pos, node_radius, IM_COL32(0, 0, 0, 255), 0, 0.5f); // Node Border
+        }
+        if (numberfont && edition == GameEdition::SWISS) {
             std::string id_str = std::to_string(node.index);
 
             float dynamicFontSize = node_radius * 1.1f;
@@ -356,8 +348,14 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
 
         // 3. DRAW HALOS FOR PLAYERS
         // We use a dynamic radius so if multiple people are on one node, the rings stack outward
-        float halo_gap = 7.0f * m_zoom; // Gap between node and halo
-        float halo_thickness = 11.0f * m_zoom; // How thick the ring is
+
+        float halo_gap;
+        if (edition == GameEdition::SWISS) {
+            halo_gap = 6.0f * m_zoom;
+        } else {
+            halo_gap = 4.0f * m_zoom;
+        } // Gap between node and halo
+        float halo_thickness = 11.0f * m_zoom;
         float current_halo_radius = node_radius + halo_gap;
 
 
@@ -810,13 +808,13 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
-                    std::string label = ticketTypeToStringloc(left_ticket);
+                    std::string label = ticketTypeToString(left_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
 
                         if (double_rounds.count(left_turn)) {
                             ImGui::SameLine();
-                            std::string halbtax_label = ticketTypeToStringloc(TicketType::Halbtax);
+                            std::string halbtax_label = ticketTypeToString(TicketType::Halbtax);
                             if (m_ticket_textures.count(halbtax_label)) {
                                 ImGui::Image((void *) (intptr_t) m_ticket_textures[halbtax_label], ImVec2(25, 25));
                             } else {
@@ -877,7 +875,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
-                    std::string label = ticketTypeToStringloc(right_ticket);
+                    std::string label = ticketTypeToString(right_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
                     } else {

@@ -6,6 +6,8 @@
 #include <fstream>
 #include <iostream>
 #include <optional>
+#include <cstdlib>
+#include <ctime>
 
 namespace {
 
@@ -28,7 +30,13 @@ namespace {
 
 } // namespace
 
-MapGraph::MapGraph() {}
+MapGraph::MapGraph() {
+    static bool seeded = false;
+    if (!seeded) {
+        std::srand(static_cast<unsigned>(std::time(nullptr)));
+        seeded = true;
+    }
+}
 
 bool MapGraph::loadFromFile(const std::string &path) {
     std::ifstream file(path);
@@ -78,16 +86,13 @@ bool MapGraph::loadFromFile(const std::string &path) {
     return true;
 }
 
-int MapGraph::assign_starting_position(PlayerRole role, int &detective_idx) const {
-    switch (role) {
-        case PlayerRole::MisterX:
-            return 82;
-        case PlayerRole::Detective:
-            return detective_starting_positions_[detective_idx++];
-        case PlayerRole::None:
-        default:
-            return -1;
-    }
+int MapGraph::assign_starting_position() {
+    auto r = rand() % starting_candidates_.size();
+    auto it = starting_candidates_.begin();
+    std::advance(it, r);
+    int pos = *it;
+    starting_candidates_.erase(it);
+    return pos;
 }
 
 std::vector<MapGraph::Connection> MapGraph::getConnections(int location) const {

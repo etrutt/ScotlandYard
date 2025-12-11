@@ -2,6 +2,7 @@
 
 #include <map>
 #include <string>
+#include <unordered_set>
 #include <vector>
 #include "client.hpp"
 #include "imgui.h"
@@ -131,7 +132,7 @@ private:
     // Node Data
     std::vector<Node> m_nodes;
 
-    const float m_base_node_radius = 10.0f;
+    float m_base_node_radius = 10.0f;
 
     // Chat Data
     std::vector<ChatEntry> m_messages;
@@ -145,4 +146,8 @@ private:
     // helper for double move
     int doublemove_ = 0;
     bool m_showMrXLog = false;
+
+    std::unordered_set<int> double_rounds = {};
+    bool first_double_used = 1;
+    bool second_double_used = 1;
 };

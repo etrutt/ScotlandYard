@@ -9,14 +9,10 @@
 #include "shared/player_types.hpp"
 
 /**
-<<<<<<< HEAD
  * @struct PlayerInfo
  * @brief Snapshot of player metadata broadcast between client and server.
  *
  * Captures lobby state, claimed role, and—once the game starts—the player's latest known position.
-=======
- * @brief Lightweight snapshot of a player's lobby information shared between client and server.
->>>>>>> develop
  */
 struct PlayerInfo {
     int id = -1;
