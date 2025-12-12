@@ -61,6 +61,10 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
         m_base_node_radius = 21.0f;
         m_nodes = GetOriginalMapNodes();
     }
+
+    // just safety if less than 3 players play
+    if (client->getPlayerList().size() > 2)
+        first_double_used = 1;
 }
 
 MainFrame::~MainFrame() {
@@ -842,7 +846,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                     if (left_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
                         for (auto it: reveal_rounds) {
-                            if (it <= history.size()) {
+                            if (it <= history.size() && it == left_turn) {
                                 ImGui::PushFont(numberfont);
                                 ImGui::Text("%d", history.at(it - 1).destination);
                                 ImGui::PopFont();
@@ -850,9 +854,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        // ImGui::PopFont();
                     }
                 }
 
@@ -881,9 +883,20 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
+
                     std::string label = ticketTypeToString(right_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
+
+                        if (double_rounds.count(right_turn)) {
+                            ImGui::SameLine();
+                            std::string halbtax_label = ticketTypeToString(TicketType::Halbtax);
+                            if (m_ticket_textures.count(halbtax_label)) {
+                                ImGui::Image((void *) (intptr_t) m_ticket_textures[halbtax_label], ImVec2(25, 25));
+                            } else {
+                                ImGui::Text("%s", halbtax_label.c_str());
+                            }
+                        }
                     } else {
                         ImGui::Text("%s", label.c_str());
                     }
@@ -899,7 +912,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                     if (right_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
                         for (auto it: reveal_rounds) {
-                            if (it <= history.size()) {
+                            if (it <= history.size() && it == right_turn) {
                                 ImGui::PushFont(numberfont);
                                 ImGui::Text("%d", history.at(it - 1).destination);
                                 ImGui::PopFont();
@@ -907,9 +920,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        // ImGui::PopFont();
                     }
                 }
             }

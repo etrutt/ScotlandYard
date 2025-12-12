@@ -148,6 +148,6 @@ private:
     bool m_showMrXLog = false;
 
     std::unordered_set<int> double_rounds = {};
-    bool first_double_used = 1;
+    bool first_double_used = 0;
     bool second_double_used = 1;
 };
