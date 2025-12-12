@@ -884,11 +884,11 @@ void MainFrame::drawMrXTable(bool *p_open) {
                     }
 
 
-                    std::string label = ticketTypeToString(left_ticket);
+                    std::string label = ticketTypeToString(right_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
 
-                        if (double_rounds.count(left_turn)) {
+                        if (double_rounds.count(right_turn)) {
                             ImGui::SameLine();
                             std::string halbtax_label = ticketTypeToString(TicketType::Halbtax);
                             if (m_ticket_textures.count(halbtax_label)) {
