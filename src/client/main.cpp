@@ -82,8 +82,9 @@ bool SetupNewWindow(const char *title, int width, int height, SDL_Window *&windo
             (SDL_WindowFlags) (SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, window_flags);
 
-    if (!strcmp(title, "Race Condition Game"))
-        SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+    // use a maximized window
+    if (!strcmp(title, "Race Condition Game") or !strcmp(title, "Game Over"))
+        SDL_MaximizeWindow(window);
 
     if (!window)
         return false;
@@ -226,6 +227,9 @@ int main(int argc, char *argv[]) {
 
         bool gameStarted = RunPhaseLoop<LobbyFrame>(
                 window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
+
+        // Stop delivering lobby updates before destroying the frame to avoid callbacks into freed memory.
+        currentClient->setUpdateCallback(nullptr);
 
 
         CleanupCurrentWindow(window, gl_context);

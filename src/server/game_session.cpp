@@ -19,13 +19,14 @@ void GameSession::start(GameEdition finalEdition) {
     state_.players.clear();
     state_.players.reserve(players_.size());
 
-    // state_.map = MapGraph(); // loads map from file
-    state_.map.set_GameEdition(finalEdition);
     state_.travelLog = TravelLog();
     state_.ticketInventories.clear();
     state_.isRevealRound = false;
     state_.gameOver = GameOver::None;
     state_.gameOverReason.clear();
+
+    map_.set_GameEdition(finalEdition);
+
 
     // assign player role
     std::vector<int> preferMisterX;
@@ -63,7 +64,7 @@ void GameSession::start(GameEdition finalEdition) {
     // setup player states
     int detective_idx = 0;
     for (auto &player: players_) {
-        player.position = state_.map.assign_starting_position();
+        player.position = map_.assign_starting_position();
         player.state = PlayerState::InGame;
     }
     state_.players = players_;
@@ -97,7 +98,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination, st
     }
 
     const int currentLocation = playerIt->position;
-    const auto connections = state_.map.getConnections(currentLocation);
+    const auto connections = map_.getConnections(currentLocation);
     auto connectionIt = std::find_if(connections.begin(), connections.end(), [&](const MapGraph::Connection &conn) {
         if (conn.destination != destination) {
             return false;
@@ -277,7 +278,7 @@ void GameSession::checkWinCondition() {
     // Only checked after the last detective moved e.g. it is newly Mr.X's turn
     if (turnManager_.getCurrentPlayerId() == mrXId) {
         // Can Mr.X move in the next turn, without going on a detectives field?
-        const auto possibleConnections = state_.map.getConnections(location);
+        const auto possibleConnections = map_.getConnections(location);
         bool movePossible = false;
         for (auto conn: possibleConnections) {
             int destination = conn.destination;
@@ -323,7 +324,7 @@ void GameSession::recordTravel(int playerId, TicketType ticket, int destination,
 }
 
 bool GameSession::detectiveHasMoves(const PlayerInfo &player) const {
-    const auto connections = state_.map.getConnections(player.position);
+    const auto connections = map_.getConnections(player.position);
     for (const auto &conn: connections) {
         if (ticketManager_.ticketAvailable(player.id, conn.via) ||
             ticketManager_.ticketAvailable(player.id, TicketType::Generalabonnement)) {

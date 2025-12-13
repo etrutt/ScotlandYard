@@ -173,6 +173,10 @@ void Server::processPlayerActions(int playerId) {
                         bool valid = activeGame_->applyMove(playerId, move->ticket, move->destination, &errorMsg);
                         if (valid) {
                             broadcastGameState();
+                            // Game might have ended inside broadcastGameState(); bail out before accessing the state.
+                            if (!activeGame_) {
+                                break;
+                            }
                             if (!errorMsg.empty()) {
                                 broadcastHelp(errorMsg);
                             }

@@ -121,7 +121,6 @@ void Client::handleServerMessage(const nlohmann::json &message) {
 
                 tempEdition_ = updatedEdition->selectedGameEdition;
                 notifyUpdate(message.dump());
-                std::cout << "client received updated game Edition" << std::endl;
                 break;
             }
             case MessageType::HELP:
