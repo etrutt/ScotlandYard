@@ -7,20 +7,20 @@
 
 
 
-This project is a C++ implementation of the boad game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
+This project is a C++ implementation of the board game *Scotland Yard* by Ravensburger. It is open-source and is based on a template provided by the ETH course *Software Engineering*.
 
 ## 🗺️ Project Overview
 
-In this asymetric cooperative gamae, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
+In this asymmetric cooperative game, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
 
 - **Detectives:** Must collaborate to corner or catch Mister X.
 - **Mister X:** Must evade capture for 24 turns. His location is hidden and only revealed on specific turns.
 
 ## 📂 Project Layout
 
-- [`src/`](src): Source Code of the Scotland Yard game 
-- [`tests/`](tests): Unit test for the core game logic. 
-- [`assets/`](assets):  Contains image files for the graphical user interface, the documentation website and the Graphs for the game. (A tool to create own graphs is also included)
+- [`src/`](src): Source code of the Scotland Yard game.
+- [`tests/`](tests): Unit tests for the core game logic.
+- [`assets/`](assets): Contains image files for the graphical user interface, the documentation website, and the graphs for the game (a tool to create your own graphs is also included).
 - [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration already wired up.
 
 ## ⚙️ Prerequisites
@@ -28,7 +28,7 @@ In this asymetric cooperative gamae, a team of detectives attempts to track down
 The project relies on the following dependencies:
 
 - **CMake** 3.24+
-- A recent C++ cimpiler (**clang** or **g++**)
+- A recent C++ compiler (**clang** or **g++**)
 - **SDL** & **OpenGL 3** (Required for the GUI)
 - **ImGui** (User Interface)
 - **sockpp** (Networking)
@@ -71,7 +71,7 @@ cmake --build build
 ```
 # 🎮 Playing the Game
 
-## Starting the Programm
+## Starting the Program
 
 Once the game is compiled, the following executables will appear in the `build/` directory:
 
@@ -79,14 +79,14 @@ Once the game is compiled, the following executables will appear in the `build/`
 * Client: `./Client`
 * Tests: `./test_game`
 
-> Use `./Server 127.0.0.1 12345` as a default value. Other vlaues may also work depending on your system/network.
+> Use `./Server 127.0.0.1 12345` as a default value. Other values may also work depending on your system/network.
 
-Alternatively, you can run the bash scrupt `start.sh`, which will start the server and tow clients.
+Alternatively, you can run the bash script `start.sh`, which will start the server and two clients.
 
 ### 1. Connection Frame
 
-When the client ist started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default this is the value mentioned above.
-You can also add a name here, that will be displayed in game. Please refrain from using slurs as names.
+When the client is started, a connection frame pops up, where you have to enter the address and the port you want to connect to. By default this is the value mentioned above.
+You can also add a name here that will be displayed in game. Please refrain from using slurs as names.
 
 ### 2. Lobby Frame
 
@@ -94,13 +94,13 @@ Once connected to the server, you will see a lobby with all the other players an
 1. Change your preferred role (**Detective** / **Mister X**).
 2. Change your readiness state.
 
-Additionally, if you are the first client to join (the host), you get the right to start the game and change the version
+Additionally, if you are the first client to join (the host), you get the right to start the game and change the version.
 
 #### Versions:
 
 We implemented two versions of the game:
 
-* **🇨🇭 Swiss-Edition:** For people who want to enjoy a fun game with friends. It is fitted to switzerland and has less connections and nodes. Additionally, the Ticket Types are named after switzerland's public transports.
+* **🇨🇭 Swiss-Edition:** For people who want to enjoy a fun game with friends. It is fitted to Switzerland and has fewer connections and nodes. Additionally, the ticket types are named after Switzerland's public transports.
 * **🇬🇧 Original (London):** For purists who want to have a well-balanced graph, just like in the original version.
 
 > **Disclaimer:** Even though the Swiss-Edition's Map Graph might not be balanced, it is still more fun to play than the original one.
@@ -111,9 +111,9 @@ Once the game has started, each player makes their move in succession, until the
 
 If it is your turn, your name and ticket inventory will be highlighted on the right hand side bar. To submit a move, do the following steps in order:
 
-1. **Select a ticket type** by clicking on it in the bottom right corner. The accessible nodes accessible from your location are highlighted.
+1. **Select a ticket type** by clicking on it in the bottom right corner. The nodes reachable from your location are highlighted.
 2. **Select the node** you want to go to by clicking it.
-    * If the destination is not reachable from your current destination with the selected Ticket, an error message will be displayed in the chat.
+    * If the destination is not reachable from your current location with the selected ticket, an error message will be displayed in the chat.
     * If you selected the wrong ticket type, you can change it by clicking the other one or deselect it by clicking it again.
     * If you selected the wrong destination, click on a valid one.
 3. The move is submitted and it is the next player's turn.
@@ -121,12 +121,12 @@ If it is your turn, your name and ticket inventory will be highlighted on the ri
 **Mister X. Special Moves & Events**
 - **Normal Move:** To submit a "normal" move, follow the steps above.
 - **Double Move:** To submit a double move, click the "Halbtax" symbol twice. One Halbtax will be removed from your counter. Then, submit two "normal" moves. Only after two valid moves is the turn handed to the next player.
-- **Reveal Round:** If it is a "reveal round", a message will be displayed in the in-game chat, noticing all player to look for Mr. X on the map. This is also indicated in the travel log.
+- **Reveal Round:** If it is a "reveal round", a message will be displayed in the in-game chat, notifying all players to look for Mr. X on the map. This is also indicated in the travel log.
 - **Center Map:** If you ever feel lost and don't know where you are located on the map, press the "Center Frame" button on the top right.
 
 ### 4. End of Game Recap
 
-When the game is over, a summary of the game will be displayed, and the winners declared. You can click through a summary of all of Mister X.'s moves and think about were you were during that turn. If you are finished revising the finished game, you can close the summary and end up back in the lobby frame.
+When the game is over, a summary of the game will be displayed, and the winners declared. You can click through a summary of all of Mister X.'s moves and think about where you were during that turn. If you are finished revising the finished game, you can close the summary and end up back in the lobby frame.
   
 ## 📖 Game Rules
 
@@ -138,7 +138,7 @@ If you are confused as why your move is not possible, refer to the rules.
 ## Documentation & Diagrams
 
 - **UML** `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
-- **Code Documentation** The Documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download it, unzip it and then open the file `index.html` with your prefered browser.
+- **Code Documentation** The documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download it, unzip it and then open the file `index.html` with your preferred browser.
  
 ## ❓ Help and Troubleshooting
 
