@@ -13,7 +13,7 @@ except ImportError:
     exit(1)
 
 # ================= CONFIGURATION =================
-IMAGE_FILE = "map_large.png"  # Ensure this file exists
+IMAGE_FILE = "CHE_admin_A4.jpg"  # Ensure this file exists
 OUTPUT_FILE = "game_board_data.cpp"
 PNG_OUTPUT_FILE = "map_export.png" # <--- PNG Filename
 
@@ -47,208 +47,122 @@ CPP_ENUM_MAP = {
 
 # 1. SWISS NODE DATA
 CPP_SWISS_NODES_DATA = """
-     nodes  = {
-
-    { ImVec2(317.0f, 78.0f), 1, false },
-    { ImVec2(781.0f, 42.0f), 2, false },
-    { ImVec2(1083.0f, 49.0f), 3, false },
-    { ImVec2(1267.0f, 37.0f), 4, false },
-    { ImVec2(1995.0f, 58.0f), 5, false },
-    { ImVec2(2224.0f, 58.0f), 6, false },
-    { ImVec2(2443.0f, 73.0f), 7, false },
-    { ImVec2(213.0f, 185.0f), 8, false },
-    { ImVec2(402.0f, 189.0f), 9, false },
-    { ImVec2(932.0f, 176.0f), 10, false },
-    { ImVec2(1071.0f, 201.0f), 11, false },
-    { ImVec2(1184.0f, 177.0f), 12, false },
-    { ImVec2(1397.0f, 169.0f), 13, false },
-    { ImVec2(1613.0f, 124.0f), 14, false },
-    { ImVec2(1831.0f, 104.0f), 15, false },
-    { ImVec2(2039.0f, 182.0f), 16, false },
-    { ImVec2(2427.0f, 250.0f), 17, false },
-    { ImVec2(110.0f, 270.0f), 18, false },
-    { ImVec2(288.0f, 288.0f), 19, false },
-    { ImVec2(500.0f, 235.0f), 20, false },
-    { ImVec2(725.0f, 325.0f), 21, false },
-    { ImVec2(1081.0f, 361.0f), 22, false },
-    { ImVec2(1252.0f, 271.0f), 23, false },
-    { ImVec2(1522.0f, 281.0f), 24, false },
-    { ImVec2(1641.0f, 311.0f), 25, false },
-    { ImVec2(1815.0f, 178.0f), 26, false },
-    { ImVec2(1845.0f, 282.0f), 27, false },
-    { ImVec2(1923.0f, 243.0f), 28, false },
-    { ImVec2(2221.0f, 305.0f), 29, false },
-    { ImVec2(2505.0f, 290.0f), 30, false },
-    { ImVec2(188.0f, 350.0f), 31, false },
-    { ImVec2(441.0f, 410.0f), 32, false },
-    { ImVec2(626.0f, 377.0f), 33, false },
-    { ImVec2(948.0f, 412.0f), 34, false },
-    { ImVec2(1135.0f, 457.0f), 35, false },
-    { ImVec2(1212.0f, 469.0f), 36, false },
-    { ImVec2(1326.0f, 368.0f), 37, false },
-    { ImVec2(1577.0f, 376.0f), 38, false },
-    { ImVec2(1693.0f, 357.0f), 39, false },
-    { ImVec2(1892.0f, 442.0f), 40, false },
-    { ImVec2(1977.0f, 404.0f), 41, false },
-    { ImVec2(2434.0f, 406.0f), 42, false },
-    { ImVec2(67.0f, 444.0f), 43, false },
-    { ImVec2(319.0f, 496.0f), 44, false },
-    { ImVec2(505.0f, 525.0f), 45, false },
-    { ImVec2(659.0f, 479.0f), 46, false },
-    { ImVec2(782.0f, 444.0f), 47, false },
-    { ImVec2(981.0f, 536.0f), 48, false },
-    { ImVec2(1277.0f, 542.0f), 49, false },
-    { ImVec2(1400.0f, 465.0f), 50, false },
-    { ImVec2(1649.0f, 488.0f), 51, false },
-    { ImVec2(1775.0f, 456.0f), 52, false },
-    { ImVec2(1912.0f, 534.0f), 53, false },
-    { ImVec2(2008.0f, 502.0f), 54, false },
-    { ImVec2(2227.0f, 500.0f), 55, false },
-    { ImVec2(2517.0f, 526.0f), 56, false },
-    { ImVec2(152.0f, 541.0f), 57, false },
-    { ImVec2(395.0f, 570.0f), 58, false },
-    { ImVec2(440.0f, 628.0f), 59, false },
-    { ImVec2(539.0f, 614.0f), 60, false },
-    { ImVec2(706.0f, 638.0f), 61, false },
-    { ImVec2(791.0f, 609.0f), 62, false },
-    { ImVec2(1003.0f, 714.0f), 63, false },
-    { ImVec2(1132.0f, 692.0f), 64, false },
-    { ImVec2(1265.0f, 667.0f), 65, false },
-    { ImVec2(1345.0f, 647.0f), 66, false },
-    { ImVec2(1493.0f, 621.0f), 67, false },
-    { ImVec2(1666.0f, 586.0f), 68, false },
-    { ImVec2(1826.0f, 575.0f), 69, false },
-    { ImVec2(2015.0f, 607.0f), 70, false },
-    { ImVec2(2198.0f, 609.0f), 71, false },
-    { ImVec2(2384.0f, 630.0f), 72, false },
-    { ImVec2(149.0f, 642.0f), 73, false },
-    { ImVec2(233.0f, 740.0f), 74, false },
-    { ImVec2(356.0f, 706.0f), 75, false },
-    { ImVec2(509.0f, 703.0f), 76, false },
-    { ImVec2(611.0f, 790.0f), 77, false },
-    { ImVec2(741.0f, 766.0f), 78, false },
-    { ImVec2(831.0f, 750.0f), 79, false },
-    { ImVec2(1038.0f, 793.0f), 80, false },
-    { ImVec2(1224.0f, 820.0f), 81, false },
-    { ImVec2(1294.0f, 777.0f), 82, false },
-    { ImVec2(1461.0f, 745.0f), 83, false },
-    { ImVec2(1578.0f, 698.0f), 84, false },
-    { ImVec2(1676.0f, 664.0f), 85, false },
-    { ImVec2(1849.0f, 728.0f), 86, false },
-    { ImVec2(2029.0f, 776.0f), 87, false },
-    { ImVec2(2114.0f, 792.0f), 88, false },
-    { ImVec2(2186.0f, 731.0f), 89, false },
-    { ImVec2(2308.0f, 734.0f), 90, false },
-    { ImVec2(2489.0f, 740.0f), 91, false },
-    { ImVec2(85.0f, 834.0f), 92, false },
-    { ImVec2(95.0f, 900.0f), 93, false },
-    { ImVec2(248.0f, 869.0f), 94, false },
-    { ImVec2(328.0f, 852.0f), 95, false },
-    { ImVec2(708.0f, 900.0f), 96, false },
-    { ImVec2(772.0f, 881.0f), 97, false },
-    { ImVec2(879.0f, 843.0f), 98, false },
-    { ImVec2(987.0f, 855.0f), 99, false },
-    { ImVec2(1159.0f, 914.0f), 100, false },
-    { ImVec2(1332.0f, 849.0f), 101, false },
-    { ImVec2(1558.0f, 762.0f), 102, false },
-    { ImVec2(1702.0f, 740.0f), 103, false },
-    { ImVec2(1850.0f, 812.0f), 104, false },
-    { ImVec2(2257.0f, 846.0f), 105, false },
-    { ImVec2(2410.0f, 869.0f), 106, false },
-    { ImVec2(2526.0f, 873.0f), 107, false },
-    { ImVec2(2217.0f, 1016.0f), 108, false },
-    { ImVec2(813.0f, 1034.0f), 109, false },
-    { ImVec2(939.0f, 918.0f), 110, false },
-    { ImVec2(1014.0f, 1002.0f), 111, false },
-    { ImVec2(1059.0f, 974.0f), 112, false },
-    { ImVec2(1232.0f, 985.0f), 113, false },
-    { ImVec2(1354.0f, 942.0f), 114, false },
-    { ImVec2(1555.0f, 882.0f), 115, false },
-    { ImVec2(1852.0f, 983.0f), 116, false },
-    { ImVec2(2056.0f, 1060.0f), 117, false },
-    { ImVec2(1855.0f, 1104.0f), 118, false },
-    { ImVec2(2473.0f, 1141.0f), 119, false },
-    { ImVec2(78.0f, 1216.0f), 120, false },
-    { ImVec2(168.0f, 1221.0f), 121, false },
-    { ImVec2(291.0f, 1214.0f), 122, false },
-    { ImVec2(609.0f, 1207.0f), 123, false },
-    { ImVec2(787.0f, 1164.0f), 124, false },
-    { ImVec2(1118.0f, 1058.0f), 125, false },
-    { ImVec2(1439.0f, 1004.0f), 126, false },
-    { ImVec2(1675.0f, 1059.0f), 127, false },
-    { ImVec2(1973.0f, 1406.0f), 128, false },
-    { ImVec2(2041.0f, 1129.0f), 129, false },
-    { ImVec2(1062.0f, 1178.0f), 130, false },
-    { ImVec2(1160.0f, 1111.0f), 131, false },
-    { ImVec2(1362.0f, 1107.0f), 132, false },
-    { ImVec2(1582.0f, 1215.0f), 133, false },
-    { ImVec2(1744.0f, 1160.0f), 134, false },
-    { ImVec2(2118.0f, 1198.0f), 135, false },
-    { ImVec2(2412.0f, 1311.0f), 136, false },
-    { ImVec2(497.0f, 1310.0f), 137, false },
-    { ImVec2(844.0f, 1240.0f), 138, false },
-    { ImVec2(1050.0f, 1254.0f), 139, false },
-    { ImVec2(1358.0f, 1228.0f), 140, false },
-    { ImVec2(1643.0f, 1253.0f), 141, false },
-    { ImVec2(1852.0f, 1294.0f), 142, false },
-    { ImVec2(2042.0f, 1268.0f), 143, false },
-    { ImVec2(111.0f, 1437.0f), 144, false },
-    { ImVec2(198.0f, 1429.0f), 145, false },
-    { ImVec2(320.0f, 1420.0f), 146, false },
-    { ImVec2(410.0f, 1399.0f), 147, false },
-    { ImVec2(538.0f, 1380.0f), 148, false },
-    { ImVec2(645.0f, 1365.0f), 149, false },
-    { ImVec2(765.0f, 1317.0f), 150, false },
-    { ImVec2(825.0f, 1381.0f), 151, false },
-    { ImVec2(910.0f, 1321.0f), 152, false },
-    { ImVec2(958.0f, 1392.0f), 153, false },
-    { ImVec2(1172.0f, 1345.0f), 154, false },
-    { ImVec2(1244.0f, 1438.0f), 155, false },
-    { ImVec2(1385.0f, 1440.0f), 156, false },
-    { ImVec2(1511.0f, 1449.0f), 157, false },
-    { ImVec2(1711.0f, 1365.0f), 158, false },
-    { ImVec2(1719.0f, 1643.0f), 159, false },
-    { ImVec2(2128.0f, 1440.0f), 160, false },
-    { ImVec2(2294.0f, 1420.0f), 161, false },
-    { ImVec2(2530.0f, 1426.0f), 162, false },
-    { ImVec2(308.0f, 1488.0f), 163, false },
-    { ImVec2(436.0f, 1487.0f), 164, false },
-    { ImVec2(675.0f, 1525.0f), 165, false },
-    { ImVec2(925.0f, 1470.0f), 166, false },
-    { ImVec2(1121.0f, 1508.0f), 167, false },
-    { ImVec2(1192.0f, 1559.0f), 168, false },
-    { ImVec2(1381.0f, 1537.0f), 169, false },
-    { ImVec2(1492.0f, 1552.0f), 170, false },
-    { ImVec2(2245.0f, 1820.0f), 171, false },
-    { ImVec2(1910.0f, 1541.0f), 172, false },
-    { ImVec2(2170.0f, 1620.0f), 173, false },
-    { ImVec2(2387.0f, 1555.0f), 174, false },
-    { ImVec2(2503.0f, 1647.0f), 175, false },
-    { ImVec2(71.0f, 1611.0f), 176, false },
-    { ImVec2(176.0f, 1588.0f), 177, false },
-    { ImVec2(362.0f, 1574.0f), 178, false },
-    { ImVec2(582.0f, 1595.0f), 179, false },
-    { ImVec2(719.0f, 1624.0f), 180, false },
-    { ImVec2(863.0f, 1584.0f), 181, false },
-    { ImVec2(931.0f, 1604.0f), 182, false },
-    { ImVec2(1061.0f, 1547.0f), 183, false },
-    { ImVec2(1307.0f, 1647.0f), 184, false },
-    { ImVec2(1450.0f, 1747.0f), 185, false },
-    { ImVec2(1609.0f, 1713.0f), 186, false },
-    { ImVec2(1843.0f, 1658.0f), 187, false },
-    { ImVec2(2074.0f, 1662.0f), 188, false },
-    { ImVec2(179.0f, 1759.0f), 189, false },
-    { ImVec2(289.0f, 1824.0f), 190, false },
-    { ImVec2(437.0f, 1705.0f), 191, false },
-    { ImVec2(471.0f, 1857.0f), 192, false },
-    { ImVec2(818.0f, 1718.0f), 193, false },
-    { ImVec2(859.0f, 1767.0f), 194, false },
-    { ImVec2(965.0f, 1760.0f), 195, false },
-    { ImVec2(1116.0f, 1681.0f), 196, false },
-    { ImVec2(1137.0f, 1785.0f), 197, false },
-    { ImVec2(1714.0f, 1873.0f), 198, false },
-    { ImVec2(2101.0f, 1858.0f), 199, false },
-
+   nodes = {
+            {ImVec2(1648.0f, 410.0f), 2, false, "Baden"},
+            {ImVec2(1959.0f, 330.0f), 3, false, "Winterthur"},
+            {ImVec2(2084.0f, 261.0f), 4, false, "Frauenfeld"},
+            {ImVec2(1955.0f, 485.0f), 5, false, "Uster"},
+            {ImVec2(2143.0f, 411.0f), 6, false, "Wil"},
+            {ImVec2(2362.0f, 379.0f), 7, false, "St. Gallen"},
+            {ImVec2(2158.0f, 795.0f), 8, false, "Glarus"},
+            {ImVec2(2033.0f, 575.0f), 9, false, "Rapperswil-Jona"},
+            {ImVec2(1780.0f, 658.0f), 10, false, "Zug"},
+            {ImVec2(1882.0f, 961.0f), 11, false, "Altdorf"},
+            {ImVec2(2538.0f, 859.0f), 12, false, "Landquart"},
+            {ImVec2(2485.0f, 975.0f), 13, false, "Chur"},
+            {ImVec2(2395.0f, 1126.0f), 14, false, "Thusis"},
+            {ImVec2(2667.0f, 994.0f), 15, false, "Davos"},
+            {ImVec2(2656.0f, 1329.0f), 16, false, "St. Moritz"},
+            {ImVec2(2293.0f, 993.0f), 17, false, "Flims"},
+            {ImVec2(2009.0f, 1113.0f), 18, false, "Disentis"},
+            {ImVec2(1846.0f, 1180.0f), 19, false, "Andermatt"},
+            {ImVec2(1709.0f, 1014.0f), 20, false, "Engelberg"},
+            {ImVec2(1877.0f, 1259.0f), 21, false, "Airolo"},
+            {ImVec2(1979.0f, 1341.0f), 22, false, "Faido"},
+            {ImVec2(2079.0f, 1436.0f), 23, false, "Biasca"},
+            {ImVec2(2133.0f, 1607.0f), 24, false, "Bellinzona"},
+            {ImVec2(2002.0f, 1613.0f), 25, false, "Locarno"},
+            {ImVec2(2112.0f, 1769.0f), 26, false, "Lugano"},
+            {ImVec2(2946.0f, 1041.0f), 27, false, "Scuol"},
+            {ImVec2(2310.0f, 473.0f), 28, false, "Herisau"},
+            {ImVec2(1880.0f, 121.0f), 29, false, "Schaffhausen"},
+            {ImVec2(1516.0f, 445.0f), 30, false, "Aarau"},
+            {ImVec2(1371.0f, 488.0f), 31, false, "Olten"},
+            {ImVec2(1273.0f, 304.0f), 32, false, "Liestal"},
+            {ImVec2(1166.0f, 369.0f), 33, false, "Reinach"},
+            {ImVec2(1202.0f, 263.0f), 34, false, "Basel"},
+            {ImVec2(1421.0f, 559.0f), 35, false, "Zofingen"},
+            {ImVec2(1501.0f, 678.0f), 36, false, "Sursee"},
+            {ImVec2(1631.0f, 798.0f), 37, false, "Luzern"},
+            {ImVec2(1689.0f, 887.0f), 38, false, "Stans"},
+            {ImVec2(1329.0f, 640.0f), 39, false, "Langenthal"},
+            {ImVec2(1218.0f, 796.0f), 40, false, "Burgdorf"},
+            {ImVec2(1019.0f, 499.0f), 41, false, "Delément"},
+            {ImVec2(1083.0f, 884.0f), 43, false, "Bern"},
+            {ImVec2(1209.0f, 1074.0f), 44, false, "Thun"},
+            {ImVec2(1454.0f, 1062.0f), 45, false, "Brienz"},
+            {ImVec2(1352.0f, 1150.0f), 46, false, "Interlaken"},
+            {ImVec2(1570.0f, 1107.0f), 47, false, "Meiringen"},
+            {ImVec2(893.0f, 1027.0f), 48, false, "Fribourg"},
+            {ImVec2(714.0f, 827.0f), 49, false, "Neuchatel"},
+            {ImVec2(775.0f, 1009.0f), 50, false, "Payerne"},
+            {ImVec2(555.0f, 1270.0f), 51, false, "Lausanne"},
+            {ImVec2(749.0f, 1342.0f), 52, false, "Montreux"},
+            {ImVec2(211.0f, 1572.0f), 53, false, "Genève"},
+            {ImVec2(563.0f, 1023.0f), 54, false, "Yverdon-les-Bains"},
+            {ImVec2(888.0f, 411.0f), 55, false, "Porrentury"},
+            {ImVec2(1227.0f, 1235.0f), 56, false, "Futigen"},
+            {ImVec2(1375.0f, 1232.0f), 57, false, "Lauterbrunnen"},
+            {ImVec2(1483.0f, 1192.0f), 58, false, "Grindelwald"},
+            {ImVec2(1370.0f, 1511.0f), 59, false, "Visp"},
+            {ImVec2(1491.0f, 1438.0f), 60, false, "Brig"},
+            {ImVec2(1029.0f, 1577.0f), 61, false, "Sion"},
+            {ImVec2(853.0f, 1653.0f), 62, false, "Martigny"},
+            {ImVec2(742.0f, 1536.0f), 63, false, "Monthey"},
+            {ImVec2(1159.0f, 1320.0f), 64, false, "Adelboden"},
+            {ImVec2(1210.0f, 1428.0f), 65, false, "Leukerbad"},
+            {ImVec2(719.0f, 1110.0f), 66, false, "Romont"},
+            {ImVec2(2563.0f, 1039.0f), 67, false, "Arosa"},
+            {ImVec2(2224.0f, 157.0f), 68, false, "Kreuzlingen"},
+            {ImVec2(318.0f, 1358.0f), 69, false, "Gland"},
+            {ImVec2(497.0f, 1096.0f), 70, false, "Orbe"},
+            {ImVec2(1198.0f, 901.0f), 71, false, "Worb"},
+            {ImVec2(1489.0f, 869.0f), 72, false, "Entlebuch"},
+            {ImVec2(1359.0f, 726.0f), 73, false, "Huttwil"},
+            {ImVec2(1615.0f, 950.0f), 74, false, "Sarnen"},
+            {ImVec2(1314.0f, 889.0f), 75, false, "Langnau im Emmental"},
+            {ImVec2(976.0f, 1102.0f), 76, false, "Plaffeien"},
+            {ImVec2(969.0f, 1225.0f), 77, false, "Jaun"},
+            {ImVec2(1968.0f, 966.0f), 78, false, "Unterschächen"},
+            {ImVec2(2116.0f, 901.0f), 79, false, "Linthal"},
+            {ImVec2(2170.0f, 863.0f), 80, false, "Schwanden"},
+            {ImVec2(2163.0f, 714.0f), 81, false, "Mollis"},
+            {ImVec2(2291.0f, 693.0f), 82, false, "Quarten"},
+            {ImVec2(2087.0f, 624.0f), 83, false, "Wangen"},
+            {ImVec2(2374.0f, 511.0f), 84, false, "Appenzell"},
+            {ImVec2(2161.0f, 559.0f), 85, false, "Wattwil"},
+            {ImVec2(2352.0f, 656.0f), 86, false, "Wildhaus"},
+            {ImVec2(898.0f, 1458.0f), 87, false, "Les Diablerets"},
+            {ImVec2(950.0f, 1334.0f), 88, false, "Saanen"},
+            {ImVec2(926.0f, 625.0f), 89, false, "Tavannes"},
+            {ImVec2(1057.0f, 575.0f), 90, false, "Moutier"},
+            {ImVec2(794.0f, 694.0f), 91, false, "Villeret"},
+            {ImVec2(515.0f, 873.0f), 92, false, "Val-de-Travers"},
+            {ImVec2(1488.0f, 326.0f), 93, false, "Frick"},
+            {ImVec2(1573.0f, 384.0f), 94, false, "Brugg"},
+            {ImVec2(1612.0f, 270.0f), 95, false, "Döttingen"},
+            {ImVec2(1796.0f, 330.0f), 96, false, "Bülach"},
+            {ImVec2(1897.0f, 1531.0f), 97, false, "Maggia"},
+            {ImVec2(2152.0f, 1075.0f), 98, false, "Breil"},
+            {ImVec2(2336.0f, 1258.0f), 99, false, "Sufers"},
+            {ImVec2(2217.0f, 1338.0f), 100, false, "San Bernadino"},
+            {ImVec2(2473.0f, 1362.0f), 101, false, "Avers"},
+            {ImVec2(2563.0f, 1400.0f), 102, false, "Maloja"},
+            {ImVec2(2726.0f, 1240.0f), 103, false, "Zuoz"},
+            {ImVec2(2811.0f, 1118.0f), 104, false, "Zernez"},
+            {ImVec2(2473.0f, 1107.0f), 105, false, "Lenz"},
+            {ImVec2(2522.0f, 1296.0f), 106, false, "Surses"},
+            {ImVec2(1959.0f, 686.0f), 107, false, "Einsiedeln"},
+            {ImVec2(1949.0f, 874.0f), 108, false, "Muotathal"},
+            {ImVec2(1186.0f, 1508.0f), 109, false, "Leuk"},
+            {ImVec2(2631.0f, 904.0f), 110, false, "Küblis"},
+            {ImVec2(2195.0f, 1179.0f), 111, false, "Lumnezia"},
+            {ImVec2(1827.0f, 426.0f), 112, false, "Zürich"},
+            {ImVec2(963.0f, 714.0f), 113, false, "Biel"},
+            {ImVec2(860.0f, 920.0f), 114, false, "Murten"},
+            {ImVec2(1250.0f, 1159.0f), 115, false, "Spiez"},
+            {ImVec2(814.0f, 1211.0f), 116, false, "Bulle"},
+            {ImVec2(708.0f, 693.0f), 117, false, "La Chaux-de-Fonds"},
 """
 
 # 2. ORIGINAL MAP DATA
@@ -456,522 +370,270 @@ CPP_ORIG_NODES_DATA = """
 
 # 3. CONNECTION DATA (UPDATED)
 RAW_CONNECTIONS_DATA = """
-    { 1, 8, TransportType::BUS },
-    { 1, 9, TransportType::BUS },
-    { 1, 46, TransportType::S_BAHN },
-    { 1, 46, TransportType::IC },
-    { 1, 58, TransportType::S_BAHN },
-    { 2, 10, TransportType::BUS },
-    { 2, 20, TransportType::BUS },
-    { 3, 4, TransportType::BUS },
-    { 3, 11, TransportType::BUS },
-    { 3, 12, TransportType::BUS },
-    { 3, 22, TransportType::S_BAHN },
-    { 3, 23, TransportType::S_BAHN },
-    { 4, 13, TransportType::BUS },
-    { 5, 15, TransportType::BUS },
-    { 5, 16, TransportType::BUS },
-    { 6, 7, TransportType::BUS },
-    { 6, 29, TransportType::BUS },
-    { 7, 17, TransportType::BUS },
-    { 7, 42, TransportType::S_BAHN },
-    { 8, 18, TransportType::BUS },
-    { 8, 19, TransportType::BUS },
-    { 9, 19, TransportType::BUS },
-    { 9, 20, TransportType::BUS },
-    { 10, 11, TransportType::BUS },
-    { 10, 21, TransportType::BUS },
-    { 10, 34, TransportType::BUS },
-    { 11, 22, TransportType::BUS },
-    { 12, 23, TransportType::BUS },
-    { 13, 14, TransportType::S_BAHN },
-    { 13, 23, TransportType::BUS },
-    { 13, 23, TransportType::S_BAHN },
-    { 13, 24, TransportType::BUS },
-    { 13, 46, TransportType::IC },
-    { 13, 52, TransportType::S_BAHN },
-    { 13, 67, TransportType::IC },
-    { 13, 89, TransportType::IC },
-    { 14, 15, TransportType::BUS },
-    { 14, 15, TransportType::S_BAHN },
-    { 14, 25, TransportType::BUS },
-    { 15, 16, TransportType::BUS },
-    { 15, 26, TransportType::BUS },
-    { 15, 28, TransportType::BUS },
-    { 15, 29, TransportType::S_BAHN },
-    { 15, 41, TransportType::S_BAHN },
-    { 16, 28, TransportType::BUS },
-    { 16, 29, TransportType::BUS },
-    { 17, 29, TransportType::BUS },
-    { 17, 30, TransportType::BUS },
-    { 18, 31, TransportType::BUS },
-    { 18, 43, TransportType::BUS },
-    { 19, 32, TransportType::BUS },
-    { 20, 33, TransportType::BUS },
-    { 21, 33, TransportType::BUS },
-    { 22, 23, TransportType::BUS },
-    { 22, 23, TransportType::S_BAHN },
-    { 22, 34, TransportType::BUS },
-    { 22, 34, TransportType::S_BAHN },
-    { 22, 35, TransportType::BUS },
-    { 22, 65, TransportType::S_BAHN },
-    { 23, 37, TransportType::BUS },
-    { 23, 67, TransportType::S_BAHN },
-    { 24, 37, TransportType::BUS },
-    { 24, 38, TransportType::BUS },
-    { 25, 38, TransportType::BUS },
-    { 25, 39, TransportType::BUS },
-    { 26, 27, TransportType::BUS },
-    { 26, 39, TransportType::BUS },
-    { 27, 28, TransportType::BUS },
-    { 27, 40, TransportType::BUS },
-    { 28, 41, TransportType::BUS },
-    { 29, 41, TransportType::BUS },
-    { 29, 41, TransportType::S_BAHN },
-    { 29, 42, TransportType::BUS },
-    { 29, 42, TransportType::S_BAHN },
-    { 29, 55, TransportType::S_BAHN },
-    { 30, 42, TransportType::BUS },
-    { 31, 43, TransportType::BUS },
-    { 31, 44, TransportType::BUS },
-    { 32, 33, TransportType::BUS },
-    { 32, 44, TransportType::BUS },
-    { 32, 45, TransportType::BUS },
-    { 33, 46, TransportType::BUS },
-    { 34, 46, TransportType::S_BAHN },
-    { 34, 47, TransportType::BUS },
-    { 34, 48, TransportType::BUS },
-    { 34, 63, TransportType::S_BAHN },
-    { 35, 36, TransportType::BUS },
-    { 35, 48, TransportType::BUS },
-    { 35, 65, TransportType::BUS },
-    { 36, 37, TransportType::BUS },
-    { 36, 49, TransportType::BUS },
-    { 37, 50, TransportType::BUS },
-    { 38, 50, TransportType::BUS },
-    { 38, 51, TransportType::BUS },
-    { 39, 51, TransportType::BUS },
-    { 39, 52, TransportType::BUS },
-    { 40, 41, TransportType::BUS },
-    { 40, 52, TransportType::BUS },
-    { 40, 53, TransportType::BUS },
-    { 41, 52, TransportType::S_BAHN },
-    { 41, 54, TransportType::BUS },
-    { 41, 87, TransportType::S_BAHN },
-    { 42, 56, TransportType::BUS },
-    { 42, 72, TransportType::BUS },
-    { 42, 72, TransportType::S_BAHN },
-    { 43, 57, TransportType::BUS },
-    { 44, 58, TransportType::BUS },
-    { 45, 46, TransportType::BUS },
-    { 45, 58, TransportType::BUS },
-    { 45, 59, TransportType::BUS },
-    { 45, 60, TransportType::BUS },
-    { 46, 47, TransportType::BUS },
-    { 46, 58, TransportType::S_BAHN },
-    { 46, 61, TransportType::BUS },
-    { 46, 74, TransportType::IC },
-    { 46, 78, TransportType::S_BAHN },
-    { 46, 79, TransportType::IC },
-    { 47, 62, TransportType::BUS },
-    { 48, 62, TransportType::BUS },
-    { 48, 63, TransportType::BUS },
-    { 49, 50, TransportType::BUS },
-    { 49, 66, TransportType::BUS },
-    { 51, 52, TransportType::BUS },
-    { 51, 67, TransportType::BUS },
-    { 51, 68, TransportType::BUS },
-    { 52, 67, TransportType::S_BAHN },
-    { 52, 69, TransportType::BUS },
-    { 52, 86, TransportType::S_BAHN },
-    { 53, 54, TransportType::BUS },
-    { 53, 69, TransportType::BUS },
-    { 54, 55, TransportType::BUS },
-    { 54, 70, TransportType::BUS },
-    { 55, 71, TransportType::BUS },
-    { 55, 89, TransportType::S_BAHN },
-    { 56, 91, TransportType::BUS },
-    { 57, 58, TransportType::BUS },
-    { 57, 73, TransportType::BUS },
-    { 58, 59, TransportType::BUS },
-    { 58, 74, TransportType::BUS },
-    { 58, 74, TransportType::S_BAHN },
-    { 58, 75, TransportType::BUS },
-    { 58, 77, TransportType::S_BAHN },
-    { 59, 75, TransportType::BUS },
-    { 59, 76, TransportType::BUS },
-    { 60, 61, TransportType::BUS },
-    { 60, 76, TransportType::BUS },
-    { 61, 62, TransportType::BUS },
-    { 61, 76, TransportType::BUS },
-    { 61, 78, TransportType::BUS },
-    { 62, 79, TransportType::BUS },
-    { 63, 64, TransportType::BUS },
-    { 63, 65, TransportType::S_BAHN },
-    { 63, 79, TransportType::BUS },
-    { 63, 79, TransportType::S_BAHN },
-    { 63, 80, TransportType::BUS },
-    { 63, 100, TransportType::S_BAHN },
-    { 64, 65, TransportType::BUS },
-    { 64, 81, TransportType::BUS },
-    { 65, 66, TransportType::BUS },
-    { 65, 67, TransportType::S_BAHN },
-    { 65, 82, TransportType::BUS },
-    { 65, 82, TransportType::S_BAHN },
-    { 66, 67, TransportType::BUS },
-    { 66, 82, TransportType::BUS },
-    { 67, 68, TransportType::BUS },
-    { 67, 79, TransportType::IC },
-    { 67, 82, TransportType::S_BAHN },
-    { 67, 84, TransportType::BUS },
-    { 67, 89, TransportType::IC },
-    { 67, 102, TransportType::S_BAHN },
-    { 67, 111, TransportType::IC },
-    { 68, 69, TransportType::BUS },
-    { 68, 85, TransportType::BUS },
-    { 69, 86, TransportType::BUS },
-    { 70, 71, TransportType::BUS },
-    { 70, 87, TransportType::BUS },
-    { 71, 72, TransportType::BUS },
-    { 71, 89, TransportType::BUS },
-    { 72, 90, TransportType::BUS },
-    { 72, 91, TransportType::BUS },
-    { 72, 105, TransportType::S_BAHN },
-    { 72, 107, TransportType::S_BAHN },
-    { 73, 74, TransportType::BUS },
-    { 73, 92, TransportType::BUS },
-    { 74, 75, TransportType::BUS },
-    { 74, 92, TransportType::BUS },
-    { 74, 94, TransportType::S_BAHN },
-    { 75, 94, TransportType::BUS },
-    { 76, 77, TransportType::BUS },
-    { 77, 78, TransportType::BUS },
-    { 77, 78, TransportType::S_BAHN },
-    { 77, 94, TransportType::S_BAHN },
-    { 77, 95, TransportType::BUS },
-    { 77, 96, TransportType::BUS },
-    { 77, 124, TransportType::S_BAHN },
-    { 78, 79, TransportType::BUS },
-    { 78, 79, TransportType::S_BAHN },
-    { 78, 97, TransportType::BUS },
-    { 79, 93, TransportType::IC },
-    { 79, 98, TransportType::BUS },
-    { 79, 111, TransportType::IC },
-    { 80, 99, TransportType::BUS },
-    { 80, 100, TransportType::BUS },
-    { 81, 82, TransportType::BUS },
-    { 81, 100, TransportType::BUS },
-    { 82, 100, TransportType::S_BAHN },
-    { 82, 101, TransportType::BUS },
-    { 82, 140, TransportType::S_BAHN },
-    { 83, 101, TransportType::BUS },
-    { 83, 102, TransportType::BUS },
-    { 84, 85, TransportType::BUS },
-    { 85, 103, TransportType::BUS },
-    { 86, 87, TransportType::S_BAHN },
-    { 86, 102, TransportType::S_BAHN },
-    { 86, 103, TransportType::BUS },
-    { 86, 104, TransportType::BUS },
-    { 86, 116, TransportType::S_BAHN },
-    { 87, 88, TransportType::BUS },
-    { 87, 105, TransportType::S_BAHN },
-    { 88, 89, TransportType::BUS },
-    { 88, 117, TransportType::BUS },
-    { 89, 105, TransportType::BUS },
-    { 89, 105, TransportType::S_BAHN },
-    { 89, 128, TransportType::IC },
-    { 89, 140, TransportType::IC },
-    { 90, 91, TransportType::BUS },
-    { 90, 105, TransportType::BUS },
-    { 91, 105, TransportType::BUS },
-    { 91, 107, TransportType::BUS },
-    { 92, 93, TransportType::BUS },
-    { 93, 94, TransportType::BUS },
-    { 93, 94, TransportType::S_BAHN },
-    { 94, 95, TransportType::BUS },
-    { 95, 122, TransportType::BUS },
-    { 96, 97, TransportType::BUS },
-    { 96, 109, TransportType::BUS },
-    { 97, 98, TransportType::BUS },
-    { 97, 109, TransportType::BUS },
-    { 98, 99, TransportType::BUS },
-    { 98, 110, TransportType::BUS },
-    { 99, 110, TransportType::BUS },
-    { 99, 112, TransportType::BUS },
-    { 100, 101, TransportType::BUS },
-    { 100, 111, TransportType::S_BAHN },
-    { 100, 112, TransportType::BUS },
-    { 100, 113, TransportType::BUS },
-    { 101, 114, TransportType::BUS },
-    { 102, 103, TransportType::BUS },
-    { 102, 115, TransportType::BUS },
-    { 102, 127, TransportType::S_BAHN },
-    { 104, 116, TransportType::BUS },
-    { 105, 106, TransportType::BUS },
-    { 105, 107, TransportType::S_BAHN },
-    { 105, 108, TransportType::BUS },
-    { 105, 108, TransportType::S_BAHN },
-    { 106, 107, TransportType::BUS },
-    { 107, 119, TransportType::BUS },
-    { 107, 161, TransportType::S_BAHN },
-    { 108, 115, TransportType::GA },
-    { 108, 116, TransportType::S_BAHN },
-    { 108, 117, TransportType::BUS },
-    { 108, 119, TransportType::BUS },
-    { 108, 135, TransportType::S_BAHN },
-    { 109, 110, TransportType::BUS },
-    { 109, 124, TransportType::BUS },
-    { 110, 111, TransportType::BUS },
-    { 111, 112, TransportType::BUS },
-    { 111, 124, TransportType::BUS },
-    { 111, 124, TransportType::S_BAHN },
-    { 111, 153, TransportType::IC },
-    { 111, 163, TransportType::IC },
-    { 112, 125, TransportType::BUS },
-    { 113, 114, TransportType::BUS },
-    { 113, 125, TransportType::BUS },
-    { 114, 115, TransportType::BUS },
-    { 114, 126, TransportType::BUS },
-    { 114, 131, TransportType::BUS },
-    { 114, 132, TransportType::BUS },
-    { 115, 126, TransportType::BUS },
-    { 115, 127, TransportType::BUS },
-    { 115, 157, TransportType::GA },
-    { 116, 117, TransportType::BUS },
-    { 116, 118, TransportType::BUS },
-    { 116, 127, TransportType::BUS },
-    { 116, 127, TransportType::S_BAHN },
-    { 116, 142, TransportType::S_BAHN },
-    { 117, 129, TransportType::BUS },
-    { 118, 129, TransportType::BUS },
-    { 118, 134, TransportType::BUS },
-    { 118, 142, TransportType::BUS },
-    { 119, 136, TransportType::BUS },
-    { 120, 121, TransportType::BUS },
-    { 120, 144, TransportType::BUS },
-    { 121, 122, TransportType::BUS },
-    { 121, 145, TransportType::BUS },
-    { 122, 123, TransportType::BUS },
-    { 122, 123, TransportType::S_BAHN },
-    { 122, 144, TransportType::S_BAHN },
-    { 122, 146, TransportType::BUS },
-    { 123, 124, TransportType::BUS },
-    { 123, 124, TransportType::S_BAHN },
-    { 123, 137, TransportType::BUS },
-    { 123, 144, TransportType::S_BAHN },
-    { 123, 148, TransportType::BUS },
-    { 123, 149, TransportType::BUS },
-    { 123, 165, TransportType::S_BAHN },
-    { 124, 130, TransportType::BUS },
-    { 124, 138, TransportType::BUS },
-    { 124, 153, TransportType::S_BAHN },
-    { 125, 131, TransportType::BUS },
-    { 126, 127, TransportType::BUS },
-    { 126, 140, TransportType::BUS },
-    { 127, 133, TransportType::BUS },
-    { 127, 133, TransportType::S_BAHN },
-    { 127, 134, TransportType::BUS },
-    { 128, 185, TransportType::IC },
-    { 128, 187, TransportType::S_BAHN },
-    { 128, 188, TransportType::BUS },
-    { 128, 199, TransportType::S_BAHN },
-    { 129, 135, TransportType::BUS },
-    { 129, 142, TransportType::BUS },
-    { 129, 143, TransportType::BUS },
-    { 130, 131, TransportType::BUS },
-    { 130, 139, TransportType::BUS },
-    { 132, 140, TransportType::BUS },
-    { 133, 140, TransportType::BUS },
-    { 133, 140, TransportType::S_BAHN },
-    { 133, 141, TransportType::BUS },
-    { 133, 157, TransportType::S_BAHN },
-    { 134, 141, TransportType::BUS },
-    { 134, 142, TransportType::BUS },
-    { 135, 128, TransportType::S_BAHN },
-    { 135, 136, TransportType::BUS },
-    { 135, 143, TransportType::BUS },
-    { 135, 161, TransportType::BUS },
-    { 135, 161, TransportType::S_BAHN },
-    { 136, 162, TransportType::BUS },
-    { 137, 147, TransportType::BUS },
-    { 138, 150, TransportType::BUS },
-    { 138, 152, TransportType::BUS },
-    { 139, 140, TransportType::BUS },
-    { 139, 153, TransportType::BUS },
-    { 139, 154, TransportType::BUS },
-    { 140, 128, TransportType::IC },
-    { 140, 153, TransportType::IC },
-    { 140, 154, TransportType::BUS },
-    { 140, 154, TransportType::S_BAHN },
-    { 140, 156, TransportType::BUS },
-    { 140, 156, TransportType::S_BAHN },
-    { 141, 142, TransportType::BUS },
-    { 141, 158, TransportType::BUS },
-    { 142, 128, TransportType::BUS },
-    { 142, 128, TransportType::S_BAHN },
-    { 142, 143, TransportType::BUS },
-    { 142, 157, TransportType::S_BAHN },
-    { 142, 158, TransportType::BUS },
-    { 143, 128, TransportType::BUS },
-    { 143, 160, TransportType::BUS },
-    { 144, 145, TransportType::BUS },
-    { 144, 163, TransportType::S_BAHN },
-    { 144, 177, TransportType::BUS },
-    { 145, 146, TransportType::BUS },
-    { 146, 147, TransportType::BUS },
-    { 146, 163, TransportType::BUS },
-    { 147, 164, TransportType::BUS },
-    { 148, 149, TransportType::BUS },
-    { 148, 164, TransportType::BUS },
-    { 149, 150, TransportType::BUS },
-    { 149, 165, TransportType::BUS },
-    { 150, 151, TransportType::BUS },
-    { 151, 152, TransportType::BUS },
-    { 151, 165, TransportType::BUS },
-    { 151, 166, TransportType::BUS },
-    { 152, 153, TransportType::BUS },
-    { 153, 154, TransportType::BUS },
-    { 153, 154, TransportType::S_BAHN },
-    { 153, 163, TransportType::IC },
-    { 153, 166, TransportType::BUS },
-    { 153, 167, TransportType::BUS },
-    { 153, 180, TransportType::S_BAHN },
-    { 153, 184, TransportType::S_BAHN },
-    { 153, 185, TransportType::IC },
-    { 154, 155, TransportType::BUS },
-    { 154, 156, TransportType::S_BAHN },
-    { 155, 156, TransportType::BUS },
-    { 155, 167, TransportType::BUS },
-    { 155, 168, TransportType::BUS },
-    { 156, 157, TransportType::BUS },
-    { 156, 157, TransportType::S_BAHN },
-    { 156, 169, TransportType::BUS },
-    { 156, 184, TransportType::S_BAHN },
-    { 157, 158, TransportType::BUS },
-    { 157, 170, TransportType::BUS },
-    { 157, 185, TransportType::S_BAHN },
-    { 157, 194, TransportType::GA },
-    { 158, 159, TransportType::BUS },
-    { 159, 170, TransportType::BUS },
-    { 159, 172, TransportType::BUS },
-    { 159, 186, TransportType::BUS },
-    { 159, 198, TransportType::BUS },
-    { 160, 128, TransportType::BUS },
-    { 160, 161, TransportType::BUS },
-    { 160, 173, TransportType::BUS },
-    { 161, 128, TransportType::S_BAHN },
-    { 161, 174, TransportType::BUS },
-    { 161, 199, TransportType::S_BAHN },
-    { 162, 175, TransportType::BUS },
-    { 163, 176, TransportType::S_BAHN },
-    { 163, 177, TransportType::BUS },
-    { 163, 191, TransportType::S_BAHN },
-    { 164, 178, TransportType::BUS },
-    { 164, 179, TransportType::BUS },
-    { 165, 179, TransportType::BUS },
-    { 165, 180, TransportType::BUS },
-    { 165, 180, TransportType::S_BAHN },
-    { 165, 191, TransportType::S_BAHN },
-    { 166, 181, TransportType::BUS },
-    { 166, 183, TransportType::BUS },
-    { 167, 168, TransportType::BUS },
-    { 167, 183, TransportType::BUS },
-    { 168, 184, TransportType::BUS },
-    { 169, 184, TransportType::BUS },
-    { 170, 185, TransportType::BUS },
-    { 171, 173, TransportType::BUS },
-    { 171, 175, TransportType::BUS },
-    { 171, 199, TransportType::BUS },
-    { 172, 128, TransportType::BUS },
-    { 172, 187, TransportType::BUS },
-    { 173, 174, TransportType::BUS },
-    { 173, 188, TransportType::BUS },
-    { 174, 175, TransportType::BUS },
-    { 176, 177, TransportType::BUS },
-    { 176, 189, TransportType::BUS },
-    { 176, 190, TransportType::S_BAHN },
-    { 178, 189, TransportType::BUS },
-    { 178, 191, TransportType::BUS },
-    { 179, 191, TransportType::BUS },
-    { 180, 181, TransportType::BUS },
-    { 180, 184, TransportType::S_BAHN },
-    { 180, 190, TransportType::S_BAHN },
-    { 180, 193, TransportType::BUS },
-    { 181, 182, TransportType::BUS },
-    { 181, 193, TransportType::BUS },
-    { 182, 183, TransportType::BUS },
-    { 182, 195, TransportType::BUS },
-    { 183, 196, TransportType::BUS },
-    { 184, 185, TransportType::BUS },
-    { 184, 185, TransportType::S_BAHN },
-    { 184, 196, TransportType::BUS },
-    { 184, 197, TransportType::BUS },
-    { 185, 186, TransportType::BUS },
-    { 185, 187, TransportType::S_BAHN },
-    { 185, 199, TransportType::S_BAHN },
-    { 186, 198, TransportType::BUS },
-    { 187, 188, TransportType::BUS },
-    { 187, 198, TransportType::BUS },
-    { 187, 199, TransportType::S_BAHN },
-    { 188, 199, TransportType::BUS },
-    { 189, 190, TransportType::BUS },
-    { 190, 191, TransportType::BUS },
-    { 190, 191, TransportType::S_BAHN },
-    { 190, 192, TransportType::BUS },
-    { 191, 192, TransportType::BUS },
-    { 192, 194, TransportType::BUS },
-    { 193, 194, TransportType::BUS },
-    { 194, 195, TransportType::BUS },
-    { 195, 197, TransportType::BUS },
-    { 196, 197, TransportType::BUS },
-    { 198, 199, TransportType::BUS },
+ 117 191
+2 94 bus
+3 4 bus
+3 6 s_bahn
+3 96 bus
+4 6 bus
+4 29 bus
+4 68 bus
+5 7 ic
+5 9 bus
+6 7 bus
+7 68 s_bahn
+7 84 bus
+8 80 s_bahn
+9 83 bus
+10 37 ic
+10 107 bus
+11 19 s_bahn
+11 78 bus
+11 108 bus
+12 13 s_bahn
+12 110 bus
+13 67 bus
+14 13 bus
+14 16 ic
+14 99 s_bahn
+15 16 ic
+15 104 s_bahn
+15 110 s_bahn
+16 102 s_bahn
+16 103 bus
+17 13 bus
+18 98 s_bahn
+19 18 s_bahn
+20 38 bus
+21 19 ic
+21 22 bus
+21 24 ic
+23 22 bus
+23 100 s_bahn
+24 23 bus
+24 26 s_bahn
+25 24 bus
+25 26 bus
+25 97 bus
+27 15 bus
+28 7 bus
+28 84 bus
+30 2 bus
+30 35 bus
+30 93 bus
+31 32 s_bahn
+31 34 ic
+31 112 ga
+32 93 s_bahn
+34 32 bus
+34 33 bus
+35 31 bus
+35 39 bus
+36 35 s_bahn
+36 73 bus
+37 36 s_bahn
+37 38 bus
+38 11 s_bahn
+39 73 bus
+40 71 bus
+40 73 bus
+41 33 bus
+41 89 bus
+41 90 bus
+43 31 ga
+43 113 ic
+43 114 s_bahn
+44 71 bus
+44 75 ic
+45 46 s_bahn
+45 47 bus
+45 72 bus
+45 75 s_bahn
+46 47 s_bahn
+46 57 bus
+47 20 s_bahn
+47 58 bus
+48 43 ga
+49 91 s_bahn
+49 92 bus
+50 48 bus
+50 54 s_bahn
+50 114 bus
+51 48 ic
+51 69 s_bahn
+51 70 bus
+52 51 ic
+54 66 bus
+54 70 bus
+54 92 bus
+55 33 ic
+55 41 bus
+56 64 bus
+56 65 bus
+57 58 bus
+59 60 bus
+59 61 s_bahn
+59 109 bus
+60 21 ic
+61 62 s_bahn
+61 87 s_bahn
+62 52 ic
+62 63 bus
+63 52 bus
+64 65 bus
+66 48 s_bahn
+66 50 bus
+66 116 s_bahn
+67 15 bus
+68 29 ic
+69 53 s_bahn
+69 70 s_bahn
+71 43 bus
+71 75 bus
+72 37 bus
+72 74 bus
+74 20 bus
+75 72 bus
+75 73 s_bahn
+76 44 s_bahn
+76 48 bus
+77 76 bus
+77 88 bus
+77 116 bus
+78 79 bus
+80 79 bus
+80 98 bus
+81 8 bus
+81 82 bus
+81 83 bus
+82 12 s_bahn
+83 82 s_bahn
+84 86 bus
+85 9 s_bahn
+85 28 bus
+85 86 bus
+86 82 s_bahn
+87 52 bus
+87 88 bus
+89 55 s_bahn
+89 90 bus
+89 91 bus
+89 113 bus
+90 31 s_bahn
+91 55 s_bahn
+94 30 bus
+94 93 bus
+94 95 bus
+94 96 s_bahn
+96 29 s_bahn
+97 21 s_bahn
+97 24 bus
+98 13 ic
+98 17 bus
+98 111 bus
+99 100 bus
+101 99 bus
+101 102 bus
+101 106 bus
+102 106 bus
+103 104 bus
+104 27 bus
+105 14 bus
+105 67 bus
+106 14 s_bahn
+106 16 bus
+107 83 bus
+108 107 bus
+109 61 bus
+109 65 bus
+110 13 bus
+111 99 bus
+112 2 bus
+112 3 bus
+112 5 bus
+112 9 ic
+112 10 s_bahn
+112 96 s_bahn
+115 44 bus
+115 46 bus
+115 56 bus
+115 59 ic
+116 52 s_bahn
+117 49 bus
+117 91 bus
+117 92 s_bahn
 
 """
 
+
+
 def parse_cpp_connections(raw_data):
-    """Parses C++ connection structs: { u, v, TransportType::TYPE }"""
+    """
+    Adjusted to parse both:
+    1. C++ connection structs: { u, v, TransportType::TYPE }
+    2. Raw edge lists: u v type
+    """
     edges = []
-    pattern = re.compile(r'\{\s*(\d+)\s*,\s*(\d+)\s*,\s*TransportType::([A-Z_]+)\s*\}')
+
+    # Flexible pattern:
+    # (?:\{\s*)?           -> Optional opening brace '{'
+    # (\d+)                -> Group 1: First Node ID
+    # [,\s]+               -> Separator: comma or space
+    # (\d+)                -> Group 2: Second Node ID
+    # [,\s]+               -> Separator: comma or space
+    # (?:TransportType::)? -> Optional C++ namespace 'TransportType::'
+    # ([a-zA-Z_]+)         -> Group 3: Transport Type string
+    pattern = re.compile(r'(?:\{\s*)?(\d+)[,\s]+(\d+)[,\s]+(?:TransportType::)?([a-zA-Z_]+)')
+
     matches = pattern.findall(raw_data)
 
+    # Map for normalizing uppercase C++ enums to lowercase keys used in your COLORS dict
     type_map = {
-        "BUS": "bus", "S_BAHN": "s_bahn", "IC": "ic",
-        "GA": "ga", "HALBTAX": "halbtax",
-        "UNDERGROUND": "underground", "TAXI": "taxi"
+        "BUS": "bus",
+        "S_BAHN": "s_bahn",
+        "IC": "ic",
+        "GA": "ga",
+        "HALBTAX": "halbtax",
+        "UNDERGROUND": "underground",
+        "TAXI": "taxi"
     }
+
     for u_str, v_str, type_str in matches:
-        edges.append((int(u_str), int(v_str), type_map.get(type_str, "bus")))
+        u_id = int(u_str)
+        v_id = int(v_str)
+
+        # Convert type to uppercase to check the map,
+        # fallback to lowercase string if not in map
+        internal_type = type_map.get(type_str.upper(), type_str.lower())
+
+        edges.append((u_id, v_id, internal_type))
+
     return edges
 
 def load_cpp_nodes(raw_data, has_names=False, scale=1.0):
     """
     Parses node data from either:
     1. Raw text format: "1 317 78"
-    2. C++ Struct format: "{ ImVec2(317.0f, 78.0f), 1, ... }"
+    2. C++ Struct format: "{ ImVec2(317.0f, 78.0f), 1, false, "Name" }"
     """
     p_pos = {}
     p_names = {}
     nodes_found = []
 
     # 1. Try parsing as Raw Text first (e.g. "1 317 78")
-    # Split by lines and check if lines look like "int int int"
     lines = raw_data.strip().split('\n')
     raw_match_count = 0
 
     for line in lines:
         parts = line.strip().split()
-        # Expect at least 3 parts: ID X Y
         if len(parts) >= 3 and parts[0].isdigit():
             try:
-                # Check if 2nd and 3rd parts are numbers
-                float(parts[1])
-                float(parts[2])
-
                 nid = int(parts[0])
                 x = float(parts[1]) * scale
                 y = float(parts[2]) * scale
 
                 p_pos[nid] = [x, y]
+                # Default name is ID if raw text format
                 p_names[nid] = str(nid)
                 nodes_found.append(nid)
                 raw_match_count += 1
@@ -981,18 +643,24 @@ def load_cpp_nodes(raw_data, has_names=False, scale=1.0):
     # 2. If raw parsing found nothing, try Regex for C++ structs
     if raw_match_count == 0:
         print("Raw parsing failed, trying C++ Regex...")
-        # Regex for: { ImVec2(317.0f, 78.0f), 1, ... }
-        # Matches: Group 1=X, Group 2=Y, Group 3=ID
-        pattern = re.compile(r'ImVec2\s*\(\s*([\d\.]+)[f]?\s*,\s*([\d\.]+)[f]?\s*\)\s*,\s*(\d+)')
+        # NEW REGEX:
+        # Group 1: X, Group 2: Y, Group 3: ID, Group 4: Name (Optional)
+        pattern = re.compile(
+            r'ImVec2\s*\(\s*([\d\.]+)[f]?\s*,\s*([\d\.]+)[f]?\s*\)\s*,\s*(\d+)' # Basic pos and ID
+            r'(?:\s*,\s*(?:false|true))?'                                     # Optional 'marked' bool
+            r'(?:\s*,\s*"([^"]*)")?'                                          # Optional "Name"
+        )
 
         matches = pattern.findall(raw_data)
         for match in matches:
-            x = float(match[0]) * scale
-            y = float(match[1]) * scale
-            nid = int(match[2])
+            x_str, y_str, id_str, name_str = match
+            nid = int(id_str)
+            x = float(x_str) * scale
+            y = float(y_str) * scale
 
             p_pos[nid] = [x, y]
-            p_names[nid] = str(nid)
+            # FIX: If a name was found in the quotes, use it. Otherwise, use the ID.
+            p_names[nid] = name_str if name_str else str(nid)
             nodes_found.append(nid)
 
     print(f"Loaded {len(nodes_found)} nodes.")
