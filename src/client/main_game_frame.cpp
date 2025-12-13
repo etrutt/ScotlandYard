@@ -28,7 +28,15 @@ void MainFrame::updateGameState(const GameState &state) {
     m_selectedTicket.reset();
 }
 
-void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
+void MainFrame::updateMessages(const ChatEntry &entry) {
+    m_messages.push_back(std::move(entry));
+    size_t newIndex = m_messages.size() - 1;
+    if (m_messages.back().senderId == -1) {
+        m_lastErrorIndex = newIndex;
+    } else if (m_messages.back().senderId == -2) {
+        m_lastHelpIndex = newIndex;
+    }
+}
 
 MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition) : client_(client) {
     // Initialize Map
@@ -428,25 +436,32 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
 
     // Chat history
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
-    for (const auto &msg: m_messages) {
+    for (size_t i = 0; i < m_messages.size(); ++i) {
+        const auto &msg = m_messages[i];
+
         if (msg.senderId == client_->getPlayerId()) {
             ImGui::PushTextWrapPos();
             ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "You: %s", msg.text.c_str());
             ImGui::PopTextWrapPos();
         } else if (msg.senderId == -1) {
             // ErrorMsg
-            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
-            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
-            ImGui::PopStyleColor();
+            if (m_lastErrorIndex.has_value() && i == m_lastErrorIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
         } else if (msg.senderId == -2) {
             // HelpMsg
-            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
-            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
-            ImGui::PopStyleColor();
+            if (m_lastHelpIndex.has_value() && i == m_lastHelpIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
     }
+
     // Auto-scroll
     if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
         ImGui::SetScrollHereY(1.0f);
