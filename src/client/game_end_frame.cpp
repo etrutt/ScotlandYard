@@ -29,9 +29,9 @@ namespace {
 } // namespace
 
 GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath,
-                           const GameEdition &edition) :
+                           const GameEdition &edition, Client *client) :
     winner_(message.winner), reason_(message.reason), history_(message.history), finalState_(finalState),
-    edition_(edition) {
+    edition_(edition), client_(client) {
     if (edition == GameEdition::SWISS) {
         nodes_ = GetSwitzerlandMapNodes();
     } else {
@@ -48,11 +48,21 @@ GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &final
               [](const auto &lhs, const auto &rhs) { return lhs.round < rhs.round; });
     currentStep_ = orderedEntries_.empty() ? 0 : 1;
 
-    ticketTextures_["Bus"] = loadTextureFromFile("../assets/PostAuto.png");
-    ticketTextures_["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
-    ticketTextures_["IC"] = loadTextureFromFile("../assets/IC.png");
-    ticketTextures_["GA"] = loadTextureFromFile("../assets/BlackSBB.png");
-    ticketTextures_["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
+
+    GameEdition gameEdition = client->getTempEdition();
+    if (gameEdition == GameEdition::SWISS){
+        ticketTextures_["Bus"] = loadTextureFromFile("../assets/swiss/PostAuto.png");
+        ticketTextures_["SBahn"] = loadTextureFromFile("../assets/swiss/SBahn.png");
+        ticketTextures_["IC"] = loadTextureFromFile("../assets/swiss/IC.png");
+        ticketTextures_["GA"] = loadTextureFromFile("../assets/swiss/BlackSBB.png");
+        ticketTextures_["HalbTax"] = loadTextureFromFile("../assets/swiss/HalbTax_purple.png");
+    } else {
+        ticketTextures_["Bus"] = loadTextureFromFile("../assets/london/TAXI.png");
+        ticketTextures_["SBahn"] = loadTextureFromFile("../assets/london/BUS.png");
+        ticketTextures_["IC"] = loadTextureFromFile("../assets/london/UNDERGROUND.png");
+        ticketTextures_["GA"] = loadTextureFromFile("../assets/london/BLACK.png");
+        ticketTextures_["HalbTax"] = loadTextureFromFile("../assets/london/DOUBLE.png");
+    }
 
     if (!loadMapTexture(mapImagePath)) {
         SDL_Log("Failed to load map texture for GameEndFrame: %s", mapImagePath.c_str());

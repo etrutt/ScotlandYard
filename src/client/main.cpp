@@ -16,6 +16,7 @@
 #include "client/client.hpp"
 #include "client/connection_frame.hpp"
 #include "client/lobby_frame.hpp"
+#include "client/client.hpp"
 
 #include "shared/chat_entry.hpp"
 #include "shared/game_state.hpp" // GameState structure
@@ -365,7 +366,7 @@ int main(int argc, char *argv[]) {
 
         GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
 
-        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition);
+        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition, currentClient.get());
 
         RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
 

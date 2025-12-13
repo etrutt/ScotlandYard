@@ -47,11 +47,20 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
 
     // 2. Load Ticket Icons from assets/ folder
     // We assume assets are relative to the working directory
-    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/PostAuto.png");
-    m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
-    m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
-    m_ticket_textures["GA"] = loadTextureFromFile("../assets/BlackSBB.png");
-    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
+    GameEdition gameEdition = client->getTempEdition();
+    if (gameEdition == GameEdition::SWISS){
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/swiss/PostAuto.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/swiss/SBahn.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/swiss/IC.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/swiss/BlackSBB.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/swiss/HalbTax_purple.png");
+    } else {
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/london/TAXI.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/london/BUS.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/london/UNDERGROUND.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/london/BLACK.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/london/DOUBLE.png");
+    }
 
 
     // Load the map texture
