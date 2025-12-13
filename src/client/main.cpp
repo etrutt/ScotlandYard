@@ -82,8 +82,8 @@ bool SetupNewWindow(const char *title, int width, int height, SDL_Window *&windo
             (SDL_WindowFlags) (SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, window_flags);
 
-    // Keep the macOS traffic lights: use a maximized window instead of borderless fullscreen.
-    if (!strcmp(title, "Race Condition Game"))
+    // use a maximized window
+    if (!strcmp(title, "Race Condition Game") or !strcmp(title, "Game Over"))
         SDL_MaximizeWindow(window);
 
     if (!window)
