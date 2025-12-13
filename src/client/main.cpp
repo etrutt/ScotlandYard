@@ -228,6 +228,9 @@ int main(int argc, char *argv[]) {
         bool gameStarted = RunPhaseLoop<LobbyFrame>(
                 window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
+        // Stop delivering lobby updates before destroying the frame to avoid callbacks into freed memory.
+        currentClient->setUpdateCallback(nullptr);
+
 
         CleanupCurrentWindow(window, gl_context);
         lobbyFrame.reset();
