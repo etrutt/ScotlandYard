@@ -28,7 +28,4 @@ void from_json(const nlohmann::json &json, GameState &state) {
     json.at("players").get_to(state.players);
     json.at("travel_log").get_to(state.travelLog);
     json.at("ticket_inventory").get_to(state.ticketInventories);
-
-    // Map stays local on each process and is not transmitted.
-    state.map = MapGraph{};
 }

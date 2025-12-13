@@ -25,14 +25,14 @@ std::vector<ImVec4> detective_color_float = {
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
-    m_gameState.map.set_GameEdition(client_->getTempEdition());
-
     m_selectedTicket.reset();
 }
 
 void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
 
 MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition) : client_(client) {
+    // Initialize Map
+    m_map_.set_GameEdition(finalEdition);
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
@@ -55,7 +55,6 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
 
     if (finalEdition == GameEdition::SWISS) {
         m_base_node_radius = 10.0f;
-
         m_nodes = GetSwitzerlandMapNodes();
     } else {
         m_base_node_radius = 21.0f;
@@ -289,7 +288,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
                                  [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
     int currentNode = playerIt->position;
-    std::vector<MapGraph::Connection> available_with = m_gameState.map.getConnections(currentNode);
+    std::vector<MapGraph::Connection> available_with = m_map_.getConnections(currentNode);
     std::unordered_set<int> available_nodes;
     if (m_selectedTicket) {
         for (const auto &conn: available_with) {
@@ -307,7 +306,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     }
 
     for (auto &node: m_nodes) {
-        GameEdition edition = m_gameState.map.get_GameEdition();
+        GameEdition edition = m_map_.get_GameEdition();
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
 
 

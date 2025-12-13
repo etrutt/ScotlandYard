@@ -7,11 +7,11 @@
 
 
 
-This project is a C++ implementation of the boad game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
+This project is a C++ implementation of the board game *Scotland Yard* by Ravensburger. It is open-source and is based on ta template provided by the ETH course *Software Engineering*.
 
 ## 🗺️ Project Overview
 
-In this asymetric cooperative gamae, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
+In this asymmetric cooperative game, a team of detectives attempts to track down the criminal "Mister X" across the map of Switzerland using public transportation.
 
 - **Detectives:** Must collaborate to corner or catch Mister X.
 - **Mister X:** Must evade capture for 24 turns. His location is hidden and only revealed on specific turns.
@@ -21,14 +21,14 @@ In this asymetric cooperative gamae, a team of detectives attempts to track down
 - [`src/`](src): Source Code of the Scotland Yard game 
 - [`tests/`](tests): Unit test for the core game logic. 
 - [`assets/`](assets):  Contains image files for the graphical user interface, the documentation website and the Graphs for the game. (A tool to create own graphs is also included)
-- [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration already wired up.
+- [`CMakeLists.txt`](CMakeLists.txt), [`.gitlab-ci.yml`](.gitlab-ci.yml), [`Doxyfile`](Doxyfile) – Build, CI, and documentation configuration.
 
 ## ⚙️ Prerequisites
 
 The project relies on the following dependencies:
 
 - **CMake** 3.24+
-- A recent C++ cimpiler (**clang** or **g++**)
+- A recent C++ compiler (**clang** or **g++**)
 - **SDL** & **OpenGL 3** (Required for the GUI)
 - **ImGui** (User Interface)
 - **sockpp** (Networking)
@@ -41,7 +41,7 @@ The project relies on the following dependencies:
 
 ``` sh
 sudo apt update
-sudo apt install -y build-essential cmake git libsdl2-dev libsdl2-image-dev libgl1-mesa-deva
+sudo apt install -y build-essential cmake git libsdl2-dev libsdl2-image-dev libgl1-mesa-dev
 ```
 
 ### Building
@@ -79,13 +79,13 @@ Once the game is compiled, the following executables will appear in the `build/`
 * Client: `./Client`
 * Tests: `./test_game`
 
-> Use `./Server 127.0.0.1 12345` as a default value. Other vlaues may also work depending on your system/network.
+> Use `./Server 127.0.0.1 12345` as a default value. Other values may also work depending on your system/network.
 
-Alternatively, you can run the bash scrupt `start.sh`, which will start the server and tow clients.
+Alternatively, you can run the bash script `start.sh`, which will start the server and two clients.
 
 ### 1. Connection Frame
 
-When the client ist started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default this is the value mentioned above.
+When the client is started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default, this is the value mentioned above.
 You can also add a name here, that will be displayed in game. Please refrain from using slurs as names.
 
 ### 2. Lobby Frame
@@ -113,7 +113,7 @@ If it is your turn, your name and ticket inventory will be highlighted on the ri
 
 1. **Select a ticket type** by clicking on it in the bottom right corner. The accessible nodes accessible from your location are highlighted.
 2. **Select the node** you want to go to by clicking it.
-    * If the destination is not reachable from your current destination with the selected Ticket, an error message will be displayed in the chat.
+    * If the destination is not reachable from your current location with the selected Ticket, an error message will be displayed in the chat.
     * If you selected the wrong ticket type, you can change it by clicking the other one or deselect it by clicking it again.
     * If you selected the wrong destination, click on a valid one.
 3. The move is submitted and it is the next player's turn.
@@ -123,10 +123,11 @@ If it is your turn, your name and ticket inventory will be highlighted on the ri
 - **Double Move:** To submit a double move, click the "Halbtax" symbol twice. One Halbtax will be removed from your counter. Then, submit two "normal" moves. Only after two valid moves is the turn handed to the next player.
 - **Reveal Round:** If it is a "reveal round", a message will be displayed in the in-game chat, noticing all player to look for Mr. X on the map. This is also indicated in the travel log.
 - **Center Map:** If you ever feel lost and don't know where you are located on the map, press the "Center Frame" button on the top right.
+- **Travel Log:** You will notice that next to Mister X in the player directory there is a button. Press it to show / hide his travel log. 
 
 ### 4. End of Game Recap
 
-When the game is over, a summary of the game will be displayed, and the winners declared. You can click through a summary of all of Mister X.'s moves and think about were you were during that turn. If you are finished revising the finished game, you can close the summary and end up back in the lobby frame.
+When the game is over, a summary of the game will be displayed, and the winners declared. You can click through a summary of all of Mister X.'s moves and think about were you were during that turn. When you close the summary, you will end up back in the lobby frame.
   
 ## 📖 Game Rules
 

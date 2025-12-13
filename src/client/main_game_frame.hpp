@@ -139,6 +139,7 @@ private:
     char m_input_buf[256];
 
     GameState m_gameState;
+    MapGraph m_map_;
     int m_localPlayerId = -1;
 
     std::optional<TicketType> m_selectedTicket;
