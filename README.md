@@ -81,7 +81,7 @@ Once the game is compiled, the following executables will appear in the `build/`
 
 > Use `./Server 127.0.0.1 12345` as a default value. Other values may also work depending on your system/network.
 
-Alternatively, you can run the bash script `start.sh`, which will start the server and two clients.
+Alternatively, we have provided several scripts, named `start_NUM.sh`, where `NUM` is either 2, 3, or 4. These scripts start a server and NUM clients.
 
 ### 1. Connection Frame
 
