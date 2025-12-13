@@ -25,14 +25,22 @@ std::vector<ImVec4> detective_color_float = {
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
-    m_gameState.map.set_GameEdition(client_->getTempEdition());
-
     m_selectedTicket.reset();
 }
 
-void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
+void MainFrame::updateMessages(const ChatEntry &entry) {
+    m_messages.push_back(std::move(entry));
+    size_t newIndex = m_messages.size() - 1;
+    if (m_messages.back().senderId == -1) {
+        m_lastErrorIndex = newIndex;
+    } else if (m_messages.back().senderId == -2) {
+        m_lastHelpIndex = newIndex;
+    }
+}
 
 MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition) : client_(client) {
+    // Initialize Map
+    m_map_.set_GameEdition(finalEdition);
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
@@ -55,7 +63,6 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
 
     if (finalEdition == GameEdition::SWISS) {
         m_base_node_radius = 10.0f;
-
         m_nodes = GetSwitzerlandMapNodes();
     } else {
         m_base_node_radius = 21.0f;
@@ -289,7 +296,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
                                  [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
     int currentNode = playerIt->position;
-    std::vector<MapGraph::Connection> available_with = m_gameState.map.getConnections(currentNode);
+    std::vector<MapGraph::Connection> available_with = m_map_.getConnections(currentNode);
     std::unordered_set<int> available_nodes;
     if (m_selectedTicket) {
         for (const auto &conn: available_with) {
@@ -307,7 +314,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     }
 
     for (auto &node: m_nodes) {
-        GameEdition edition = m_gameState.map.get_GameEdition();
+        GameEdition edition = m_map_.get_GameEdition();
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
 
 
@@ -429,25 +436,32 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
 
     // Chat history
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
-    for (const auto &msg: m_messages) {
+    for (size_t i = 0; i < m_messages.size(); ++i) {
+        const auto &msg = m_messages[i];
+
         if (msg.senderId == client_->getPlayerId()) {
             ImGui::PushTextWrapPos();
             ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "You: %s", msg.text.c_str());
             ImGui::PopTextWrapPos();
         } else if (msg.senderId == -1) {
             // ErrorMsg
-            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
-            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
-            ImGui::PopStyleColor();
+            if (m_lastErrorIndex.has_value() && i == m_lastErrorIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
         } else if (msg.senderId == -2) {
             // HelpMsg
-            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
-            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
-            ImGui::PopStyleColor();
+            if (m_lastHelpIndex.has_value() && i == m_lastHelpIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
     }
+
     // Auto-scroll
     if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
         ImGui::SetScrollHereY(1.0f);

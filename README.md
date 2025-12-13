@@ -7,6 +7,7 @@
 
 
 
+
 This project is a C++ implementation of the board game *Scotland Yard* by Ravensburger. It is open-source and is based on a template provided by the ETH course *Software Engineering*.
 
 ## 🗺️ Project Overview
@@ -17,6 +18,7 @@ In this asymmetric cooperative game, a team of detectives attempts to track down
 - **Mister X:** Must evade capture for 24 turns. His location is hidden and only revealed on specific turns.
 
 ## 📂 Project Layout
+
 
 - [`src/`](src): Source code of the Scotland Yard game.
 - [`tests/`](tests): Unit tests for the core game logic.
@@ -41,7 +43,7 @@ The project relies on the following dependencies:
 
 ``` sh
 sudo apt update
-sudo apt install -y build-essential cmake git libsdl2-dev libsdl2-image-dev libgl1-mesa-deva
+sudo apt install -y build-essential cmake git libsdl2-dev libsdl2-image-dev libgl1-mesa-dev
 ```
 
 ### Building
@@ -81,12 +83,12 @@ Once the game is compiled, the following executables will appear in the `build/`
 
 > Use `./Server 127.0.0.1 12345` as a default value. Other values may also work depending on your system/network.
 
-Alternatively, you can run the bash script `start.sh`, which will start the server and two clients.
+Alternatively, we have provided several scripts, named `start_NUM.sh`, where `NUM` is either 2, 3, or 4. These scripts start a server and NUM clients.
 
 ### 1. Connection Frame
 
-When the client is started, a connection frame pops up, where you have to enter the address and the port you want to connect to. By default this is the value mentioned above.
-You can also add a name here that will be displayed in game. Please refrain from using slurs as names.
+When the client is started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default, this is the value mentioned above.
+You can also add a name here, that will be displayed in game. Please refrain from using slurs as names.
 
 ### 2. Lobby Frame
 
@@ -123,6 +125,7 @@ If it is your turn, your name and ticket inventory will be highlighted on the ri
 - **Double Move:** To submit a double move, click the "Halbtax" symbol twice. One Halbtax will be removed from your counter. Then, submit two "normal" moves. Only after two valid moves is the turn handed to the next player.
 - **Reveal Round:** If it is a "reveal round", a message will be displayed in the in-game chat, notifying all players to look for Mr. X on the map. This is also indicated in the travel log.
 - **Center Map:** If you ever feel lost and don't know where you are located on the map, press the "Center Frame" button on the top right.
+- **Travel Log:** You will notice that next to Mister X in the player directory there is a button. Press it to show / hide his travel log. 
 
 ### 4. End of Game Recap
 

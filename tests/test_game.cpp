@@ -71,17 +71,19 @@ TEST(GameSessionTest, ApplyMoveAcceptsValidMisterXMove) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     const auto *mrX = getPlayer(session.state(), 1);
     ASSERT_NE(mrX, nullptr);
     EXPECT_EQ(session.state().currentPlayerId, mrX->id);
 
-    const auto connections = session.state().map.getConnections(mrX->position);
+    const auto connections = map.getConnections(mrX->position);
     ASSERT_FALSE(connections.empty());
     const auto &validMove = connections.front();
 
     EXPECT_TRUE(session.applyMove(mrX->id, validMove.via, validMove.destination));
-    EXPECT_FALSE(session.applyMove(mrX->id, validMove.via, session.state().map.num_nodes + 999));
+    EXPECT_FALSE(session.applyMove(mrX->id, validMove.via, map.num_nodes + 999));
 }
 
 TEST(GameSessionTest, RejectsMovesWhenNotPlayersTurn) {
@@ -179,6 +181,8 @@ TEST(WinConditionTest, MrXWinsByEvadingAllRounds) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     const int FINAL_ROUND = 24;
     const int PLAYERS_PER_ROUND = players.size();
@@ -194,7 +198,7 @@ TEST(WinConditionTest, MrXWinsByEvadingAllRounds) {
 
     const auto *mrX = getPlayer(session.state(), 11);
     ASSERT_NE(mrX, nullptr);
-    auto mrXConnections = session.state().map.getConnections(mrX->position);
+    auto mrXConnections = map.getConnections(mrX->position);
     ASSERT_FALSE(mrXConnections.empty());
     const auto &mrXMove = mrXConnections.front();
 
@@ -204,7 +208,7 @@ TEST(WinConditionTest, MrXWinsByEvadingAllRounds) {
 
     const auto *detective = getPlayer(session.state(), 10);
     ASSERT_NE(detective, nullptr);
-    auto detectiveConnections = session.state().map.getConnections(detective->position);
+    auto detectiveConnections = map.getConnections(detective->position);
     ASSERT_FALSE(detectiveConnections.empty());
     const auto &detectiveMove = detectiveConnections.front();
 
@@ -307,6 +311,8 @@ TEST(DoubleMoveLogic, MrXCanApplyDoubleMove) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     const auto *mrX = getPlayer(session.state(), 11);
     ASSERT_NE(mrX, nullptr);
@@ -319,7 +325,7 @@ TEST(DoubleMoveLogic, MrXCanApplyDoubleMove) {
     EXPECT_TRUE(session.doubleMove(11));
     EXPECT_EQ(session.turnManager().isDoubleMove(), true);
 
-    auto firstConnections = session.state().map.getConnections(mrX->position);
+    auto firstConnections = map.getConnections(mrX->position);
     ASSERT_FALSE(firstConnections.empty());
     const auto &firstMove = firstConnections.front();
 
@@ -329,7 +335,7 @@ TEST(DoubleMoveLogic, MrXCanApplyDoubleMove) {
 
     EXPECT_EQ(session.turnManager().isDoubleMove(), false);
 
-    auto secondConnections = session.state().map.getConnections(firstMove.destination);
+    auto secondConnections = map.getConnections(firstMove.destination);
     ASSERT_FALSE(secondConnections.empty());
     const auto &secondMove = secondConnections.front();
 
@@ -402,7 +408,8 @@ TEST(GameSessionTest, ApplyValidMove) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
-
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     const auto &state = session.state();
     int activeId = state.currentPlayerId;
@@ -413,7 +420,7 @@ TEST(GameSessionTest, ApplyValidMove) {
     int startRound = state.round;
 
 
-    auto moves = state.map.getConnections(startPos);
+    auto moves = map.getConnections(startPos);
     ASSERT_FALSE(moves.empty()) << "Starting node has no connections!";
     auto move = moves[0];
 
@@ -437,6 +444,8 @@ TEST(GameSessionTest, RejectsInvalidMoves) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     const auto &state = session.state();
     int activeId = state.currentPlayerId;
@@ -449,7 +458,7 @@ TEST(GameSessionTest, RejectsInvalidMoves) {
     int invalidDest = activeP->position;
     EXPECT_FALSE(session.applyMove(activeId, TicketType::Bus, invalidDest));
 
-    auto validMoves = state.map.getConnections(activeP->position);
+    auto validMoves = map.getConnections(activeP->position);
     auto hasBusConnection = std::find_if(validMoves.begin(), validMoves.end(),
                                          [](const MapGraph::Connection &conn) { return conn.via == TicketType::Bus; });
 
@@ -469,6 +478,8 @@ TEST(GameSessionTest, DoubleMoveSequence) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     int mrXId = -1;
     for (auto &p: session.state().players)
@@ -481,7 +492,7 @@ TEST(GameSessionTest, DoubleMoveSequence) {
 
 
     auto pInfo = getPlayer(session.state(), mrXId);
-    auto moves1 = session.state().map.getConnections(pInfo->position);
+    auto moves1 = map.getConnections(pInfo->position);
     ASSERT_FALSE(moves1.empty());
 
     EXPECT_TRUE(session.applyMove(mrXId, moves1[0].via, moves1[0].destination));
@@ -490,7 +501,7 @@ TEST(GameSessionTest, DoubleMoveSequence) {
     EXPECT_EQ(session.state().currentPlayerId, mrXId);
 
     pInfo = getPlayer(session.state(), mrXId);
-    auto moves2 = session.state().map.getConnections(pInfo->position);
+    auto moves2 = map.getConnections(pInfo->position);
     ASSERT_FALSE(moves2.empty());
 
     EXPECT_TRUE(session.applyMove(mrXId, moves2[0].via, moves2[0].destination));
@@ -507,10 +518,12 @@ TEST(GameSessionTest, TravelLogUpdates) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
 
     int mrXId = session.state().currentPlayerId;
     const PlayerInfo *pInfo = getPlayer(session.state(), mrXId);
-    auto moves = session.state().map.getConnections(pInfo->position);
+    auto moves = map.getConnections(pInfo->position);
 
     session.applyMove(mrXId, moves[0].via, moves[0].destination);
 
@@ -637,8 +650,8 @@ TEST(GameSessionTest, DetectivesCannotMoveToOccupiedStation) {
 
     GameSession session(players);
     session.start(GameEdition::ORIGINAL);
-
-    const auto &map = session.state().map;
+    MapGraph map;
+    map.set_GameEdition(GameEdition::ORIGINAL);
     MapGraph::Connection attemptedMove{};
     int sourceNode = -1;
     for (int node = 1; node <= map.num_nodes; ++node) {

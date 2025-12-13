@@ -103,6 +103,7 @@ private:
     std::vector<PlayerInfo> players_;
     ChatService chatService_;
     GameState state_;
+    MapGraph map_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
 
