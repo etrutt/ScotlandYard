@@ -10,6 +10,16 @@ struct Node {
     std::string name = "";
 };
 
-// Declare a function to retrieve the data
+/**
+ * @brief Returns static node definitions for the Swiss edition map.
+ *
+ * Coordinates are in ImGui window space matching the bundled Swiss background image.
+ */
 std::vector<Node> GetSwitzerlandMapNodes();
+
+/**
+ * @brief Returns static node definitions for the Original (London) map.
+ *
+ * Coordinates align with the original map background used in the client.
+ */
 std::vector<Node> GetOriginalMapNodes();

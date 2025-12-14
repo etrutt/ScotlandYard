@@ -39,6 +39,9 @@ public:
     void Draw(int window_width, int window_height);
 
 
+    /**
+     * @brief Refreshes the game state used for rendering UI.
+     */
     void updateGameState(const GameState &state);
 
     /**
@@ -46,6 +49,9 @@ public:
      */
     void updateMessages(const ChatEntry &entry);
 
+    /**
+     * @brief Updates cached game state snapshot for rendering.
+     */
     void setLocalPlayerId(int id) { m_localPlayerId = id; }
 
 
@@ -101,10 +107,15 @@ private:
      */
     void drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x);
 
-    // In main_game_frame.hpp, inside class MainFrame { ... public:
+    /**
+     * @brief Renders the local player's ticket inventory.
+     */
     void drawOwnTickets(float map_width, float map_height);
 
 
+    /**
+     * @brief Renders the Mister X travel log panel.
+     */
     void drawMrXTable(bool *p_open);
     // --- Private Member Variables ---
 

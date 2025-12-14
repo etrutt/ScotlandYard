@@ -22,6 +22,9 @@ Client::Client(const std::string &serverAddress, int port, std::string playerNam
         std::string message(buf, n);
         nlohmann::json welcomeJson = nlohmann::json::parse(message);
         auto welcomeMessage = Message::fromJson(welcomeJson);
+        if (!welcomeMessage) {
+            throw std::runtime_error("Failed to parse welcome message from server");
+        }
         auto *welcome = static_cast<WelcomeMessage *>(welcomeMessage.get());
         playerId = welcome->player_id;
     }
@@ -75,62 +78,25 @@ void Client::listenForServerMessages() {
 void Client::handleServerMessage(const nlohmann::json &message) {
     try {
         auto parsedMessage = Message::fromJson(message);
+        if (!parsedMessage) {
+            std::cerr << "Ignored malformed server message: " << message.dump() << std::endl;
+            return;
+        }
         MessageType messageType = parsedMessage->getMessageType();
 
-        switch (messageType) {
-            case MessageType::PLAYER_LIST_UPDATE: {
-                auto *playerListMessage = static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
-                playerList_ = playerListMessage->players;
-                notifyUpdate(message.dump());
-
-                break;
-            }
-            case MessageType::GAME_START_NOTIFICATION: {
-                auto *state = static_cast<GameStartNotificationMessage *>(parsedMessage.get());
-                std::cout << message.dump() << std::endl;
-                notifyUpdate(message.dump());
-
-                break;
-            }
-            case MessageType::GAME_STATE_UPDATE: {
-                auto *state = static_cast<GameStateUpdateMessage *>(parsedMessage.get());
-                // Dump message for testing purposes
-
-                notifyUpdate(message.dump());
-                break;
-            }
-
-            case MessageType::GAME_END:
-            case MessageType::BROADCAST_CHAT: {
-                notifyUpdate(message.dump());
-                break;
-            }
-
-            case MessageType::WELCOME: {
-                auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
-                playerId = welcome->player_id;
-                notifyUpdate(message.dump());
-                break;
-            }
-            case MessageType::ERROR: {
-                notifyUpdate(message.dump());
-                break;
-            }
-            case MessageType::UPDATE_EDITION: {
-                auto *updatedEdition = static_cast<UpdateEditionMessage *>(parsedMessage.get());
-
-                tempEdition_ = updatedEdition->selectedGameEdition;
-                notifyUpdate(message.dump());
-                break;
-            }
-            case MessageType::HELP:
-                notifyUpdate(message.dump());
-                break;
-
-            default:
-                std::cerr << "Unexpected message type from server: " << static_cast<int>(messageType) << std::endl;
-                break;
+        // Update local caches where needed, then forward the raw payload to the UI.
+        if (messageType == MessageType::PLAYER_LIST_UPDATE) {
+            auto *playerListMessage = static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
+            playerList_ = playerListMessage->players;
+        } else if (messageType == MessageType::WELCOME) {
+            auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
+            playerId = welcome->player_id;
+        } else if (messageType == MessageType::UPDATE_EDITION) {
+            auto *updatedEdition = static_cast<UpdateEditionMessage *>(parsedMessage.get());
+            tempEdition_ = updatedEdition->selectedGameEdition;
         }
+
+        notifyUpdate(message.dump());
     } catch (const std::exception &ex) {
         std::cerr << "Error handling server message: " << ex.what() << std::endl;
     }

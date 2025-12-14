@@ -43,10 +43,10 @@ std::string messageTypeToString(MessageType type) {
             return "set_edition";
     }
     std::cerr << "Unknown MessageType enum value: " << static_cast<int>(type) << std::endl;
-    std::abort();
+    return "unknown";
 }
 
-MessageType stringToMessageType(const std::string &typeStr) {
+std::optional<MessageType> stringToMessageType(const std::string &typeStr) {
     // Server-to-client
     if (typeStr == "welcome")
         return MessageType::WELCOME;
@@ -86,19 +86,23 @@ MessageType stringToMessageType(const std::string &typeStr) {
     if (typeStr == "set_edition")
         return MessageType::SET_EDITION;
 
-    std::cerr << "Unknown message type string: '" << typeStr << "'" << std::endl;
-    std::abort();
+    return std::nullopt;
 }
 
 std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
     try {
         if (!json.contains("action")) {
             std::cerr << "Message missing 'action' field: " << json.dump() << std::endl;
-            std::abort();
+            return nullptr;
         }
 
         const std::string actionStr = json.at("action").get<std::string>();
-        const MessageType messageType = stringToMessageType(actionStr);
+        const auto messageTypeOpt = stringToMessageType(actionStr);
+        if (!messageTypeOpt.has_value()) {
+            std::cerr << "Unknown message type string: '" << actionStr << "'" << std::endl;
+            return nullptr;
+        }
+        const MessageType messageType = *messageTypeOpt;
 
         switch (messageType) {
             // Server-to-client
@@ -142,9 +146,9 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json &json) {
         }
 
         std::cerr << "Unhandled message type: " << json.dump() << std::endl;
-        std::abort();
+        return nullptr;
     } catch (const std::exception &e) {
         std::cerr << "Error parsing message JSON: " << e.what() << std::endl;
-        std::abort();
+        return nullptr;
     }
 }
