@@ -126,6 +126,8 @@ private:
      * @brief updates the game edition for all clients.
      */
     void updateEdition(GameEdition newGameEdition);
+
+
     GameEdition serverGameEdition_ = GameEdition::SWISS;
     int port_;
     std::string serverAddress_;

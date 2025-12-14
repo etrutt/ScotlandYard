@@ -81,6 +81,11 @@ bool SetupNewWindow(const char *title, int width, int height, SDL_Window *&windo
     SDL_WindowFlags window_flags =
             (SDL_WindowFlags) (SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, window_flags);
+
+    // use a maximized window
+    if (!strcmp(title, "Race Condition Game") or !strcmp(title, "Game Over"))
+        SDL_MaximizeWindow(window);
+
     if (!window)
         return false;
 
@@ -223,6 +228,9 @@ int main(int argc, char *argv[]) {
         bool gameStarted = RunPhaseLoop<LobbyFrame>(
                 window, lobbyFrame.get(), [&]() -> bool { return lobbyFrame->checkGameStart(initialGameState); });
 
+        // Stop delivering lobby updates before destroying the frame to avoid callbacks into freed memory.
+        currentClient->setUpdateCallback(nullptr);
+
 
         CleanupCurrentWindow(window, gl_context);
         lobbyFrame.reset();
@@ -307,6 +315,9 @@ int main(int argc, char *argv[]) {
                         helpEntry.senderId = -2;
                         helpEntry.text = helpText;
                         helpEntry.senderName = "[System]";
+                        if (helpText == "Mr. X used a double Move, it is now twice his turn.") {
+                            helpEntry.senderId = -3;
+                        }
                         std::lock_guard<std::mutex> lock(g_stateMutex);
                         g_pendingMessage = helpEntry;
                     }
@@ -357,7 +368,8 @@ int main(int argc, char *argv[]) {
 
         GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
 
-        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition);
+        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition,
+                                                       currentClient.get());
 
         RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
 

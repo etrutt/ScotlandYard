@@ -62,7 +62,7 @@ public:
      * @brief Advances to the next player's turn and updates reveal state.
      * @param helpMessage Captures if a reveal round is activated for broadcasting
      */
-    void endTurn(std::string *helpMessage = nullptr);
+    void endTurn();
 
     /**
      * @brief Records a chat message originating from the given player.
@@ -97,12 +97,12 @@ private:
     bool detectiveHasMoves(const PlayerInfo &player) const;
     bool anyDetectiveCanMove() const;
     void skipStuckDetectives();
-    void syncSharedPlayers(bool forceReveal);
     void recordTravel(int playerId, TicketType ticket, int destination, bool revealed);
 
     std::vector<PlayerInfo> players_;
     ChatService chatService_;
     GameState state_;
+    MapGraph map_;
     TurnManager turnManager_;
     TicketManager ticketManager_;
 

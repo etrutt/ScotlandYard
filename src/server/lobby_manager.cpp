@@ -60,6 +60,22 @@ std::vector<PlayerInfo> LobbyManager::snapshotPlayerInfos() const {
     return directory_.snapshot(connectionIds(connections));
 }
 
+std::vector<std::shared_ptr<sockpp::tcp_socket>> LobbyManager::socketsForState(PlayerState state) const {
+    auto connections = directory_.snapshotConnections();
+    auto infos = directory_.snapshot(connectionIds(connections));
+
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
+    const std::size_t count = std::min(connections.size(), infos.size());
+    sockets.reserve(count);
+
+    for (std::size_t i = 0; i < count; ++i) {
+        if (infos[i].state == state) {
+            sockets.push_back(connections[i].socket);
+        }
+    }
+    return sockets;
+}
+
 void LobbyManager::setAllPlayersState(PlayerState state) {
     auto connections = directory_.snapshotConnections(); // State updates follow the same snapshot to avoid drift.
     directory_.setAllPlayersState(connectionIds(connections), state);

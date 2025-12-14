@@ -29,7 +29,6 @@ struct GameState {
     std::vector<PlayerInfo> players;
     TravelLog travelLog;
     std::unordered_map<int, TicketInventory> ticketInventories;
-    MapGraph map;
 
     friend void to_json(nlohmann::json &json, const GameState &state);
     friend void from_json(const nlohmann::json &json, GameState &state);

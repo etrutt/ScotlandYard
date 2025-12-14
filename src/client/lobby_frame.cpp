@@ -142,6 +142,10 @@ void LobbyFrame::ProcessServerUpdates() {
         try {
             nlohmann::json messageJson = nlohmann::json::parse(messageString);
             auto message = Message::fromJson(messageJson);
+            if (!message) {
+                std::cerr << "Ignored malformed lobby message: " << messageString << std::endl;
+                continue;
+            }
 
             switch (message->getMessageType()) {
                 case MessageType::PLAYER_LIST_UPDATE: {
@@ -249,6 +253,7 @@ void LobbyFrame::Draw() {
 
                 // show Name
                 ImGui::TableNextColumn();
+                bool isHostPlayer = (!players.empty() && players.front().id == player.id);
                 if (player.id == myPlayerId) {
                     ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "You: %s", player.name.c_str());
                 } else {
@@ -279,7 +284,11 @@ void LobbyFrame::Draw() {
 
                 // show Role Preference
                 ImGui::TableNextColumn();
-                ImGui::Text("%s", playerRoleDisplayName(player.role).c_str());
+                std::string roleLabel = playerRoleDisplayName(player.role);
+                if (isHostPlayer) {
+                    roleLabel += " (Host)";
+                }
+                ImGui::Text("%s", roleLabel.c_str());
             }
 
             ImGui::EndTable();

@@ -39,6 +39,9 @@ public:
     void Draw(int window_width, int window_height);
 
 
+    /**
+     * @brief Refreshes the game state used for rendering UI.
+     */
     void updateGameState(const GameState &state);
 
     /**
@@ -46,6 +49,9 @@ public:
      */
     void updateMessages(const ChatEntry &entry);
 
+    /**
+     * @brief Updates cached game state snapshot for rendering.
+     */
     void setLocalPlayerId(int id) { m_localPlayerId = id; }
 
 
@@ -101,10 +107,15 @@ private:
      */
     void drawTicketCounterandLog(float counter_width, float counter_height, float counter_pos_x);
 
-    // In main_game_frame.hpp, inside class MainFrame { ... public:
+    /**
+     * @brief Renders the local player's ticket inventory.
+     */
     void drawOwnTickets(float map_width, float map_height);
 
 
+    /**
+     * @brief Renders the Mister X travel log panel.
+     */
     void drawMrXTable(bool *p_open);
     // --- Private Member Variables ---
 
@@ -136,9 +147,12 @@ private:
 
     // Chat Data
     std::vector<ChatEntry> m_messages;
+    std::optional<size_t> m_lastErrorIndex;
+    std::optional<size_t> m_lastHelpIndex;
     char m_input_buf[256];
 
     GameState m_gameState;
+    MapGraph m_map_;
     int m_localPlayerId = -1;
 
     std::optional<TicketType> m_selectedTicket;
@@ -148,6 +162,6 @@ private:
     bool m_showMrXLog = false;
 
     std::unordered_set<int> double_rounds = {};
-    bool first_double_used = 1;
+    bool first_double_used = 0;
     bool second_double_used = 1;
 };

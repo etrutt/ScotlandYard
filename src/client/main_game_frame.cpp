@@ -25,25 +25,42 @@ std::vector<ImVec4> detective_color_float = {
 
 void MainFrame::updateGameState(const GameState &state) {
     m_gameState = state;
-    m_gameState.map.set_GameEdition(client_->getTempEdition());
-
     m_selectedTicket.reset();
 }
 
-void MainFrame::updateMessages(const ChatEntry &entry) { m_messages.push_back(std::move(entry)); }
+void MainFrame::updateMessages(const ChatEntry &entry) {
+    m_messages.push_back(std::move(entry));
+    size_t newIndex = m_messages.size() - 1;
+    if (m_messages.back().senderId == -1) {
+        m_lastErrorIndex = newIndex;
+    } else if (m_messages.back().senderId == -2) {
+        m_lastHelpIndex = newIndex;
+    }
+}
 
 MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition finalEdition) : client_(client) {
+    // Initialize Map
+    m_map_.set_GameEdition(finalEdition);
     // Initialize chat buffer
     m_input_buf[0] = '\0';
 
 
     // 2. Load Ticket Icons from assets/ folder
     // We assume assets are relative to the working directory
-    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/PostAuto.png");
-    m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
-    m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
-    m_ticket_textures["GA"] = loadTextureFromFile("../assets/BlackSBB.png");
-    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
+    GameEdition gameEdition = client->getTempEdition();
+    if (gameEdition == GameEdition::SWISS) {
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/swiss/PostAuto.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/swiss/SBahn.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/swiss/IC.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/swiss/BlackSBB.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/swiss/HalbTax_purple.png");
+    } else {
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/london/TAXI.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/london/BUS.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/london/UNDERGROUND.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/london/BLACK.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/london/DOUBLE.png");
+    }
 
 
     // Load the map texture
@@ -55,12 +72,15 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
 
     if (finalEdition == GameEdition::SWISS) {
         m_base_node_radius = 10.0f;
-
         m_nodes = GetSwitzerlandMapNodes();
     } else {
         m_base_node_radius = 21.0f;
         m_nodes = GetOriginalMapNodes();
     }
+
+    // just safety if less than 3 players play
+    if (client->getPlayerList().size() > 2)
+        first_double_used = 1;
 }
 
 MainFrame::~MainFrame() {
@@ -285,7 +305,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     auto playerIt = std::find_if(m_gameState.players.begin(), m_gameState.players.end(),
                                  [&](const PlayerInfo &p) { return p.id == m_localPlayerId; });
     int currentNode = playerIt->position;
-    std::vector<MapGraph::Connection> available_with = m_gameState.map.getConnections(currentNode);
+    std::vector<MapGraph::Connection> available_with = m_map_.getConnections(currentNode);
     std::unordered_set<int> available_nodes;
     if (m_selectedTicket) {
         for (const auto &conn: available_with) {
@@ -303,7 +323,7 @@ void MainFrame::drawMapPanel(float map_width, float map_height, double min_zoom)
     }
 
     for (auto &node: m_nodes) {
-        GameEdition edition = m_gameState.map.get_GameEdition();
+        GameEdition edition = m_map_.get_GameEdition();
         ImVec2 node_screen_pos = ImVec2(m_origin.x + node.pos.x * m_zoom, m_origin.y + node.pos.y * m_zoom);
 
 
@@ -425,18 +445,28 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
 
     // Chat history
     ImGui::BeginChild("ChatHistory", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
-    for (const auto &msg: m_messages) {
+    for (size_t i = 0; i < m_messages.size(); ++i) {
+        const auto &msg = m_messages[i];
+
         if (msg.senderId == client_->getPlayerId()) {
             ImGui::PushTextWrapPos();
             ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "You: %s", msg.text.c_str());
             ImGui::PopTextWrapPos();
         } else if (msg.senderId == -1) {
             // ErrorMsg
-            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
-            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
-            ImGui::PopStyleColor();
+            if (m_lastErrorIndex.has_value() && i == m_lastErrorIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
         } else if (msg.senderId == -2) {
             // HelpMsg
+            if (m_lastHelpIndex.has_value() && i == m_lastHelpIndex.value()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+                ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+                ImGui::PopStyleColor();
+            }
+        } else if (msg.senderId == -3) {
             ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
             ImGui::PopStyleColor();
@@ -444,6 +474,12 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
     }
+    if (m_gameState.isRevealRound) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+        ImGui::TextWrapped("%s: %s", "[System]", "Mr. X is revealed for the duration of this round");
+        ImGui::PopStyleColor();
+    }
+
     // Auto-scroll
     if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) {
         ImGui::SetScrollHereY(1.0f);
@@ -511,7 +547,6 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
     ImGui::Begin("Player Tickets", nullptr,
-
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
     ImGui::Separator();
@@ -735,7 +770,23 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             float text_x = current_x + (icon_size - textSize.x) * 0.5f;
             float text_y = start_y + icon_size;
 
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
+            ImVec2 textPos(text_x, text_y);
+            ImU32 outlineCol = IM_COL32(255, 255, 255, 255); // white outline
+            ImU32 textCol = IM_COL32(0, 0, 0, 255); // black text
+            const ImVec2 offsets[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
+
+
+            // Draw outline
+            for (const ImVec2 &off: offsets) {
+                draw_list->AddText(numberfont, 0.0f, ImVec2(textPos.x + off.x, textPos.y + off.y), outlineCol,
+                                   countText.c_str());
+            }
+
+            // Draw main text on top
+            draw_list->AddText(numberfont, 0.0f, textPos, textCol, countText.c_str());
+
+
+            // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
         }
 
         current_x += icon_size + padding;
@@ -842,7 +893,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                     if (left_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
                         for (auto it: reveal_rounds) {
-                            if (it <= history.size()) {
+                            if (it <= history.size() && it == left_turn) {
                                 ImGui::PushFont(numberfont);
                                 ImGui::Text("%d", history.at(it - 1).destination);
                                 ImGui::PopFont();
@@ -850,9 +901,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        // ImGui::PopFont();
                     }
                 }
 
@@ -881,9 +930,20 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
                     }
 
+
                     std::string label = ticketTypeToString(right_ticket);
                     if (m_ticket_textures.count(label)) {
                         ImGui::Image((void *) (intptr_t) m_ticket_textures[label], ImVec2(25, 25));
+
+                        if (double_rounds.count(right_turn)) {
+                            ImGui::SameLine();
+                            std::string halbtax_label = ticketTypeToString(TicketType::Halbtax);
+                            if (m_ticket_textures.count(halbtax_label)) {
+                                ImGui::Image((void *) (intptr_t) m_ticket_textures[halbtax_label], ImVec2(25, 25));
+                            } else {
+                                ImGui::Text("%s", halbtax_label.c_str());
+                            }
+                        }
                     } else {
                         ImGui::Text("%s", label.c_str());
                     }
@@ -899,7 +959,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                     if (right_isReveal) {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[1]);
                         for (auto it: reveal_rounds) {
-                            if (it <= history.size()) {
+                            if (it <= history.size() && it == right_turn) {
                                 ImGui::PushFont(numberfont);
                                 ImGui::Text("%d", history.at(it - 1).destination);
                                 ImGui::PopFont();
@@ -907,9 +967,7 @@ void MainFrame::drawMrXTable(bool *p_open) {
                         }
                     } else {
                         ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, color_bg[0]);
-                        // ImGui::PushFont(numberfont);
                         ImGui::Text("-");
-                        // ImGui::PopFont();
                     }
                 }
             }

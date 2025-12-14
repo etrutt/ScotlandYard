@@ -12,11 +12,9 @@
 
 /**
  * @class MapGraph
- * @brief Minimal placeholder representation of the Scotland Yard map.
+ * @brief In-memory representation of the current Scotland Yard map.
  *
- * The production project will replace this with a real map loader; for now it exposes a synthetic graph that keeps the
- * rest of the gameplay code testable.
- *
+ * Loads the Swiss or Original graph from assets on demand and exposes adjacency data for move validation.
  */
 
 
@@ -32,6 +30,7 @@ class MapGraph {
 public:
     MapGraph();
     ~MapGraph() = default;
+    /// Number of nodes in the currently loaded map (0 if load failed).
     int num_nodes = 0;
 
     /**
@@ -63,7 +62,17 @@ public:
      * Used to validate moves server-side and populate UI hints client-side.
      */
     std::vector<Connection> getConnections(int location) const;
+
+    /**
+     * @brief Selects map edition and loads the corresponding asset.
+     *
+     * Attempts a small set of relative paths; clears connections and resets num_nodes on failure.
+     */
     void set_GameEdition(GameEdition selectedGameEdition);
+
+    /**
+     * @brief Returns the currently active game edition.
+     */
     GameEdition get_GameEdition();
 
 

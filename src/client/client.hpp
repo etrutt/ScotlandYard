@@ -4,6 +4,7 @@
 #include <sockpp/tcp_connector.h>
 
 #include <functional>
+#include <mutex>
 #include <nlohmann/json.hpp>
 #include <string>
 #include <thread>
@@ -79,7 +80,9 @@ public:
      * @brief Sends a chat message to the shared lobby channel.
      */
     void sendChat(const std::string &text);
-
+    /**
+     * @brief Sends a newly chosen Game Edition
+     */
     void sendNewEdition(GameEdition selectedGameEdition);
 
     // --- Local state --------------------------------------------------------
@@ -99,8 +102,14 @@ public:
      */
     bool areAllPlayersReady() const;
 
-
+    /**
+     * @brief Set temporary GameEdtion, which is finalized when transitioning to the next screen.
+     */
     void setTempEdition(GameEdition temp);
+
+    /**
+     * @brief Getter function for the temporary chosen GameEdition.
+     */
     GameEdition getTempEdition();
 
 private:
@@ -112,6 +121,7 @@ private:
     bool running = true;
     std::vector<PlayerInfo> playerList_;
     GameEdition tempEdition_ = GameEdition::SWISS;
+    mutable std::mutex playerMutex_;
     /**
      * @brief Background loop reading from the socket while connected.
      *
