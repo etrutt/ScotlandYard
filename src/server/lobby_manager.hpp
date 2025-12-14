@@ -94,6 +94,13 @@ public:
     std::vector<PlayerInfo> snapshotPlayerInfos() const;
 
     /**
+     * @brief Returns sockets for players currently in the requested state.
+     *
+     * Keeps sockets aligned with their player infos by deriving both from the same snapshot ordering.
+     */
+    std::vector<std::shared_ptr<sockpp::tcp_socket>> socketsForState(PlayerState state) const;
+
+    /**
      * @brief Sets the same state for every tracked player.
      */
     void setAllPlayersState(PlayerState state);
