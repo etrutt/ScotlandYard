@@ -316,9 +316,6 @@ PlayerInfo *GameSession::findPlayer(int playerId) {
     return &(*playerIt);
 }
 
-void GameSession::syncSharedPlayers(bool forceReveal) { (void) forceReveal; }
-
-
 void GameSession::recordTravel(int playerId, TicketType ticket, int destination, bool revealed) {
     state_.travelLog.recordMove(turnManager_.currentRound(), playerId, destination, ticket, revealed);
 }

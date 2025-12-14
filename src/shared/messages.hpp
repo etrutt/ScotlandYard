@@ -4,6 +4,7 @@
 #include <iostream>
 #include <memory>
 #include <nlohmann/json.hpp>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -30,7 +31,6 @@ enum class MessageType {
     GAME_END,
     BROADCAST_CHAT,
     ERROR,
-    HEAD,
     UPDATE_EDITION,
     HELP,
     // Client-to-server messages
@@ -55,7 +55,7 @@ std::string messageTypeToString(MessageType type);
 /**
  * @brief Parses a message type enum from its JSON string representation.
  */
-MessageType stringToMessageType(const std::string &typeStr);
+std::optional<MessageType> stringToMessageType(const std::string &typeStr);
 
 /**
  * @class Message
@@ -84,7 +84,7 @@ public:
             return msg;
         } catch (const std::exception &e) {
             std::cerr << "Failed to deserialize message of type " << typeid(T).name() << ": " << e.what() << std::endl;
-            std::abort();
+            return nullptr;
         }
     }
 

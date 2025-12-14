@@ -109,6 +109,10 @@ void Server::processPlayerActions(int playerId) {
 
                 nlohmann::json messageJson = nlohmann::json::parse(message);
                 auto parsedMessage = Message::fromJson(messageJson);
+                if (!parsedMessage) {
+                    std::cerr << "Dropped malformed message from player " << playerId << ": " << message << std::endl;
+                    continue;
+                }
 
                 switch (parsedMessage->getMessageType()) {
                     case MessageType::READY: {
@@ -142,7 +146,6 @@ void Server::processPlayerActions(int playerId) {
                     }
                     case MessageType::SEND_CHAT: {
                         std::cout << "[RECV] SendChatMessage" << std::endl;
-                        // TODO implement
                         if (!activeGame_) {
                             break;
                         }
@@ -365,19 +368,7 @@ std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::snapshotSockets() const
 }
 
 std::vector<std::shared_ptr<sockpp::tcp_socket>> Server::gameClientSockets() const {
-    auto connections = lobbyManager_.snapshotConnections();
-    auto infos = lobbyManager_.snapshotPlayerInfos();
-
-    std::vector<std::shared_ptr<sockpp::tcp_socket>> sockets;
-    sockets.reserve(connections.size());
-
-    const std::size_t count = std::min(connections.size(), infos.size());
-    for (std::size_t i = 0; i < count; ++i) {
-        if (infos[i].state == PlayerState::InGame) {
-            sockets.push_back(connections[i].socket);
-        }
-    }
-    return sockets;
+    return lobbyManager_.socketsForState(PlayerState::InGame);
 }
 
 void Server::sendErrorMsg(int playerId, const std::string &text) {

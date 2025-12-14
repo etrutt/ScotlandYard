@@ -142,6 +142,10 @@ void LobbyFrame::ProcessServerUpdates() {
         try {
             nlohmann::json messageJson = nlohmann::json::parse(messageString);
             auto message = Message::fromJson(messageJson);
+            if (!message) {
+                std::cerr << "Ignored malformed lobby message: " << messageString << std::endl;
+                continue;
+            }
 
             switch (message->getMessageType()) {
                 case MessageType::PLAYER_LIST_UPDATE: {
