@@ -537,9 +537,7 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
     ImGui::SetNextWindowPos(ImVec2(counter_pos_x, counter_height * 3.0f / 5.0f));
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
-    ImGui::Begin("Player Tickets", nullptr,
-
-                 ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
+    ImGui::Begin("Player Tickets", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
     ImGui::Separator();
 
@@ -762,7 +760,25 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             float text_x = current_x + (icon_size - textSize.x) * 0.5f;
             float text_y = start_y + icon_size;
 
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
+            ImVec2 textPos(text_x, text_y);
+            ImU32 outlineCol = IM_COL32(255, 255, 255, 255); // white outline
+            ImU32 textCol    = IM_COL32(0, 0, 0, 255);       // black text
+            const ImVec2 offsets[] = {
+                {-1,  0}, {1,  0}, {0, -1}, {0,  1},
+                {-1, -1}, {1, -1}, {-1,  1}, {1,  1}
+            };
+
+
+            // Draw outline
+            for (const ImVec2& off : offsets) {
+                draw_list->AddText(numberfont, 0.0f, ImVec2(textPos.x + off.x, textPos.y + off.y), outlineCol, countText.c_str());
+            }
+
+            // Draw main text on top
+            draw_list->AddText(numberfont, 0.0f, textPos, textCol, countText.c_str());
+
+
+            //draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
         }
 
         current_x += icon_size + padding;
