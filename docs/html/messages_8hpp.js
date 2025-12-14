@@ -28,7 +28,6 @@ var messages_8hpp =
       [ "GAME_END", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaf8eed899b8468ec048ca80310aec862", null ],
       [ "BROADCAST_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713", null ],
       [ "ERROR", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5", null ],
-      [ "HEAD", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8", null ],
       [ "UPDATE_EDITION", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86", null ],
       [ "HELP", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff", null ],
       [ "SET_NAME", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2", null ],
@@ -40,5 +39,5 @@ var messages_8hpp =
       [ "SEND_CHAT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d", null ],
       [ "SET_EDITION", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a", null ]
     ] ],
-    [ "stringToMessageType", "messages_8hpp.html#a5b9e83775e331acaf15d7c2ce157f3f9", null ]
+    [ "stringToMessageType", "messages_8hpp.html#a621977f16131178d0d1182c27664f3db", null ]
 ];

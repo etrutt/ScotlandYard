@@ -10,9 +10,8 @@ var searchData=
   ['handlesetrolepreference_7',['HandleSetRolePreference',['../classLobbyFrame.html#ad03d351b9ea74b5df9d7355bb7fec3fb',1,'LobbyFrame']]],
   ['handlestartgame_8',['HandleStartGame',['../classLobbyFrame.html#a87ef5c61d9a1c4617a3d361b4f755e2c',1,'LobbyFrame']]],
   ['hasplayers_9',['hasPlayers',['../classLobbyManager.html#a059e27f8d830603625c1556e7cbec071',1,'LobbyManager']]],
-  ['head_10',['HEAD',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8',1,'messages.hpp']]],
-  ['help_11',['HELP',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff',1,'messages.hpp']]],
-  ['helpmessage_12',['helpmessage',['../classHelpMessage.html#a27ec927c708df99b669bc0edda86a9a5',1,'HelpMessage::HelpMessage(std::string text)'],['../classHelpMessage.html#af3248d43c973ee2908c79ff302e29ac3',1,'HelpMessage::HelpMessage()=default'],['../classHelpMessage.html',1,'HelpMessage']]],
-  ['history_13',['history',['../classGameEndMessage.html#ad1d80be3ea57f554dccd2519e3f51fa6',1,'GameEndMessage']]],
-  ['history_5f_14',['history_',['../classGameEndFrame.html#a71ec4cb4d002efbb24e76b942b770c5c',1,'GameEndFrame']]]
+  ['help_10',['HELP',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff',1,'messages.hpp']]],
+  ['helpmessage_11',['helpmessage',['../classHelpMessage.html#a27ec927c708df99b669bc0edda86a9a5',1,'HelpMessage::HelpMessage(std::string text)'],['../classHelpMessage.html#af3248d43c973ee2908c79ff302e29ac3',1,'HelpMessage::HelpMessage()=default'],['../classHelpMessage.html',1,'HelpMessage']]],
+  ['history_12',['history',['../classGameEndMessage.html#ad1d80be3ea57f554dccd2519e3f51fa6',1,'GameEndMessage']]],
+  ['history_5f_13',['history_',['../classGameEndFrame.html#a71ec4cb4d002efbb24e76b942b770c5c',1,'GameEndFrame']]]
 ];

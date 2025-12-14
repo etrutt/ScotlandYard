@@ -1,6 +1,6 @@
 var classGameEndFrame =
 [
-    [ "GameEndFrame", "classGameEndFrame.html#a27c7339f5de87e002e05f2eda11dbfea", null ],
+    [ "GameEndFrame", "classGameEndFrame.html#a5984909b47e3b63548ef736b79717d54", null ],
     [ "~GameEndFrame", "classGameEndFrame.html#a8181365680866f5db721bf476326652e", null ],
     [ "Draw", "classGameEndFrame.html#a26be16c65e15531b3e56aad6cd1e800d", null ],
     [ "drawRouteOverlay", "classGameEndFrame.html#ac5dca6e74738f45a8726dc7bc986cfc9", null ],
@@ -9,6 +9,7 @@ var classGameEndFrame =
     [ "loadTextureFromFile", "classGameEndFrame.html#a612bf6fa0f21f8e883feabb8204b64f7", null ],
     [ "nodeToScreen", "classGameEndFrame.html#a1ed06a8504b12c7fb5bbf0d5c5687c80", null ],
     [ "shouldClose", "classGameEndFrame.html#a369372a111c7ee53439b53206371ab6c", null ],
+    [ "client_", "classGameEndFrame.html#a000efa999044d0a544d8c219a0388375", null ],
     [ "currentStep_", "classGameEndFrame.html#a02aee07ba318c3d4b6bcc8223dd26d34", null ],
     [ "edition_", "classGameEndFrame.html#a07a67d488d7406ff230dd2d87f09a368", null ],
     [ "finalState_", "classGameEndFrame.html#aff202236043144bf25f2112db83808bf", null ],

@@ -20,7 +20,7 @@ var searchData=
   ['game_5fstate_5fupdate_17',['GAME_STATE_UPDATE',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2',1,'messages.hpp']]],
   ['gameclientsockets_18',['gameClientSockets',['../classServer.html#ac4fa947d13feffc3b857f8fbf34c8420',1,'Server']]],
   ['gameedition_19',['GameEdition',['../map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf',1,'map_graph.hpp']]],
-  ['gameendframe_20',['gameendframe',['../classGameEndFrame.html#a27c7339f5de87e002e05f2eda11dbfea',1,'GameEndFrame::GameEndFrame()'],['../classGameEndFrame.html',1,'GameEndFrame']]],
+  ['gameendframe_20',['gameendframe',['../classGameEndFrame.html#a5984909b47e3b63548ef736b79717d54',1,'GameEndFrame::GameEndFrame()'],['../classGameEndFrame.html',1,'GameEndFrame']]],
   ['gameendmessage_21',['gameendmessage',['../classGameEndMessage.html#a361bad9496cdb15f6ad2a6edd78134ba',1,'GameEndMessage::GameEndMessage()'],['../classGameEndMessage.html',1,'GameEndMessage']]],
   ['gameover_22',['gameover',['../structGameState.html#a4673bd3e6e2256d940fde7c6a8026b2c',1,'GameState::gameOver'],['../game__over_8hpp.html#a7d763bad329705fdcac870347f5ea8b0',1,'GameOver:&#160;game_over.hpp']]],
   ['gameoverreason_23',['gameOverReason',['../structGameState.html#a9b68a4e9a43a20d5bfa4dea116dc1d7a',1,'GameState']]],

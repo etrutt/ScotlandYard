@@ -14,5 +14,6 @@ var classLobbyManager =
     [ "snapshotConnections", "classLobbyManager.html#af717cc848717509194797e761c273546", null ],
     [ "snapshotPlayerInfos", "classLobbyManager.html#a2c50617a5a42ab8cc470b4553ac32e7b", null ],
     [ "socketFor", "classLobbyManager.html#acb48669211186f99c3419833d1b3d1ef", null ],
+    [ "socketsForState", "classLobbyManager.html#ae288c681cda58877a856cc5674edba54", null ],
     [ "directory_", "classLobbyManager.html#a276fd757e9c1dd3c2f2ef7e43014f2d6", null ]
 ];

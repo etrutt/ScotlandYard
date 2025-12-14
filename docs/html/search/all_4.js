@@ -2,7 +2,7 @@ var searchData=
 [
   ['edition_5f_0',['edition_',['../classGameEndFrame.html#a07a67d488d7406ff230dd2d87f09a368',1,'GameEndFrame']]],
   ['endgameifover_1',['endGameIfOver',['../classServer.html#ac05d7a55e69c391ab82856722819f3c3',1,'Server']]],
-  ['endturn_2',['endTurn',['../classGameSession.html#aa2e5a4e73e413cdd4fee86d2aaf49df7',1,'GameSession']]],
+  ['endturn_2',['endTurn',['../classGameSession.html#a312a6be70568b8b08892e5004c8391ae',1,'GameSession']]],
   ['entries_3',['entries',['../classTravelLog.html#ac1897e3715523bb5a6a5711a8e4bde67',1,'TravelLog']]],
   ['entries_5f_4',['entries_',['../classTravelLog.html#ae49f050aa8ea00466719f2fc1966506e',1,'TravelLog']]],
   ['entry_5',['entry',['../classBroadcastChatMessage.html#acccb7bdfb178809b6cf70182fa94fc93',1,'BroadcastChatMessage']]],

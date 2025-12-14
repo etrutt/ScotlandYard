@@ -1,7 +1,7 @@
 var searchData=
 [
   ['gameclientsockets_0',['gameClientSockets',['../classServer.html#ac4fa947d13feffc3b857f8fbf34c8420',1,'Server']]],
-  ['gameendframe_1',['GameEndFrame',['../classGameEndFrame.html#a27c7339f5de87e002e05f2eda11dbfea',1,'GameEndFrame']]],
+  ['gameendframe_1',['GameEndFrame',['../classGameEndFrame.html#a5984909b47e3b63548ef736b79717d54',1,'GameEndFrame']]],
   ['gameendmessage_2',['GameEndMessage',['../classGameEndMessage.html#a361bad9496cdb15f6ad2a6edd78134ba',1,'GameEndMessage']]],
   ['gamesession_3',['GameSession',['../classGameSession.html#a4bb132dda92f419095200eebf9f9a75f',1,'GameSession']]],
   ['gamestartnotificationmessage_4',['gamestartnotificationmessage',['../classGameStartNotificationMessage.html#a57a88ab974fbff677b06c3f93c2bc255',1,'GameStartNotificationMessage::GameStartNotificationMessage(GameState state)'],['../classGameStartNotificationMessage.html#a635c4aa97999febeee8d2283bb37b340',1,'GameStartNotificationMessage::GameStartNotificationMessage()=default']]],

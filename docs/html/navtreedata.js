@@ -55,8 +55,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classMessage.html#a5a489bb5624b522457e07724510523ac",
-"globals.html"
+"classMapGraph.html#ab60ad438141a73e35e6a5e9e7f76a5da",
+"game__state_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

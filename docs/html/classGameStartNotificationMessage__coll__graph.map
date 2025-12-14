@@ -4,8 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,131,118,180,112,181,100,133"/>
 <area shape="rect" id="Node000003" href="$structGameState.html" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="161,93,256,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,130,132,183,129,179,185,126"/>
-<area shape="rect" id="Node000004" href="$classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="112,5,196,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="162,43,172,68,194,91,191,95,168,71,157,45"/>
-<area shape="rect" id="Node000005" href="$classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="220,5,309,31"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="254,44,238,71,220,95,216,92,233,68,249,41"/>
+<area shape="rect" id="Node000004" href="$classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="167,5,251,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="211,45,211,93,206,93,206,45"/>
 </map>

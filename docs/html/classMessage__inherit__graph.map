@@ -12,7 +12,7 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="50,386,60,352,76,311,100,271,132,237,151,226,154,230,135,241,104,274,81,314,65,353,55,387"/>
 <area shape="rect" id="Node000007" href="$classGameStateUpdateMessage.html" title="Server broadcast carrying the authoritative game state after each turn." alt="" coords="146,252,346,277"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="55,386,84,335,106,308,132,286,154,275,156,280,135,291,110,312,89,338,60,389"/>
-<area shape="rect" id="Node000008" href="$classHelpMessage.html" title=" " alt="" coords="191,301,301,327"/>
+<area shape="rect" id="Node000008" href="$classHelpMessage.html" title="Server notification carrying a human&#45;readable help message." alt="" coords="191,301,301,327"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="65,388,95,360,132,336,161,325,190,318,191,323,162,330,135,340,98,364,69,392"/>
 <area shape="rect" id="Node000009" href="$classPlayerListUpdateMessage.html" title="Server broadcast containing the current lobby roster and metadata." alt="" coords="151,351,341,376"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="98,394,133,385,181,373,183,379,134,390,99,399"/>

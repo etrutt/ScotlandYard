@@ -110,6 +110,7 @@ $(document).ready(function(){initNavTree('messages_8hpp.html',''); initResizable
 <div class="textblock"><code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
@@ -122,71 +123,72 @@ Include dependency graph for messages.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__incl.png" border="0" usemap="#asrc_2shared_2messages_8hpp" alt=""/></div>
 <map name="asrc_2shared_2messages_8hpp" id="asrc_2shared_2messages_8hpp">
-<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="827,5,1013,31"/>
+<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="720,5,907,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,85,104"/>
-<area shape="poly" title=" " alt="" coords="827,24,508,40,306,57,99,81,99,76,305,52,508,35,826,19"/>
+<area shape="poly" title=" " alt="" coords="720,26,445,43,274,59,99,81,99,76,274,54,445,38,719,20"/>
 <area shape="rect" title=" " alt="" coords="109,79,187,104"/>
-<area shape="poly" title=" " alt="" coords="827,26,548,45,377,61,206,81,201,82,200,77,205,76,376,55,548,40,826,21"/>
-<area shape="rect" title=" " alt="" coords="1093,372,1240,397"/>
-<area shape="poly" title=" " alt="" coords="1014,23,1224,40,1473,69,1587,88,1681,110,1745,134,1763,148,1769,163,1769,240,1765,259,1753,277,1735,293,1711,307,1649,330,1573,349,1490,362,1404,372,1254,383,1254,378,1404,367,1489,357,1572,343,1647,325,1709,302,1732,288,1749,273,1760,257,1764,239,1764,164,1759,151,1742,139,1679,115,1586,93,1472,75,1224,46,1013,28"/>
-<area shape="rect" title=" " alt="" coords="504,372,563,397"/>
-<area shape="poly" title=" " alt="" coords="827,22,652,29,553,37,455,49,365,68,293,92,265,107,244,124,231,143,227,164,227,239,231,268,244,288,265,304,292,322,321,332,373,346,491,372,490,377,372,351,319,337,289,326,262,309,240,292,226,270,221,240,221,163,226,141,240,121,262,103,290,87,364,62,454,44,552,31,652,23,826,17"/>
-<area shape="rect" title=" " alt="" coords="1805,79,1865,104"/>
-<area shape="poly" title=" " alt="" coords="1013,18,1162,23,1355,33,1570,50,1786,76,1792,77,1791,82,1785,81,1569,55,1354,38,1162,28,1013,24"/>
-<area shape="rect" title=" " alt="" coords="979,299,1042,324"/>
-<area shape="poly" title=" " alt="" coords="926,30,989,225,1007,285,1001,286,984,226,921,32"/>
-<area shape="rect" href="chat__entry_8hpp.html" title=" " alt="" coords="571,299,736,324"/>
-<area shape="poly" title=" " alt="" coords="827,26,755,38,678,60,641,77,606,98,575,123,549,153,541,171,541,190,547,209,558,227,591,261,625,289,622,293,587,265,554,230,542,211,535,191,536,170,544,151,571,119,603,93,638,72,676,55,754,33,826,21"/>
-<area shape="rect" href="game__state_8hpp.html" title=" " alt="" coords="1051,79,1226,104"/>
-<area shape="poly" title=" " alt="" coords="956,28,1091,72,1089,77,954,33"/>
-<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="559,152,729,177"/>
-<area shape="poly" title=" " alt="" coords="899,33,679,148,677,143,897,29"/>
-<area shape="rect" href="travel__log_8hpp.html" title=" " alt="" coords="1343,225,1505,251"/>
-<area shape="poly" title=" " alt="" coords="1010,28,1120,46,1240,72,1297,88,1346,107,1386,127,1413,150,1426,180,1429,211,1423,211,1421,182,1409,154,1383,132,1344,112,1295,93,1239,77,1119,51,1009,33"/>
-<area shape="poly" title=" " alt="" coords="736,321,1080,369,1079,374,735,327"/>
-<area shape="poly" title=" " alt="" coords="635,326,566,367,564,362,633,322"/>
-<area shape="poly" title=" " alt="" coords="1225,101,1365,128,1440,148,1510,172,1567,202,1588,219,1604,237,1614,257,1615,279,1608,302,1591,326,1575,336,1545,344,1458,359,1254,380,1253,375,1457,354,1544,339,1572,331,1588,322,1603,299,1610,278,1608,259,1600,240,1585,223,1564,206,1508,177,1439,153,1364,133,1224,107"/>
-<area shape="poly" title=" " alt="" coords="1090,107,965,138,806,185,728,212,657,241,600,271,561,300,544,329,537,359,532,358,539,327,557,297,597,266,655,236,726,207,805,180,964,133,1089,101"/>
-<area shape="poly" title=" " alt="" coords="1134,106,1027,288,1022,285,1129,103"/>
-<area shape="rect" title=" " alt="" coords="1434,372,1558,397"/>
-<area shape="poly" title=" " alt="" coords="1227,95,1356,113,1428,128,1497,149,1568,174,1595,192,1620,224,1627,242,1631,267,1629,296,1617,325,1591,352,1559,369,1556,365,1588,348,1612,323,1623,295,1625,268,1621,243,1615,227,1592,196,1566,179,1495,155,1426,133,1355,118,1226,101"/>
-<area shape="rect" href="game__over_8hpp.html" title=" " alt="" coords="1200,152,1371,177"/>
-<area shape="poly" title=" " alt="" coords="1163,102,1250,144,1248,148,1161,106"/>
-<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="804,225,975,251"/>
-<area shape="poly" title=" " alt="" coords="1120,107,923,221,920,216,1117,102"/>
-<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="1066,299,1267,324"/>
-<area shape="poly" title=" " alt="" coords="1143,104,1166,285,1161,285,1138,105"/>
-<area shape="poly" title=" " alt="" coords="1060,107,737,153,737,147,1059,101"/>
-<area shape="poly" title=" " alt="" coords="1227,93,1266,100,1308,110,1348,127,1384,150,1407,179,1421,211,1416,213,1403,182,1381,154,1346,132,1306,115,1265,105,1226,99"/>
-<area shape="poly" title=" " alt="" coords="1291,177,1297,205,1301,243,1297,286,1292,306,1282,326,1257,352,1226,369,1223,365,1254,347,1278,322,1287,304,1292,285,1295,243,1292,206,1286,178"/>
-<area shape="poly" title=" " alt="" coords="899,249,928,285,947,305,969,322,1026,349,1084,366,1082,371,1024,354,967,326,944,309,924,289,895,253"/>
-<area shape="poly" title=" " alt="" coords="875,253,821,289,749,326,658,358,577,378,576,372,657,353,747,322,818,284,872,249"/>
-<area shape="poly" title=" " alt="" coords="910,248,981,289,978,294,907,253"/>
-<area shape="rect" title=" " alt="" coords="861,299,904,324"/>
-<area shape="poly" title=" " alt="" coords="891,251,888,285,882,285,886,251"/>
-<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="313,299,495,324"/>
-<area shape="poly" title=" " alt="" coords="812,253,496,299,495,294,811,248"/>
-<area shape="poly" title=" " alt="" coords="935,248,1109,293,1108,298,933,253"/>
-<area shape="poly" title=" " alt="" coords="496,319,1080,373,1079,378,495,324"/>
-<area shape="poly" title=" " alt="" coords="426,322,501,363,499,367,424,326"/>
-<area shape="rect" title=" " alt="" coords="296,372,352,397"/>
-<area shape="poly" title=" " alt="" coords="393,326,349,365,345,361,389,322"/>
-<area shape="rect" title=" " alt="" coords="377,372,463,397"/>
-<area shape="poly" title=" " alt="" coords="409,324,417,358,412,359,404,325"/>
-<area shape="poly" title=" " alt="" coords="1169,324,1169,358,1164,358,1164,324"/>
-<area shape="poly" title=" " alt="" coords="1066,327,577,381,577,376,1066,321"/>
-<area shape="poly" title=" " alt="" coords="1220,321,1430,366,1429,372,1219,327"/>
-<area shape="poly" title=" " alt="" coords="657,175,733,246,789,287,850,322,908,343,968,358,1080,375,1079,381,967,364,906,348,848,326,786,292,729,250,653,179"/>
-<area shape="poly" title=" " alt="" coords="559,175,493,188,422,211,388,227,356,247,327,272,304,300,299,311,303,322,325,330,374,344,492,371,490,376,373,349,323,335,299,326,294,311,299,297,324,268,353,243,385,223,420,206,491,183,558,170"/>
-<area shape="poly" title=" " alt="" coords="684,175,837,219,836,224,683,180"/>
-<area shape="poly" title=" " alt="" coords="626,180,436,294,434,289,623,175"/>
-<area shape="poly" title=" " alt="" coords="1415,253,1377,288,1325,326,1273,352,1222,370,1220,365,1271,347,1323,322,1373,284,1411,249"/>
-<area shape="poly" title=" " alt="" coords="1343,253,1213,273,1056,301,1055,296,1212,267,1342,248"/>
-<area shape="poly" title=" " alt="" coords="1383,253,1222,298,1221,292,1382,248"/>
-<area shape="rect" title=" " alt="" coords="1393,299,1479,324"/>
-<area shape="poly" title=" " alt="" coords="1429,251,1434,285,1429,286,1423,251"/>
-<area shape="rect" title=" " alt="" coords="1503,299,1577,324"/>
-<area shape="poly" title=" " alt="" coords="1444,248,1511,289,1508,294,1441,253"/>
+<area shape="poly" title=" " alt="" coords="720,28,486,48,206,81,201,82,200,77,205,76,485,43,720,23"/>
+<area shape="rect" title=" " alt="" coords="852,372,999,397"/>
+<area shape="poly" title=" " alt="" coords="815,31,813,124,819,187,835,250,849,282,868,312,907,360,902,363,864,315,845,284,829,252,814,188,807,124,810,31"/>
+<area shape="rect" title=" " alt="" coords="1605,225,1680,251"/>
+<area shape="poly" title=" " alt="" coords="907,22,1076,36,1277,60,1375,77,1464,97,1538,122,1591,150,1618,179,1636,211,1631,214,1614,182,1588,154,1536,126,1463,103,1374,82,1276,65,1075,41,907,27"/>
+<area shape="rect" title=" " alt="" coords="347,372,405,397"/>
+<area shape="poly" title=" " alt="" coords="720,26,573,37,490,47,410,61,338,80,279,103,257,116,241,130,230,146,227,164,227,239,230,261,237,281,265,315,300,343,336,364,334,368,297,348,261,319,233,283,224,262,221,240,221,163,225,144,236,127,254,112,277,98,336,74,409,56,490,42,572,32,720,20"/>
+<area shape="rect" title=" " alt="" coords="1653,79,1713,104"/>
+<area shape="poly" title=" " alt="" coords="907,19,1229,34,1431,51,1634,76,1640,77,1639,82,1633,81,1431,56,1229,40,907,24"/>
+<area shape="rect" title=" " alt="" coords="1030,299,1093,324"/>
+<area shape="poly" title=" " alt="" coords="831,29,922,105,979,161,1029,224,1045,254,1057,284,1052,286,1041,257,1024,227,975,164,919,109,828,33"/>
+<area shape="rect" href="chat__entry_8hpp.html" title=" " alt="" coords="413,299,579,324"/>
+<area shape="poly" title=" " alt="" coords="787,33,696,79,644,113,595,154,567,187,543,223,509,287,504,285,538,220,563,184,591,150,640,109,694,75,785,28"/>
+<area shape="rect" href="game__state_8hpp.html" title=" " alt="" coords="1093,79,1267,104"/>
+<area shape="poly" title=" " alt="" coords="873,28,1108,73,1107,79,872,33"/>
+<area shape="rect" href="player__info_8hpp.html" title=" " alt="" coords="605,152,776,177"/>
+<area shape="poly" title=" " alt="" coords="805,33,712,143,707,140,801,29"/>
+<area shape="rect" href="travel__log_8hpp.html" title=" " alt="" coords="1415,152,1577,177"/>
+<area shape="poly" title=" " alt="" coords="907,22,1082,39,1182,55,1281,76,1380,109,1461,144,1459,149,1378,114,1279,81,1181,60,1081,45,906,27"/>
+<area shape="poly" title=" " alt="" coords="565,321,843,367,842,372,565,327"/>
+<area shape="poly" title=" " alt="" coords="478,326,409,367,406,362,475,322"/>
+<area shape="poly" title=" " alt="" coords="1235,102,1282,120,1306,133,1326,150,1367,193,1397,236,1405,257,1407,280,1400,303,1384,326,1366,336,1333,345,1236,361,1012,381,1012,376,1235,356,1332,340,1364,331,1381,322,1395,300,1401,279,1400,259,1392,238,1363,196,1322,154,1302,138,1280,125,1233,107"/>
+<area shape="poly" title=" " alt="" coords="1093,96,990,100,865,109,729,127,594,155,504,180,468,198,426,227,390,259,379,276,369,299,366,329,370,358,365,359,360,330,364,298,374,273,386,255,422,223,465,193,502,175,593,149,728,122,864,104,990,94,1092,91"/>
+<area shape="poly" title=" " alt="" coords="1162,106,1134,126,1109,153,1098,178,1087,213,1069,286,1064,284,1082,212,1093,176,1104,151,1130,122,1158,102"/>
+<area shape="rect" title=" " alt="" coords="1431,372,1555,397"/>
+<area shape="poly" title=" " alt="" coords="1268,91,1339,95,1421,106,1507,123,1590,149,1652,176,1674,194,1694,224,1702,250,1697,275,1683,297,1661,316,1606,348,1548,370,1546,365,1604,343,1658,312,1679,293,1692,273,1696,251,1690,226,1670,198,1649,180,1588,155,1506,128,1420,111,1338,101,1267,96"/>
+<area shape="rect" href="game__over_8hpp.html" title=" " alt="" coords="1119,152,1289,177"/>
+<area shape="poly" title=" " alt="" coords="1186,103,1198,138,1193,140,1181,105"/>
+<area shape="rect" href="map__graph_8hpp.html" title=" " alt="" coords="844,225,1015,251"/>
+<area shape="poly" title=" " alt="" coords="1157,106,1064,154,959,220,956,215,1061,150,1155,102"/>
+<area shape="rect" href="ticket__inventory_8hpp.html" title=" " alt="" coords="1169,299,1370,324"/>
+<area shape="poly" title=" " alt="" coords="1232,102,1272,120,1289,133,1304,151,1311,168,1315,186,1312,223,1300,259,1286,288,1282,285,1296,257,1307,222,1310,186,1306,169,1299,153,1286,137,1269,124,1230,106"/>
+<area shape="poly" title=" " alt="" coords="1102,107,783,153,782,147,1101,101"/>
+<area shape="poly" title=" " alt="" coords="1231,101,1432,146,1431,152,1230,107"/>
+<area shape="poly" title=" " alt="" coords="1202,179,1171,248,1143,290,1107,326,1060,354,1010,371,1008,366,1058,349,1104,322,1139,286,1166,245,1198,176"/>
+<area shape="poly" title=" " alt="" coords="932,251,929,358,923,358,926,251"/>
+<area shape="poly" title=" " alt="" coords="844,246,583,267,465,282,425,291,403,301,393,313,386,327,379,359,374,358,381,326,388,310,400,297,423,286,464,277,582,261,844,241"/>
+<area shape="poly" title=" " alt="" coords="952,248,1029,290,1027,294,949,253"/>
+<area shape="rect" title=" " alt="" coords="963,299,1005,324"/>
+<area shape="poly" title=" " alt="" coords="940,249,969,286,965,289,936,253"/>
+<area shape="rect" href="player__types_8hpp.html" title=" " alt="" coords="603,299,786,324"/>
+<area shape="poly" title=" " alt="" coords="892,253,746,297,745,292,891,248"/>
+<area shape="poly" title=" " alt="" coords="985,248,1202,293,1201,298,983,253"/>
+<area shape="poly" title=" " alt="" coords="733,321,876,365,874,371,731,327"/>
+<area shape="poly" title=" " alt="" coords="644,327,419,376,418,371,643,321"/>
+<area shape="rect" title=" " alt="" coords="715,372,771,397"/>
+<area shape="poly" title=" " alt="" coords="705,323,730,359,725,362,700,326"/>
+<area shape="rect" title=" " alt="" coords="603,372,690,397"/>
+<area shape="poly" title=" " alt="" coords="689,326,664,362,660,359,685,323"/>
+<area shape="poly" title=" " alt="" coords="1215,327,995,372,994,367,1214,321"/>
+<area shape="poly" title=" " alt="" coords="1169,323,419,383,419,377,1168,318"/>
+<area shape="poly" title=" " alt="" coords="1306,321,1445,365,1443,370,1305,327"/>
+<area shape="poly" title=" " alt="" coords="704,176,858,322,903,361,899,365,854,326,701,180"/>
+<area shape="poly" title=" " alt="" coords="606,180,547,195,486,218,428,253,403,275,382,300,376,314,373,328,373,358,368,358,367,328,371,312,378,297,399,271,425,249,483,213,546,190,604,175"/>
+<area shape="poly" title=" " alt="" coords="730,175,878,219,877,224,728,180"/>
+<area shape="poly" title=" " alt="" coords="694,178,697,285,691,285,688,178"/>
+<area shape="poly" title=" " alt="" coords="1495,179,1468,257,1448,299,1428,326,1397,343,1353,356,1243,373,1121,382,1013,386,1012,381,1121,377,1243,368,1352,350,1395,338,1425,322,1444,297,1463,255,1490,177"/>
+<area shape="poly" title=" " alt="" coords="1521,175,1608,217,1605,222,1518,180"/>
+<area shape="poly" title=" " alt="" coords="1462,180,1107,298,1105,293,1461,175"/>
+<area shape="poly" title=" " alt="" coords="1479,180,1301,293,1298,289,1476,175"/>
+<area shape="rect" title=" " alt="" coords="1496,225,1581,251"/>
+<area shape="poly" title=" " alt="" coords="1505,176,1527,212,1523,215,1501,179"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -194,39 +196,40 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__dep__incl.png" border="0" usemap="#asrc_2shared_2messages_8hppdep" alt=""/></div>
 <map name="asrc_2shared_2messages_8hppdep" id="asrc_2shared_2messages_8hppdep">
-<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="777,5,963,31"/>
-<area shape="rect" href="client_8cpp.html" title=" " alt="" coords="5,174,153,199"/>
-<area shape="poly" title=" " alt="" coords="763,27,574,44,466,60,360,81,285,103,213,129,104,176,102,172,211,125,284,98,359,76,465,54,573,39,763,21"/>
-<area shape="rect" href="client_8hpp.html" title=" " alt="" coords="371,86,521,111"/>
-<area shape="poly" title=" " alt="" coords="796,36,508,89,507,83,795,30"/>
-<area shape="rect" href="lobby__frame_8cpp.html" title=" " alt="" coords="550,262,745,287"/>
-<area shape="poly" title=" " alt="" coords="886,42,903,77,917,120,919,166,914,188,903,208,876,227,835,243,734,265,733,259,833,238,874,223,899,205,909,186,914,166,912,121,898,79,882,44"/>
-<area shape="rect" href="game__end__frame_8hpp.html" title=" " alt="" coords="736,79,889,119"/>
-<area shape="poly" title=" " alt="" coords="856,43,829,80,824,77,851,40"/>
-<area shape="rect" href="server_8hpp.html" title=" " alt="" coords="965,86,1124,111"/>
-<area shape="poly" title=" " alt="" coords="909,34,1020,84,1018,88,907,39"/>
-<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="1149,86,1335,111"/>
-<area shape="poly" title=" " alt="" coords="938,31,1188,83,1187,89,937,36"/>
-<area shape="poly" title=" " alt="" coords="384,117,129,177,128,171,383,112"/>
-<area shape="poly" title=" " alt="" coords="534,113,582,132,605,147,624,165,639,189,647,216,651,262,645,262,642,217,634,191,620,168,601,151,580,137,532,118"/>
-<area shape="rect" href="lobby__frame_8hpp.html" title=" " alt="" coords="415,174,610,199"/>
-<area shape="poly" title=" " alt="" coords="466,121,505,172,501,175,461,124"/>
-<area shape="rect" href="client_2main_8cpp.html" title=" " alt="" coords="373,262,519,287"/>
-<area shape="poly" title=" " alt="" coords="429,124,416,144,406,167,402,187,406,206,420,236,438,260,433,263,416,239,401,207,397,187,401,166,411,142,425,121"/>
-<area shape="rect" href="main__game__frame_8hpp.html" title=" " alt="" coords="178,167,341,207"/>
-<area shape="poly" title=" " alt="" coords="409,120,302,169,299,164,407,115"/>
-<area shape="poly" title=" " alt="" coords="544,205,630,259,628,264,541,209"/>
-<area shape="poly" title=" " alt="" coords="497,212,457,263,453,260,493,209"/>
-<area shape="poly" title=" " alt="" coords="314,210,422,260,420,264,311,215"/>
-<area shape="rect" href="main__game__frame_8cpp.html" title=" " alt="" coords="178,255,341,295"/>
-<area shape="poly" title=" " alt="" coords="262,221,262,254,257,254,257,221"/>
-<area shape="poly" title=" " alt="" coords="772,128,703,168,623,209,548,241,482,264,480,259,546,236,621,204,701,163,769,124"/>
-<area shape="rect" href="game__end__frame_8cpp.html" title=" " alt="" coords="736,167,889,207"/>
-<area shape="poly" title=" " alt="" coords="815,133,815,166,810,166,810,133"/>
-<area shape="rect" href="server_2main_8cpp.html" title=" " alt="" coords="968,174,1119,199"/>
-<area shape="poly" title=" " alt="" coords="1047,125,1046,174,1041,173,1042,125"/>
-<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="1143,174,1301,199"/>
-<area shape="poly" title=" " alt="" coords="1082,115,1199,171,1197,176,1079,120"/>
+<area shape="rect" title="Message types and payload definitions shared by client and server." alt="" coords="622,5,809,31"/>
+<area shape="rect" href="client_8cpp.html" title=" " alt="" coords="5,159,153,185"/>
+<area shape="poly" title=" " alt="" coords="631,36,520,56,399,81,240,124,116,162,114,157,239,119,397,76,519,50,630,30"/>
+<area shape="rect" href="client_8hpp.html" title=" " alt="" coords="481,79,630,104"/>
+<area shape="poly" title=" " alt="" coords="678,39,583,81,580,76,676,34"/>
+<area shape="rect" href="game__end__frame_8hpp.html" title=" " alt="" coords="177,152,331,192"/>
+<area shape="poly" title=" " alt="" coords="643,36,559,55,470,81,374,118,294,154,291,149,372,113,468,76,558,50,642,31"/>
+<area shape="rect" href="lobby__frame_8cpp.html" title=" " alt="" coords="727,247,922,273"/>
+<area shape="poly" title=" " alt="" coords="743,38,791,85,814,116,831,151,837,177,837,204,831,247,825,247,832,204,832,178,826,153,809,119,787,89,739,41"/>
+<area shape="rect" href="server_8hpp.html" title=" " alt="" coords="913,79,1072,104"/>
+<area shape="poly" title=" " alt="" coords="774,31,948,76,947,81,773,37"/>
+<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="1097,79,1283,104"/>
+<area shape="poly" title=" " alt="" coords="805,30,1114,76,1113,81,805,35"/>
+<area shape="poly" title=" " alt="" coords="468,107,325,128,165,155,129,162,128,157,164,149,325,122,467,102"/>
+<area shape="poly" title=" " alt="" coords="499,110,327,154,326,149,498,105"/>
+<area shape="rect" href="client_2main_8cpp.html" title=" " alt="" coords="513,247,659,273"/>
+<area shape="poly" title=" " alt="" coords="562,117,586,247,581,248,557,118"/>
+<area shape="poly" title=" " alt="" coords="644,102,737,121,775,134,801,150,817,174,825,200,828,247,823,247,820,201,812,176,797,154,773,139,735,126,643,107"/>
+<area shape="rect" href="lobby__frame_8hpp.html" title=" " alt="" coords="593,159,787,185"/>
+<area shape="poly" title=" " alt="" coords="588,109,671,157,669,161,586,113"/>
+<area shape="rect" href="main__game__frame_8hpp.html" title=" " alt="" coords="355,152,518,192"/>
+<area shape="poly" title=" " alt="" coords="528,114,467,154,464,150,525,109"/>
+<area shape="rect" href="game__end__frame_8cpp.html" title=" " alt="" coords="148,240,301,280"/>
+<area shape="poly" title=" " alt="" coords="246,206,234,241,229,239,241,204"/>
+<area shape="poly" title=" " alt="" coords="341,193,542,245,541,250,339,198"/>
+<area shape="poly" title=" " alt="" coords="667,195,602,249,598,245,664,191"/>
+<area shape="poly" title=" " alt="" coords="721,190,808,245,805,249,718,194"/>
+<area shape="poly" title=" " alt="" coords="482,196,567,245,565,250,480,201"/>
+<area shape="rect" href="main__game__frame_8cpp.html" title=" " alt="" coords="326,240,489,280"/>
+<area shape="poly" title=" " alt="" coords="428,206,416,241,411,239,423,204"/>
+<area shape="rect" href="server_2main_8cpp.html" title=" " alt="" coords="1096,159,1247,185"/>
+<area shape="poly" title=" " alt="" coords="1032,107,1146,157,1144,162,1030,112"/>
+<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="914,159,1071,185"/>
+<area shape="poly" title=" " alt="" coords="995,118,995,159,990,159,990,118"/>
 </map>
 </div>
 </div>
@@ -285,13 +288,14 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSetEditionMessage.html">SetEditionMessage</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classHelpMessage.html">HelpMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Accepts TCP clients, orchestrates the lobby lifecycle, and launches game sessions.">Server</a> notification carrying a human-readable help message.  <a href="classHelpMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a07aaf30de8e7eb872100264c9d574b6a" id="r_a07aaf30de8e7eb872100264c9d574b6a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a">IMPLEMENT_MESSAGE_TOJSON</a>()</td></tr>
+<tr class="memitem:a07aaf30de8e7eb872100264c9d574b6a" id="r_a07aaf30de8e7eb872100264c9d574b6a"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a">IMPLEMENT_MESSAGE_TOJSON</a>()</td></tr>
 <tr class="separator:a07aaf30de8e7eb872100264c9d574b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6187b3a1b101367f57900df630748fb0" id="r_a6187b3a1b101367f57900df630748fb0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a6187b3a1b101367f57900df630748fb0">IMPLEMENT_EMPTY_MESSAGE_TOJSON</a>()</td></tr>
+<tr class="memitem:a6187b3a1b101367f57900df630748fb0" id="r_a6187b3a1b101367f57900df630748fb0"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a6187b3a1b101367f57900df630748fb0">IMPLEMENT_EMPTY_MESSAGE_TOJSON</a>()</td></tr>
 <tr class="separator:a6187b3a1b101367f57900df630748fb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -305,20 +309,19 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaf8eed899b8468ec048ca80310aec862">GAME_END</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713">BROADCAST_CHAT</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5">ERROR</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8">HEAD</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86">UPDATE_EDITION</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86">UPDATE_EDITION</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff">HELP</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff">HELP</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2">SET_NAME</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aaa1bb6526351bac0322f3e953dac0e5f">ROLE_PREFERENCE</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489">READY</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489">READY</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a1bce865aa69447a4884753f757b4a481">SUBMIT_MOVE</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a828bc4515cebcc00b8c8a4b104bf3665">DOUBLE_MOVE</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d">SEND_CHAT</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013adf09ed9223b8faa6956d2a116be9f09d">SEND_CHAT</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a">SET_EDITION</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a">SET_EDITION</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ac6606ebe91c8ac66a2c314c79f5ab013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifiers for the messages exchanged between client and server.  <a href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">More...</a><br /></td></tr>
@@ -326,9 +329,9 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a5b9e83775e331acaf15d7c2ce157f3f9" id="r_a5b9e83775e331acaf15d7c2ce157f3f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="player__types_8hpp.html#a70789e768efc6461e5c5b1f3a3bd6928">NLOHMANN_JSON_SERIALIZE_ENUM</a>(<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>, { {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a>, &quot;SWISS&quot;}, {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfaa87d5006e1de1bfc07d5c56086ad20f1">GameEdition::ORIGINAL</a>, &quot;ORIGINAL&quot;} }) std <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a5b9e83775e331acaf15d7c2ce157f3f9">stringToMessageType</a> (const std::string &amp;typeStr)</td></tr>
-<tr class="memdesc:a5b9e83775e331acaf15d7c2ce157f3f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a message type enum into its JSON string representation.  <br /></td></tr>
-<tr class="separator:a5b9e83775e331acaf15d7c2ce157f3f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a621977f16131178d0d1182c27664f3db" id="r_a621977f16131178d0d1182c27664f3db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="player__types_8hpp.html#a70789e768efc6461e5c5b1f3a3bd6928">NLOHMANN_JSON_SERIALIZE_ENUM</a>(<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>, { {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a>, &quot;SWISS&quot;}, {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfaa87d5006e1de1bfc07d5c56086ad20f1">GameEdition::ORIGINAL</a>, &quot;ORIGINAL&quot;} }) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::optional</a>&lt; <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a621977f16131178d0d1182c27664f3db">stringToMessageType</a> (<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a> &amp;<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">typeStr</a>)</td></tr>
+<tr class="memdesc:a621977f16131178d0d1182c27664f3db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a message type enum into its JSON string representation.  <br /></td></tr>
+<tr class="separator:a621977f16131178d0d1182c27664f3db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classMessage.html" title="Base class for all protocol payloads exchanged between client and server.">Message</a> types and payload definitions shared by client and server. </p>
@@ -342,7 +345,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define IMPLEMENT_EMPTY_MESSAGE_TOJSON</td>
+          <td class="memname">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a> IMPLEMENT_EMPTY_MESSAGE_TOJSON</td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -350,10 +353,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    nlohmann::json toJson()<span class="keyword"> const override </span>{                                                                           \</div>
-<div class="line">        nlohmann::json json;                                                                                           \</div>
-<div class="line">        addMessageType(json, getMessageType());                                                                        \</div>
-<div class="line">        <span class="keywordflow">return</span> json;                                                                                                   \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                           <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">\</a></div>
+<div class="line"><a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">        addMessageType</a>(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, getMessageType());                                                                        \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                                   \</div>
 <div class="line">    }</div>
+<div class="ttc" id="aclient_2main_8cpp_html_a3e984bcca6b0dc4ee8cedc94d3e814d5"><div class="ttname"><a href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">RunPhaseLoop</a></div><div class="ttdeci">bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function&lt; bool()&gt; phaseExitCondition)</div><div class="ttdef"><b>Definition</b> <a href="client_2main_8cpp_source.html#l00117">main.cpp:117</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00106">106</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
@@ -366,7 +370,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define IMPLEMENT_MESSAGE_TOJSON</td>
+          <td class="memname">#<a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">define</a> IMPLEMENT_MESSAGE_TOJSON</td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -374,11 +378,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    nlohmann::json toJson()<span class="keyword"> const override </span>{                                                                           \</div>
-<div class="line">        nlohmann::json json;                                                                                           \</div>
-<div class="line">        addMessageType(json, getMessageType());                                                                        \</div>
-<div class="line">        nlohmann::json data = *<span class="keyword">this</span>;                                                                                   \</div>
-<div class="line">        json.update(data);                                                                                             \</div>
-<div class="line">        <span class="keywordflow">return</span> json;                                                                                                   \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                           <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">\</a></div>
+<div class="line"><a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">        addMessageType</a>(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>, getMessageType());                                                                        \</div>
+<div class="line">        nlohmann::json <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">data</a> = *<span class="keyword">this</span>;                                                                                   \</div>
+<div class="line">        <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>.update(<a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">data</a>);                                                                                             \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">json</a>;                                                                                                   \</div>
 <div class="line">    }</div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00097">97</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
@@ -396,7 +400,7 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a></td>
+          <td class="memname"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">enum</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">class</a> <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a></td>
         </tr>
       </table>
   </td>
@@ -415,7 +419,6 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013aaf8eed899b8468ec048ca80310aec862" name="ac6606ebe91c8ac66a2c314c79f5ab013aaf8eed899b8468ec048ca80310aec862"></a>GAME_END&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713" name="ac6606ebe91c8ac66a2c314c79f5ab013a421362e03432c4e4913013c38a56a713"></a>BROADCAST_CHAT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5" name="ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5"></a>ERROR&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8" name="ac6606ebe91c8ac66a2c314c79f5ab013ae15e216fc1c639f787b1231ecdfa1bf8"></a>HEAD&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86" name="ac6606ebe91c8ac66a2c314c79f5ab013af35db1a08ced739641df631a0c3bcf86"></a>UPDATE_EDITION&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff" name="ac6606ebe91c8ac66a2c314c79f5ab013a4fc963e213bba362778f5c175eb4d5ff"></a>HELP&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2" name="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2"></a>SET_NAME&#160;</td><td class="fielddoc"></td></tr>
@@ -428,21 +431,21 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a" name="ac6606ebe91c8ac66a2c314c79f5ab013a791dd8f06617df032d24ccf2bfa9d06a"></a>SET_EDITION&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00024">24</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00025">25</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a5b9e83775e331acaf15d7c2ce157f3f9" name="a5b9e83775e331acaf15d7c2ce157f3f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b9e83775e331acaf15d7c2ce157f3f9">&#9670;&#160;</a></span>stringToMessageType()</h2>
+<a id="a621977f16131178d0d1182c27664f3db" name="a621977f16131178d0d1182c27664f3db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a621977f16131178d0d1182c27664f3db">&#9670;&#160;</a></span>stringToMessageType()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="player__types_8hpp.html#a70789e768efc6461e5c5b1f3a3bd6928">NLOHMANN_JSON_SERIALIZE_ENUM</a>(<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>, { {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a>, &quot;SWISS&quot;}, {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfaa87d5006e1de1bfc07d5c56086ad20f1">GameEdition::ORIGINAL</a>, &quot;ORIGINAL&quot;} }) std <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> stringToMessageType </td>
+          <td class="memname"><a class="el" href="player__types_8hpp.html#a70789e768efc6461e5c5b1f3a3bd6928">NLOHMANN_JSON_SERIALIZE_ENUM</a>(<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cf">GameEdition</a>, { {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfa0d84e07e1fcf14b233e7a1f4a25e6d9e">GameEdition::SWISS</a>, &quot;SWISS&quot;}, {<a class="el" href="map__graph_8hpp.html#ae0255c32b0b2446c272e48c63fcaf4cfaa87d5006e1de1bfc07d5c56086ad20f1">GameEdition::ORIGINAL</a>, &quot;ORIGINAL&quot;} }) <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::optional</a>&lt; <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> &gt; stringToMessageType </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">const</a> <a class="el" href="client_2main_8cpp.html#a3e984bcca6b0dc4ee8cedc94d3e814d5">std::string</a> &amp;&#160;</td>
           <td class="paramname"><em>typeStr</em></td><td>)</td>
           <td></td>
         </tr>

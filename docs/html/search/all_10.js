@@ -25,7 +25,7 @@ var searchData=
   ['transporttype_22',['TransportType',['../game__board__data_8cpp.html#aca1e72535e7f260e54ed8bbf984dade9',1,'game_board_data.cpp']]],
   ['travel_5flog_2ecpp_23',['travel_log.cpp',['../travel__log_8cpp.html',1,'']]],
   ['travel_5flog_2ehpp_24',['travel_log.hpp',['../travel__log_8hpp.html',1,'']]],
-  ['travellog_25',['travellog',['../classTravelLog.html#a678f193528ee641d807a689a79dca6a6',1,'TravelLog::TravelLog()'],['../structGameState.html#a3ae39bc63bbb39ba69dd249132a247ee',1,'GameState::travelLog'],['../classTravelLog.html',1,'TravelLog']]],
+  ['travellog_25',['travellog',['../structGameState.html#a3ae39bc63bbb39ba69dd249132a247ee',1,'GameState::travelLog'],['../classTravelLog.html#a678f193528ee641d807a689a79dca6a6',1,'TravelLog::TravelLog()'],['../classTravelLog.html',1,'TravelLog']]],
   ['travellogentry_26',['TravelLogEntry',['../structTravelLogEntry.html',1,'']]],
   ['turn_5findex_5f_27',['turn_index_',['../classTurnManager.html#a509c104841d42b21a03120759b904dc5',1,'TurnManager']]],
   ['turn_5fmanager_2ecpp_28',['turn_manager.cpp',['../turn__manager_8cpp.html',1,'']]],

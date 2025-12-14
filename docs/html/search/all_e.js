@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['ready_0',['ready',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489',1,'READY:&#160;messages.hpp'],['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1ae7d31fc0602fb2ede144d18cdffd816b',1,'Ready:&#160;player_types.hpp']]],
+  ['ready_0',['ready',['../player__types_8hpp.html#a3c730f37b1b3a893159bada67637fdb1ae7d31fc0602fb2ede144d18cdffd816b',1,'Ready:&#160;player_types.hpp'],['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489',1,'READY:&#160;messages.hpp']]],
   ['readymessage_1',['readymessage',['../classReadyMessage.html',1,'ReadyMessage'],['../classReadyMessage.html#a48ccb1a5a89303c7e4c99f6ab376eda0',1,'ReadyMessage::ReadyMessage()']]],
   ['reason_2',['reason',['../classGameEndMessage.html#a0b0f5096fcdb8a9b976ea0b50944161d',1,'GameEndMessage']]],
   ['reason_5f_3',['reason_',['../classGameEndFrame.html#a23322d1a71996241bd95a3b09d9a3b73',1,'GameEndFrame']]],

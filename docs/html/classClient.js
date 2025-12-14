@@ -25,6 +25,7 @@ var classClient =
     [ "pendingMessage", "classClient.html#a01ccca9b7ee80dc295837600199ad452", null ],
     [ "playerId", "classClient.html#afdba4546c270e572428d05e9c3ff2f54", null ],
     [ "playerList_", "classClient.html#a3abeb802ddbda14f0a5c43796970454d", null ],
+    [ "playerMutex_", "classClient.html#ae3e348d4c40334743f1beea056953c7e", null ],
     [ "running", "classClient.html#adeacd725b6a8822d1a2174b74bda385a", null ],
     [ "tempEdition_", "classClient.html#aa942f8daced704e3bef8f005cabc5fd5", null ],
     [ "updateCallback", "classClient.html#a5fc755bb86b0a21800550bd0d9dae821", null ]

@@ -14,7 +14,7 @@ var searchData=
   ['client_11',['client',['../classClient.html',1,'Client'],['../classClient.html#a33caf028d863692b9ba451c0db3a52d9',1,'Client::Client()']]],
   ['client_2ecpp_12',['client.cpp',['../client_8cpp.html',1,'']]],
   ['client_2ehpp_13',['client.hpp',['../client_8hpp.html',1,'']]],
-  ['client_5f_14',['client_',['../classLobbyFrame.html#a04993bb4bdfd2bcb60d9161180f2e474',1,'LobbyFrame::client_'],['../classMainFrame.html#a1ba3aa08180f01d64a9777253c08b840',1,'MainFrame::client_']]],
+  ['client_5f_14',['client_',['../classGameEndFrame.html#a000efa999044d0a544d8c219a0388375',1,'GameEndFrame::client_'],['../classLobbyFrame.html#a04993bb4bdfd2bcb60d9161180f2e474',1,'LobbyFrame::client_'],['../classMainFrame.html#a1ba3aa08180f01d64a9777253c08b840',1,'MainFrame::client_']]],
   ['connectattemptpending_5f_15',['connectAttemptPending_',['../classConnectionFrame.html#a6d5c6c6dfe7fbcfa1fb440e5c3e9a85d',1,'ConnectionFrame']]],
   ['connection_16',['connection',['../classClient.html#afb5752ddf8e204237a79d16fe6f14849',1,'Client::connection'],['../structMapGraph_1_1Connection.html',1,'MapGraph::Connection'],['../structConnection.html',1,'Connection']]],
   ['connection_5fframe_2ecpp_17',['connection_frame.cpp',['../connection__frame_8cpp.html',1,'']]],

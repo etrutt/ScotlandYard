@@ -1,5 +1,5 @@
 <map id="HelpMessage" name="HelpMessage">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,116,104"/>
+<area shape="rect" id="Node000001" title="Server notification carrying a human&#45;readable help message." alt="" coords="5,79,116,104"/>
 <area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all protocol payloads exchanged between client and server." alt="" coords="21,5,101,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,44,63,79,58,79,58,44"/>
 </map>

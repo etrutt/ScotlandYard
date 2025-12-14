@@ -1,7 +1,5 @@
 <map id="GameState" name="GameState">
-<area shape="rect" id="Node000001" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="55,93,149,119"/>
-<area shape="rect" id="Node000002" href="$classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="5,5,89,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,43,66,68,88,91,84,95,61,71,50,45"/>
-<area shape="rect" id="Node000003" href="$classMapGraph.html" title="Minimal placeholder representation of the Scotland Yard map." alt="" coords="113,5,203,31"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,44,131,71,113,95,109,92,126,68,143,41"/>
+<area shape="rect" id="Node000001" title="Shared snapshot containing lobby&#45;independent game information." alt="" coords="5,93,100,119"/>
+<area shape="rect" id="Node000002" href="$classTravelLog.html" title="Records Mr. X&#39;s travel history and manages the reveal schedule detectives rely on." alt="" coords="11,5,95,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,45,55,93,50,93,50,45"/>
 </map>
