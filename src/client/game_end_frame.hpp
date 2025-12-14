@@ -5,10 +5,10 @@
 #include <string>
 #include <vector>
 
+#include "client/client.hpp"
 #include "map_data.hpp"
 #include "shared/game_state.hpp"
 #include "shared/messages.hpp"
-#include "client/client.hpp"
 #include "style.hpp"
 
 #include "imgui.h"
@@ -49,7 +49,7 @@ private:
     GameState finalState_;
     GameEdition edition_;
 
-    Client* client_;
+    Client *client_;
 
     // rendering helpers
     GLuint mapTexture_ = 0;
