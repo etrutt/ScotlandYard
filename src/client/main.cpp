@@ -150,6 +150,9 @@ bool RunPhaseLoop(SDL_Window *window, FrameType *frameObj, std::function<bool()>
         ImGui::SetNextWindowSize(io.DisplaySize);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
 
+        // For colorselection
+        // ImGui::ShowStyleEditor();
+
         // FIXED: Use the wrapper wrapper instead of calling Draw directly
         RenderFrameWrapper(frameObj, (int) io.DisplaySize.x, (int) io.DisplaySize.y);
 
