@@ -28,6 +28,24 @@ namespace {
     }
 } // namespace
 
+namespace {
+    std::string swissToOriginal(const std::string &swiss) {
+        if (swiss == "Bus") {
+            return "Taxi";
+        } else if (swiss == "SBahn") {
+            return "Bus";
+        } else if (swiss == "IC") {
+            return "Underground";
+        } else if (swiss == "GA") {
+            return "Black";
+        } else if (swiss == "HalbTax") {
+            return "Double";
+        } else {
+            return "Taxi";
+        }
+    }
+} // namespace
+
 GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath,
                            const GameEdition &edition, Client *client) :
     winner_(message.winner), reason_(message.reason), history_(message.history), finalState_(finalState),
@@ -340,7 +358,13 @@ void GameEndFrame::Draw(int window_width, int window_height) {
                 ImGui::Image((void *) (intptr_t) texIt->second, ImVec2(20, 20));
                 ImGui::SameLine();
             }
-            ImGui::Text("%s", ticketLabelStr.c_str());
+            std::string displayLabel;
+            if (edition_ == GameEdition::ORIGINAL) {
+                displayLabel = swissToOriginal(ticketLabelStr);
+            } else {
+                displayLabel = ticketLabelStr;
+            }
+            ImGui::Text("%s", displayLabel.c_str());
         }
         ImGui::EndTable();
     }
