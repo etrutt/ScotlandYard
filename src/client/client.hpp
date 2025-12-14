@@ -4,8 +4,8 @@
 #include <sockpp/tcp_connector.h>
 
 #include <functional>
-#include <nlohmann/json.hpp>
 #include <mutex>
+#include <nlohmann/json.hpp>
 #include <string>
 #include <thread>
 #include <vector>
