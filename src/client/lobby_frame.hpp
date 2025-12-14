@@ -3,8 +3,6 @@
 #include <string>
 #include <vector>
 
-// External dependencies confirmed by project headers
-
 #include <SDL.h>
 #include <SDL_opengl.h>
 
@@ -58,7 +56,9 @@ private:
     bool isHost_ = false;
 
 
-    // --- State for Thread-Safe Updates ---
+    /**
+     * @brief Loads images and surface to draw on
+     */
     void LoadLobbyImage();
 
     std::mutex updateMutex_;
@@ -76,14 +76,28 @@ private:
 
     // --- Internal Logic Methods ---
 
-    // Handles raw messages from the pendingUpdates_ queue
+    /**
+     * @brief Handles any incoming messages from the server.
+     */
     void ProcessServerUpdates();
 
-    // Updates local state flags based on the latest PlayerInfo list from the client
+    /**
+     * @brief Updates local state from incoming server list
+     */
     void UpdateStateFromPlayerList(const std::vector<PlayerInfo> &list);
 
-    // Handles UI actions (Called by Draw() when a button is clicked)
+    /**
+     * @brief Handles toggling on button click
+     */
     void HandleReadyToggle();
+
+    /**
+     * @brief Starts the game on button click
+     */
     void HandleStartGame();
+
+    /**
+     * @brief Sets preference on button click
+     */
     void HandleSetRolePreference();
 };
