@@ -50,7 +50,7 @@ GameEndFrame::GameEndFrame(const GameEndMessage &message, const GameState &final
 
 
     GameEdition gameEdition = client->getTempEdition();
-    if (gameEdition == GameEdition::SWISS){
+    if (gameEdition == GameEdition::SWISS) {
         ticketTextures_["Bus"] = loadTextureFromFile("../assets/swiss/PostAuto.png");
         ticketTextures_["SBahn"] = loadTextureFromFile("../assets/swiss/SBahn.png");
         ticketTextures_["IC"] = loadTextureFromFile("../assets/swiss/IC.png");
