@@ -87,12 +87,15 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         // Update local caches where needed, then forward the raw payload to the UI.
         if (messageType == MessageType::PLAYER_LIST_UPDATE) {
             auto *playerListMessage = static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
+            std::lock_guard<std::mutex> lock(playerMutex_);
             playerList_ = playerListMessage->players;
         } else if (messageType == MessageType::WELCOME) {
             auto *welcome = static_cast<WelcomeMessage *>(parsedMessage.get());
+            std::lock_guard<std::mutex> lock(playerMutex_);
             playerId = welcome->player_id;
         } else if (messageType == MessageType::UPDATE_EDITION) {
             auto *updatedEdition = static_cast<UpdateEditionMessage *>(parsedMessage.get());
+            std::lock_guard<std::mutex> lock(playerMutex_);
             tempEdition_ = updatedEdition->selectedGameEdition;
         }
 
@@ -110,9 +113,13 @@ void Client::notifyUpdate(const std::string &message) {
     }
 }
 
-std::vector<PlayerInfo> Client::getPlayerList() const { return playerList_; }
+std::vector<PlayerInfo> Client::getPlayerList() const {
+    std::lock_guard<std::mutex> lock(playerMutex_);
+    return playerList_;
+}
 
 bool Client::areAllPlayersReady() const {
+    std::lock_guard<std::mutex> lock(playerMutex_);
     if (playerList_.size() < 2 || playerList_.size() > 6) {
         return false;
     }
@@ -148,7 +155,10 @@ void Client::sendName(const std::string &name) {
     sendAction(actionJson);
 }
 
-int Client::getPlayerId() const { return playerId; }
+int Client::getPlayerId() const {
+    std::lock_guard<std::mutex> lock(playerMutex_);
+    return playerId;
+}
 
 void Client::sendRolePreference(PlayerRole selectedRole) {
     RolePreferenceMessage message(selectedRole);
@@ -196,5 +206,11 @@ void Client::sendNewEdition(GameEdition selectedGameEdition) {
     sendAction(actionJson);
 }
 
-void Client::setTempEdition(GameEdition temp) { tempEdition_ = temp; }
-GameEdition Client::getTempEdition() { return tempEdition_; }
+void Client::setTempEdition(GameEdition temp) {
+    std::lock_guard<std::mutex> lock(playerMutex_);
+    tempEdition_ = temp;
+}
+GameEdition Client::getTempEdition() {
+    std::lock_guard<std::mutex> lock(playerMutex_);
+    return tempEdition_;
+}

@@ -5,6 +5,7 @@
 
 #include <functional>
 #include <nlohmann/json.hpp>
+#include <mutex>
 #include <string>
 #include <thread>
 #include <vector>
@@ -112,6 +113,7 @@ private:
     bool running = true;
     std::vector<PlayerInfo> playerList_;
     GameEdition tempEdition_ = GameEdition::SWISS;
+    mutable std::mutex playerMutex_;
     /**
      * @brief Background loop reading from the socket while connected.
      *
