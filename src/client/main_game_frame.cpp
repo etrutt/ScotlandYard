@@ -47,11 +47,20 @@ MainFrame::MainFrame(const std::string &image_path, Client *client, GameEdition 
 
     // 2. Load Ticket Icons from assets/ folder
     // We assume assets are relative to the working directory
-    m_ticket_textures["Bus"] = loadTextureFromFile("../assets/PostAuto.png");
-    m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/SBahn.png");
-    m_ticket_textures["IC"] = loadTextureFromFile("../assets/IC.png");
-    m_ticket_textures["GA"] = loadTextureFromFile("../assets/BlackSBB.png");
-    m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/HalbTax_purple.png");
+    GameEdition gameEdition = client->getTempEdition();
+    if (gameEdition == GameEdition::SWISS) {
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/swiss/PostAuto.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/swiss/SBahn.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/swiss/IC.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/swiss/BlackSBB.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/swiss/HalbTax_purple.png");
+    } else {
+        m_ticket_textures["Bus"] = loadTextureFromFile("../assets/london/TAXI.png");
+        m_ticket_textures["SBahn"] = loadTextureFromFile("../assets/london/BUS.png");
+        m_ticket_textures["IC"] = loadTextureFromFile("../assets/london/UNDERGROUND.png");
+        m_ticket_textures["GA"] = loadTextureFromFile("../assets/london/BLACK.png");
+        m_ticket_textures["HalbTax"] = loadTextureFromFile("../assets/london/DOUBLE.png");
+    }
 
 
     // Load the map texture
@@ -457,9 +466,18 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
                 ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
                 ImGui::PopStyleColor();
             }
+        } else if (msg.senderId == -3) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
+    }
+    if (m_gameState.isRevealRound) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+        ImGui::TextWrapped("%s: %s", "[System]", "Mr. X is revealed for the duration of this round");
+        ImGui::PopStyleColor();
     }
 
     // Auto-scroll
@@ -529,7 +547,6 @@ void MainFrame::drawTicketCounterandLog(float counter_width, float counter_heigh
     ImGui::SetNextWindowSize(ImVec2(counter_width, counter_height * 2.0f / 5.0f));
 
     ImGui::Begin("Player Tickets", nullptr,
-
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
                          ImGuiWindowFlags_NoTitleBar);
     ImGui::Separator();
@@ -753,7 +770,23 @@ void MainFrame::drawOwnTickets(float map_width, float map_height) {
             float text_x = current_x + (icon_size - textSize.x) * 0.5f;
             float text_y = start_y + icon_size;
 
-            draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
+            ImVec2 textPos(text_x, text_y);
+            ImU32 outlineCol = IM_COL32(255, 255, 255, 255); // white outline
+            ImU32 textCol = IM_COL32(0, 0, 0, 255); // black text
+            const ImVec2 offsets[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
+
+
+            // Draw outline
+            for (const ImVec2 &off: offsets) {
+                draw_list->AddText(numberfont, 0.0f, ImVec2(textPos.x + off.x, textPos.y + off.y), outlineCol,
+                                   countText.c_str());
+            }
+
+            // Draw main text on top
+            draw_list->AddText(numberfont, 0.0f, textPos, textCol, countText.c_str());
+
+
+            // draw_list->AddText(numberfont, 0.0f, ImVec2(text_x, text_y), IM_COL32(0, 0, 0, 255), countText.c_str());
         }
 
         current_x += icon_size + padding;

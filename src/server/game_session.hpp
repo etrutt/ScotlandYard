@@ -62,7 +62,7 @@ public:
      * @brief Advances to the next player's turn and updates reveal state.
      * @param helpMessage Captures if a reveal round is activated for broadcasting
      */
-    void endTurn(std::string *helpMessage = nullptr);
+    void endTurn();
 
     /**
      * @brief Records a chat message originating from the given player.

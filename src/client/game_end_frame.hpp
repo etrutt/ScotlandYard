@@ -5,12 +5,14 @@
 #include <string>
 #include <vector>
 
+#include "client/client.hpp"
 #include "map_data.hpp"
 #include "shared/game_state.hpp"
 #include "shared/messages.hpp"
 #include "style.hpp"
 
 #include "imgui.h"
+
 
 // Forward declare to avoid pulling in GL headers here
 typedef unsigned int GLuint;
@@ -26,7 +28,7 @@ typedef unsigned int GLuint;
 class GameEndFrame {
 public:
     GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath,
-                 const GameEdition &edition);
+                 const GameEdition &edition, Client *client);
     ~GameEndFrame();
 
     void Draw(int window_width, int window_height);
@@ -46,6 +48,8 @@ private:
     TravelLog history_;
     GameState finalState_;
     GameEdition edition_;
+
+    Client *client_;
 
     // rendering helpers
     GLuint mapTexture_ = 0;

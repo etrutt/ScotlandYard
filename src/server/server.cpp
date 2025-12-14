@@ -180,9 +180,6 @@ void Server::processPlayerActions(int playerId) {
                             if (!activeGame_) {
                                 break;
                             }
-                            if (!errorMsg.empty()) {
-                                broadcastHelp(errorMsg);
-                            }
                             std::string helpMessage;
                             auto info = lobbyManager_.getPlayerInfo(activeGame_->state().currentPlayerId);
                             if (!info.has_value()) {

@@ -315,6 +315,9 @@ int main(int argc, char *argv[]) {
                         helpEntry.senderId = -2;
                         helpEntry.text = helpText;
                         helpEntry.senderName = "[System]";
+                        if (helpText == "Mr. X used a double Move, it is now twice his turn.") {
+                            helpEntry.senderId = -3;
+                        }
                         std::lock_guard<std::mutex> lock(g_stateMutex);
                         g_pendingMessage = helpEntry;
                     }
@@ -365,7 +368,8 @@ int main(int argc, char *argv[]) {
 
         GameState recapState = g_hasStateSnapshot ? g_lastStateSnapshot : initialGameState;
 
-        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition);
+        auto endFrame = std::make_unique<GameEndFrame>(receivedEndMessage.value(), recapState, path, finalEdition,
+                                                       currentClient.get());
 
         RunPhaseLoop<GameEndFrame>(window, endFrame.get(), [&]() -> bool { return endFrame->shouldClose(); });
 
