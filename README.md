@@ -87,7 +87,7 @@ Alternatively, we have provided several scripts, named `start_NUM.sh`, where `NU
 
 ### 1. Connection Frame
 
-When the client is started, a connection frame pops up, where you have to enter the adress and the port you want to connect to. By default, this is the value mentioned above.
+When the client is started, a connection frame pops up, where you have to enter the address and the port you want to connect to. By default, this is the value mentioned above.
 You can also add a name here, that will be displayed in game. Please refrain from using slurs as names.
 
 ### 2. Lobby Frame
@@ -141,7 +141,7 @@ If you are confused as why your move is not possible, refer to the rules.
 ## Documentation & Diagrams
 
 - **UML** `.puml` sources are stored under `diagrams/`; regenerate the PNG exports with `plantuml diagrams/**/*.puml` after making structural changes.
-- **Code Documentation** The documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download it, unzip it and then open the file `index.html` with your preferred browser.
+- **Code Documentation** The documentation for the source code can be found [here](https://gitlab.inf.ethz.ch/course-secse-2025/race-condition/-/tree/site/docs). You can download it, unzip it and then open the file `index.html` with your prefered browser.
  
 ## ❓ Help and Troubleshooting
 
