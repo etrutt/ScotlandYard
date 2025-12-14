@@ -244,6 +244,8 @@ void Server::processPlayerActions(int playerId) {
 void Server::startGame() {
     lobbyManager_.setAllPlayersState(PlayerState::InGame);
 
+    updateEdition(serverGameEdition_);
+
     auto playerInfos = lobbyManager_.snapshotPlayerInfos();
 
     activeGame_ = std::make_unique<GameSession>(playerInfos);
@@ -261,6 +263,8 @@ void Server::startGame() {
 }
 
 void Server::broadcastPlayerList() {
+    updateEdition(serverGameEdition_);
+
     auto sockets = snapshotSockets(); // Prevents holding lobby state while writing to clients.
     auto snapshot = lobbyManager_.snapshotPlayerInfos();
 
