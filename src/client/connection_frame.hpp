@@ -56,6 +56,8 @@ private:
     // Internal flag to signal the main loop to change to LobbyFrame
     bool connectAttemptPending_ = false;
 
-    // privat Helperfunctuin: This function updates the connectAttemptPending Flag in Draw()
+    /**
+     * @brief Sets flags on user input via the button, indicating the transition to LobbyFrame
+     */
     void OnConnectButtonClicked();
 };
