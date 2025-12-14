@@ -450,6 +450,10 @@ public:
     NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetEditionMessage, newGameEdition)
 };
 
+/**
+ * @class HelpMessage
+ * @brief Server notification carrying a human-readable help message.
+ */
 class HelpMessage : public Message {
 public:
     std::string message;

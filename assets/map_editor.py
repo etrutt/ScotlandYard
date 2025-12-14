@@ -3,6 +3,16 @@ from tkinter import Menu, simpledialog, messagebox
 import math
 import re
 import os
+#===============================================================
+#NOTE: This script was used to generate the swiss map
+#It can be used to add nodes and delete them.
+#
+#We will not provide any further instructions on how to use this
+#script, as it is not essential for the game itself.
+#
+#Additionally, a large part of this script was written using AI.
+#
+#================================================================
 
 # Check for Pillow
 try:

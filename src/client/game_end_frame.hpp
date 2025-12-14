@@ -27,20 +27,67 @@ typedef unsigned int GLuint;
  */
 class GameEndFrame {
 public:
+    /**
+     * @brief Constructor to initialize the game end frame
+     * @param message Reason for game end
+     * @param finalState Last game state that triggered an end
+     * @param mapImagePath Path to the correct map
+     * @param edition game edition to correctly load the nodes
+     */
     GameEndFrame(const GameEndMessage &message, const GameState &finalState, const std::string &mapImagePath,
                  const GameEdition &edition, Client *client);
+
+    /**
+     * @brief Destructor. Cleans up the OpenGL texture.
+     */
     ~GameEndFrame();
 
+    /**
+     * @brief Draws all ImGui windows for the log, the map and the ubbons.
+     * Called every frame in the main loop.
+     *
+     * @param window_widht The current width of the main application window.
+     * @param window_height The current height of the main application window.
+     */
     void Draw(int window_width, int window_height);
 
+    /**
+     * @brief Getter function to acces bool shouldClose
+     */
     bool shouldClose() const { return shouldClose_; }
 
 private:
+    /**
+     * @brief Loads the specified image file into an OpenGL texture.
+     * @param path Filepath to the image.
+     * @return true on success, false on failure.
+     */
     bool loadMapTexture(const std::string &path);
+
+    /**
+     * @brief Generic helper to load any PNG into an OpenGL texture ID.
+     * Does NOT modify member variables.
+     * @param path Filepath to the image.
+     * @return GLuint texture ID (0 if failed).
+     */
     GLuint loadTextureFromFile(const std::string &path);
 
+    /**
+     * @brief Maps a node from the original map to a scaled down version.
+     * @param nodeId Index of the node to be scaled.
+     * @param scale scaling factor for the image and nodes.
+     * @return Location of node scaled to the desired size.
+     */
     ImVec2 nodeToScreen(int nodeId, float scale, const ImVec2 &origin) const;
+
+    /**
+     * @brief Draws the route taken by Mr.X during the game.
+     */
     void drawRouteOverlay(ImDrawList *draw_list, float scale, const ImVec2 &origin);
+
+    /**
+     * @brief Handles all inputs by the user.
+     */
     void handleMapControls(float viewWidth, float viewHeight, float baseScale, const ImVec2 &canvasOrigin);
 
     std::string winner_;
