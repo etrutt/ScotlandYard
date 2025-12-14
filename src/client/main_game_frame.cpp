@@ -466,9 +466,18 @@ void MainFrame::drawChatPanel(float chat_width, float chat_height, float chat_po
                 ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
                 ImGui::PopStyleColor();
             }
+        } else if (msg.senderId == -3) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+            ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
+            ImGui::PopStyleColor();
         } else {
             ImGui::TextWrapped("%s: %s", msg.senderName.c_str(), msg.text.c_str());
         }
+    }
+    if (m_gameState.isRevealRound) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.4f, 0.4f, 1.0f, 1.0f));
+        ImGui::TextWrapped("%s: %s", "[System]", "Mr. X is revealed for the duration of this round");
+        ImGui::PopStyleColor();
     }
 
     // Auto-scroll

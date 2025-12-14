@@ -161,7 +161,7 @@ bool GameSession::applyMove(int playerId, TicketType ticket, int destination, st
 
     updatePlayerPosition(playerId, destination);
 
-    endTurn(errorReason);
+    endTurn();
     return true;
 }
 
@@ -225,16 +225,13 @@ void GameSession::updatePlayerPosition(int playerId, int destination) {
     }
 }
 
-void GameSession::endTurn(std::string *helpMessage) {
+void GameSession::endTurn() {
     int playerId = turnManager_.getCurrentPlayerId();
     auto playerIt = findPlayer(playerId);
     int currentRound = turnManager_.currentRound();
     // Handle reveal rounds, only hide Mr.X after a round of him being shown
     if (turnManager_.shouldRevealRound(currentRound) && playerIt->role == PlayerRole::MisterX) {
         state_.isRevealRound = true;
-        if (helpMessage) {
-            *helpMessage = "Mr. X is revealed for the duration of this round";
-        }
     } else if (playerIt->role == PlayerRole::MisterX) {
         state_.isRevealRound = false;
     }
